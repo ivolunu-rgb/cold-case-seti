@@ -80,6 +80,9 @@ h2 { margin: 0; font: 500 28px/1.2 var(--serif); }
 .table.open .tr:not(.th) > :nth-child(n + 7) { font-size: 14px; }
 .table.closed .tr { grid-template-columns: 76px 110px 80px 76px 52px 44px 1fr; }
 .table.closed .tr:not(.th) > :last-child { font-size: 14px; }
+.table.groups .tr { grid-template-columns: 130px 170px 48px 140px 84px 1.2fr 1.6fr; }
+.table.groups .tr:not(.th) > :nth-child(n + 6) { font-size: 14px; }
+.table.groups .tr > :last-child a { margin-right: 8px; }
 .legendrow { display: flex; flex-wrap: wrap; gap: 24px 64px; padding: 32px 0 72px; font-size: 15px; color: var(--sub); }
 .legendrow > div { display: flex; gap: 14px; align-items: center; max-width: 460px; }
 .legendrow strong { color: var(--ink); }
