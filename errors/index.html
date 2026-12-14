@@ -1,0 +1,984 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Errors found and fixed · Cold Case</title>
+<meta name="description" content="An independent second look at signals a search for extraterrestrial technology detected and discarded: each rechecked in the open data, closed only by a written rule, with hidden test signals to measure the rules.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Serif:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/site.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cold Case">
+<meta property="og:title" content="Errors found and fixed · Cold Case">
+<meta property="og:description" content="An independent second look at signals a search for extraterrestrial technology detected and discarded: each rechecked in the open data, closed only by a written rule, with hidden test signals to measure the rules.">
+<meta property="og:image" content="https://coldcaseseti.org/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cold Case: 1,457 discarded signals examined, 1,150 explained, 305 still open, 9 pass our written candidate test">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="brand" href="/">Cold Case</a>
+<nav class="main" aria-label="Main"><a href="/open/">Open events</a><a href="/closed/">Closed cases</a><a href="/second/">Second set</a><a href="/third/">Third set</a><a href="/sky/">Sky</a><a href="/rules/">Rules</a><a href="/atlas/">Atlas</a><a href="/errors/" aria-current="page">Errors</a><a href="/desk/">Desk</a><a href="/about/">About</a></nav>
+</header>
+<section
+  style="
+    padding: 56px 0 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  "
+>
+  <h1
+    style="
+      margin: 0;
+      font-family: &quot;IBM Plex Serif&quot;, Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(32px, 3.6vw, 48px);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+    "
+  >
+    Errors found and fixed
+  </h1>
+  <p style="margin: 0; max-width: 760px">
+    What we got wrong, how it was found, and what it changed. Newest
+    first.
+  </p>
+</section>
+
+<section
+  style="
+    display: flex;
+    flex-direction: column;
+    border-top: 2px solid #1d1933;
+  "
+>
+  <article
+    style="
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 48px;
+      padding: 32px 0;
+      border-bottom: 1px solid #c6cac7;
+    "
+  >
+    <div
+      style="
+        flex: none;
+        width: 150px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      "
+    >
+      <div
+        style="
+          font-family: &quot;IBM Plex Mono&quot;, monospace;
+          font-size: 14px;
+        "
+      >
+        9 Dec 2026
+      </div>
+      <div style="font-size: 13px; color: #5a5f6b">
+        Found by a second blind review
+      </div>
+    </div>
+    <div
+      style="
+        flex: 1 1 520px;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      "
+    >
+      <h2
+        style="
+          margin: 0;
+          font-family: &quot;IBM Plex Serif&quot;, Georgia, serif;
+          font-weight: 500;
+          font-size: 22px;
+          line-height: 1.25;
+        "
+      >
+        We counted some test signals of the second set twice
+      </h2>
+      <p style="margin: 0; font-size: 16px">
+        Signals of one cadence and one coarse channel share their downloads, and our code gives them the same three hidden test signals. Counted case by case, 64 test signals of the second set were counted twice, and a few of the two earlier draws of 50. The second set has 797 distinct test signals, not 861. A second blind review found it.
+      </p>
+      <div style="font-size: 15px; color: #5a5f6b">
+        <strong style="color: #1d1933">What it changed.</strong> Counted once each, the rules wrongly closed 5 of 409 sky signals whose planted line was found, not 6 of 440, and caught 119 of 215 leaks, not 126 of 229; the rates barely move. The paper, this site and the README now count each signal once. The test signals of the 771 were never shared and did not change.
+      </div>
+    </div>
+  </article>
+    <article
+    style="
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 48px;
+      padding: 32px 0;
+      border-bottom: 1px solid #c6cac7;
+    "
+  >
+    <div
+      style="
+        flex: none;
+        width: 150px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      "
+    >
+      <div
+        style="
+          font-family: &quot;IBM Plex Mono&quot;, monospace;
+          font-size: 14px;
+        "
+      >
+        9 Dec 2026
+      </div>
+      <div style="font-size: 13px; color: #5a5f6b">
+        Found by a blind review
+      </div>
+    </div>
+    <div
+      style="
+        flex: 1 1 520px;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      "
+    >
+      <h2
+        style="
+          margin: 0;
+          font-family: &quot;IBM Plex Serif&quot;, Georgia, serif;
+          font-weight: 500;
+          font-size: 22px;
+          line-height: 1.25;
+        "
+      >
+        We read the nine signals of the second set more kindly than the data allow
+      </h2>
+      <p style="margin: 0; font-size: 16px">
+        A reviewer given only the paper, the code and the data checked the section on the second set. The numbers were right; three readings were not. In eight of the nine, a line sits at the predicted place in all three off-star scans, two of them with a chance below 0.05 each; the third, in a crowded spectrum, keeps the case open, because the rule takes the worst scan and not a joint chance. We had written that the line was absent toward other stars, when it was only not above stronger comparison windows: in most of those scans a line is there. And we had singled out three of the nine for a frequency the survey's tables list toward about 2,000 other stars, a count made after we saw them, without saying so or making it for the other six.
+      </p>
+      <div style="font-size: 15px; color: #5a5f6b">
+        <strong style="color: #1d1933">What it changed.</strong> The paper, this site and the README now say what each check measured, give every test-signal rate (27 of 512 wrongly closed counting every recovered one, not only 5 of 409), and say that three rules were not run on this set. We read the eight with off-star lines as most likely local, which no rule says. No rule was changed and nothing was closed or opened; the nine stay listed as open.
+      </div>
+    </div>
+  </article>
+    <article
+    style="
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 48px;
+      padding: 32px 0;
+      border-bottom: 1px solid #c6cac7;
+    "
+  >
+    <div
+      style="
+        flex: none;
+        width: 150px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      "
+    >
+      <div
+        style="
+          font-family: &quot;IBM Plex Mono&quot;, monospace;
+          font-size: 14px;
+        "
+      >
+        9 Dec 2026
+      </div>
+      <div style="font-size: 13px; color: #5a5f6b">
+        Found while writing the paper
+      </div>
+    </div>
+    <div
+      style="
+        flex: 1 1 520px;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      "
+    >
+      <h2
+        style="
+          margin: 0;
+          font-family: &quot;IBM Plex Serif&quot;, Georgia, serif;
+          font-weight: 500;
+          font-size: 22px;
+          line-height: 1.25;
+        "
+      >
+        We said ten signals of the second set pass our test for a candidate. Nine do
+      </h2>
+      <p style="margin: 0; font-size: 16px">
+        Our test asks that the line stand at least 1.5 above its strongest comparison window in all three on-star scans. The page for the second set, published that morning, counted any margin. One signal, toward HIP 82588 at 2209.006 MHz, clears its comparison windows by 1.0 in its third scan, and so does not pass.
+      </p>
+      <div style="font-size: 15px; color: #5a5f6b">
+        <strong style="color: #1d1933">What it changed.</strong> The second set has nine such signals, not ten. All nine stay listed as open with the rest. The wrong count stood on this site for about an hour on 9 December. Nothing was closed or opened because of it, and the numbers of the 771 did not change.
+      </div>
+    </div>
+  </article>
+  <article
+    style="
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 48px;
+      padding: 32px 0;
+      border-bottom: 1px solid #c6cac7;
+    "
+  >
+    <div
+      style="
+        flex: none;
+        width: 150px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      "
+    >
+      <div
+        style="
+          font-family: &quot;IBM Plex Mono&quot;, monospace;
+          font-size: 14px;
+        "
+      >
+        8 Dec 2026
+      </div>
+      <div style="font-size: 13px; color: #5a5f6b">
+        Found on the sky map
+      </div>
+    </div>
+    <div
+      style="
+        flex: 1 1 520px;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      "
+    >
+      <h2
+        style="
+          margin: 0;
+          font-family: &quot;IBM Plex Serif&quot;, Georgia, serif;
+          font-weight: 500;
+          font-size: 22px;
+          line-height: 1.25;
+        "
+      >
+        We trusted the file headers for where the telescope pointed
+      </h2>
+      <p style="margin: 0; font-size: 16px">
+        Three stars moved on our sky map between two builds. The cause: for most stars south of the equator, the survey's file headers give a declination wrong by up to 2 degrees, the minus sign having been applied to the degrees only. We had met the same fault in files from another telescope and never checked these. The stored direction was wrong for 195 of the 771 signals.
+      </p>
+      <div style="font-size: 15px; color: #5a5f6b">
+        <strong style="color: #1d1933">What it changed.</strong> Directions now come from a star catalogue. No closure used the direction, so none changed. The satellite check was redone for 44 events: two flags fell and two appeared, seven as before. The search on other days was redone for four events and found nothing. About 250 stars moved on the sky map.
+      </div>
+    </div>
+  </article>
+  <article
+    style="
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 48px;
+      padding: 32px 0;
+      border-bottom: 1px solid #c6cac7;
+    "
+  >
+    <div
+      style="
+        flex: none;
+        width: 150px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      "
+    >
+      <div
+        style="
+          font-family: &quot;IBM Plex Mono&quot;, monospace;
+          font-size: 14px;
+        "
+      >
+        8 Dec 2026
+      </div>
+      <div style="font-size: 13px; color: #5a5f6b">Found by a reviewer</div>
+    </div>
+    <div
+      style="
+        flex: 1 1 520px;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      "
+    >
+      <h2
+        style="
+          margin: 0;
+          font-family: &quot;IBM Plex Serif&quot;, Georgia, serif;
+          font-weight: 500;
+          font-size: 22px;
+          line-height: 1.25;
+        "
+      >
+        We said “no candidate”. By our own definition, nine signals are one
+      </h2>
+      <p style="margin: 0; font-size: 16px">
+        We call a candidate a line that stands above its comparison windows in all three on-star scans and that no rule closes, and we wrote that we found none. That holds for the 771 signals on this site, which were chosen for lacking a detection in every on-star scan. It does not hold for five events the survey had itself flagged for follow-up, two signals named by another team, and two from a further draw of 100.
+      </p>
+      <div style="font-size: 15px; color: #5a5f6b">
+        <strong style="color: #1d1933">What it changed.</strong> The paper now names the nine and says what is known about each. Our rules do not explain them, and we put none of them forward as a sign of anyone. The count for the 771 stands.
+      </div>
+    </div>
+  </article>
+  <article
+    style="
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 48px;
+      padding: 32px 0;
+      border-bottom: 1px solid #c6cac7;
+    "
+  >
+    <div
+      style="
+        flex: none;
+        width: 150px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      "
+    >
+      <div
+        style="
+          font-family: &quot;IBM Plex Mono&quot;, monospace;
+          font-size: 14px;
+        "
+      >
+        8 Dec 2026
+      </div>
+      <div style="font-size: 13px; color: #5a5f6b">Found by a reviewer</div>
+    </div>
+    <div
+      style="
+        flex: 1 1 520px;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      "
+    >
+      <h2
+        style="
+          margin: 0;
+          font-family: &quot;IBM Plex Serif&quot;, Georgia, serif;
+          font-weight: 500;
+          font-size: 22px;
+          line-height: 1.25;
+        "
+      >
+        We said every open signal was checked against satellites. 68 were not
+      </h2>
+      <p style="margin: 0; font-size: 16px">
+        The paper and this site said the comparison with satellite orbits had been made for all 129 open events. For 68 of them, reopened in November, the orbits had been picked but the comparison was never run.
+      </p>
+      <div style="font-size: 15px; color: #5a5f6b">
+        <strong style="color: #1d1933">What it changed.</strong> It was run on the 68. Over all 129 it flags a close pass for seven, about what chance gives; one of the 68 is among them (q00745). No outcome changed.
+      </div>
+    </div>
+  </article>
+  <article
+    style="
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 48px;
+      padding: 32px 0;
+      border-bottom: 1px solid #c6cac7;
+    "
+  >
+    <div
+      style="
+        flex: none;
+        width: 150px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      "
+    >
+      <div
+        style="
+          font-family: &quot;IBM Plex Mono&quot;, monospace;
+          font-size: 14px;
+        "
+      >
+        8 Dec 2026
+      </div>
+      <div style="font-size: 13px; color: #5a5f6b">Found by a reviewer</div>
+    </div>
+    <div
+      style="
+        flex: 1 1 520px;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      "
+    >
+      <h2
+        style="
+          margin: 0;
+          font-family: &quot;IBM Plex Serif&quot;, Georgia, serif;
+          font-weight: 500;
+          font-size: 22px;
+          line-height: 1.25;
+        "
+      >
+        A rule we dropped, and a wrong reason for dropping it
+      </h2>
+      <p style="margin: 0; font-size: 16px">
+        We tried a rule that closes a signal when the survey's tables list its frequency toward many other stars. It closed a planted test signal at every setting, which the plan did not allow, so we dropped it before running it on any open signal. We also wrote that known local signals do not recur at one frequency more than their neighbours. That mixed two groups: 122 signals from this list, chosen for having nothing catalogued nearby toward other stars, and 22 flagged events, of which 10 do recur.
+      </p>
+      <div style="font-size: 15px; color: #5a5f6b">
+        <strong style="color: #1d1933">What it changed.</strong> The rule stays dropped. The paper and the repository now give the right reason, and a count behind two outside signals was corrected: 17 other stars, not 18.
+      </div>
+    </div>
+  </article>
+  <article
+    style="
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 48px;
+      padding: 32px 0;
+      border-bottom: 1px solid #c6cac7;
+    "
+  >
+    <div
+      style="
+        flex: none;
+        width: 150px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      "
+    >
+      <div
+        style="
+          font-family: &quot;IBM Plex Mono&quot;, monospace;
+          font-size: 14px;
+        "
+      >
+        3 Dec 2026
+      </div>
+      <div style="font-size: 13px; color: #5a5f6b">In a test</div>
+    </div>
+    <div
+      style="
+        flex: 1 1 520px;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      "
+    >
+      <h2
+        style="
+          margin: 0;
+          font-family: &quot;IBM Plex Serif&quot;, Georgia, serif;
+          font-weight: 500;
+          font-size: 22px;
+          line-height: 1.25;
+        "
+      >
+        The off-star rule read a neighbour's power as the signal's
+      </h2>
+      <p style="margin: 0; font-size: 16px">
+        In crowded satellite bands the rule that closes a signal seen off the
+        star made two wrong readings. It counted an off-star measurement
+        that sat beside a stronger line of another drift, and it let a line
+        followed from scan to scan end on a line of another drift. A draw
+        of 50 new cases with hidden test signals showed it: the rule closed
+        4 of 70 planted sky signals there.
+      </p>
+      <div style="font-size: 15px; color: #5a5f6b">
+        <strong style="color: #1d1933">What it changed.</strong> Both
+        readings are fixed. On a second draw the rule had not seen, wrong
+        closures fell from 5 to 1 of 73. Four closed signals reopened:
+        q00438, q00449, q00576 and q00688.
+      </div>
+    </div>
+  </article>
+
+  <article
+    style="
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 48px;
+      padding: 32px 0;
+      border-bottom: 1px solid #c6cac7;
+    "
+  >
+    <div
+      style="
+        flex: none;
+        width: 150px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      "
+    >
+      <div
+        style="
+          font-family: &quot;IBM Plex Mono&quot;, monospace;
+          font-size: 14px;
+        "
+      >
+        1 Dec 2026
+      </div>
+      <div style="font-size: 13px; color: #5a5f6b">In a test</div>
+    </div>
+    <div
+      style="
+        flex: 1 1 520px;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      "
+    >
+      <h2
+        style="
+          margin: 0;
+          font-family: &quot;IBM Plex Serif&quot;, Georgia, serif;
+          font-weight: 500;
+          font-size: 22px;
+          line-height: 1.25;
+        "
+      >
+        A test added its test tones far too weak
+      </h2>
+      <p style="margin: 0; font-size: 16px">
+        The first test of rules D5 and D7 added tones without allowing
+        for how a fast drift smears a tone across channels. Above
+        about 1.5 Hz/s the added tone was near 1.5 times the noise,
+        and the rules had nothing to find.
+      </p>
+      <div style="font-size: 15px; color: #5a5f6b">
+        <strong style="color: #1d1933">What it changed.</strong> The
+        first run caught 4 of 32 tones for D5. Run again at the right
+        strength, D5 caught 24 of 32 and D7 78 of 92. No case changed.
+      </div>
+    </div>
+  </article>
+
+  <article
+    style="
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 48px;
+      padding: 32px 0;
+      border-bottom: 1px solid #c6cac7;
+    "
+  >
+    <div
+      style="
+        flex: none;
+        width: 150px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      "
+    >
+      <div
+        style="
+          font-family: &quot;IBM Plex Mono&quot;, monospace;
+          font-size: 14px;
+        "
+      >
+        27 Nov 2026
+      </div>
+      <div style="font-size: 13px; color: #5a5f6b">
+        Found by a reviewer
+      </div>
+    </div>
+    <div
+      style="
+        flex: 1 1 520px;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      "
+    >
+      <h2
+        style="
+          margin: 0;
+          font-family: &quot;IBM Plex Serif&quot;, Georgia, serif;
+          font-weight: 500;
+          font-size: 22px;
+          line-height: 1.25;
+        "
+      >
+        A headline rate that was too kind to us
+      </h2>
+      <p style="margin: 0; font-size: 16px">
+        We had said the rules wrongly close 0.4% of test signals. That
+        was at random places in the spectrum. Beside the real cases,
+        where the interference is, they wrongly close about 3%. And
+        rule D9 had not counted that it was tried on 11 events.
+      </p>
+      <div style="font-size: 15px; color: #5a5f6b">
+        <strong style="color: #1d1933">What it changed.</strong> The
+        figure we quote is now about 3%. D9 multiplied its chance by
+        the number of events it had been tried on, 11 and later 16, and
+        one event reopened each time. Since 8 December the factor is
+        fixed at 32, set for up to 32 events, so a new probe can no
+        longer change an earlier verdict.
+      </div>
+    </div>
+  </article>
+
+  <article
+    style="
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 48px;
+      padding: 32px 0;
+      border-bottom: 1px solid #c6cac7;
+    "
+  >
+    <div
+      style="
+        flex: none;
+        width: 150px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      "
+    >
+      <div
+        style="
+          font-family: &quot;IBM Plex Mono&quot;, monospace;
+          font-size: 14px;
+        "
+      >
+        25 Nov 2026
+      </div>
+      <div style="font-size: 13px; color: #5a5f6b">
+        Found by two reviewers
+      </div>
+    </div>
+    <div
+      style="
+        flex: 1 1 520px;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      "
+    >
+      <h2
+        style="
+          margin: 0;
+          font-family: &quot;IBM Plex Serif&quot;, Georgia, serif;
+          font-weight: 500;
+          font-size: 22px;
+          line-height: 1.25;
+        "
+      >
+        Three kinds of closure were too weak
+      </h2>
+      <p style="margin: 0; font-size: 16px">
+        A line with a burst on top of it is not a burst. One matching
+        scan toward another star can be chance. A carrier with
+        sidebands shows a signal is modulated, not that it is local.
+        All three had been closing cases.
+      </p>
+      <div style="font-size: 15px; color: #5a5f6b">
+        <strong style="color: #1d1933">What it changed.</strong> 93
+        signals reopened: 84, 4 and 5. The three conditions are now
+        flags only.
+      </div>
+    </div>
+  </article>
+
+  <article
+    style="
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 48px;
+      padding: 32px 0;
+      border-bottom: 1px solid #c6cac7;
+    "
+  >
+    <div
+      style="
+        flex: none;
+        width: 150px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      "
+    >
+      <div
+        style="
+          font-family: &quot;IBM Plex Mono&quot;, monospace;
+          font-size: 14px;
+        "
+      >
+        25 Nov 2026
+      </div>
+      <div style="font-size: 13px; color: #5a5f6b">
+        Found by a reviewer
+      </div>
+    </div>
+    <div
+      style="
+        flex: 1 1 520px;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      "
+    >
+      <h2
+        style="
+          margin: 0;
+          font-family: &quot;IBM Plex Serif&quot;, Georgia, serif;
+          font-weight: 500;
+          font-size: 22px;
+          line-height: 1.25;
+        "
+      >
+        The first statistic for rule D9 was invalid
+      </h2>
+      <p style="margin: 0; font-size: 16px">
+        It compared an event with frequencies chosen to be empty,
+        which no real signal could match. It was replaced by a
+        comparison with every other frequency of the same spectra.
+      </p>
+      <div style="font-size: 15px; color: #5a5f6b">
+        <strong style="color: #1d1933">What it changed.</strong> Three
+        events closed, one reopened.
+      </div>
+    </div>
+  </article>
+
+  <article
+    style="
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 48px;
+      padding: 32px 0;
+      border-bottom: 1px solid #c6cac7;
+    "
+  >
+    <div
+      style="
+        flex: none;
+        width: 150px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      "
+    >
+      <div
+        style="
+          font-family: &quot;IBM Plex Mono&quot;, monospace;
+          font-size: 14px;
+        "
+      >
+        22 Nov 2026
+      </div>
+      <div style="font-size: 13px; color: #5a5f6b">
+        Found by a check we wrote
+      </div>
+    </div>
+    <div
+      style="
+        flex: 1 1 520px;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      "
+    >
+      <h2
+        style="
+          margin: 0;
+          font-family: &quot;IBM Plex Serif&quot;, Georgia, serif;
+          font-weight: 500;
+          font-size: 22px;
+          line-height: 1.25;
+        "
+      >
+        A search that looked too far
+      </h2>
+      <p style="margin: 0; font-size: 16px">
+        To follow a catalogued signal the pipeline first finds it in
+        the data. For fast signals that search reached 1.3 kHz either
+        side. Run at 484 places where nothing is catalogued, it still
+        came back with something 43% of the time.
+      </p>
+      <div style="font-size: 15px; color: #5a5f6b">
+        <strong style="color: #1d1933">What it changed.</strong> The
+        search now stays within 50 Hz of the catalogued place. Empty
+        places give a result 14% of the time. Twelve open signals now
+        follow the right line, and one event closed.
+      </div>
+    </div>
+  </article>
+
+  <article
+    style="
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 48px;
+      padding: 32px 0;
+      border-bottom: 1px solid #1d1933;
+    "
+  >
+    <div
+      style="
+        flex: none;
+        width: 150px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      "
+    >
+      <div
+        style="
+          font-family: &quot;IBM Plex Mono&quot;, monospace;
+          font-size: 14px;
+        "
+      >
+        19 Nov 2026
+      </div>
+      <div style="font-size: 13px; color: #5a5f6b">Found by hand</div>
+      <div style="font-size: 13px; font-weight: 600; color: #a3271f">
+        The worst one
+      </div>
+    </div>
+    <div
+      style="
+        flex: 1 1 520px;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      "
+    >
+      <h2
+        style="
+          margin: 0;
+          font-family: &quot;IBM Plex Serif&quot;, Georgia, serif;
+          font-weight: 500;
+          font-size: 22px;
+          line-height: 1.25;
+        "
+      >
+        Every case was followed the wrong way
+      </h2>
+      <p style="margin: 0; font-size: 16px">
+        The survey's tables give each drift with the opposite sign to
+        the data, and the pipeline trusted that sign. It showed when
+        one line moved down 89 Hz between two scans while its
+        catalogued drift pointed up. The tables confirm it: of 1.04
+        million lines catalogued in two scans of one observation,
+        98.8% moved against the catalogued sign.
+      </p>
+      <p style="margin: 0; font-size: 16px">
+        The hidden test signals could not catch it, because they were
+        added with the pipeline's own sign. The controls test the
+        rules, not the reading of someone else's catalogue.
+      </p>
+      <div style="font-size: 15px; color: #5a5f6b">
+        <strong style="color: #1d1933">What it changed.</strong> All
+        2,181 stored cases were measured again. 125 of the 761 then in
+        the queue changed status. The survey's own results are not
+        affected: its software corrects the sign later, as its
+        documentation says.
+      </div>
+    </div>
+  </article>
+</section>
+
+<section
+  style="
+    padding: 48px 0 72px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  "
+>
+  <h2
+    style="
+      margin: 0;
+      font-family: &quot;IBM Plex Serif&quot;, Georgia, serif;
+      font-weight: 500;
+      font-size: 24px;
+      line-height: 1.2;
+    "
+  >
+    Tried and dropped
+  </h2>
+  <div
+    style="
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px 64px;
+      font-size: 16px;
+    "
+  >
+    <div
+      style="
+        flex: 1 1 380px;
+        min-width: 0;
+        padding-top: 14px;
+        border-top: 1px solid #c6cac7;
+      "
+    >
+      <strong>Letting AI readers close cases.</strong> In the pilot,
+      two readers called 12 of 21 sky-only test signals interference,
+      leaning on where the signal sat and how it looked. Readers now
+      only rank what is open.
+    </div>
+    <div
+      style="
+        flex: 1 1 380px;
+        min-width: 0;
+        padding-top: 14px;
+        border-top: 1px solid #c6cac7;
+      "
+    >
+      <strong>A wide search with a comparison.</strong> A first fix
+      for the search that looked too far kept the wide window and
+      compared places. It lost 16 test signals in crowded fields, and
+      empty places still gave a result 26% of the time.
+    </div>
+  </div>
+</section>
+
+<footer class="bottom">
+<div>Not affiliated with Breakthrough Listen, the SETI Institute or UC Berkeley.</div>
+<div>Data: Breakthrough Listen open data (Lebofsky et al. 2019) and the hit tables of Price et al. 2020. Code under the MIT licence. <a href="/data/ledger.json">The ledger as one file</a></div>
+</footer>
+</div>
+</body>
+</html>

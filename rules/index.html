@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What closes a case · Cold Case</title>
+<meta name="description" content="An independent second look at signals a search for extraterrestrial technology detected and discarded: each rechecked in the open data, closed only by a written rule, with hidden test signals to measure the rules.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Serif:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/site.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cold Case">
+<meta property="og:title" content="What closes a case · Cold Case">
+<meta property="og:description" content="An independent second look at signals a search for extraterrestrial technology detected and discarded: each rechecked in the open data, closed only by a written rule, with hidden test signals to measure the rules.">
+<meta property="og:image" content="https://coldcaseseti.org/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cold Case: 1,457 discarded signals examined, 1,150 explained, 305 still open, 9 pass our written candidate test">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="brand" href="/">Cold Case</a>
+<nav class="main" aria-label="Main"><a href="/open/">Open events</a><a href="/closed/">Closed cases</a><a href="/second/">Second set</a><a href="/third/">Third set</a><a href="/sky/">Sky</a><a href="/rules/" aria-current="page">Rules</a><a href="/atlas/">Atlas</a><a href="/errors/">Errors</a><a href="/desk/">Desk</a><a href="/about/">About</a></nav>
+</header>
+<section
+  style="
+    padding: 56px 0 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  "
+>
+  <h1
+    style="
+      margin: 0;
+      font-family: &quot;IBM Plex Serif&quot;, Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(32px, 3.6vw, 48px);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+    "
+  >
+    What closes a case
+  </h1>
+  <p style="margin: 0; max-width: 720px">
+    A case is closed only by direct evidence that the signal is local.
+    Where a signal sits in the spectrum, or how it looks to a reader,
+    never closes one.
+  </p>
+  <p style="margin: 0; max-width: 720px">
+    Every rule below is code. Each was tried on test signals we added
+    ourselves, so we know how often it is wrong. That figure travels
+    with every closure.
+  </p>
+</section>
+
+<section style="overflow-x: auto; border-top: 2px solid #1d1933">
+  <div
+    style="
+      min-width: 940px;
+      display: flex;
+      flex-direction: column;
+      font-size: 15px;
+      line-height: 1.45;
+      font-variant-numeric: tabular-nums;
+    "
+  >
+    <div
+      style="
+        display: grid;
+        grid-template-columns: 50px 1.6fr 110px 1.4fr 90px;
+        gap: 24px;
+        padding: 10px 0;
+        border-bottom: 1px solid #1d1933;
+        font-family: &quot;IBM Plex Mono&quot;, monospace;
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #5a5f6b;
+      "
+    >
+      <div>Rule</div>
+      <div>The evidence</div>
+      <div style="text-align: right">Closed, of 771</div>
+      <div>How it was tested</div>
+      <div>State</div>
+    </div>
+
+    <div
+      style="
+        display: grid;
+        grid-template-columns: 50px 1.6fr 110px 1.4fr 90px;
+        gap: 24px;
+        padding: 16px 0;
+        border-bottom: 1px solid #c6cac7;
+        align-items: baseline;
+      "
+    >
+      <div
+        style="
+          font-family: &quot;IBM Plex Mono&quot;, monospace;
+          font-weight: 500;
+        "
+      >
+        D1
+      </div>
+      <div>
+        <strong>Seen off the star.</strong> The line is also there
+        when the telescope points away from the star.
+      </div>
+      <div
+        style="
+          font-family: &quot;IBM Plex Mono&quot;, monospace;
+          text-align: right;
+        "
+      >
+        97
+      </div>
+      <div style="color: #5a5f6b">
+        With D2 to D4: wrongly closed 38 of 1,395 sky-only test
+        signals, 2.7%. Caught 1,438 of 1,457 leaks.
+      </div>
+      <div style="color: #0f6e6a; font-weight: 600">In use</div>
+    </div>
+
+    <div
+      style="
+        display: grid;
+        grid-template-columns: 50px 1.6fr 110px 1.4fr 90px;
+        gap: 24px;
+        padding: 16px 0;
+        border-bottom: 1px solid #c6cac7;
+        align-items: baseline;
+      "
+    >
+      <div
+        style="
+          font-family: &quot;IBM Plex Mono&quot;, monospace;
+          font-weight: 500;
+        "
+      >
+        D2
+      </div>
+      <div>
+        <strong>A comb at a round rate.</strong> Companion lines
+        spaced by a round number of hertz: a clock.
+      </div>
+      <div
+        style="
+          font-family: &quot;IBM Plex Mono&quot;, monospace;
+          text-align: right;
+        "
+      >
+        23
+      </div>
+      <div style="color: #5a5f6b">As D1. The count includes D6.</div>
+      <div style="color: #0f6e6a; font-weight: 600">In use</div>
+    </div>
+
+    <div
+      style="
+        display: grid;
+        grid-template-columns: 50px 1.6fr 110px 1.4fr 90px;
+        gap: 24px;
+        padding: 16px 0;
+        border-bottom: 1px solid #c6cac7;
+        align-items: baseline;
+      "
+    >
+      <div
+        style="
+          font-family: &quot;IBM Plex Mono&quot;, monospace;
+          font-weight: 500;
+        "
+      >
+        D3
+      </div>
+      <div>
+        <strong>Other stars, in the survey's tables.</strong> The same
+        frequency and drift toward two or more other stars.
+      </div>
+      <div
+        style="
+          font-family: &quot;IBM Plex Mono&quot;, monospace;
+          text-align: right;
+        "
+      >
+        0
+      </div>
+      <div style="color: #5a5f6b">
+        As D1. It can hardly fire on these 771, because of how they
+        were chosen.
+      </div>
+      <div style="color: #0f6e6a; font-weight: 600">In use</div>
+    </div>
+
+    <div
+      style="
+        display: grid;
+        grid-template-columns: 50px 1.6fr 110px 1.4fr 90px;
+        gap: 24px;
+        padding: 16px 0;
+        border-bottom: 1px solid #c6cac7;
+        align-items: baseline;
+      "
+    >
+      <div
+        style="
+          font-family: &quot;IBM Plex Mono&quot;, monospace;
+          font-weight: 500;
+        "
+      >
+        D4
+      </div>
+      <div>
+        <strong>A burst, not a tone.</strong> Nothing is left of the
+        line without its strongest 18 seconds.
+      </div>
+      <div
+        style="
+          font-family: &quot;IBM Plex Mono&quot;, monospace;
+          text-align: right;
+        "
+      >
+        362
+      </div>
+      <div style="color: #5a5f6b">
+        As D1. A burst is not shown to be local; it is shown not to be
+        a steady tone.
+      </div>
+      <div style="color: #0f6e6a; font-weight: 600">In use</div>
+    </div>
+
+    <div
+      style="
+        display: grid;
+        grid-template-columns: 50px 1.6fr 110px 1.4fr 90px;
+        gap: 24px;
+        padding: 16px 0;
+        border-bottom: 1px solid #c6cac7;
+        align-items: baseline;
+      "
+    >
+      <div
+        style="
+          font-family: &quot;IBM Plex Mono&quot;, monospace;
+          font-weight: 500;
+        "
+      >
+        D5
+      </div>
+      <div>
+        <strong>Another day.</strong> The line is back at the same
+        telescope frequency when the star was observed again.
+      </div>
+      <div
+        style="
+          font-family: &quot;IBM Plex Mono&quot;, monospace;
+          text-align: right;
+        "
+      >
+        0
+      </div>
+      <div style="color: #5a5f6b">
+        Wrongly closed 0 of 52 pretend events. Caught 24 of 32 added
+        tones.
+      </div>
+      <div style="color: #0f6e6a; font-weight: 600">In use</div>
+    </div>
+
+    <div
+      style="
+        display: grid;
+        grid-template-columns: 50px 1.6fr 110px 1.4fr 90px;
+        gap: 24px;
+        padding: 16px 0;
+        border-bottom: 1px solid #c6cac7;
+        align-items: baseline;
+      "
+    >
+      <div
+        style="
+          font-family: &quot;IBM Plex Mono&quot;, monospace;
+          font-weight: 500;
+        "
+      >
+        D6
+      </div>
+      <div>
+        <strong>Harmonics of one clock.</strong> Lines at whole
+        multiples of one clock rate, all off by the same fraction.
+      </div>
+      <div
+        style="
+          font-family: &quot;IBM Plex Mono&quot;, monospace;
+          text-align: right;
+          color: #5a5f6b;
+        "
+      >
+        with D2
+      </div>
+      <div style="color: #5a5f6b">
+        Against the same lines with their frequencies shuffled.
+      </div>
+      <div style="color: #0f6e6a; font-weight: 600">In use</div>
+    </div>
+
+    <div
+      style="
+        display: grid;
+        grid-template-columns: 50px 1.6fr 110px 1.4fr 90px;
+        gap: 24px;
+        padding: 16px 0;
+        border-bottom: 1px solid #c6cac7;
+        align-items: baseline;
+      "
+    >
+      <div
+        style="
+          font-family: &quot;IBM Plex Mono&quot;, monospace;
+          font-weight: 500;
+        "
+      >
+        D7
+      </div>
+      <div>
+        <strong>The same half hour.</strong> The line is there toward
+        other stars, a degree or more away, within 30 minutes.
+      </div>
+      <div
+        style="
+          font-family: &quot;IBM Plex Mono&quot;, monospace;
+          text-align: right;
+        "
+      >
+        1
+      </div>
+      <div style="color: #5a5f6b">
+        Wrongly closed 0 of 92 pretend events. Caught 78 of 92 added
+        tones.
+      </div>
+      <div style="color: #0f6e6a; font-weight: 600">In use</div>
+    </div>
+
+    <div
+      style="
+        display: grid;
+        grid-template-columns: 50px 1.6fr 110px 1.4fr 90px;
+        gap: 24px;
+        padding: 16px 0;
+        border-bottom: 1px solid #c6cac7;
+        align-items: baseline;
+      "
+    >
+      <div
+        style="
+          font-family: &quot;IBM Plex Mono&quot;, monospace;
+          font-weight: 500;
+        "
+      >
+        D8
+      </div>
+      <div>
+        <strong>An explained companion.</strong> A line that rises and
+        falls with the event is itself explained.
+      </div>
+      <div
+        style="
+          font-family: &quot;IBM Plex Mono&quot;, monospace;
+          text-align: right;
+        "
+      >
+        6
+      </div>
+      <div style="color: #5a5f6b">
+        It inherits the rule that closed the companion.
+      </div>
+      <div style="color: #0f6e6a; font-weight: 600">In use</div>
+    </div>
+
+    <div
+      style="
+        display: grid;
+        grid-template-columns: 50px 1.6fr 110px 1.4fr 90px;
+        gap: 24px;
+        padding: 16px 0;
+        border-bottom: 1px solid #c6cac7;
+        align-items: baseline;
+      "
+    >
+      <div
+        style="
+          font-family: &quot;IBM Plex Mono&quot;, monospace;
+          font-weight: 500;
+        "
+      >
+        D9
+      </div>
+      <div>
+        <strong>The days around.</strong> The line sits at this
+        telescope frequency toward other stars over days, more than
+        other frequencies do.
+      </div>
+      <div
+        style="
+          font-family: &quot;IBM Plex Mono&quot;, monospace;
+          text-align: right;
+        "
+      >
+        0
+      </div>
+      <div style="color: #5a5f6b">
+        Wrongly closed 1 of 760 pretend events. It closes 1 event on
+        the survey's own follow-up list.
+      </div>
+      <div style="color: #0f6e6a; font-weight: 600">In use</div>
+    </div>
+  </div>
+</section>
+
+<section
+  style="
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px 64px;
+    padding: 48px 0 72px;
+  "
+>
+  <div
+    style="
+      flex: 1 1 320px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    "
+  >
+    <h2
+      style="
+        margin: 0;
+        font-family: &quot;IBM Plex Serif&quot;, Georgia, serif;
+        font-weight: 500;
+        font-size: 24px;
+        line-height: 1.2;
+      "
+    >
+      What the counts leave out
+    </h2>
+    <p style="margin: 0; font-size: 16px">
+      113 of the 602 were closed because no line was found at the
+      catalogued place. That is common: the same search finds only 74%
+      of ordinary catalogued signals.
+    </p>
+  </div>
+  
+  
+</section>
+
+<footer class="bottom">
+<div>Not affiliated with Breakthrough Listen, the SETI Institute or UC Berkeley.</div>
+<div>Data: Breakthrough Listen open data (Lebofsky et al. 2019) and the hit tables of Price et al. 2020. Code under the MIT licence. <a href="/data/ledger.json">The ledger as one file</a></div>
+</footer>
+</div>
+</body>
+</html>

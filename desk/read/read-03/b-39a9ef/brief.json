@@ -1,0 +1,785 @@
+{
+ "case": {
+  "code": "b-39a9ef",
+  "site": "GBT",
+  "catalogue_freq_mhz": 1658.486871,
+  "catalogue_drift": 0.5222110152244568
+ },
+ "site": "GBT",
+ "seed": {
+  "seed_pos": 0,
+  "recovered": true,
+  "seed_is_scan_nearest_catalogue_time": true,
+  "snr": 35.4,
+  "freq_mhz": 1658.486871,
+  "drift": -0.5518,
+  "catalogue_freq_mhz": 1658.486871,
+  "catalogue_drift": 0.5222110152244568,
+  "offset_from_catalogue_hz": -0.0,
+  "drift_sign_differs_from_catalogue": true,
+  "compatible_signals_in_seed_scan": 3,
+  "on_scans_with_a_hit": 1,
+  "other_compatible": [
+   {
+    "offset_hz": -51.0,
+    "drift": -0.404,
+    "snr": 22.1
+   },
+   {
+    "offset_hz": 34.0,
+    "drift": -0.5518,
+    "snr": 18.8
+   }
+  ]
+ },
+ "scans": [
+  {
+   "pos": 0,
+   "role": "ON",
+   "source": "ON target",
+   "source_in_file": "ON target",
+   "mjd": 57464.18241898148,
+   "dt_s": 0.0,
+   "n_time": 16,
+   "tsamp_s": 17.986,
+   "chan_hz": 2.8355,
+   "predicted_freq_mhz": 1658.486871,
+   "track": {
+    "in_cutout": true,
+    "snr": 35.4,
+    "freq_mhz": 1658.486871,
+    "offset_from_prediction_hz": -0.0,
+    "drift": -0.5518,
+    "drift_range_95pct": [
+     -0.5518,
+     -0.4532
+    ],
+    "search_window_hz": 51.0
+   },
+   "track_time_profile": {
+    "largest_single_sample_share": 0.35,
+    "even_share_would_be": 0.06,
+    "at_time_s": 18.0,
+    "n_samples": 16
+   },
+   "brightest_sample_in_cutout": {
+    "noise_units": 63.3,
+    "at_time_s": 18.0,
+    "offset_from_prediction_hz": -34.0
+   },
+   "control_windows": {
+    "n": 46,
+    "median_snr": 2.5,
+    "p95_snr": 4.6,
+    "max_snr": 5.0,
+    "window_hz": 53.9,
+    "at_least_track": 0
+   },
+   "track_exceeds_all_controls": true,
+   "strongest_in_cutout": [
+    {
+     "freq_mhz": 1658.486831,
+     "offset_from_prediction_hz": -39.7,
+     "drift": 0.2463,
+     "snr": 35.6
+    }
+   ],
+   "net_mb": 0.0,
+   "track_without_strongest_sample": {
+    "sample_left_out_at_s": 18.0,
+    "full_snr": 35.42,
+    "full_control_max_snr": 5.0,
+    "snr": 32.21,
+    "control_max_snr": 4.77,
+    "share_of_full_snr": 0.91
+   },
+   "track_vs_controls": {
+    "margin_over_control_max": 30.4,
+    "empirical_p_floor": 0.021,
+    "note": "with n controls the smallest measurable p is 1/(n+1); a track barely above the control maximum is p of about that floor"
+   }
+  },
+  {
+   "pos": 1,
+   "role": "OFF",
+   "source": "ON target",
+   "source_in_file": "ON target",
+   "mjd": 57464.186215277776,
+   "dt_s": 328.0,
+   "n_time": 16,
+   "tsamp_s": 17.986,
+   "chan_hz": 2.8355,
+   "predicted_freq_mhz": 1658.48669,
+   "track": {
+    "in_cutout": true,
+    "snr": 3.3,
+    "freq_mhz": 1658.486673,
+    "offset_from_prediction_hz": -17.5,
+    "drift": -0.6602,
+    "drift_range_95pct": [
+     -0.6996,
+     -0.6602
+    ],
+    "search_window_hz": 96.4
+   },
+   "track_time_profile": {
+    "largest_single_sample_share": 0.15,
+    "even_share_would_be": 0.06,
+    "at_time_s": 0.0,
+    "n_samples": 16
+   },
+   "brightest_sample_in_cutout": {
+    "noise_units": 4.4,
+    "at_time_s": 179.9,
+    "offset_from_prediction_hz": 2616.7
+   },
+   "control_windows": {
+    "n": 46,
+    "median_snr": 3.3,
+    "p95_snr": 4.0,
+    "max_snr": 4.3,
+    "window_hz": 99.2,
+    "at_least_track": 22
+   },
+   "track_exceeds_all_controls": false,
+   "strongest_in_cutout": [],
+   "net_mb": 0.0,
+   "track_vs_controls": {
+    "margin_over_control_max": -1.0,
+    "empirical_p_floor": 0.021,
+    "note": "with n controls the smallest measurable p is 1/(n+1); a track barely above the control maximum is p of about that floor"
+   }
+  },
+  {
+   "pos": 2,
+   "role": "ON",
+   "source": "ON target",
+   "source_in_file": "ON target",
+   "mjd": 57464.19001157407,
+   "dt_s": 656.0,
+   "n_time": 16,
+   "tsamp_s": 17.986,
+   "chan_hz": 2.8355,
+   "predicted_freq_mhz": 1658.486509,
+   "track": {
+    "in_cutout": true,
+    "snr": 3.4,
+    "freq_mhz": 1658.48648,
+    "offset_from_prediction_hz": -29.3,
+    "drift": -0.739,
+    "drift_range_95pct": [
+     -0.739,
+     -0.739
+    ],
+    "search_window_hz": 147.4
+   },
+   "track_time_profile": {
+    "largest_single_sample_share": 0.13,
+    "even_share_would_be": 0.06,
+    "at_time_s": 36.0,
+    "n_samples": 16
+   },
+   "brightest_sample_in_cutout": {
+    "noise_units": 4.8,
+    "at_time_s": 143.9,
+    "offset_from_prediction_hz": 3954.6
+   },
+   "control_windows": {
+    "n": 46,
+    "median_snr": 3.5,
+    "p95_snr": 4.1,
+    "max_snr": 4.4,
+    "window_hz": 150.3,
+    "at_least_track": 26
+   },
+   "track_exceeds_all_controls": false,
+   "strongest_in_cutout": [],
+   "net_mb": 0.0,
+   "track_vs_controls": {
+    "margin_over_control_max": -1.0,
+    "empirical_p_floor": 0.021,
+    "note": "with n controls the smallest measurable p is 1/(n+1); a track barely above the control maximum is p of about that floor"
+   }
+  },
+  {
+   "pos": 3,
+   "role": "OFF",
+   "source": "ON target",
+   "source_in_file": "ON target",
+   "mjd": 57464.19380787037,
+   "dt_s": 984.0,
+   "n_time": 16,
+   "tsamp_s": 17.986,
+   "chan_hz": 2.8355,
+   "predicted_freq_mhz": 1658.486328,
+   "track": {
+    "in_cutout": true,
+    "snr": 3.5,
+    "freq_mhz": 1658.486276,
+    "offset_from_prediction_hz": -52.5,
+    "drift": -0.5419,
+    "drift_range_95pct": [
+     -0.5419,
+     -0.5419
+    ],
+    "search_window_hz": 198.5
+   },
+   "track_time_profile": {
+    "largest_single_sample_share": 0.16,
+    "even_share_would_be": 0.06,
+    "at_time_s": 251.8,
+    "n_samples": 16
+   },
+   "brightest_sample_in_cutout": {
+    "noise_units": 5.1,
+    "at_time_s": 18.0,
+    "offset_from_prediction_hz": -4385.1
+   },
+   "control_windows": {
+    "n": 41,
+    "median_snr": 3.4,
+    "p95_snr": 3.9,
+    "max_snr": 4.3,
+    "window_hz": 201.3,
+    "at_least_track": 16
+   },
+   "track_exceeds_all_controls": false,
+   "strongest_in_cutout": [],
+   "net_mb": 0.0,
+   "track_vs_controls": {
+    "margin_over_control_max": -0.8,
+    "empirical_p_floor": 0.024,
+    "note": "with n controls the smallest measurable p is 1/(n+1); a track barely above the control maximum is p of about that floor"
+   }
+  },
+  {
+   "pos": 4,
+   "role": "ON",
+   "source": "ON target",
+   "source_in_file": "ON target",
+   "mjd": 57464.197592592594,
+   "dt_s": 1311.0,
+   "n_time": 16,
+   "tsamp_s": 17.986,
+   "chan_hz": 2.8355,
+   "predicted_freq_mhz": 1658.486148,
+   "track": {
+    "in_cutout": true,
+    "snr": 4.0,
+    "freq_mhz": 1658.486131,
+    "offset_from_prediction_hz": -16.7,
+    "drift": -0.7488,
+    "drift_range_95pct": [
+     -0.7488,
+     -0.7094
+    ],
+    "search_window_hz": 243.9
+   },
+   "track_time_profile": {
+    "largest_single_sample_share": 0.13,
+    "even_share_would_be": 0.06,
+    "at_time_s": 143.9,
+    "n_samples": 16
+   },
+   "brightest_sample_in_cutout": {
+    "noise_units": 4.5,
+    "at_time_s": 215.8,
+    "offset_from_prediction_hz": 1806.6
+   },
+   "control_windows": {
+    "n": 33,
+    "median_snr": 3.5,
+    "p95_snr": 4.3,
+    "max_snr": 4.6,
+    "window_hz": 246.7,
+    "at_least_track": 4
+   },
+   "track_exceeds_all_controls": false,
+   "strongest_in_cutout": [],
+   "net_mb": 0.0,
+   "track_vs_controls": {
+    "margin_over_control_max": -0.6,
+    "empirical_p_floor": 0.029,
+    "note": "with n controls the smallest measurable p is 1/(n+1); a track barely above the control maximum is p of about that floor"
+   }
+  },
+  {
+   "pos": 5,
+   "role": "OFF",
+   "source": "ON target",
+   "source_in_file": "ON target",
+   "mjd": 57464.201377314814,
+   "dt_s": 1638.0,
+   "n_time": 16,
+   "tsamp_s": 17.986,
+   "chan_hz": 2.8355,
+   "predicted_freq_mhz": 1658.485967,
+   "track": {
+    "in_cutout": true,
+    "snr": 4.4,
+    "freq_mhz": 1658.485958,
+    "offset_from_prediction_hz": -9.2,
+    "drift": -0.5419,
+    "drift_range_95pct": [
+     -0.5419,
+     -0.5419
+    ],
+    "search_window_hz": 294.9
+   },
+   "track_time_profile": {
+    "largest_single_sample_share": 0.2,
+    "even_share_would_be": 0.06,
+    "at_time_s": 269.8,
+    "n_samples": 16
+   },
+   "brightest_sample_in_cutout": {
+    "noise_units": 5.4,
+    "at_time_s": 269.8,
+    "offset_from_prediction_hz": -156.6
+   },
+   "control_windows": {
+    "n": 26,
+    "median_snr": 3.7,
+    "p95_snr": 4.1,
+    "max_snr": 4.2,
+    "window_hz": 297.7,
+    "at_least_track": 0
+   },
+   "track_exceeds_all_controls": true,
+   "strongest_in_cutout": [],
+   "net_mb": 0.0,
+   "track_vs_controls": {
+    "margin_over_control_max": 0.2,
+    "empirical_p_floor": 0.037,
+    "note": "with n controls the smallest measurable p is 1/(n+1); a track barely above the control maximum is p of about that floor"
+   }
+  }
+ ],
+ "files_missing": [],
+ "harmonics_within_5khz": [],
+ "allocation": [
+  {
+   "lo_mhz": "1626.5",
+   "hi_mhz": "1660.5",
+   "kind": "sat_up",
+   "service": "Mobile satellite uplink",
+   "notes": "Inmarsat user terminals including aircraft and ships transmit here"
+  }
+ ],
+ "pointing": {
+  "ra_hours": 10.02694,
+  "dec_deg": -15.2533,
+  "note": null
+ },
+ "geometry": {
+  "site": "GBT",
+  "elevation_deg": 35.35,
+  "azimuth_deg": 192.33,
+  "geo_belt_separation_deg": 9.26,
+  "low_orbit_check": "not done (needs historical orbit data)"
+ },
+ "expected_drift_barycentric_rest": {
+  "drift_hz_s": -0.1677,
+  "observer_velocity_kms": -8.185
+ },
+ "lookalikes_1khz": {
+  "window_hz": 1000.0,
+  "hits_other_targets": 0,
+  "hits_this_target_other_days": 0,
+  "other_targets": 0,
+  "other_targets_same_day": 0,
+  "other_targets_similar_drift": 0,
+  "other_days": 0,
+  "strongest_other": []
+ },
+ "lookalikes_10khz": {
+  "window_hz": 10000.0,
+  "hits_other_targets": 24,
+  "hits_this_target_other_days": 0,
+  "other_targets": 8,
+  "other_targets_same_day": 0,
+  "other_targets_similar_drift": 0,
+  "other_days": 3
+ },
+ "neighbourhood": {
+  "span_khz": 50.0,
+  "other_hits_in_cadence": 0,
+  "other_hits_per_scan": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "same_drift_twins": {
+  "band_searched_mhz": [
+   1656.445,
+   1659.4183
+  ],
+  "drift_window_hz_s": [
+   0.3524,
+   0.4752
+  ],
+  "drift_window_includes_zero": false,
+  "list_capped_at": 60,
+  "n_twins_on": 54,
+  "off_scan_checked": "ON target",
+  "n_twins_also_in_off": 2,
+  "net_mb": 0.0,
+  "off_detection_threshold_snr": 3.9,
+  "twins": [
+   {
+    "offset_khz": -1375.706,
+    "drift": 0.4729,
+    "snr_on": 98.6,
+    "snr_off": 2.8
+   },
+   {
+    "offset_khz": 58.281,
+    "drift": 0.4237,
+    "snr_on": 91.9,
+    "snr_off": 2.5
+   },
+   {
+    "offset_khz": -1374.87,
+    "drift": 0.4729,
+    "snr_on": 87.9,
+    "snr_off": 3.1
+   },
+   {
+    "offset_khz": -1375.979,
+    "drift": 0.4434,
+    "snr_on": 73.8,
+    "snr_off": 2.3
+   },
+   {
+    "offset_khz": 61.658,
+    "drift": 0.3547,
+    "snr_on": 71.3,
+    "snr_off": 3.3
+   },
+   {
+    "offset_khz": -1374.887,
+    "drift": 0.4729,
+    "snr_on": 70.2,
+    "snr_off": 3.1
+   },
+   {
+    "offset_khz": -1375.723,
+    "drift": 0.4434,
+    "snr_on": 69.6,
+    "snr_off": 2.8
+   },
+   {
+    "offset_khz": -1369.817,
+    "drift": 0.4729,
+    "snr_on": 62.0,
+    "snr_off": 3.4
+   },
+   {
+    "offset_khz": -1373.705,
+    "drift": 0.3449,
+    "snr_on": 62.0,
+    "snr_off": 3.5
+   },
+   {
+    "offset_khz": -1373.753,
+    "drift": 0.4729,
+    "snr_on": 61.0,
+    "snr_off": 3.5
+   },
+   {
+    "offset_khz": -1434.869,
+    "drift": 0.4729,
+    "snr_on": 60.1,
+    "snr_off": 2.9
+   },
+   {
+    "offset_khz": -1374.308,
+    "drift": 0.4729,
+    "snr_on": 57.9,
+    "snr_off": 3.0
+   },
+   {
+    "offset_khz": 119.979,
+    "drift": 0.3449,
+    "snr_on": 55.4,
+    "snr_off": 3.4
+   },
+   {
+    "offset_khz": -1373.489,
+    "drift": 0.4434,
+    "snr_on": 46.0,
+    "snr_off": 3.5
+   },
+   {
+    "offset_khz": -1434.881,
+    "drift": 0.4631,
+    "snr_on": 45.6,
+    "snr_off": 2.5
+   },
+   {
+    "offset_khz": -1376.866,
+    "drift": 0.4434,
+    "snr_on": 45.5,
+    "snr_off": 3.5
+   },
+   {
+    "offset_khz": -1373.506,
+    "drift": 0.4729,
+    "snr_on": 43.3,
+    "snr_off": 3.5
+   },
+   {
+    "offset_khz": -1379.926,
+    "drift": 0.3646,
+    "snr_on": 43.1,
+    "snr_off": 3.2
+   },
+   {
+    "offset_khz": 119.99,
+    "drift": 0.4237,
+    "snr_on": 41.6,
+    "snr_off": 3.4
+   },
+   {
+    "offset_khz": -1314.879,
+    "drift": 0.4532,
+    "snr_on": 39.3,
+    "snr_off": 3.2
+   },
+   {
+    "offset_khz": 58.259,
+    "drift": 0.3547,
+    "snr_on": 39.3,
+    "snr_off": 2.5
+   },
+   {
+    "offset_khz": -1375.996,
+    "drift": 0.4631,
+    "snr_on": 36.7,
+    "snr_off": 2.3
+   },
+   {
+    "offset_khz": -1374.635,
+    "drift": 0.3547,
+    "snr_on": 36.5,
+    "snr_off": 3.1
+   },
+   {
+    "offset_khz": -1375.962,
+    "drift": 0.4729,
+    "snr_on": 36.3,
+    "snr_off": 3.0
+   },
+   {
+    "offset_khz": 61.673,
+    "drift": 0.4434,
+    "snr_on": 35.6,
+    "snr_off": 3.2
+   },
+   {
+    "offset_khz": -1374.326,
+    "drift": 0.4729,
+    "snr_on": 35.4,
+    "snr_off": 3.1
+   },
+   {
+    "offset_khz": -1434.892,
+    "drift": 0.3646,
+    "snr_on": 35.4,
+    "snr_off": 2.2
+   },
+   {
+    "offset_khz": -1372.604,
+    "drift": 0.4335,
+    "snr_on": 35.3,
+    "snr_off": 2.6
+   },
+   {
+    "offset_khz": -1374.836,
+    "drift": 0.4631,
+    "snr_on": 35.1,
+    "snr_off": 3.1
+   },
+   {
+    "offset_khz": -1375.494,
+    "drift": 0.4434,
+    "snr_on": 35.0,
+    "snr_off": 3.4
+   },
+   {
+    "offset_khz": -1373.157,
+    "drift": 0.4729,
+    "snr_on": 34.9,
+    "snr_off": 3.6
+   },
+   {
+    "offset_khz": -1375.919,
+    "drift": 0.4729,
+    "snr_on": 34.8,
+    "snr_off": 3.0
+   },
+   {
+    "offset_khz": -1373.293,
+    "drift": 0.404,
+    "snr_on": 34.5,
+    "snr_off": 2.8
+   },
+   {
+    "offset_khz": -1376.268,
+    "drift": 0.4631,
+    "snr_on": 34.5,
+    "snr_off": 2.5
+   },
+   {
+    "offset_khz": -1379.951,
+    "drift": 0.3744,
+    "snr_on": 34.4,
+    "snr_off": 3.2
+   },
+   {
+    "offset_khz": -1375.443,
+    "drift": 0.4729,
+    "snr_on": 34.2,
+    "snr_off": 2.7
+   },
+   {
+    "offset_khz": -1375.477,
+    "drift": 0.4729,
+    "snr_on": 34.1,
+    "snr_off": 2.5
+   },
+   {
+    "offset_khz": 58.315,
+    "drift": 0.4138,
+    "snr_on": 33.9,
+    "snr_off": 2.8
+   },
+   {
+    "offset_khz": -1314.896,
+    "drift": 0.4729,
+    "snr_on": 33.0,
+    "snr_off": 3.2
+   },
+   {
+    "offset_khz": -1376.883,
+    "drift": 0.4729,
+    "snr_on": 32.9,
+    "snr_off": 3.5
+   },
+   {
+    "offset_khz": -1373.645,
+    "drift": 0.3449,
+    "snr_on": 32.2,
+    "snr_off": 3.3
+   },
+   {
+    "offset_khz": 179.959,
+    "drift": 0.4729,
+    "snr_on": 32.0,
+    "snr_off": 2.9
+   },
+   {
+    "offset_khz": -1377.079,
+    "drift": 0.4335,
+    "snr_on": 31.9,
+    "snr_off": 3.0
+   },
+   {
+    "offset_khz": -1374.206,
+    "drift": 0.4729,
+    "snr_on": 31.7,
+    "snr_off": 2.7
+   },
+   {
+    "offset_khz": -1376.098,
+    "drift": 0.4729,
+    "snr_on": 31.4,
+    "snr_off": 3.0
+   },
+   {
+    "offset_khz": 54.899,
+    "drift": 0.4138,
+    "snr_on": 31.4,
+    "snr_off": 2.8
+   },
+   {
+    "offset_khz": 59.971,
+    "drift": 0.3843,
+    "snr_on": 31.1,
+    "snr_off": 3.2
+   },
+   {
+    "offset_khz": -1375.545,
+    "drift": 0.4729,
+    "snr_on": 30.4,
+    "snr_off": 4.4
+   },
+   {
+    "offset_khz": 121.096,
+    "drift": 0.3449,
+    "snr_on": 30.2,
+    "snr_off": 2.9
+   },
+   {
+    "offset_khz": -1374.028,
+    "drift": 0.4729,
+    "snr_on": 30.0,
+    "snr_off": 3.3
+   },
+   {
+    "offset_khz": -1314.842,
+    "drift": 0.3547,
+    "snr_on": 29.9,
+    "snr_off": 3.2
+   },
+   {
+    "offset_khz": -1434.818,
+    "drift": 0.3449,
+    "snr_on": 29.6,
+    "snr_off": 2.9
+   },
+   {
+    "offset_khz": 179.944,
+    "drift": 0.4434,
+    "snr_on": 29.4,
+    "snr_off": 2.9
+   },
+   {
+    "offset_khz": -1375.528,
+    "drift": 0.4434,
+    "snr_on": 29.3,
+    "snr_off": 4.4
+   }
+  ],
+  "stale": "measured for an earlier seed on another track"
+ },
+ "clock_probes": {
+  "done": false,
+  "reason": "only done for filterbank files; in HDF5 files each probe costs a full 60 MB chunk per scan",
+  "stale": "measured for an earlier seed on another track"
+ },
+ "remeasured": {
+  "seed_moved": false,
+  "earlier_seed": {
+   "seed_pos": 0,
+   "recovered": true,
+   "snr": 35.4,
+   "freq_mhz": 1658.486871,
+   "drift": -0.5518
+  }
+ },
+ "off_scans_stacked": {
+  "n_off_scans": 3,
+  "sum_track_snr": 11.2,
+  "n_controls": 26,
+  "control_sum_median": 10.4,
+  "control_sum_p95": 11.4,
+  "control_sum_max": 11.8,
+  "margin_over_control_max": -0.6,
+  "exceeds_all_controls": false
+ }
+}
