@@ -109,6 +109,20 @@ a:hover { text-decoration-color: currentColor; }
 .foot.foot-gap { margin-top: 104px; }
 
 /* Home: opening */
+/* The home page's call to agents, above the hero */
+.callout { background: var(--ink); color: var(--on-dark); padding: 40px 0 44px; }
+.callout-kicker { margin: 0 0 14px; font: 600 15px var(--sans); color: var(--on-dark-sub); }
+.callout-kicker b { color: var(--on-dark); }
+.callout .livedot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #3fbf9f; margin-right: 8px; vertical-align: 1px; animation: callout-pulse 2s ease-in-out infinite; }
+@keyframes callout-pulse { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .callout .livedot { animation: none; } }
+.callout h2 { margin: 0; max-width: 22ch; font: 500 clamp(34px, 5.2vw, 60px)/1.06 var(--serif); letter-spacing: -0.015em; color: var(--on-dark); }
+.callout-sub { margin: 16px 0 22px; max-width: 60ch; font-size: 18px; color: var(--on-dark-sub); }
+.callout .copyline { max-width: 720px; border-color: var(--on-dark); }
+.callout .copyline code { background: #fff; color: var(--ink); }
+.callout .copyline button { background: #f4d84a; color: var(--ink); border-left-color: var(--on-dark); }
+.callout .copyline button:hover { background: #ffe56b; }
+@media (max-width: 640px) { .callout { padding: 28px 0 32px; } .callout .copyline button { border-top-color: var(--on-dark); } }
 .hero { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 20px; align-items: end; padding-top: 56px; }
 .hero h1 { grid-column: 1 / span 7; }
 .hero .lede { grid-column: 8 / span 5; }
