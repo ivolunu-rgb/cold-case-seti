@@ -83,6 +83,63 @@
           font-size: 14px;
         "
       >
+        14 Dec 2026
+      </div>
+      <div style="font-size: 13px; color: #5a5f6b">
+        Found by the hidden test signals
+      </div>
+    </div>
+    <div
+      style="
+        flex: 1 1 520px;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      "
+    >
+      <h2
+        style="
+          margin: 0;
+          font-family: &quot;IBM Plex Serif&quot;, Georgia, serif;
+          font-weight: 500;
+          font-size: 22px;
+          line-height: 1.25;
+        "
+      >
+        The blind search stopped before it reached the lines it looks for
+      </h2>
+      <p style="margin: 0; font-size: 16px">
+        The <a href="/blind/">blind search of galaxies</a> looks for lines that drift, and takes at most 21 lines from each scan of a channel. It took the 21 strongest first and only then set aside the steady ones, which do not drift. In a channel full of steady lines, as satellite bands are, all 21 were steady: nothing was left, and the scan was not even marked as too crowded to search. The test signals showed it. In satellite bands the search had found 32 of 88 placed on the galaxy, against 227 of 317 elsewhere, and the search does not know where they are, so the fault had to be its own. A second fault turned up the same day: 168 channels of 18 observations had failed on every attempt, because their files are stored in smaller pieces than the rest, so the search had covered 203 channels, not the 371 its log counted.</p>
+      <div style="font-size: 15px; color: #5a5f6b">
+        <strong style="color: #1d1933">What it changed.</strong> Steady lines no longer use up the 21 places. A scan with more than 20 drifting lines is now marked crowded, and a test signal that lies only in such scans counts as not searched, not as missed. The 203 channels are being searched again; what the old search found in them is kept beside the new results. The files stored in smaller pieces are now read whole. The 771 and the second and third sets start from the survey's catalogue, do not go through this step and did not change.
+      </div>
+    </div>
+  </article>
+    <article
+    style="
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 48px;
+      padding: 32px 0;
+      border-bottom: 1px solid #c6cac7;
+    "
+  >
+    <div
+      style="
+        flex: none;
+        width: 150px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      "
+    >
+      <div
+        style="
+          font-family: &quot;IBM Plex Mono&quot;, monospace;
+          font-size: 14px;
+        "
+      >
         9 Dec 2026
       </div>
       <div style="font-size: 13px; color: #5a5f6b">
