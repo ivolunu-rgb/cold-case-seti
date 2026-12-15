@@ -1,0 +1,132 @@
+{
+ "id": "s4a154",
+ "star": "HIP41307",
+ "freq": 1813.866084,
+ "drift": 0.0478,
+ "found_again": true,
+ "mjd": 57838.099814814814,
+ "band": "S",
+ "strongest": 22.6,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP41307",
+   "snr": 2.8,
+   "ctrl": 4.9,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP40087",
+   "snr": 3.3,
+   "ctrl": 11.5,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP41307",
+   "snr": 22.6,
+   "ctrl": 10.0,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP40426",
+   "snr": 2.2,
+   "ctrl": 3.8,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP41307",
+   "snr": 4.5,
+   "ctrl": 4.0,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP40858",
+   "snr": 3.4,
+   "ctrl": 4.3,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  8.9,
+  16.9
+ ],
+ "others_1khz": 1,
+ "others_10khz": 4,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "55% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 13.39 against 7.88)",
+  "the track keeps 59% of its S/N without its strongest time sample (S/N 22.6 on the whole scan, 13.39 without it); steady test signals kept 74% or more"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "D1 is not met. The stacked OFF margin is -8.0 and the per-scan OFF margins are -8.2, -1.6 and -0.9, none reaching 1.5, and no OFF scan has track_exceeds_all_controls true. The OFF strongest_in_cutout lists have no entry within 300 Hz of the prediction with a matching drift; their drifts (-0.0861, -0.0765) differ from +0.0478 by more than 0.062 Hz/s. D3 is not met: the single lookalike, HIP75158, sits 240 Hz away with drift 0.1148, a difference of 0.067 Hz/s that exceeds the 0.062 tolerance, and it is one target only. D2 is not evaluated because clock_probes was not run. D4 applies on the first clause: the seed scan's largest_single_sample_share is 0.55, and the plot shows a bright broadband horizontal stripe spanning the full cutout at about 110-140 s in the seed ON panel. The seed's brightest sample is at 127.8 s and the share is far above the 0.06 expected for a steady tone. The second D4 clause does not fire, since track_without_strongest_sample keeps snr 13.39 above control_max_snr 7.88 with share 0.59. That residual means the signal is not purely one sample, so the call rests on the time-localised burst rather than on a complete loss of the track. Context is also unfavourable: the measured drift +0.0478 has the opposite sign to the catalogue -0.0478 and to the barycentric expectation -0.175, and the band is crowded (neighbourhood other_hits_in_cadence 32, same_drift_twins 58). The OFF pointing 1 panel also shows a broadband stripe near 130 s, consistent with a time-localised broadband disturbance."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "D1 is not met: off_scans_stacked.margin_over_control_max is -8.0, no OFF scan reaches a margin of 1.5 (scans[1] is -8.2, scans[3] -1.6, scans[5] -0.9), and no OFF scan has track_exceeds_all_controls true. D3 is not met: the one lookalike, lookalikes_1khz.strongest_other HIP75158, is 240 Hz away with drift 0.1148, a drift difference of 0.067 Hz/s that exceeds the 0.062 tolerance, and it is a single target. D2 is unavailable because clock_probes.done is false. D4 clause 1 is met numerically: the seed scan's largest_single_sample_share is 0.55 against a threshold of 0.5. The plot supports a time-localised broadband event at about 110-140 s in the seed ON panel, and OFF pointing 1 shows a similar stripe at the same time offset, where its track_time_profile.at_time_s is also 127.8. The second D4 clause does not fire, because track_without_strongest_sample.snr (13.39) is above control_max_snr (7.88). That same residual weakens the one-burst reading of clause 1, since the spec calls a share under 0.70 with snr above controls a strongly varying signal, which is context only (share_of_full_snr is 0.59). The first verdict's rationale notes this tension but does not resolve it. Under the literal rule, clause 1 is satisfied, so the case cannot stay unresolved. Context is unfavourable: the measured drift sign opposes the catalogue value, the band is crowded (neighbourhood.other_hits_in_cadence 32, same_drift_twins.n_twins_on 58), and the drift is far from expected_drift_barycentric_rest. The verdict stands with low confidence because the residual track above controls means the burst reading is not clean."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1780.0,
+    "hi": 1850.0,
+    "kind": "terrestrial",
+    "service": "Federal fixed/mobile; space operations uplink 1761-1842"
+   }
+  ],
+  "share_of_full_snr": 0.59,
+  "satellite": {
+   "name": "BRASILSAT B4",
+   "separation_deg": 0.961,
+   "seconds_from_peak": -3.0,
+   "in_window": true,
+   "share_this_close": 0.36
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 2,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 3,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_31/holding/spliced_blc0001020304050607_guppi_57838_08624_HIP41307_0034.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1813.866084,
+   "catalogue_drift": -0.047832,
+   "ra_deg": 126.415133,
+   "dec_deg": -3.906427,
+   "header_dec_deg": -3.9065,
+   "hit_snr": 22.25
+  }
+ },
+ "repeat": "absent in 2 other observations (2 with on-star scans only)",
+ "session": "absent toward other stars in 3 scans within 30 minutes",
+ "satellites": "closest payload BRASILSAT B4 at 0.961 deg, -3 s from the peak; a pass this close in 36% of other times that night"
+}

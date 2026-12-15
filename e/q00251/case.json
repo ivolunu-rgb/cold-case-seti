@@ -1,0 +1,96 @@
+{
+ "id": "q00251",
+ "star": "Gj876",
+ "freq": 2262.369158,
+ "drift": 0.0191,
+ "found_again": true,
+ "mjd": 57628.299467592595,
+ "band": "S",
+ "strongest": 114.1,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "Gj876",
+   "snr": 114.1,
+   "ctrl": 4.3,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "Hip111870",
+   "snr": 3.4,
+   "ctrl": 4.1,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "Gj876",
+   "snr": 3.8,
+   "ctrl": 4.1,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "Hip112053",
+   "snr": 3.0,
+   "ctrl": 3.9,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "Gj876",
+   "snr": 3.8,
+   "ctrl": 4.9,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "Hip112111",
+   "snr": 2.7,
+   "ctrl": 4.5,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  9.1,
+  11.0
+ ],
+ "others_1khz": 1,
+ "others_10khz": 4,
+ "status": "member",
+ "parent": "q00249",
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2200.0,
+    "hi": 2290.0,
+    "kind": "sat_down",
+    "service": "Space operation / space research / Earth exploration downlink"
+   }
+  ],
+  "curvature": {
+   "flag": true,
+   "times_sky": 90.7
+  },
+  "share_of_full_snr": 0.85,
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_18/holding/spliced_blc0001020304050607_guppi_57628_25874_Gj876_0009.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2262.369158,
+   "catalogue_drift": -0.019133,
+   "ra_deg": 343.319719,
+   "dec_deg": -14.263696,
+   "header_dec_deg": -14.4114,
+   "hit_snr": 26.58
+  }
+ }
+}

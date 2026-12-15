@@ -1,0 +1,129 @@
+{
+ "id": "s4a081",
+ "star": "HIP77760",
+ "freq": 1632.347756,
+ "drift": -2.803,
+ "found_again": true,
+ "mjd": 57664.94829861111,
+ "band": "L",
+ "strongest": 6.3,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP77760",
+   "snr": 6.3,
+   "ctrl": 4.4,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP76641",
+   "snr": 4.4,
+   "ctrl": 4.5,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP77760",
+   "snr": 4.5,
+   "ctrl": 5.1,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP76653",
+   "snr": 4.1,
+   "ctrl": 5.3,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP77760",
+   "snr": 4.0,
+   "ctrl": 4.9,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP76704",
+   "snr": 4.8,
+   "ctrl": 4.8,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  13.2,
+  13.4
+ ],
+ "others_1khz": 1,
+ "others_10khz": 14,
+ "set": "third",
+ "status": "open",
+ "flags": [],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed is recovered (seed.recovered true) at snr 6.3, but it exceeds its controls in only one of three ON scans: scans[0].track_vs_controls.margin_over_control_max is 1.9, while scans[2] and scans[4] are not hits and their track_vs_controls margins are negative (scans[2] -0.6, scans[4] -0.9, neighbourhood and seed.on_scans_with_a_hit 1). D1 does not apply: the three OFF scans have margins of -0.1, -1.2 and 0.0 (scans[1], scans[3], scans[5]), no OFF scan has track_exceeds_all_controls true, and off_scans_stacked.margin_over_control_max is -0.1. D2 was not run (clock_probes.done false). D3 does not apply: the only strongest_other entry, HIP109822 at 1632.348689 MHz with drift -0.0957 (lookalikes_1khz), sits about 930 Hz from the candidate, outside the 300 Hz window, and only one target is listed. D4 does not apply: scans[0].track_time_profile.largest_single_sample_share is 0.24, and in track_without_strongest_sample the snr (5.64) stays above control_max_snr (4.71). Context is moderately suspicious: the allocation is an Inmarsat-type mobile satellite uplink band (allocation), the measured drift -2.80 Hz/s is far from the expected barycentric drift of -0.07 Hz/s (expected_drift_barycentric_rest), and the band holds 58 same-drift twins, 7 of which also appear in the OFF scan (same_drift_twins). Those twins are context only, since most have OFF snr near 3 to 4.8. The hit is marginal and single-scan, so it is low priority."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I checked each D-test against the brief. D1 fails: scans[1], scans[3] and scans[5] have track_vs_controls.margin_over_control_max of -0.1, -1.2 and 0.0, none has track_exceeds_all_controls true, off_scans_stacked.margin_over_control_max is -0.1, and every OFF strongest_in_cutout list is empty, so there is no nearby entry to count. D2 cannot apply because clock_probes.done is false, which is a gap rather than evidence. D3 fails: the only strongest_other entry, HIP109822 at 1632.348689 MHz with drift -0.0957 in lookalikes_1khz, is about 933 Hz from the candidate's 1632.347756 MHz and its drift does not match -2.80 Hz/s; hits_other_targets is 1. D4 fails: scans[0].track_time_profile.largest_single_sample_share is 0.24, below 0.5, and in track_without_strongest_sample the snr 5.64 is still above control_max_snr 4.71, so the second clause is not met. The seed exceeds its controls only in scan 0 (margin 1.9), with scans[2] at -0.6 and scans[4] at -0.9, so the case is recovered and exceeds controls in one ON scan, which is the unresolved definition. Context raises suspicion: the seed drift sign differs from the catalogue (seed.drift_sign_differs_from_catalogue), the band is a mobile satellite uplink allocation, the measured drift is far from expected_drift_barycentric_rest, and same_drift_twins lists 58 same-drift lines in the band, several very bright in ON (snr_on near 670 at -511 kHz) though none of those is at the candidate frequency. The first verdict's numbers are correct throughout."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1626.5,
+    "hi": 1660.5,
+    "kind": "sat_up",
+    "service": "Mobile satellite uplink"
+   }
+  ],
+  "share_of_full_snr": 0.89,
+  "satellite": {
+   "name": "UWE-1",
+   "separation_deg": 2.752,
+   "seconds_from_peak": 39.0,
+   "in_window": false,
+   "share_this_close": 0.35
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 4,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_35/holding/spliced_blc0001020304050607_guppi_57664_81933_HIP77760_0033.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1632.347756,
+   "catalogue_drift": 2.802981,
+   "ra_deg": 238.168921,
+   "dec_deg": 42.451517,
+   "header_dec_deg": 42.4542,
+   "hit_snr": 15.46
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 4 scans within 30 minutes",
+ "satellites": "closest payload UWE-1 at 2.752 deg, +39 s from the peak; a pass this close in 35% of other times that night"
+}

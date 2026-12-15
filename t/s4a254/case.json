@@ -1,0 +1,132 @@
+{
+ "id": "s4a254",
+ "star": "HIP114570",
+ "freq": 1626.59929,
+ "drift": -1.744,
+ "found_again": true,
+ "mjd": 57540.60826388889,
+ "band": "L",
+ "strongest": 83.8,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP114570",
+   "snr": 4.3,
+   "ctrl": 5.2,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP113469",
+   "snr": 3.8,
+   "ctrl": 5.0,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP114570",
+   "snr": 3.8,
+   "ctrl": 6.0,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP113485",
+   "snr": 4.0,
+   "ctrl": 4.5,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP114570",
+   "snr": 83.8,
+   "ctrl": 24.9,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP113613",
+   "snr": 6.2,
+   "ctrl": 13.2,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  14.0,
+  20.7
+ ],
+ "others_1khz": 1,
+ "others_10khz": 3,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "97% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 4.26 against 4.23)",
+  "the track keeps 5% of its S/N without its strongest time sample (S/N 83.76 on the whole scan, 4.26 without it); steady test signals kept 74% or more"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed scan (scans[4], ON target, dt_s 0) has largest_single_sample_share 0.97 against an even share of 0.06, so the 83.8 SNR 'hit' is one time sample, which is the D4 burst pattern. The companion field track_without_strongest_sample agrees: full_snr 83.76 falls to snr 4.26, share_of_full_snr 0.05, which is at the control level (control_max_snr 4.23). Its brightest_sample_in_cutout is 353 noise units at t=0.0 s, and the plot shows a saturated band across the full cutout in the first rows of the ON-target panel at the top, consistent with a broadband transient rather than a drifting tone. The OFF scans do not reproduce the track: margins are -1.2, -0.5 and -7.0 (scans[1], [3], [5]) and off_scans_stacked margin is -6.6, so D1 does not apply. D3 does not apply either: the only lookalike (HIP21556, lookalikes_1khz.strongest_other) sits 374 Hz away, outside the 300 Hz window, and it is a single target. Context is moderately suspicious: the band is Inmarsat uplink (allocation), the same-drift twins are many and bright on-target but absent off-target, and OFF pointing 3 shows its own broad bright bursts at about 215 s (brightest_sample_in_cutout 21.3), so local broadband activity exists. Those points do not change the verdict, because the D4 test is what closes the case."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "The first clause of D4 is met directly: scans[4].track_time_profile.largest_single_sample_share is 0.97 against the 0.5 threshold. The second D4 clause is not strictly met, because track_without_strongest_sample.snr 4.26 is marginally above control_max_snr 4.23, but the first clause alone closes the case. The companion fields agree in substance: full_snr 83.76 falls to 4.26, share_of_full_snr is 0.05, and the strongest sample is at 0.0 s with brightest_sample_in_cutout 353 noise units. The off-target tests do not apply: off_scans_stacked.margin_over_control_max is -6.6, and scans[1], [3] and [5] have margins of -1.2, -0.5 and -7.0, so D1 fails. D3 fails: the only lookalike, HIP21556 in lookalikes_1khz.strongest_other, sits about 374 Hz away, outside 300 Hz, and it is a single target. The seed scan's other 'compatible' hits at 11.4, 22.8 and 34.1 Hz offsets with the same or similar drift (seed.other_compatible) look like the spectral footprint of one broadband burst rather than independent lines. Context is moderately suspicious: the band is Inmarsat uplink (allocation), and OFF pointing 3 has its own broad bursts near 215 s (scans[5].brightest_sample_in_cutout 21.3). Neither changes the verdict, since D4 closes the case."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1626.5,
+    "hi": 1660.5,
+    "kind": "sat_up",
+    "service": "Mobile satellite uplink"
+   }
+  ],
+  "share_of_full_snr": 0.05,
+  "satellite": {
+   "name": "COSMOS 1716",
+   "separation_deg": 0.394,
+   "seconds_from_peak": -7.0,
+   "in_window": true,
+   "share_this_close": 0.05
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "no_other_star",
+   "scans_counted": 0,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_210/holding/spliced_blc0001020304050607_guppi_57540_52554_HIP114570_0025.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.8355,
+   "tsamp_s": 17.986,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1626.59929,
+   "catalogue_drift": 1.635604,
+   "ra_deg": 348.137515,
+   "dec_deg": 49.406207,
+   "header_dec_deg": 49.4064,
+   "hit_snr": 20.98
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "no other star observed within 30 minutes",
+ "satellites": "closest payload COSMOS 1716 at 0.394 deg, -7 s from the peak; a pass this close in 5% of other times that night"
+}

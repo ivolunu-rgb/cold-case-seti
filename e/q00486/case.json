@@ -1,0 +1,138 @@
+{
+ "id": "q00486",
+ "star": "HIP21421",
+ "freq": 2045.500075,
+ "drift": -0.0096,
+ "found_again": true,
+ "mjd": 57792.05390046296,
+ "band": "S",
+ "strongest": 394.0,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP21421",
+   "snr": 394.0,
+   "ctrl": 162.7,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP20369",
+   "snr": 3.0,
+   "ctrl": 3.7,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP21421",
+   "snr": 3.1,
+   "ctrl": 3.8,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP20482",
+   "snr": 3.1,
+   "ctrl": 4.2,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP21421",
+   "snr": 3.7,
+   "ctrl": 4.2,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP20563",
+   "snr": 2.9,
+   "ctrl": 4.7,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  9.0,
+  11.4
+ ],
+ "others_1khz": 0,
+ "others_10khz": 877,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "no other star observed within 30 minutes",
+ "satellites": "closest payload DSCS 3-1 at 6.179 deg, +39 s from the peak; a pass this close in 86% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "the line drifts -0.0096 Hz/s, within 2 search steps of zero, while a source on the sky would drift -0.186 Hz/s here (18 steps away): like a transmitter on the ground; not enough to close a case"
+ ],
+ "rfi_signs": [
+  "ground-like drift (D12)"
+ ],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2025.0,
+    "hi": 2110.0,
+    "kind": "sat_up",
+    "service": "Space operation and research uplink; broadcast auxiliary"
+   }
+  ],
+  "curvature": {
+   "flag": false,
+   "times_sky": 18.8
+  },
+  "share_of_full_snr": 0.91,
+  "satellite": {
+   "name": "DSCS 3-1",
+   "separation_deg": 6.179,
+   "seconds_from_peak": 39.0,
+   "in_window": false,
+   "share_this_close": 0.865
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "no_other_star",
+   "scans_counted": 0,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_02/holding/spliced_blc0001020304050607_guppi_57792_04657_HIP21421_0038.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2045.500075,
+   "catalogue_drift": 0.009566,
+   "ra_deg": 68.980163,
+   "dec_deg": 16.509302,
+   "header_dec_deg": 16.5083,
+   "hit_snr": 89.14
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed is recovered in the first ON scan: scans[0].track.snr is 394 against control_windows.max_snr of 162.7 (margin_over_control_max 231.3). D1 does not apply: the three OFF scans have margins of -0.7, -1.1 and -1.8 (scans[1,3,5].track_vs_controls), none exceeds its controls, strongest_in_cutout is empty in every OFF scan, and off_scans_stacked.margin_over_control_max is -2.4. D2 cannot be tested because clock_probes.done is false. D3 does not apply: lookalikes_1khz has 0 hits toward other targets, and the 10 kHz hits (877 targets) are context only. D4 does not apply: track_time_profile.largest_single_sample_share is 0.11 (even share would be 0.06), so it is not a single burst. The signal is present only in ON scan 0 and absent in the later ON scans (scans[2] and scans[4], margins -0.7 and -0.5), which lowers follow-up priority and is not direct evidence. Context raises suspicion: the band 2025-2110 MHz is a space operation uplink allocation, the strongest-in-cutout list includes a second line 1 kHz below at the same drift and ~163 SNR, the same_drift_twins list shows 59 on-target lines with similar drift (a busy band, not shown to appear in OFF), and the measured drift of -0.0096 Hz/s has the opposite sign from the catalogue value and is far from the expected -0.186 Hz/s. The seed drift is also poorly defined. Because no direct-evidence criterion is met, the case stays open, with low priority because it is seen in a single ON scan and the context is suspicious."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I applied D1-D4 to the brief myself. D1: the OFF scans have track_vs_controls.margin_over_control_max of -0.7, -1.1 and -1.8 (scans[1,3,5]), so none reaches the 1.5 threshold, and no scan has track_exceeds_all_controls true. off_scans_stacked.margin_over_control_max is -2.4, below the 1.0 threshold, and strongest_in_cutout is empty in all three OFF scans. D2: clock_probes.done is false, so it cannot be tested and cannot qualify. D3: lookalikes_1khz.other_targets is 0 and strongest_other is empty. The 10 kHz hits (877 targets) are context only. D4: scans[0].track_time_profile.largest_single_sample_share is 0.11, well under 0.5. The seed is recovered in ON scan 0, where scans[0].track.snr is 394 against a control max of 162.7, so not_recovered does not apply. With no qualifying D1-D4 item, closing the case would be an error and unresolved is correct. Context is quite suspicious: allocation is a 2025-2110 MHz space-operation uplink band, the companion line at -1 kHz has the same drift and SNR 162.7 (strongest_in_cutout, and the same_drift_twins entry at -1.0 kHz with snr_off 2.4, not detected), and same_drift_twins lists 59 same-drift lines on target. The twin list includes one at -578 kHz with an SNR of about 3 million. That is a very bright, strong line in a crowded band, not shown to appear in the OFF scan. The measured drift of -0.0096 Hz/s has the opposite sign to the catalogue value (seed.drift_sign_differs_from_catalogue) and is far from the expected -0.186 Hz/s, and the seed drift is poorly defined. Presence in only one of three ON scans (scans[2] and scans[4] margins -0.7 and -0.5) lowers follow-up priority, so low is appropriate."
+  }
+ ]
+}

@@ -1,0 +1,140 @@
+{
+ "id": "q00259",
+ "star": "Hip17496",
+ "freq": 1144.044452,
+ "drift": -0.3348,
+ "found_again": true,
+ "mjd": 57592.57212962963,
+ "band": "L",
+ "strongest": 34.5,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "Hip17496",
+   "snr": 34.5,
+   "ctrl": 35.8,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "Hip16359",
+   "snr": 2.7,
+   "ctrl": 4.3,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "Hip17496",
+   "snr": 3.2,
+   "ctrl": 5.8,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "Hip16399",
+   "snr": 3.9,
+   "ctrl": 4.6,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "Hip17496",
+   "snr": 3.4,
+   "ctrl": 4.6,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "Hip16445",
+   "snr": 3.3,
+   "ctrl": 4.6,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  9.9,
+  11.6
+ ],
+ "others_1khz": 0,
+ "others_10khz": 1,
+ "status": "open",
+ "repeat": "absent in 1 other observation",
+ "session": "absent toward other stars in 4 scans within 30 minutes",
+ "satellites": "closest payload OPS 6392 (FLTSATCOM 2) at 2.408 deg, +39 s from the peak; a pass this close in 44% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "the line's drift changes by +8.2e-04 +- 5e-05 Hz/s^2 within a scan, 544 times what the Earth's motion gives a source on the sky (+1.5e-06): a transmitter moving past the telescope, or one that turns fast; not enough to close a case",
+  "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 34.5, 6%, scan 2: S/N 3.2, 66%, scan 4: S/N 3.4, 53%)"
+ ],
+ "rfi_signs": [],
+ "members": [
+  "q00258",
+  "q00260"
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 960.0,
+    "hi": 1164.0,
+    "kind": "aero",
+    "service": "Aeronautical radionavigation"
+   }
+  ],
+  "curvature": {
+   "flag": true,
+   "times_sky": 544.3
+  },
+  "share_of_full_snr": 0.99,
+  "satellite": {
+   "name": "OPS 6392 (FLTSATCOM 2)",
+   "separation_deg": 2.408,
+   "seconds_from_peak": 39.0,
+   "in_window": false,
+   "share_this_close": 0.435
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 1,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 4,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_244/holding/spliced_blc0001020304050607_guppi_57592_49432_Hip17496_0014.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1144.044444,
+   "catalogue_drift": 0.277428,
+   "ra_deg": 56.213023,
+   "dec_deg": 11.920004,
+   "header_dec_deg": 11.9206,
+   "hit_snr": 25.76
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed is recovered (seed.recovered true, snr 34.5 at drift -0.3348 Hz/s), but in the seed scan it does not beat its own noise floor: track_vs_controls.margin_over_control_max is -1.3 and control_windows.max_snr is 35.8, so the track sits inside a band full of equally strong trial signals. The strongest_in_cutout list holds several lines of similar SNR at -0.3348 and -0.2487 Hz/s, i.e. a dense comb of drifting lines, and the plot shows many bright drifting streaks across the whole panel plus broadband steps at about -1.5 kHz in the ON panels. None of D1-D4 is met. D1: every OFF scan has a negative margin (-1.6, -0.7, -1.3), the stacked OFF margin is -1.7, and the OFF scans have empty strongest_in_cutout lists. D2: clock_probes was not done. D3: lookalikes_1khz has no entries. D4: largest_single_sample_share is 0.14 and share_of_full_snr is 0.99, so this is a sustained tone and not a single burst. The signal appears in only one of three ON scans (on_scans_with_a_hit 1), and the two later ON scans show nothing above controls (margins -2.6 and -1.2). Context is strongly suspicious: the band is aeronautical radionavigation (allocation), the measured drift disagrees in sign with the catalogue drift (+0.277) and is far from the expected -0.0878 Hz/s, and the family block shows a 3-line event spanning 2.9 kHz. Twin lines in the same chunk reach SNR of thousands, but those are context only. Priority is low because the signal does not exceed its controls in the seed scan, appears in one ON scan only, and the context is loud."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I applied D1-D4 against the brief and none qualifies. D1: the OFF track margins are -1.6, -0.7 and -1.3 (scans[1], [3], [5]), the stacked margin is -1.7 (off_scans_stacked.margin_over_control_max), no OFF scan has track_exceeds_all_controls true, and all OFF strongest_in_cutout lists are empty. D2: clock_probes.done is false, so the test cannot be applied. D3: lookalikes_1khz.strongest_other is empty. D4: scans[0].track_time_profile.largest_single_sample_share is 0.14, well under 0.5, and track_without_strongest_sample.share_of_full_snr is 0.99, so the tone is sustained and not a burst. The first verdict is right that the case stays open. Its stated reason for low priority is shaky, though. The seed scan track (SNR 34.5) sits below control_windows.max_snr (35.8) and track_exceeds_all_controls is false, so the track does not clearly exceed its controls in any scan. The brief's `unresolved` definition requires that the signal exceed its controls in at least one ON scan, which this case does not clearly meet. That is a reason for `unresolved` with low priority, not a basis for closing it. The seed-scan controls are contaminated by the same bright drifting comb, which the plot shows filling the first ON panel. The context is loud: the aeronautical radionavigation allocation, the sign mismatch with the catalogue drift (+0.277 vs -0.3348), the gap from expected_drift_barycentric_rest (-0.0878), a family of 3 lines spanning 2.9 kHz, and same_drift_twins with SNR in the thousands. None of this is direct evidence, so it does not close the case. Only one ON scan has a hit (seed.on_scans_with_a_hit = 1), which also supports low priority."
+  }
+ ]
+}

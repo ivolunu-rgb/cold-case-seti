@@ -1,0 +1,134 @@
+{
+ "id": "q00756",
+ "star": "HIP58576",
+ "freq": 2286.401609,
+ "drift": -2.3151,
+ "found_again": true,
+ "mjd": 57692.687997685185,
+ "band": "S",
+ "strongest": 6.9,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP58576",
+   "snr": 4.1,
+   "ctrl": 4.7,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP57566",
+   "snr": 4.4,
+   "ctrl": 4.9,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP58576",
+   "snr": 4.3,
+   "ctrl": 4.7,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP57570",
+   "snr": 4.1,
+   "ctrl": 5.1,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP58576",
+   "snr": 6.9,
+   "ctrl": 6.6,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP57730",
+   "snr": 3.8,
+   "ctrl": 5.1,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  12.3,
+  13.3
+ ],
+ "others_1khz": 1,
+ "others_10khz": 7,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload ATS 3 at 0.551 deg, -35 s from the peak; a pass this close in 18% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2200.0,
+    "hi": 2290.0,
+    "kind": "sat_down",
+    "service": "Space operation / space research / Earth exploration downlink"
+   }
+  ],
+  "share_of_full_snr": 0.86,
+  "satellite": {
+   "name": "ATS 3",
+   "separation_deg": 0.551,
+   "seconds_from_peak": -35.0,
+   "in_window": true,
+   "share_this_close": 0.175
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_58/holding/spliced_blc0001020304050607_guppi_57692_59443_HIP58576_0019.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2286.401617,
+   "catalogue_drift": 2.353356,
+   "ra_deg": 180.185251,
+   "dec_deg": -10.44613,
+   "header_dec_deg": -10.2297,
+   "hit_snr": 25.25
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed scan (ON, pos 4) has track snr 6.9 against a control max of 6.6, a margin of only 0.3 (scans[4].track_vs_controls.margin_over_control_max), and the signal appears in only one ON scan (seed.on_scans_with_a_hit = 1). D1 is not met: off_scans_stacked.margin_over_control_max is -1.0, every OFF scan has a negative margin, and no OFF scan has a blind detection in strongest_in_cutout. D2 is not applicable because clock_probes was not done. D3 is not met: lookalikes_1khz shows only one other target (HIP60965), with a drift of +1.51 against the candidate's -2.3, so it does not count. D4 is not met: the largest single-sample share in the seed scan is 0.47, under the 0.5 threshold. In track_without_strongest_sample, the snr without the strongest sample (5.92) is below its control max (7.56), but share_of_full_snr is 0.86, which is above 0.70, so the test for a burst does not apply. The case therefore stays open, but with weak support. The brightest sample in the cutout is 119.4 noise units, and the plot shows a saturated broadband burst around 150-240 s in the seed scan. That points to a separate wideband transient in the data, not a narrowband tone, and it could have inflated the statistics. The measured drift sign (-2.3) differs from the catalogue drift sign (+2.35). The band is allocated to spacecraft downlinks (2200-2290 MHz), and the 59 same-drift twins, mostly at +2.2 to +2.7 Hz/s, indicate a busy band with a strong interferer around -660 kHz. All of this is context only and raises suspicion. The measured drift of -2.3 Hz/s is also far from the expected barycentric value of -0.14 Hz/s."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I checked D1-D4 against the brief. D1 is not met: off_scans_stacked.margin_over_control_max is -1.0 (not above 1.0), and the OFF margins are -0.5, -1.0 and -1.3 (all under 1.5), with none exceeding its controls (track_exceeds_all_controls false in every OFF scan). Every OFF scan's strongest_in_cutout is empty, so there is no blind-detection route to D1. D2 cannot be applied because clock_probes.done is false. D3 is not met: lookalikes_1khz.strongest_other lists only HIP60965, and that entry has drift +1.51, which is far outside the 0.05 + 0.25*2.3 = 0.63 Hz/s tolerance, and one target would be context only anyway. D4 is not met on its first branch: scans[4].track_time_profile.largest_single_sample_share is 0.47, under 0.5. D4 is not met on its second branch either: full_snr 6.85 exceeds full_control_max_snr 6.65, but the masked snr 5.92 is also below control_max_snr 7.56, and share_of_full_snr is 0.86, well above 0.70. The case therefore stays open, so 'unresolved' is correct. The context is suspicious and I agree with 0.8. The track margin in the seed scan is only 0.3 (p floor about 0.02), the signal is in one ON scan only (seed.on_scans_with_a_hit = 1), and the plot shows a saturated broadband burst in the seed scan. The seed drift sign differs from the catalogue sign, the band is a spacecraft downlink allocation, and same_drift_twins is dominated by strong lines near -660 kHz. Low priority is appropriate for a marginal one-scan hit."
+  }
+ ]
+}

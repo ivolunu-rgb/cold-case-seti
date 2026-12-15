@@ -1,0 +1,133 @@
+{
+ "id": "q00598",
+ "star": "Hip103039",
+ "freq": 1153.650999,
+ "drift": -2.4299,
+ "found_again": true,
+ "mjd": 57580.27784722222,
+ "band": "L",
+ "strongest": 100.1,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "Hip103039",
+   "snr": 4.7,
+   "ctrl": 5.2,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "Hip101999",
+   "snr": 4.1,
+   "ctrl": 4.5,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "Hip103039",
+   "snr": 100.1,
+   "ctrl": 40.0,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "Hip102289",
+   "snr": 3.8,
+   "ctrl": 4.9,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "Hip103039",
+   "snr": 4.5,
+   "ctrl": 5.3,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "Hip102602",
+   "snr": 4.3,
+   "ctrl": 4.7,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  12.2,
+  12.7
+ ],
+ "others_1khz": 0,
+ "others_10khz": 1,
+ "status": "open",
+ "repeat": "absent in 2 other observations (1 with on-star scans only)",
+ "session": "absent toward other stars in 4 scans within 30 minutes",
+ "satellites": "closest payload IRIDIUM 53 at 0.568 deg, -21 s from the peak; a pass this close in 18% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "83% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 18.05 against 6.77)",
+  "the track keeps 18% of its S/N without its strongest time sample (S/N 100.05 on the whole scan, 18.05 without it); steady test signals kept 74% or more"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 960.0,
+    "hi": 1164.0,
+    "kind": "aero",
+    "service": "Aeronautical radionavigation"
+   }
+  ],
+  "share_of_full_snr": 0.18,
+  "satellite": {
+   "name": "IRIDIUM 53",
+   "separation_deg": 0.568,
+   "seconds_from_peak": -21.0,
+   "in_window": true,
+   "share_this_close": 0.18
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 2,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 4,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_237/holding/spliced_blc0001020304050607_guppi_57580_24006_Hip103039_0017.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1153.65096,
+   "catalogue_drift": 1.922864,
+   "ra_deg": 313.137569,
+   "dec_deg": -16.974723,
+   "header_dec_deg": -15.703,
+   "hit_snr": 38.03
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "The only detection above controls is in the seed ON scan (scans[2]), and 83% of the track's power sits in one time sample (track_time_profile.largest_single_sample_share = 0.83, even share would be 0.06). brightest_sample_in_cutout is 411 noise units at t=73 s, the same time as the dominant track sample. The waterfall shows a saturated horizontal bar spanning the whole 5 kHz width at about 60-90 s, not a diagonal line. That is broadband impulsive interference, not a narrowband tone. The recovered line is also a time-localised burst smeared by the drift search: seed drift is -2.43 Hz/s while the catalogue drift is +1.92 Hz/s, and 5 'compatible' signals share an identical drift at 11 Hz spacing, as expected from a burst's spectral leakage. Removing that single sample drops the track SNR from 100.05 to 18.05 (share_of_full_snr = 0.18), well below the 0.70 that steady signals retain, so D4 is met by the burst-share criterion. The track does remain above its controls without the sample (18.05 vs 6.77), so the no-track-left criterion is not met; the verdict rests on the 0.83 share. The other ON scans (scans[0], scans[4]) show nothing above controls (margins -0.5 and -0.8), and the OFF scans are quiet, so there is no D1, D2 or D3 evidence. The band is aeronautical radionavigation (allocation), consistent with pulsed emitters, which fits a burst but is context only."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "scans[2].track_time_profile.largest_single_sample_share is 0.83, against a D4 threshold of 0.5 and an even share of 0.06, so the burst-share test is met on its own. brightest_sample_in_cutout is 411 noise units at t=73.0 s, the same time as the dominant track sample, and its offset from the prediction is -178.7 Hz, so the power is not confined to the track. The plot supports this: in the third panel a saturated horizontal band spans the full 5 kHz around 55-90 s, with no diagonal line. The compatible lines (strongest_in_cutout, other_compatible) all share drift -2.4299 at about 11 Hz spacing, which fits leakage from one burst rather than separate tones. The seed drift of -2.43 Hz/s also has the opposite sign to the catalogue's +1.92 Hz/s (seed.drift_sign_differs_from_catalogue). track_without_strongest_sample gives share_of_full_snr 0.18, but because snr 18.05 is still above control_max_snr 6.77, that is a strongly varying signal: context only, as the rules state. The first verdict is wrong to cite it as a second D4 item, though it concedes this itself. Even so, the verdict stands on the 0.83 share alone. D1 is not met: off_scans_stacked margin is -0.6 and every OFF track margin is negative. D2 is unavailable because clock_probes was not done. D3 is not met because lookalikes_1khz has no entries. The allocation (aeronautical radionavigation, pulsed emitters) is consistent with a burst but is context only."
+  }
+ ]
+}

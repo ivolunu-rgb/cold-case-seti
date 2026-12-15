@@ -1,0 +1,137 @@
+{
+ "id": "q00291",
+ "star": "HIP105932",
+ "freq": 1703.56041,
+ "drift": -1.9213,
+ "found_again": true,
+ "mjd": 57521.56590277778,
+ "band": "L",
+ "strongest": 16.4,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP105932",
+   "snr": 4.5,
+   "ctrl": 5.0,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP102679",
+   "snr": 3.7,
+   "ctrl": 5.2,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP105932",
+   "snr": 4.6,
+   "ctrl": 5.0,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP102793",
+   "snr": 3.9,
+   "ctrl": 4.6,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP105932",
+   "snr": 16.4,
+   "ctrl": 16.2,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP102894",
+   "snr": 3.5,
+   "ctrl": 70.7,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  11.1,
+  12.8
+ ],
+ "others_1khz": 2,
+ "others_10khz": 11,
+ "status": "open",
+ "repeat": "absent in 6 other observations (1 with on-star scans only)",
+ "session": "absent toward other stars in 3 scans within 30 minutes",
+ "satellites": "closest payload TERRESTAR-1 at 0.759 deg, +39 s from the peak; a pass this close in 49% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "53% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 23.94 against 18.68)",
+  "in a satellite downlink band (Meteorological satellite downlink; mobile uplink, 1695 to 1710 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [
+  "q00292"
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1695.0,
+    "hi": 1710.0,
+    "kind": "sat_down",
+    "service": "Meteorological satellite downlink; mobile uplink"
+   }
+  ],
+  "share_of_full_snr": 1.46,
+  "satellite": {
+   "name": "TERRESTAR-1",
+   "separation_deg": 0.759,
+   "seconds_from_peak": 39.0,
+   "in_window": true,
+   "share_this_close": 0.49
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 6,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 3,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_187/holding/spliced_blc0001020304050607_guppi_57521_48894_HIP105932_0019.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.8355,
+   "tsamp_s": 17.986,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1703.56041,
+   "catalogue_drift": 1.91149,
+   "ra_deg": 321.820237,
+   "dec_deg": -6.844272,
+   "header_dec_deg": -5.832,
+   "hit_snr": 115.98
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed scan (scans[4], ON) has track.snr 16.4, but track_time_profile.largest_single_sample_share is 0.53, against 0.06 expected for a steady tone, so more than half of the track power sits in one time sample (125.9 s). That meets D4. Two of the 'without strongest sample' numbers (snr 23.94 vs control_max 18.68, share_of_full_snr 1.46) do not show the track collapsing, but they are odd in themselves: removing a sample raised the SNR, so the track statistic is unstable and mostly reflects noise-like behaviour. In the plot the ON panel for the seed scan is a bright burst structure (stepped yellow bands across all frequencies from about 100-200 s), with no thin drifting line, which fits a burst or broadband event rather than a tone. The track beats its controls by only 0.2 (scans[4].track_vs_controls.margin_over_control_max) and the control windows are themselves very elevated (median 6.8, max 16.2), showing the cutout is contaminated. Other ON scans (0, 2) show no signal (margins -0.5 and -0.4), so this is a single-scan event. The measured drift sign (-1.92) also disagrees with the catalogue (+1.91). The band is a meteorological satellite downlink allocation (1695-1710 MHz), which makes interference the likely cause, but that is context only. OFF scan 3 has a strong detection at about -4.2 kHz (snr 70.7), a different line that does not match the candidate's drift, so it is not D1."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "D4 is met by its first clause: in the seed scan, scans[4].track_time_profile.largest_single_sample_share is 0.53, which is at or above the 0.5 threshold, with an even share of 0.06. The second D4 clause does not apply. In track_without_strongest_sample the SNR rises when the sample is removed (snr 23.94 against control_max_snr 18.68, share_of_full_snr 1.46), so the track does not collapse. The first verdict is correct to call this odd but should not present it as D4 evidence, and the clause that closes the case is the share alone. D1 does not apply: off_scans_stacked.margin_over_control_max is -1.7, the OFF track margins are -1.5, -0.7 and -67.2, and no OFF scan has track_exceeds_all_controls true. The strong OFF 3 line at -4182 Hz (snr 70.7, drift -1.83) lies 4 kHz from the prediction, outside the 300 Hz D1 limit for the candidate. D2 does not apply because clock_probes.done is false. D3 does not apply: lookalikes_1khz lists two other targets, but HIP1242 is at 1703.561341 MHz (931 Hz from the candidate) with drift -3.85, and HIP74995 is at 1703.559599 MHz (811 Hz away) with drift -0.14, so neither is within 300 Hz. The case therefore closes on D4 alone. The burst reading is supported by the plot and the brief: the seed ON panel shows stepped saturated bands over 100-210 s across the whole frequency range, the brightest sample in the cutout is 106.5 noise units, and the control windows are inflated (median 6.8, max 16.2). The track beats its controls by only 0.2 (scans[4].track_vs_controls.margin_over_control_max), and the other ON scans show nothing (margins -0.5 and -0.4). Context raises suspicion: the 1695-1710 MHz meteorological satellite downlink allocation, a drift sign opposite to the catalogue, and 58 same-drift twins on ON at a different drift. None of that is direct evidence."
+  }
+ ]
+}

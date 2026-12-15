@@ -1,0 +1,135 @@
+{
+ "id": "q00116",
+ "star": "Hip14150",
+ "freq": 2253.889106,
+ "drift": -2.956,
+ "found_again": true,
+ "mjd": 57655.45952546296,
+ "band": "S",
+ "strongest": 7.6,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "Hip14150",
+   "snr": 4.3,
+   "ctrl": 5.0,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "Hip13374",
+   "snr": 3.8,
+   "ctrl": 5.3,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "Hip14150",
+   "snr": 4.6,
+   "ctrl": 5.1,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "Hip13440",
+   "snr": 3.9,
+   "ctrl": 6.1,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "Hip14150",
+   "snr": 7.6,
+   "ctrl": 6.5,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "Hip13615",
+   "snr": 4.2,
+   "ctrl": 4.7,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  11.9,
+  14.3
+ ],
+ "others_1khz": 0,
+ "others_10khz": 3,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload COSMO-SKYMED 1 at 2.27 deg, -5 s from the peak; a pass this close in 18% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "80% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 12.79 against 10.74)",
+  "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2200.0,
+    "hi": 2290.0,
+    "kind": "sat_down",
+    "service": "Space operation / space research / Earth exploration downlink"
+   }
+  ],
+  "share_of_full_snr": 1.69,
+  "satellite": {
+   "name": "COSMO-SKYMED 1",
+   "separation_deg": 2.27,
+   "seconds_from_peak": -5.0,
+   "in_window": true,
+   "share_this_close": 0.185
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_27/holding/spliced_blc0001020304050607_guppi_57655_39703_Hip14150_0031.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2253.889109,
+   "catalogue_drift": 3.05171,
+   "ra_deg": 45.608443,
+   "dec_deg": 26.609239,
+   "header_dec_deg": 26.6083,
+   "hit_snr": 29.08
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed hit in scans[4] (SNR 7.6 at the predicted position) has 80% of its track power in a single time sample (track_time_profile.largest_single_sample_share = 0.8, against an even share of 0.06). That sample is at 36.5 s, the same time as the strongest sample in the cutout (brightest_sample_in_cutout = 102.6 noise units). The waterfall shows that sample as a saturated horizontal stripe across the whole 5 kHz band in the ON panel at t≈30-55 s. A real drifting tone would be spread across many time samples, so D4 applies. The catalogue drift (+3.05 Hz/s) also has the opposite sign to the measured drift (-2.96 Hz/s), which fits a fit to a burst rather than a real slanted track. The stripe also produces the 4 other blind detections in scans[4].strongest_in_cutout and the huge SNRs in same_drift_twins, all of which are likely broadband burst artefacts and not tones. The remaining track_without_strongest_sample numbers (share 1.69, SNR 12.8 vs controls 10.7) are inflated by the burst's residual wings and do not rescue the track. None of the other ON scans exceeds its controls (margins -0.7, -0.5), so no steady tone is seen in the data. Context (the 2200-2290 MHz space-research downlink band, and a separate drifting feature in OFF pointing 2 at about -2 kHz offset) is consistent with local human-made activity but is not used for closing the case."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed scan (scans[4]) has largest_single_sample_share 0.8 at 36.5 s, which is above the 0.5 threshold, so D4 qualifies on its first branch. The brightest sample in the cutout (102.6 noise units) falls at the same 36.5 s, and the plot shows a saturated horizontal stripe across the whole band in that ON panel, so the sample is a broadband burst. It is not a tone. The second D4 branch does not apply: track_without_strongest_sample has snr 12.79 above control_max_snr 10.74, so the track keeps exceeding its controls without that sample. That is why the first verdict's use of this field is wrong. I do not accept its claim that the burst's residual wings explain the 12.79 and that this 'does not rescue' the track. Still, the first branch alone suffices, and the stripe's neighbouring samples are consistent with the burst spreading to adjacent times. D1 does not qualify: off_scans_stacked margin is -2.4, the largest OFF margin is -1.5, none of the OFF scans exceeds its controls, and their strongest_in_cutout lists are empty (the bright feature in OFF pointing 2 is far from the prediction). D2 is not testable (clock_probes not done). D3 does not apply: lookalikes_1khz.strongest_other is empty. The other ON scans do not exceed their controls (margins -0.7 and -0.5), so no steady tone is present elsewhere, which fits the burst reading."
+  }
+ ]
+}

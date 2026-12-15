@@ -1,0 +1,142 @@
+{
+ "id": "q00688",
+ "star": "HIP24874",
+ "freq": 2173.233946,
+ "drift": 2.8125,
+ "found_again": true,
+ "mjd": 57817.96802083333,
+ "band": "S",
+ "strongest": 46.6,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP24874",
+   "snr": 4.2,
+   "ctrl": 6.0,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP23716",
+   "snr": 3.8,
+   "ctrl": 32.4,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP24874",
+   "snr": 4.1,
+   "ctrl": 11.0,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP23735",
+   "snr": 3.9,
+   "ctrl": 33.0,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP24874",
+   "snr": 46.6,
+   "ctrl": 44.0,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP23777",
+   "snr": 9.1,
+   "ctrl": 27.7,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  16.8,
+  57.8
+ ],
+ "others_1khz": 1,
+ "others_10khz": 7,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "a line at the same frequency toward another star in 1 of 5 scans, not counted: chance of unrelated lines 0.0635",
+ "satellites": "closest payload COSMOS 624 at 3.634 deg, -21 s from the peak; a pass this close in 66% of other times that night",
+ "probe": "toward other stars the event's frequency does not stand out from the rest of the same spectra: 3 of 30 scans, chance 0.051 (window +-2000 Hz), 1 with the factor of 32 set for up to 32 events",
+ "companions": "not measured",
+ "flags": [
+  "the line followed from scan to scan reaches off-star scan 5 only on a line of another drift (-3.607 Hz/s)",
+  "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 5: S/N 9.1 at -109.2 Hz, where 2 of 46 control windows hold one as strong); chance of an unrelated line that close 0.170",
+  "the line's drift changes by +1.5e-02 +- 3e-03 Hz/s^2 within a scan, 9174 times what the Earth's motion gives a source on the sky (-1.7e-06): a transmitter moving past the telescope, or one that turns fast; not enough to close a case"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2110.0,
+    "hi": 2200.0,
+    "kind": "terrestrial",
+    "service": "Mobile broadband downlink (AWS)"
+   }
+  ],
+  "curvature": {
+   "flag": true,
+   "times_sky": 9174.4
+  },
+  "share_of_full_snr": 0.86,
+  "satellite": {
+   "name": "COSMOS 624",
+   "separation_deg": 3.634,
+   "seconds_from_peak": -21.0,
+   "in_window": true,
+   "share_this_close": 0.655
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "match_not_counted",
+   "scans_counted": 5,
+   "scans_matched": 1
+  },
+  "probe": {
+   "scans": 30,
+   "standing_out": 3
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_20/holding/spliced_blc0001020304050607_guppi_57817_83637_HIP24874_0048.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2173.23396,
+   "catalogue_drift": -2.688184,
+   "ra_deg": 79.998237,
+   "dec_deg": -15.839646,
+   "header_dec_deg": -14.8392,
+   "hit_snr": 28.84
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "interference",
+   "open": false,
+   "text": "Strictly, the numbers give no clean D1-D4: off_scans_stacked.margin_over_control_max is -41.0, no OFF scan has track margin >= 1.5, there is one catalogue look-alike toward another target (lookalikes_1khz.strongest_other, OFF pointing 3 at 2173.234637 MHz, drift 0.37, which fails the drift match), clock_probes was not done, and the seed's largest_single_sample_share is 0.17 with track_without_strongest_sample share 0.86, so it is not a burst. By the rules this should be unresolved. However, the waterfall shows the seed scan (panel 5, ON) as a wide wandering yellow band, with the same wandering broadband morphology in the OFF panels and the preceding ON panel, i.e. a strong wide-bandwidth, non-narrowband emitter present in all scans (the strongest_in_cutout entries in every OFF scan are strong lines at 4-5 kHz offsets with drifts near -3 to -4 Hz/s, and same_drift_twins lists thousands-SNR lines in ON). The seed drift (+2.8125) also has the opposite sign to the catalogue drift (-2.688), and the seed track exceeds controls by only 2.6 while the control max is 44.0, meaning controls are themselves saturated by this strong signal. The measurement is therefore unreliable rather than evidence of a real narrowband signal; but unreliability is not one of D1-D4, so I keep the case technically at the boundary. The band 2110-2200 MHz is terrestrial mobile broadband, which raises context suspicion substantially. I flag this as a rule-boundary case: strict reading gives unresolved at low priority."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I applied D1-D4 number by number. D1: off_scans_stacked.margin_over_control_max is -41.0, no OFF scan has track_vs_controls.margin_over_control_max of 1.5 or more (the best is -18.6 in scans[5]), and no OFF scan has track_exceeds_all_controls true. The scans[5] strongest_in_cutout entry at 2173.234888 MHz (offset -8.6 Hz, snr 44.5) has drift -3.6066, versus +2.8125 for the seed. The allowed tolerance is 0.05 + 2.8125/4 = 0.753, and the drift difference is 6.4, so it fails the drift test and is only context. Even if that entry counted, OFF scans 1 and 2 list many lines at 2-5 kHz offsets with drifts of -3 to -4 Hz/s. That makes the band crowded, and one OFF scan with a near entry is not enough. D2: clock_probes.done is false, so there is no evidence. D3: lookalikes_1khz has one other target, and its drift of 0.3731 does not match. D4: the seed scan's largest_single_sample_share is 0.17, below 0.5. In track_without_strongest_sample, snr 40.28 does not exceed control_max_snr 36.94, but share_of_full_snr is 0.86, above 0.70, so nothing is closed there. The seed is recovered and exceeds all of its controls in the seed ON scan (margin +2.6). Strictly, none of D1-D4 qualifies, so the first verdict's rfi_probable is not supported by direct evidence. It admitted this itself and still closed the case. Context suspicion is high: the band 2110-2200 MHz is terrestrial mobile broadband (allocation), the seed drift sign differs from the catalogue (seed.drift_sign_differs_from_catalogue), and the control maximum of 44.0 is nearly equal to the track snr of 46.6. That suggests a strong contaminating population of lines near -3 Hz/s, as the same_drift_twins list also shows. The signal appears in only one ON scan (seed.on_scans_with_a_hit = 1), which lowers follow-up priority."
+  }
+ ]
+}

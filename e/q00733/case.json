@@ -1,0 +1,133 @@
+{
+ "id": "q00733",
+ "star": "HIP114622",
+ "freq": 1345.805425,
+ "drift": 1.014,
+ "found_again": true,
+ "mjd": 57803.82798611111,
+ "band": "L",
+ "strongest": 77.2,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP114622",
+   "snr": 4.1,
+   "ctrl": 4.3,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP113716",
+   "snr": 3.8,
+   "ctrl": 5.3,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP114622",
+   "snr": 3.6,
+   "ctrl": 4.4,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP113755",
+   "snr": 3.3,
+   "ctrl": 4.7,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP114622",
+   "snr": 77.2,
+   "ctrl": 6.6,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP113764",
+   "snr": 3.5,
+   "ctrl": 4.4,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  10.7,
+  13.3
+ ],
+ "others_1khz": 2,
+ "others_10khz": 5,
+ "status": "open",
+ "repeat": "absent in 8 other observations (1 with on-star scans only)",
+ "session": "absent toward other stars in 3 scans within 30 minutes",
+ "satellites": "closest payload SAUDICOMSAT 4 at 2.191 deg, +13 s from the peak; a pass this close in 29% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "96% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 4.42 against 3.63)",
+  "the track keeps 6% of its S/N without its strongest time sample (S/N 77.22 on the whole scan, 4.42 without it); steady test signals kept 74% or more"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1300.0,
+    "hi": 1350.0,
+    "kind": "radar",
+    "service": "Aeronautical radionavigation radar"
+   }
+  ],
+  "share_of_full_snr": 0.06,
+  "satellite": {
+   "name": "SAUDICOMSAT 4",
+   "separation_deg": 2.191,
+   "seconds_from_peak": 13.0,
+   "in_window": true,
+   "share_this_close": 0.29
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 7,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 3,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_08/holding/spliced_blc0001020304050607_guppi_57803_71538_HIP114622_0006.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1345.805425,
+   "catalogue_drift": -1.004481,
+   "ra_deg": 348.320729,
+   "dec_deg": 57.168357,
+   "header_dec_deg": 57.1692,
+   "hit_snr": 26.23
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed scan (scans[4]) track SNR of 77.2 comes almost entirely from one time sample: scans[4].track_time_profile.largest_single_sample_share is 0.96 at t = 182.5 s, against an even-signal expectation of 0.06. scans[4].brightest_sample_in_cutout is 309.6 noise units at that same time, so the event is a short burst, not a steady tone. With that sample removed, scans[4].track_without_strongest_sample gives share_of_full_snr = 0.06, and the leftover SNR of 4.42 is only marginally above the control maximum of 3.63, with a share far below the 0.70 that steady test signals retained. The blind detections in scans[4].strongest_in_cutout have drift of about -3.9 to -4.0 Hz/s, unlike the measured +1.01 Hz/s, and the measured drift sign also differs from the catalogue (seed.drift_sign_differs_from_catalogue = true); this is consistent with a broadband burst being fit by a drift search. The signal appears in only one ON scan (seed.on_scans_with_a_hit = 1). Context also looks like interference (allocation: aeronautical radar band 1300-1350 MHz; same_drift_twins includes extremely strong lines at -1079 kHz offset; the OFF-scan stack is not above controls, so D1 does not apply). Those are context only; the closure rests on D4."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "The first D4 test is met cleanly. scans[4].track_time_profile.largest_single_sample_share is 0.96, against an even-signal expectation of 0.06 and a threshold of 0.5. The brightest single sample in the cutout (scans[4].brightest_sample_in_cutout, 309.6 noise units at t = 182.5 s) falls at the same time as that share. The plot shows a horizontal band across the whole 5 kHz cutout at t of about 180-200 s and no diagonal track, so the 'tone' is a time-localised, broadband burst that the drift search fit with a line (the fitted drift sign even disagrees with the catalogue, seed.drift_sign_differs_from_catalogue). The first reader's second D4 argument is misapplied. The rule requires that the track without its strongest sample is no longer above its controls. Here scans[4].track_without_strongest_sample.snr is 4.42 and control_max_snr is 3.63, so the residual is still above the controls and that item does not qualify. Under the rules, a share of 0.06 with snr still above controls is 'a strongly varying signal: context only'. The verdict does not depend on it, because the first test alone is sufficient. D1 does not apply (off_scans_stacked.margin_over_control_max -2.6, no OFF scan with margin 1.5 or more, no OFF scan with strongest_in_cutout entries). D2 is unmeasured (clock_probes.done false). D3 does not apply: the two lookalikes_1khz entries (HIP69357 at 1345.806178 MHz with drift -2.07, HIP60910 at 1345.804817 MHz with drift -0.36) are 753 Hz and 608 Hz from the candidate's frequency, outside the 300 Hz tolerance, with different drifts. The radar allocation in the band, the family of strong lines in same_drift_twins and the lack of any hit in the other ON scans are context only and raise context_suspicion, but they play no part in the closure."
+  }
+ ]
+}

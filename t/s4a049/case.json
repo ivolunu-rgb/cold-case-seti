@@ -1,0 +1,129 @@
+{
+ "id": "s4a049",
+ "star": "Hip68184",
+ "freq": 1644.333201,
+ "drift": -2.9178,
+ "found_again": true,
+ "mjd": 57650.66342592592,
+ "band": "L",
+ "strongest": 6.8,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "Hip68184",
+   "snr": 3.9,
+   "ctrl": 4.8,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "Hip67023",
+   "snr": 4.4,
+   "ctrl": 5.4,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "Hip68184",
+   "snr": 6.8,
+   "ctrl": 5.8,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "Hip67045",
+   "snr": 4.6,
+   "ctrl": 4.8,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "Hip68184",
+   "snr": 4.3,
+   "ctrl": 5.1,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "Hip67129",
+   "snr": 4.3,
+   "ctrl": 4.8,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  13.4,
+  13.3
+ ],
+ "others_1khz": 0,
+ "others_10khz": 1,
+ "set": "third",
+ "status": "open",
+ "flags": [],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "D1 fails: off_scans_stacked.margin_over_control_max is 0.0, not above 1.0. The OFF-scan track margins are -1.0 (scans[1]), -0.2 (scans[3]) and -0.5 (scans[5]), none reaching 1.5, and no OFF scan has track_exceeds_all_controls true. Each OFF scan's strongest_in_cutout list is empty, so no blind detection sits near the prediction. D2 cannot apply because clock_probes was not run. D3 fails: lookalikes_1khz.strongest_other is empty and hits_other_targets is 0; the single 10 kHz hit is outside the 300 Hz matching window. D4 fails: in the seed scan the largest_single_sample_share is 0.12, and track_without_strongest_sample has snr 6.74 still above control_max_snr 6.23, so the criterion is not met. The candidate is recovered and exceeds its controls only in the seed ON scan (scans[2].track_vs_controls.margin_over_control_max 1.0, a marginal excess over a control maximum of 5.8). The other two ON scans sit below their controls (scans[0] margin -0.9, scans[4] margin -0.8), so the detection is weak and confined to one ON scan. Context is suspicious: the seed scan's neighbourhood holds 9 other hits, all in that scan (neighbourhood.other_hits_per_scan), and same_drift_twins lists 58 strong ON-only lines sharing the drift. The plot shows broadband bright horizontal bands across the full cutout in the seed ON panel near 0-60 s and 190-200 s, which look like time-localised wideband power rather than a narrow track. The measured drift of -2.92 Hz/s also has the opposite sign to the catalogue value and differs from the barycentric expectation of -0.03 Hz/s. The allocation is a mobile satellite uplink band. None of this closes the case, so the case stays open."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I checked each D-test against the brief and none qualifies, so the case stays open. D1 fails: off_scans_stacked.margin_over_control_max is 0.0 (needs above 1.0), the OFF track margins are -1.0, -0.2 and -0.5 (none reaches 1.5), and track_exceeds_all_controls is false in every OFF scan. D2 does not apply because clock_probes.done is false. D3 fails: lookalikes_1khz.strongest_other is empty and hits_other_targets is 0; the only lookalikes_10khz hit lies outside the 300 Hz window. D4 fails: the seed scan (pos 2) has track_time_profile.largest_single_sample_share 0.35, not 0.5, and track_without_strongest_sample.snr 6.74 is above control_max_snr 6.23, so the second clause is not met. The case is recovered and track_exceeds_all_controls is true in the seed ON scan (margin 1.0 against a control maximum of 5.8), so unresolved is the correct default. Context is strongly suspicious. The seed panel shows bright broadband yellow bands across the full cutout near 0-60 s and 190-200 s, and neighbourhood.other_hits_per_scan puts all 9 extra hits in that same scan. same_drift_twins.n_twins_on is 58, with snr_on around 700 for lines at about -778 kHz and off-scan values near 4. These point to a broadband or instrumental event in the seed ON scan, but no D-test is met, so the case cannot be closed on this basis."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1626.5,
+    "hi": 1660.5,
+    "kind": "sat_up",
+    "service": "Mobile satellite uplink"
+   }
+  ],
+  "share_of_full_snr": 0.99,
+  "satellite": {
+   "name": "MOLNIYA 3-42",
+   "separation_deg": 2.858,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.39
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_25/holding/spliced_blc0001020304050607_guppi_57650_57320_Hip68184_0011.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1644.333201,
+   "catalogue_drift": 2.936912,
+   "ra_deg": 209.383576,
+   "dec_deg": 61.492861,
+   "header_dec_deg": 61.4936,
+   "hit_snr": 15.57
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload MOLNIYA 3-42 at 2.858 deg, -39 s from the peak; a pass this close in 39% of other times that night"
+}

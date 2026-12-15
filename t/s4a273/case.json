@@ -1,0 +1,134 @@
+{
+ "id": "s4a273",
+ "star": "Hip62956",
+ "freq": 1125.421962,
+ "drift": -0.354,
+ "found_again": true,
+ "mjd": 57642.78642361111,
+ "band": "L",
+ "strongest": 86.1,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "Hip62956",
+   "snr": 86.1,
+   "ctrl": 4.1,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "Hip61837",
+   "snr": 3.5,
+   "ctrl": 4.6,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "Hip62956",
+   "snr": 3.1,
+   "ctrl": 4.2,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "Hip61841",
+   "snr": 3.3,
+   "ctrl": 5.3,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "Hip62956",
+   "snr": 4.2,
+   "ctrl": 3.9,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "Hip61911",
+   "snr": 3.6,
+   "ctrl": 4.3,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  10.4,
+  12.4
+ ],
+ "others_1khz": 0,
+ "others_10khz": 1,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "off-star scan(s) 1, 3 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
+  "the line followed from scan to scan reaches off-star scan 3 only on a line of another drift (-0.143 Hz/s)",
+  "67% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 27.34 against 4.07)",
+  "the track keeps 32% of its S/N without its strongest time sample (S/N 86.1 on the whole scan, 27.34 without it); steady test signals kept 74% or more"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed scan (scans[0]) has a strong track (snr 86.1, margin 82.0 over controls), but one time sample carries 67% of the track's power (track_time_profile.largest_single_sample_share 0.67, against an even share of 0.06). That meets the D4 burst condition, so the hit is classed as a burst rather than a steady tone. The pixels agree: the bright feature in ON scan 0 is a short, nearly vertical column of bright samples around 40-100 s, not a steady line that drifts across the panel. The D4 'track without strongest sample' test is only partly consistent. Its share_of_full_snr is 0.32, and the residual snr of 27.34 is still above the control maximum of 4.07. That leftover signal means the track is not purely one sample, so the burst reading is not clean and this is the main doubt. D1 does not apply. OFF pointing 1, 2 and 3 have margins of -1.1, -2.0 and -0.7, and off_scans_stacked margin is -2.0. The OFF strongest entries (drift -0.0861 and -0.1435) fall outside the drift window for a -0.354 Hz/s candidate. D3 does not apply: lookalikes_1khz has no other-target hits, and the one 10 kHz hit is outside the 300 Hz window. D2 was not run (clock_probes not done). Context is moderate: the measured drift (-0.354) has the opposite sign to the catalogue drift (+0.335) and differs from the barycentric expectation (-0.043). Only ON scan 0 shows a hit (on_scans_with_a_hit 1). The band is aeronautical, and the neighbourhood holds 5 other hits."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "The first verdict rests on the D4 first clause: scans[0].track_time_profile.largest_single_sample_share is 0.67, which meets the 0.5 threshold. But that clause defines the hit as 'one brief burst', and the same seed scan's track_without_strongest_sample shows that is not so: with the strongest sample removed, snr is 27.34 against control_max_snr 4.07, about 6.7 times the control maximum. The second D4 clause, applied to this exact configuration (share_of_full_snr 0.32 with snr still above controls), says 'strongly varying signal: context only'. The brief therefore contradicts the premise of the first clause, so I do not count it as a clean D4 qualifier. D1 fails: off_scans_stacked.margin_over_control_max is -2.0, and scans[1], scans[3] and scans[5] have track_vs_controls margins of -1.1, -2.0 and -0.7. The bright feature in OFF pointing 2 (scans[3].strongest_in_cutout, offset 257.5 Hz, snr 13.1) lies within 300 Hz but its drift of -0.1435 misses the window of about 0.14 Hz/s around -0.354. D3 fails: lookalikes_1khz.hits_other_targets is 0. D2 was not run (clock_probes.done false). The brief-level context is noisy: drift_sign_differs_from_catalogue is true, the measured drift is far from expected_drift_barycentric_rest, same_drift_twins shows strong same-drift lines in both ON and OFF at about -421.9 kHz, and the band is aeronautical. The signal is strong, but seed.on_scans_with_a_hit is 1 and scans[4] reaches only 0.3 over its controls, so follow-up priority is low."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 960.0,
+    "hi": 1164.0,
+    "kind": "aero",
+    "service": "Aeronautical radionavigation"
+   }
+  ],
+  "share_of_full_snr": 0.32,
+  "satellite": {
+   "name": "NAVSTAR 56 (USA 180)",
+   "separation_deg": 3.601,
+   "seconds_from_peak": 39.0,
+   "in_window": false,
+   "share_this_close": 0.59
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 4,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_23/holding/spliced_blc0001020304050607_guppi_57642_67947_Hip62956_0039.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1125.421959,
+   "catalogue_drift": 0.334827,
+   "ra_deg": 193.50729,
+   "dec_deg": 55.959823,
+   "header_dec_deg": 55.9597,
+   "hit_snr": 19.2
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 4 scans within 30 minutes",
+ "satellites": "closest payload NAVSTAR 56 (USA 180) at 3.601 deg, +39 s from the peak; a pass this close in 59% of other times that night"
+}

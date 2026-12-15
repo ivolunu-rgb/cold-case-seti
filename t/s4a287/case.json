@@ -1,0 +1,131 @@
+{
+ "id": "s4a287",
+ "star": "HIP72659",
+ "freq": 1109.129685,
+ "drift": 0.1339,
+ "found_again": true,
+ "mjd": 57570.1796412037,
+ "band": "L",
+ "strongest": 25.3,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP72659",
+   "snr": 3.2,
+   "ctrl": 4.1,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP71687",
+   "snr": 3.3,
+   "ctrl": 4.5,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP72659",
+   "snr": 3.0,
+   "ctrl": 3.8,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP71729",
+   "snr": 7.2,
+   "ctrl": 8.4,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP72659",
+   "snr": 25.3,
+   "ctrl": 24.1,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP71899",
+   "snr": 7.7,
+   "ctrl": 9.3,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  18.1,
+  20.0
+ ],
+ "others_1khz": 0,
+ "others_10khz": 4,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "off-star scan(s) 5 hold a stronger line of another drift beside the predicted place, so their tracks are not counted"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed is ON scan pos 4 with snr 25.3 and track_vs_controls.margin_over_control_max 1.2, so it is recovered and exceeds its controls in one ON scan. D1 fails: off_scans_stacked.margin_over_control_max is -1.8, the three OFF scans have margins of -1.2, -1.2 and -1.6, and no OFF scan has track_exceeds_all_controls true. The only OFF entry near the prediction (OFF pointing 3, offset -3.8 Hz) has drift -0.1244, which differs from the candidate's 0.1339 by 0.258 Hz/s, well outside the 0.0835 tolerance, so it does not count. The followed_line chain (chance 0.0764) reaches only that drift-mismatched entry. D2 is not applicable because clock_probes was not run. D3 does not apply because lookalikes_1khz has zero hits. D4 fails: the seed's largest_single_sample_share is 0.14, and in track_without_strongest_sample the snr (26.07) is above control_max_snr (24.26), so the track does not drop below its controls. Context is suspicious: same_drift_twins lists 60 lines at drift 0.1339 across the band, and 57 of them also appear in OFF pointing 3 at SNR 20 to 45. The measured drift sign also disagrees with the catalogue (drift_sign_differs_from_catalogue) and with expected_drift_barycentric_rest (-0.0768). Only one of three ON scans shows the hit (on_scans_with_a_hit 1), and the seed margin is only 1.2. None of this closes the case."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "D1 fails on both clauses. off_scans_stacked.margin_over_control_max is -1.8, and the OFF scans' track_vs_controls margins are -1.2 (pos 1), -1.2 (pos 3) and -1.6 (pos 5), none at 1.5 or above, with no track_exceeds_all_controls true. For the second D1 clause the window is 300 Hz and drift 0.1339 ± 0.0835 Hz/s. The only OFF entry within 300 Hz is pos 5 at -3.8 Hz with drift -0.1244 (difference 0.258), and the next one, -104.4 Hz at drift -0.0957, also fails the drift test. Pos 3's nearest entry is at 378.5 Hz, outside the window. D2 does not apply because clock_probes.done is false. D3 does not apply because lookalikes_1khz.strongest_other is empty. D4 fails: largest_single_sample_share is 0.14, and in track_without_strongest_sample the snr (26.07) is still above control_max_snr (24.26), so the second D4 condition is not met; share_of_full_snr is 1.03, not under 0.70. No direct evidence qualifies, so unresolved is the correct verdict. The context is strong, though. same_drift_twins shows many lines at the same drift across the band, and in its list most of the 0.1339 entries (snr_off roughly 20 to 45) are also detected in OFF pointing 3. The plot shows broadband vertical streaks in ON pos 4 and OFF pos 3, which looks like impulsive interference rather than a steady tone. Follow-up priority is low because the seed margin is only 1.2 and the hit appears in one of three ON scans."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 960.0,
+    "hi": 1164.0,
+    "kind": "aero",
+    "service": "Aeronautical radionavigation"
+   }
+  ],
+  "share_of_full_snr": 1.03,
+  "satellite": {
+   "name": "TOPO 1",
+   "separation_deg": 2.469,
+   "seconds_from_peak": 9.0,
+   "in_window": true,
+   "share_this_close": 0.325
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 1,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 4,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_230/holding/spliced_blc0001020304050607_guppi_57570_15521_HIP72659_0006.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1109.129685,
+   "catalogue_drift": -0.124364,
+   "ra_deg": 222.847416,
+   "dec_deg": 19.100472,
+   "header_dec_deg": 19.1,
+   "hit_snr": 20.19
+  }
+ },
+ "repeat": "absent in 1 other observation (1 with on-star scans only)",
+ "session": "absent toward other stars in 4 scans within 30 minutes",
+ "satellites": "closest payload TOPO 1 at 2.469 deg, +9 s from the peak; a pass this close in 32% of other times that night"
+}

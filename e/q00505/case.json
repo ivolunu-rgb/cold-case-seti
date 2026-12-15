@@ -1,0 +1,135 @@
+{
+ "id": "q00505",
+ "star": "HIP40774",
+ "freq": 2270.213854,
+ "drift": -3.09,
+ "found_again": true,
+ "mjd": 57837.97077546296,
+ "band": "S",
+ "strongest": 22.7,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP40774",
+   "snr": 22.7,
+   "ctrl": 14.9,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP39553",
+   "snr": 4.3,
+   "ctrl": 4.8,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP40774",
+   "snr": 4.6,
+   "ctrl": 4.9,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP39872",
+   "snr": 4.2,
+   "ctrl": 5.5,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP40774",
+   "snr": 4.7,
+   "ctrl": 4.8,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP39924",
+   "snr": 4.2,
+   "ctrl": 4.9,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  12.7,
+  14.2
+ ],
+ "others_1khz": 0,
+ "others_10khz": 5,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "no other star observed within 30 minutes",
+ "satellites": "closest payload TELECOM 2D at 2.146 deg, -39 s from the peak; a pass this close in 76% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "53% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 21.9 against 21.21)",
+  "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2200.0,
+    "hi": 2290.0,
+    "kind": "sat_down",
+    "service": "Space operation / space research / Earth exploration downlink"
+   }
+  ],
+  "share_of_full_snr": 0.97,
+  "satellite": {
+   "name": "TELECOM 2D",
+   "separation_deg": 2.146,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.765
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "no_other_star",
+   "scans_counted": 0,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_31/holding/spliced_blc0001020304050607_guppi_57837_83875_HIP40774_0002.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2270.213863,
+   "catalogue_drift": 3.147375,
+   "ra_deg": 124.829381,
+   "dec_deg": 1.338863,
+   "header_dec_deg": 1.3386,
+   "hit_snr": 71.04
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "In the seed scan, 53% of the track's power sits in a single time sample (scans[0].track_time_profile.largest_single_sample_share = 0.53, against an even share of 0.06). That sample is the brightest in the whole cutout (brightest_sample_in_cutout, 144.8 noise units at 146 s, the same time), so D4 applies. The waterfall agrees: the ON panel shows saturated horizontal bars at 110-150 s spanning several kHz, not a thin drifting line. A horizontal bar at the same time across a wide frequency range is a burst. The track_without_strongest_sample test goes the other way (share_of_full_snr 0.97, snr 21.9 against control_max_snr 21.21), so the D4 test on the track alone is only marginally satisfied through the first criterion, and the second criterion is not met. This is why confidence is moderate rather than high. Several other things argue against a real narrowband source: the signal is present in only one of three ON scans (on_scans_with_a_hit = 1), the later ON scans do not exceed their controls (margins -0.3 and -0.1), the OFF scans show nothing (stacked margin -1.5), and the fitted drift of -3.09 Hz/s has the opposite sign to the catalogue drift (+3.15 Hz/s). The band is a spacecraft downlink allocation (2200-2290 MHz), and the same_drift_twins list is dominated by strong lines at about +879 kHz and near the seed offset, which is context for a busy emitter environment but not direct evidence on its own. The twin list is also stale (measured for an earlier seed)."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "D4 first criterion: scans[0].track_time_profile.largest_single_sample_share is 0.53, at or above the 0.5 threshold, against even_share_would_be 0.06 (scans[0].track_time_profile). The brightest sample in the cutout is at the same time, 146.0 s (scans[0].brightest_sample_in_cutout), at 144.8 noise units. That is far above the 22.7 track SNR, and it sits 1681.8 Hz from the prediction, so it is a wideband event and not on the track. The plot supports this: the first ON panel shows saturated horizontal bars at about 110-150 s spanning several kHz, with no thin diagonal line. The second D4 criterion is not met. scans[0].track_without_strongest_sample has share_of_full_snr 0.97 and snr 21.9, which exceeds control_max_snr 21.21, so the track survives removal of its strongest sample. This does not weaken the first criterion, because D4 is satisfied by either route. It does show that the 0.97 share and the 0.53 power share describe different things: the measured track keeps its SNR after the 146 s sample is removed, yet its power is concentrated there. The control window maximum of 14.9 versus the 21.21 control maximum after removal also shows the control statistic is distorted by the burst; the ceiling jumps once that sample is removed. Because the second criterion is not met, confidence in the verdict stays moderate. Nothing else here is direct evidence. Both D1 and D3 fail: scans[1] has margin -0.5, scans[3] -1.3 and scans[5] -0.7, with stacked margin -1.5 and no OFF scan exceeding its controls, and lookalikes_1khz has zero entries. D2 cannot be applied (clock_probes not done). The spacecraft-downlink allocation and the stale same_drift_twins list are context only. The first verdict's conclusion stands, but its statement that the plot shows no signal at track positions is a slight overstatement: the strong saturated bars are the signal in the plot."
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "id": "s3r172",
+ "star": "HIP70956",
+ "freq": 1681.492702,
+ "drift": 0.0296,
+ "found_again": true,
+ "mjd": 57511.245405092595,
+ "band": "L",
+ "strongest": 308.6,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP70956",
+   "snr": 125.1,
+   "ctrl": 323.5,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP70049",
+   "snr": 24.0,
+   "ctrl": 78.3,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP70956",
+   "snr": 176.1,
+   "ctrl": 311.0,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP70153",
+   "snr": 27.3,
+   "ctrl": 42.5,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP70956",
+   "snr": 308.6,
+   "ctrl": 148.0,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP70156",
+   "snr": 214.0,
+   "ctrl": 339.1,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  265.4,
+  344.3
+ ],
+ "others_1khz": 1440,
+ "others_10khz": 3014,
+ "set": "second",
+ "status": "open",
+ "flags": [
+  "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but 16 more such lines farther away put the chance of an unrelated line at 0.27",
+  "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 1: S/N 24.0 at +40.6 Hz, where 5 of 46 control windows hold one as strong); chance of an unrelated line that close 0.104",
+  "in a satellite downlink band (Meteorological satellite downlink, 1675 to 1695 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "interference",
+   "open": false,
+   "text": "The seed scan (scans[4], ON) has snr 308.6, which exceeds its control maximum of 148.0 (margin +160.6), and it is not a burst (track_time_profile largest_single_sample_share 0.09 and track_without_strongest_sample share 0.95). But the same line is found at the predicted frequency in every OFF scan: scans[5] has snr 214.0 at -1.1 Hz offset with the identical drift 0.0296, and scans[1] and scans[3] show it at +40.6 and +9.1 Hz offsets with snr 24.0 and 27.3. followed_line.off_scans_reached is 3, so the emitter does not depend on the pointing and enters through the sidelobes. This meets D1 via the strongest_in_cutout criterion in scans[5], although the band is crowded and the margin criteria (off_scans_stacked margin -78.9, scans[5] margin -125.1) are negative because the controls in this noisy band are very high. The allocation (1675-1695 MHz meteorological satellite downlink) and the 59 same_drift_twins all also seen in the OFF scan (n_twins_also_in_off = 59) support a busy local interference environment. The D3 test is not met since the nearby catalogue hits at other targets have different drifts and appear only as context. The case is closed as probable interference without a firmly established mechanism."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "interference",
+   "open": false,
+   "text": "I checked each D1 route against the numbers. The margin routes all fail: off_scans_stacked.margin_over_control_max is -78.9 (needs >1.0), the largest OFF-scan track margin is -15.2 (needs >=1.5), and zero OFF scans have track_exceeds_all_controls true (needs 2). The strongest_in_cutout route is the only one that can qualify. scans[5].strongest_in_cutout holds an entry at -1.1 Hz from the prediction with drift 0.0296, which equals the seed drift, so it passes the 300 Hz and drift tests. The condition 'no OFF scan lists another entry of that drift farther away' is violated: scans[5] also lists 1681.490641 MHz at -2071.0 Hz with drift 0.0296 (snr 243.9), and scans[4] (ON) lists -2069.5 Hz with the same drift, so the band is crowded with drift-0.0296 lines. Under the rule, a near-prediction entry in a crowded band counts only as context unless two or more OFF scans each hold one. scans[1] has an entry at +40.6 Hz but its drift is -0.0099, and scans[3] has +9.1 Hz with drift 0.0, so neither matches the seed drift of 0.0296. Hence only one OFF scan qualifies, and D1 is not met by the stated rule. D2 is unavailable (clock_probes not done). D3 needs two different targets within 300 Hz and drift within 0.057 of 0.0296: HIP115142 (drift 0.0, 1681.492722), HIP105932 and HIP105301 (drift -0.0096) differ from 0.0296 by 0.0296, 0.0392 and 0.0392, all under 0.057, and all are within 300 Hz of 1681.492702 MHz, so D3 IS met by three distinct targets. D4 is not met (largest_single_sample_share 0.09, share_of_full_snr 0.95). The case therefore closes as rfi_probable on D3, not D1. The context is strongly suspicious: allocation is a meteorological satellite downlink, same_drift_twins shows 59 of 59 also present in the OFF scan, and the line is present at the same frequency in all six scans per followed_line."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1675.0,
+    "hi": 1695.0,
+    "kind": "sat_down",
+    "service": "Meteorological satellite downlink"
+   }
+  ],
+  "share_of_full_snr": 0.95,
+  "satellite": {
+   "name": "SUPERBIRD-B1",
+   "separation_deg": 2.016,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.68
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 4,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_170/holding/spliced_blc0001020304050607_guppi_57511_21203_HIP70956_0013.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.8355,
+   "tsamp_s": 17.986,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1681.492711,
+   "catalogue_drift": 0.009853,
+   "ra_deg": 217.69882,
+   "dec_deg": -8.646331,
+   "header_dec_deg": -8.6455
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 4 scans within 30 minutes",
+ "satellites": "closest payload SUPERBIRD-B1 at 2.016 deg, -39 s from the peak; a pass this close in 68% of other times that night"
+}

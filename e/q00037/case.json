@@ -1,0 +1,96 @@
+{
+ "id": "q00037",
+ "star": "HIP21421",
+ "freq": 2047.168273,
+ "drift": -0.0191,
+ "found_again": true,
+ "mjd": 57792.05390046296,
+ "band": "S",
+ "strongest": 132.0,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP21421",
+   "snr": 132.0,
+   "ctrl": 118.9,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP20369",
+   "snr": 2.5,
+   "ctrl": 4.3,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP21421",
+   "snr": 2.6,
+   "ctrl": 3.8,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP20482",
+   "snr": 3.3,
+   "ctrl": 4.1,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP21421",
+   "snr": 3.2,
+   "ctrl": 4.0,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP20563",
+   "snr": 4.5,
+   "ctrl": 4.3,
+   "above": true
+  }
+ ],
+ "off_summed": [
+  10.2,
+  11.2
+ ],
+ "others_1khz": 0,
+ "others_10khz": 2,
+ "status": "member",
+ "parent": "q00034",
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2025.0,
+    "hi": 2110.0,
+    "kind": "sat_up",
+    "service": "Space operation and research uplink; broadcast auxiliary"
+   }
+  ],
+  "curvature": {
+   "flag": false,
+   "times_sky": 33.1
+  },
+  "share_of_full_snr": 0.92,
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_02/holding/spliced_blc0001020304050607_guppi_57792_04657_HIP21421_0038.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2047.168273,
+   "catalogue_drift": 0.009566,
+   "ra_deg": 68.980163,
+   "dec_deg": 16.509302,
+   "header_dec_deg": 16.5083,
+   "hit_snr": 45.85
+  }
+ }
+}

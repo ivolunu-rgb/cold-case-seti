@@ -1,0 +1,130 @@
+{
+ "id": "q00759",
+ "star": "HIP22498",
+ "freq": 1631.731365,
+ "drift": -2.2864,
+ "found_again": true,
+ "mjd": 57927.701215277775,
+ "band": "L",
+ "strongest": 6.5,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP22498",
+   "snr": 6.5,
+   "ctrl": 4.8,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP21854",
+   "snr": 3.5,
+   "ctrl": 5.1,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP22498",
+   "snr": 3.9,
+   "ctrl": 5.5,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP21921",
+   "snr": 4.7,
+   "ctrl": 4.7,
+   "above": true
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP22498",
+   "snr": 4.7,
+   "ctrl": 5.0,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP22191",
+   "snr": 4.3,
+   "ctrl": 5.0,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  12.5,
+  14.0
+ ],
+ "others_1khz": 0,
+ "others_10khz": 4,
+ "status": "open",
+ "repeat": "absent in 1 other observation (1 with on-star scans only)",
+ "session": "no other star observed within 30 minutes",
+ "satellites": "closest payload NAVSTAR 10 (USA 5) at 1.729 deg, -39 s from the peak; a pass this close in 36% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [],
+ "rfi_signs": [],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1626.5,
+    "hi": 1660.5,
+    "kind": "sat_up",
+    "service": "Mobile satellite uplink"
+   }
+  ],
+  "share_of_full_snr": 0.74,
+  "satellite": {
+   "name": "NAVSTAR 10 (USA 5)",
+   "separation_deg": 1.729,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.355
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 1,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "no_other_star",
+   "scans_counted": 0,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_85/holding/spliced_blc1011121314151617_guppi_57927_60585_HIP22498_0002.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1631.731363,
+   "catalogue_drift": 2.276825,
+   "ra_deg": 72.604544,
+   "dec_deg": 63.332947,
+   "header_dec_deg": 63.3319,
+   "hit_snr": 25.2
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed is recovered in the first ON scan (seed.recovered true, track.snr 6.5 vs control max 4.8, margin 1.7), so not_recovered does not apply. D1 does not apply: off_scans_stacked.margin_over_control_max is -1.4 (below 1.0), OFF scan 1 has track_vs_controls margin -1.6, OFF scan 2 has margin 0.0 (below 1.5), OFF scan 3 has margin -0.7, only one OFF scan has track_exceeds_all_controls true (and only at margin 0.0), and all strongest_in_cutout lists are empty. D2 does not apply because clock_probes is absent. D3 does not apply because lookalikes_1khz.strongest_other is empty (the 10 kHz lookalikes of 13 hits across 4 targets are context only). D4 does not apply: scans[0].track_time_profile.largest_single_sample_share is 0.25 (below 0.5), and track_without_strongest_sample has share_of_full_snr 0.74 (above 0.70), although its snr (4.76) falls below control_max_snr (5.16), which is a borderline weakening rather than a D4 trigger. Context raises suspicion: the band is a mobile satellite uplink (allocation, Inmarsat terminals), the measured drift of -2.29 Hz/s is far from the expected -0.04 Hz/s, the catalogue drift has the opposite sign (drift_sign_differs_from_catalogue), and neighbourhood shows 12 other hits in the first ON scan only. The signal appears in only one ON scan (on_scans_with_a_hit 1), and the later ON scans do not exceed their controls (margins -1.6 and -0.3), which lowers follow-up priority. No direct evidence closes the case, so it stays open at low priority."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I re-applied D1-D4 to the numbers. D1: off_scans_stacked.margin_over_control_max is -1.4 (not above 1.0). The OFF scans have track_vs_controls margins of -1.6, 0.0 and -0.7, so none reaches 1.5. Only one OFF scan (pos 3) has track_exceeds_all_controls true, so the 'two or more' condition fails. Every strongest_in_cutout list is empty, so the near-prediction-entry clause cannot apply either. D2: clock_probes is absent, so it cannot be applied. D3: lookalikes_1khz.strongest_other is empty and other_targets is 0 within 1 kHz; the 10 kHz hits (13 hits, 4 targets) are looser than the D3 window and count as context only. D4: scans[0].track_time_profile.largest_single_sample_share is 0.25 (under 0.5). In track_without_strongest_sample, full_snr 6.46 is above full_control_max_snr 4.78, but snr 4.76 is also below control_max_snr 5.16, so the first two parts of the test hold. share_of_full_snr is 0.74, not under 0.70, so the D4 condition fails; the brief itself notes steady test signals kept 0.74 or more, so this sits right at the edge but is not direct evidence. The first verdict's D1-D4 application is correct, and the case is recovered and exceeds its controls in the seed ON scan (margin 1.7). Context is suspicious: the allocation is a mobile satellite uplink, the measured drift (-2.29 Hz/s) is far from the expected -0.04 Hz/s, the catalogue drift has opposite sign, and neighbourhood shows 12 other hits only in the first ON scan, which could be one structured event. The later ON scans do not exceed their controls (margins -1.6, -0.3) and on_scans_with_a_hit is 1, which supports low priority."
+  }
+ ]
+}

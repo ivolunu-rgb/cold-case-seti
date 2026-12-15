@@ -1,0 +1,132 @@
+{
+ "id": "q00565",
+ "star": "HIP23941",
+ "freq": 2418.463494,
+ "drift": 2.3725,
+ "found_again": true,
+ "mjd": 57906.69930555556,
+ "band": "S",
+ "strongest": 7.8,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP23941",
+   "snr": 4.4,
+   "ctrl": 5.1,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP23194",
+   "snr": 4.1,
+   "ctrl": 4.8,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP23941",
+   "snr": 3.9,
+   "ctrl": 5.1,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP23319",
+   "snr": 2.6,
+   "ctrl": 13.0,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP23941",
+   "snr": 7.8,
+   "ctrl": 7.6,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP23386",
+   "snr": 6.1,
+   "ctrl": 14.2,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  12.8,
+  20.2
+ ],
+ "others_1khz": 0,
+ "others_10khz": 2,
+ "status": "open",
+ "repeat": "absent in 1 other observation (1 with on-star scans only)",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload AEHF-2 (USA 235) at 0.312 deg, -39 s from the peak; a pass this close in 6% of other times that night",
+ "probe": null,
+ "companions": "1 lead(s) measured; none rises and falls with it",
+ "flags": [
+  "off-star scan(s) 3 hold a stronger line of another drift beside the predicted place, so their tracks are not counted"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2400.0,
+    "hi": 2483.5,
+    "kind": "ism",
+    "service": "ISM band"
+   }
+  ],
+  "share_of_full_snr": 0.96,
+  "satellite": {
+   "name": "AEHF-2 (USA 235)",
+   "separation_deg": 0.312,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.065
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 1,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_75/holding/spliced_blc0001020304050607_guppi_57906_60420_HIP23941_0042.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2418.463433,
+   "catalogue_drift": -2.783849,
+   "ra_deg": 77.182078,
+   "dec_deg": -4.456208,
+   "header_dec_deg": -4.2217,
+   "hit_snr": 44.97
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed is recovered in the seed ON scan (scans[4]) with snr 7.8, above its control maximum of 7.6 (margin_over_control_max 0.2), so the case is not 'not_recovered'. D1 does not apply: off_scans_stacked.margin_over_control_max is -7.4, the OFF-scan track margins are -0.7, -10.4 and -8.1, and no OFF scan has track_exceeds_all_controls true. The strongest_in_cutout entries in the OFF scans (scans[3], scans[5]) are far from the prediction (500 Hz or more) with drifts of 1.2-3.7 Hz/s that do not match the candidate's 2.37 Hz/s, and these bursty features dominate the OFF cutouts, so they are context only. D2 does not apply: no clock_probes field is present. D3 does not apply: lookalikes_1khz.strongest_other is empty, and the 10 kHz lookalikes (2 other targets) include no similar-drift hits. D4 does not apply: the seed scan's largest_single_sample_share is 0.21 and track_without_strongest_sample.share_of_full_snr is 0.96 with snr 7.45, so the track is spread over time and not a single burst. Context is mixed. The 2400-2483.5 MHz ISM band (allocation) is a Wi-Fi/Bluetooth band and raises suspicion. The measured drift of +2.37 Hz/s has the opposite sign to the catalogue drift and differs from the expected barycentric drift of -0.17 Hz/s. There are 5 compatible signals in the seed scan, and only 1 ON scan has a hit. The detection is marginal (margin 0.2 over controls with a p-floor of 0.021), and the other ON scans (scans[0], scans[2]) show nothing above controls. Because the evidence is weak and appears in a single ON scan, priority is low."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I applied D1-D4 number by number and none qualifies. D1: the OFF-scan track margins are -0.7 (scans[1]), -10.4 (scans[3]) and -8.1 (scans[5]), all well below the 1.5 threshold. No OFF scan has track_exceeds_all_controls true, and off_scans_stacked.margin_over_control_max is -7.4. The candidate's drift of 2.3725 Hz/s gives a matching band of about 1.73-3.01 Hz/s. The only OFF cutout entries within 300 Hz of the prediction are scans[3] at +158.4 Hz with drift 0.067 and scans[5] at +207.2 Hz with drift 0.5931. Both drifts fall outside that band, so they are not D1 matches. D2: there is no clock_probes field. D3: lookalikes_1khz.strongest_other is empty, and the 10 kHz hits (2 targets) are not within the D3 criteria. D4: scans[4].track_time_profile.largest_single_sample_share is 0.21 (under 0.5), and track_without_strongest_sample has snr 7.45 against control_max_snr 8.36 but share_of_full_snr 0.96, so the track is not carried by one sample. The seed is recovered and exceeds its controls in the seed ON scan (snr 7.8 against control max 7.6, margin 0.2), so unresolved is the correct default. Context raises suspicion: the band is the 2.4 GHz ISM allocation, and the seed scan holds five compatible signals with drifts of 2.37-2.88 Hz/s, which looks like a family of lines, perhaps one broadband emitter. The seed ON panel itself shows broad bright bursts, and the measured drift is the opposite sign to the catalogue drift, though its 2.78 Hz/s magnitude matches the drift measured in scans[0]. The detection is marginal (margin 0.2, p-floor 0.021) and appears in only one of three ON scans, with scans[0] and scans[2] below controls, so follow-up priority is low."
+  }
+ ]
+}

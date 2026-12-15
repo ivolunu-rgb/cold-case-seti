@@ -1,0 +1,132 @@
+{
+ "id": "q00283",
+ "star": "HIP44901",
+ "freq": 1648.750007,
+ "drift": -3.8033,
+ "found_again": true,
+ "mjd": 57549.902083333334,
+ "band": "L",
+ "strongest": 12.7,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP44901",
+   "snr": 5.2,
+   "ctrl": 5.3,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP43870",
+   "snr": 4.5,
+   "ctrl": 5.0,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP44901",
+   "snr": 12.7,
+   "ctrl": 11.0,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP43981",
+   "snr": 3.8,
+   "ctrl": 5.7,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP44901",
+   "snr": 4.0,
+   "ctrl": 5.4,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP44140",
+   "snr": 4.5,
+   "ctrl": 5.0,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  12.9,
+  14.0
+ ],
+ "others_1khz": 1,
+ "others_10khz": 7,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload SIRIUS-3 at 2.477 deg, +39 s from the peak; a pass this close in 31% of other times that night",
+ "probe": null,
+ "companions": "5 lead(s) measured; none rises and falls with it",
+ "flags": [],
+ "rfi_signs": [],
+ "members": [
+  "q00284"
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1626.5,
+    "hi": 1660.5,
+    "kind": "sat_up",
+    "service": "Mobile satellite uplink"
+   }
+  ],
+  "share_of_full_snr": 0.86,
+  "satellite": {
+   "name": "SIRIUS-3",
+   "separation_deg": 2.477,
+   "seconds_from_peak": 39.0,
+   "in_window": true,
+   "share_this_close": 0.31
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_218/holding/spliced_blc0001020304050607_guppi_57549_77940_HIP44901_0049.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.8355,
+   "tsamp_s": 17.986,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1648.750007,
+   "catalogue_drift": 3.803273,
+   "ra_deg": 137.217737,
+   "dec_deg": 51.604648,
+   "header_dec_deg": 51.6044,
+   "hit_snr": 151.36
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed is recovered in ON scan 2 (scans[2].track.snr 12.7, margin_over_control_max +1.7 and track_exceeds_all_controls true), but only just: the control 95th percentile is 10.0 and the control max is 11.0, so the excess is marginal. D1 is not met: off_scans_stacked.margin_over_control_max is -1.1, all three OFF scans have negative margins (-0.5, -1.9, -0.5), none exceeds its controls, and the OFF scans list no strongest_in_cutout entries. D2 is not testable because clock_probes was not done. D3 is not met: lookalikes_1khz.strongest_other lists only one target (HIP19990, two hits at -2.58 and -3.23 Hz/s), and one target is context only. D4 is not met: largest_single_sample_share is 0.38 (under 0.5), and track_without_strongest_sample gives snr 10.91 against control_max_snr 11.49, with share_of_full_snr 0.86 (above 0.70). That means the signal is not a single burst, although without its strongest sample it no longer exceeds its controls. Context is suspicious: the band is the Inmarsat mobile satellite uplink allocation (aircraft and ships), the signal appears in only 1 of 3 ON scans (on_scans_with_a_hit 1), and the measured drift is -3.80 Hz/s against a catalogue drift of +3.80 (drift_sign_differs_from_catalogue true). The seed scan is also heavily contaminated, with 17 other hits in that scan (neighbourhood) and 59 same-drift twins capped at 60 (many at 663 kHz offset, SNR above 600, absent in the OFF scan), which points to a messy, saturated ON scan. The expected barycentric drift is -0.07 Hz/s, so the measured value is far from it, but a mismatch proves nothing. Absence in the other two ON scans lowers priority."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I checked D1-D4 against the brief and none qualifies. D1: off_scans_stacked.margin_over_control_max is -1.1 (not above 1.0). The OFF scans' track_vs_controls.margin_over_control_max values are -0.5, -1.9 and -0.5 (none reaches 1.5), and no OFF scan has track_exceeds_all_controls true. The OFF scans' strongest_in_cutout lists are empty, so there is no near-prediction entry. D2: clock_probes.done is false, so it cannot be tested. D3: lookalikes_1khz.strongest_other lists two hits, but both are toward the same single target, HIP19990, so it counts as one target, which is context only. Those hits are also 290 and 317 Hz from the candidate frequency, with drifts of -2.58 and -3.23 Hz/s against a tolerance of 0.05 + 0.95 = about 1.0 Hz/s. So even a single target barely qualifies, and D3 needs two. D4: largest_single_sample_share is 0.38 (under 0.5). track_without_strongest_sample has share_of_full_snr 0.86 (above 0.70), but snr 10.91 is below control_max_snr 11.49. The D4 variant requires full_snr above full_control_max_snr (12.73 over 10.99, yes), snr not above control_max_snr (yes), and share under 0.70 (no, 0.86), so it fails on the share condition. The first verdict reads D4 correctly. The case therefore stays open. The context is very suspicious, though. The signal is a +1.7 margin over controls in one scan, the allocation is an Inmarsat user uplink, and the seed drift sign is opposite to the catalogue (seed.drift_sign_differs_from_catalogue). The seed scan is heavily contaminated: 17 other hits in neighbourhood.other_hits_per_scan[2], 59 twins, and a brightest_sample_in_cutout of 345 noise units. The plot shows a saturated block from about 215 s in that panel. Measured drift -3.80 Hz/s is far from the expected -0.07 (context only). The signal is absent from the other two ON scans (on_scans_with_a_hit 1), the margin is thin (the control max is 11.0), and it vanishes against controls once one sample is removed, so priority is low."
+  }
+ ]
+}

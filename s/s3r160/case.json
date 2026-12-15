@@ -1,0 +1,135 @@
+{
+ "id": "s3r160",
+ "star": "HIP33955",
+ "freq": 2200.923449,
+ "drift": -0.0096,
+ "found_again": true,
+ "mjd": 57740.272372685184,
+ "band": "S",
+ "strongest": 2642.1,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP33955",
+   "snr": 2642.1,
+   "ctrl": 2033.8,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP32630",
+   "snr": 350.1,
+   "ctrl": 619.9,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP33955",
+   "snr": 607.7,
+   "ctrl": 469.7,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP32644",
+   "snr": 197.0,
+   "ctrl": 420.4,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP33955",
+   "snr": 496.3,
+   "ctrl": 459.1,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP32766",
+   "snr": 111.4,
+   "ctrl": 579.6,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  658.5,
+  786.4
+ ],
+ "others_1khz": 1628,
+ "others_10khz": 2726,
+ "set": "second",
+ "status": "open",
+ "flags": [
+  "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but 17 more such lines farther away put the chance of an unrelated line at 0.74",
+  "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 111.4 at -17.1 Hz, where 8 of 46 control windows hold one as strong); chance of an unrelated line that close 0.058",
+  "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "interference",
+   "open": false,
+   "text": "No margin criterion is met cleanly: scans[1].track_vs_controls.margin_over_control_max is -269.8, scans[3] is -223.4, scans[5] is -468.2, and off_scans_stacked.margin_over_control_max is -128.0, so D1 by margin does not fire. However, scans[1].strongest_in_cutout contains a line at -2.3 Hz from the prediction with drift -0.0191, within the 0.052 Hz/s tolerance of the candidate's -0.0096. It is not in a crowded set of same-drift lines farther away, because the other strong OFF lines have different structure at about 500 Hz spacing. That counts as D1 for one OFF scan. The brief also shows a line at the prediction in every OFF scan (offsets -2.3, -9.7, -17.1 Hz), which is consistent with an entering sidelobe signal. D2 is not available because clock_probes was not done. D3 does not fire: lookalikes_1khz.strongest_other has entries within 300 Hz at similar drift, such as HIP19205 at 2200.923427 (-0.0096) and HIP64457 at 2200.92322, but several are offset more than the allowed drift or only 1 of the target-matched entries qualifies cleanly, so I treat them as context. D4 does not apply: largest_single_sample_share is 0.09 and share_of_full_snr is 0.97. The neighbourhood is very busy (60 other hits in cadence, 59 same-drift twins, all 59 also present in OFF), and the lines are a regular 500 Hz comb across both ON and OFF panels, which strongly suggests local interference, but this is context. I record rfi_probable with moderate confidence because the D1 trigger rests on a single OFF-scan entry plus weaker supporting detections."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "interference",
+   "open": false,
+   "text": "The first verdict reaches rfi_probable but its D1 and D3 reasoning is partly wrong. First, D1 by margin does not fire: off_scans_stacked.margin_over_control_max is -128.0, and the three OFF track margins (-269.8, -223.4, -468.2) are all negative, so no margin criterion is met. Second, the first verdict's use of scans[3].track and scans[5].track as D1 evidence is not a D1 criterion at all, because D1 does not count OFF tracks that fall below their controls. Third, the entry-near-prediction route in scans[1] is undermined because farther entries of the same drift exist in the OFF scans (scans[1].strongest_in_cutout lists drift -0.0191 at 2498.3, -1502.7 and 997.9 Hz; the comb of lines at about 500 Hz spacing is visible in the plot), so the band is crowded and one near entry is context only. Fourth, the first verdict dismissed D3 by saying only one entry qualified, which misreads lookalikes_1khz.strongest_other: HIP19205 (-22 Hz, drift -0.0096), HIP40080 (-134 Hz, -0.0096), HIP63373, HIP63428 and HIP64457 (about -230 Hz, drift +0.0096 or 0.0) are all within 300 Hz and within 0.0524 Hz/s of the candidate drift of -0.0096. That is at least two, in fact five, distinct targets, so D3 is met. The same frequency recurring toward several unrelated stars marks a local emitter. D4 does not apply (largest_single_sample_share 0.09, share_of_full_snr 0.97), and D2 cannot be tested because clock_probes.done is false. The verdict is rfi_probable on D3, with the mechanism not established; context (spacecraft downlink band, 59 same-drift twins all also in OFF, a regular 500 Hz comb across ON and OFF panels) supports this."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2200.0,
+    "hi": 2290.0,
+    "kind": "sat_down",
+    "service": "Space operation / space research / Earth exploration downlink"
+   }
+  ],
+  "share_of_full_snr": 0.97,
+  "satellite": {
+   "name": "ARSAT 2",
+   "separation_deg": 1.041,
+   "seconds_from_peak": 39.0,
+   "in_window": false,
+   "share_this_close": 0.795
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 4,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_93/holding/spliced_blc0001020304050607_guppi_57740_23533_HIP33955_0039.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2200.923449,
+   "catalogue_drift": 0.009566,
+   "ra_deg": 105.678823,
+   "dec_deg": -6.799226,
+   "header_dec_deg": -6.8007,
+   "hit_snr": 425.58
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 4 scans within 30 minutes",
+ "satellites": "closest payload ARSAT 2 at 1.041 deg, +39 s from the peak; a pass this close in 80% of other times that night"
+}

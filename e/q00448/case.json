@@ -1,0 +1,132 @@
+{
+ "id": "q00448",
+ "star": "HIP58576",
+ "freq": 2451.984351,
+ "drift": -4.0371,
+ "found_again": true,
+ "mjd": 57692.687997685185,
+ "band": "S",
+ "strongest": 32.3,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP58576",
+   "snr": 4.3,
+   "ctrl": 14.3,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP57566",
+   "snr": 3.7,
+   "ctrl": 20.5,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP58576",
+   "snr": 3.9,
+   "ctrl": 38.2,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP57570",
+   "snr": 4.3,
+   "ctrl": 17.5,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP58576",
+   "snr": 32.3,
+   "ctrl": 35.1,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP57730",
+   "snr": 4.5,
+   "ctrl": 5.1,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  12.5,
+  35.1
+ ],
+ "others_1khz": 0,
+ "others_10khz": 74,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload ATS 3 at 0.551 deg, +19 s from the peak; a pass this close in 16% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 4.3, 58%, scan 2: S/N 3.9, 62%, scan 4: S/N 32.3, 9%)"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2400.0,
+    "hi": 2483.5,
+    "kind": "ism",
+    "service": "ISM band"
+   }
+  ],
+  "share_of_full_snr": 1.17,
+  "satellite": {
+   "name": "ATS 3",
+   "separation_deg": 0.551,
+   "seconds_from_peak": 19.0,
+   "in_window": true,
+   "share_this_close": 0.155
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_58/holding/spliced_blc0001020304050607_guppi_57692_59443_HIP58576_0019.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2451.984262,
+   "catalogue_drift": 3.329138,
+   "ra_deg": 180.185251,
+   "dec_deg": -10.44613,
+   "header_dec_deg": -10.2297,
+   "hit_snr": 230.12
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "Checked D1-D4 in turn. D1: off_scans_stacked.margin_over_control_max is -22.6 (not above 1.0) and no OFF scan has a track margin of 1.5 or more (scans[1] -16.8, scans[3] -13.2, scans[5] -0.6), so the candidate itself is not detected off-target. The strong OFF-scan blind detections (e.g. scans[3] at -3.4 kHz) have drifts of 0.3-2 Hz/s and sit kHz away, so they are not matches to this track. D2: clock_probes was not done, so it cannot apply. D3: lookalikes_1khz.strongest_other is empty (0 other targets), so no cross-target match. D4: in the seed scan the largest single-sample share is 0.31 (under 0.5), and track_without_strongest_sample has snr 37.8 above its controls with share 1.17, so the signal does not depend on one burst. None of the closing tests is met, so the case stays open. However, the evidence for a real signal is weak. The seed track (snr 32.3) does not exceed its own control windows in scan 4 (margin -2.8; control max 35.1, with 3 of 46 controls at or above the track). In the other ON scans, scans[0] and scans[2], the track is at noise level (margins -10.0 and -34.3). The seed drift of -4.04 Hz/s has the opposite sign to the catalogue drift (+3.33), and the catalogue-drift family in same_drift_twins has several lines also present in OFF. Context raises suspicion: the band is 2400-2483.5 MHz ISM (Wi-Fi, microwave ovens), and the plot shows strong broadband interference in every panel, which is consistent with contamination. In the waterfall I see bright wandering structures in all panels (including OFF), and I cannot see a clean straight drifting line along the predicted track in the ON panels."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "D1 does not hold. off_scans_stacked.margin_over_control_max is -22.6, and the OFF track margins are -16.8 (scans[1]), -13.2 (scans[3]) and -0.6 (scans[5]), all far below 1.5. No OFF strongest_in_cutout entry lies within 300 Hz of the prediction; the nearest are at -3.4 kHz and beyond, and scans[5] lists none. D2 cannot be tested because clock_probes.done is false. D3 does not hold because lookalikes_1khz.strongest_other is empty. D4 does not hold: scans[4].track_time_profile.largest_single_sample_share is 0.31, below 0.5, and in track_without_strongest_sample the full_snr of 32.29 is below full_control_max_snr of 35.08, so the track was never above its controls to begin with. No closing test applies, so the case cannot be closed on context. However, the strict condition for 'unresolved' (exceeds controls in at least one ON scan) is not met either. The track margins are -10.0 (scans[0]), -34.3 (scans[2]) and -2.8 (scans[4]), and in scans[4] 3 of 46 controls are at or above the track. The candidate is therefore not distinguishable from the bright structure around it. 'Unresolved' with low priority is the closest available verdict, since seed.recovered is true. Context is suspicious: allocation is the 2400-2483.5 MHz ISM band, the seed drift of -4.04 Hz/s has the opposite sign to the catalogue drift of +3.33 (seed.drift_sign_differs_from_catalogue), and several same_drift_twins also appear in OFF."
+  }
+ ]
+}

@@ -1,0 +1,138 @@
+{
+ "id": "q00664",
+ "star": "HIP27207",
+ "freq": 2495.518738,
+ "drift": -0.0096,
+ "found_again": true,
+ "mjd": 57835.01226851852,
+ "band": "S",
+ "strongest": 252.7,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP27207",
+   "snr": 2.7,
+   "ctrl": 4.1,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP26033",
+   "snr": 3.4,
+   "ctrl": 4.0,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP27207",
+   "snr": 2.6,
+   "ctrl": 3.6,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP26037",
+   "snr": 2.7,
+   "ctrl": 3.9,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP27207",
+   "snr": 252.7,
+   "ctrl": 8.8,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP26051",
+   "snr": 3.7,
+   "ctrl": 4.5,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  9.8,
+  10.8
+ ],
+ "others_1khz": 0,
+ "others_10khz": 0,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 3 scans within 30 minutes",
+ "satellites": "closest payload COSMOS 2471 [GLONASS-K] at 2.598 deg, -39 s from the peak; a pass this close in 36% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "56% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 111.87 against 8.72)",
+  "the track keeps 44% of its S/N without its strongest time sample (S/N 252.7 on the whole scan, 111.87 without it); steady test signals kept 74% or more",
+  "the line drifts -0.0096 Hz/s, within 2 search steps of zero, while a source on the sky would drift -0.162 Hz/s here (16 steps away): like a transmitter on the ground; not enough to close a case",
+  "in a satellite downlink band (Mobile satellite downlink, 2483.5 to 2500 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "ground-like drift (D12)",
+  "satellite band"
+ ],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2483.5,
+    "hi": 2500.0,
+    "kind": "sat_down",
+    "service": "Mobile satellite downlink"
+   }
+  ],
+  "share_of_full_snr": 0.44,
+  "satellite": {
+   "name": "COSMOS 2471 [GLONASS-K]",
+   "separation_deg": 2.598,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.365
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 3,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_29/holding/spliced_blc0001020304050607_guppi_57835_01060_HIP27207_0012.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2495.518735,
+   "catalogue_drift": -0.057399,
+   "ra_deg": 86.507857,
+   "dec_deg": 37.28465,
+   "header_dec_deg": 37.2822,
+   "hit_snr": 30.92
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed scan is scans[4] (ON), where track.snr is 252.7 against a control maximum of 8.8, so the hit is recovered and strongly exceeds its controls. However, scans[4].track_time_profile.largest_single_sample_share is 0.56, which is above the 0.5 threshold for D4 (a steady tone would give about 0.06). The brightest sample in the cutout (536.7 noise units at 36.5 s) coincides with the strongest track sample, so the power is concentrated in one time bin rather than spread along the track. The plot agrees: the ON panel for scan 4 shows a bright yellow block confined to roughly 20-90 s and spanning about 2 kHz at the top, with no continuing line after about 90 s. The block is wide and short, not a narrow steady line, and the rest of the scan is empty at the predicted frequency. Removing the strongest sample (track_without_strongest_sample) leaves a share_of_full_snr of 0.44 (below 0.70) and the track still above its controls, which is context only on its own; D4 is closed by the 0.56 single-sample share. D1 and D3 do not apply: the OFF scans are all below their controls (stacked margin -1.0, individual margins all negative), and lookalikes_1khz has no entries. The band (2483.5-2500 MHz) is a Globalstar mobile satellite downlink per allocation, which raises suspicion but does not itself close the case."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "I applied D1-D4 to the brief independently. D1: scans[1], [3] and [5] have track_vs_controls.margin_over_control_max of -0.6, -1.2 and -0.8, none above 1.5. No OFF scan has track_exceeds_all_controls true. off_scans_stacked.margin_over_control_max is -1.0, which is not above 1.0. The strongest_in_cutout lists in all OFF scans are empty. D1 does not apply. D2: clock_probes.done is false, so it cannot be assessed. D3: lookalikes_1khz.strongest_other is empty, so it does not apply. D4: scans[4].track_time_profile.largest_single_sample_share is 0.56, at or above 0.5, so the first D4 criterion is met. The brightest_sample_in_cutout is 536.7 noise units at 36.5 s at offset 0.0 Hz, which is the same sample. The second D4 criterion does not apply: track_without_strongest_sample.snr (111.87) is well above control_max_snr (8.72), so the share_of_full_snr of 0.44 is a strongly varying signal and context only. A single qualifying D4 item is enough, and the verdict stands. The plot supports this: scan 4 shows a yellow block in about the first 90 s, stepping in frequency from roughly -2 kHz toward 0, and nothing afterwards. That looks like a transient and not a steady narrow line. The Globalstar downlink allocation and the strong twins list only raise context_suspicion."
+  }
+ ]
+}

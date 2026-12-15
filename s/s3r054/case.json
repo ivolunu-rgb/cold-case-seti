@@ -1,0 +1,134 @@
+{
+ "id": "s3r054",
+ "star": "HIP40910",
+ "freq": 1601.765988,
+ "drift": -0.6897,
+ "found_again": true,
+ "mjd": 57430.14813657408,
+ "band": "L",
+ "strongest": 60.2,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP40910",
+   "snr": 55.6,
+   "ctrl": 58.5,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP40910_OFF",
+   "snr": 53.7,
+   "ctrl": 54.8,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP40910",
+   "snr": 60.2,
+   "ctrl": 56.8,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP40910_OFF",
+   "snr": 43.3,
+   "ctrl": 49.1,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP40910",
+   "snr": 52.7,
+   "ctrl": 54.4,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP40910_OFF",
+   "snr": 16.5,
+   "ctrl": 18.7,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  113.6,
+  119.0
+ ],
+ "others_1khz": 344,
+ "others_10khz": 455,
+ "set": "second",
+ "status": "open",
+ "flags": [
+  "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but 11 more such lines farther away put the chance of an unrelated line at 0.55",
+  "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 16.5 at +38.6 Hz, where 8 of 36 control windows hold one as strong); chance of an unrelated line that close 0.089",
+  "in a satellite downlink band (Radionavigation satellite, 1559 to 1610 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "interference",
+   "open": false,
+   "text": "The waterfall shows a dense comb of bright drifting lines, about 5 per panel, spaced roughly 1 kHz apart, in every ON and OFF panel with the same slope, and the OFF panels look the same as the ON panels. The candidate line is one tooth of this comb (scans[2].track snr 60.2, with 46 control windows reaching up to 56.8 snr because the controls land on other comb teeth). Even so, the margin over controls is only 3.4 in the seed scan and is negative in the other ON scans (scans[0] -2.9, scans[4] -1.7), so the candidate is not distinguishable from its neighbours. Every OFF scan also contains bright lines at the same drift (scans[1] and [3] strongest_in_cutout, scans[3] track snr 43.3 vs controls max 49.1), so the 'signal' is a band-wide interferer present off-target. same_drift_twins lists 60 lines with the same drift and snr_on above 240, and `followed_line` reaches 3 OFF scans. The allocation is a radionavigation satellite downlink band (GLONASS L1), and lookalikes_1khz shows 539 hits toward 344 other targets with 242 at similar drift. None of D1-D4 is met cleanly: the OFF-scan margins are negative, clock_probes was not done, and D3 needs two targets within 300 Hz and matching drift: HIP7078 (offset -672 Hz) and HIP116727 (-53 Hz, drift -0.27) are within 1 kHz, but their drifts (-0.28, -0.27) differ by about 0.4 Hz/s from the candidate's -0.69, so they fail the drift criterion. The case therefore cannot be closed on the strict rules. The extremely high context suspicion (comb in a navigation band, present in OFF panels in the plot) marks this as ordinary interference, and follow-up priority is low."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I applied D1-D4 number by number and none qualifies. D1: off_scans_stacked.margin_over_control_max is -5.4, so it is not above 1.0. The OFF-scan track margins are -1.1 (scans[1]), -5.8 (scans[3]) and -2.2 (scans[5]), so none reaches 1.5. All three OFF scans have track_exceeds_all_controls false. The strongest_in_cutout clause fails because the band is crowded. Only scans[3] holds an entry near the prediction (offset -12.6 Hz, drift -0.5616, within 0.222 of -0.6897), but that same scan lists drift-matched lines farther away (-0.6799 at -2088 Hz and +2911 Hz, -0.6207 at +1998 Hz, -0.6503 at +906 Hz). That entry is therefore context only, and no second OFF scan holds one. The scans[1] entry at -100.8 Hz has drift -0.335, which is 0.355 from the candidate and outside the 0.222 limit. scans[5] has no entry within 300 Hz. D2: clock_probes.done is false, so there is nothing to test. D3: every entry in lookalikes_1khz.strongest_other has drift between -0.13 and -0.45, outside [-0.91, -0.47]. The closest is HIP27971 at -0.4496, and it is 584 Hz away. No other target matches both frequency and drift. D4: largest_single_sample_share is 0.11 in the seed scan. In track_without_strongest_sample, snr 57.02 still exceeds control_max_snr 54.28 and share_of_full_snr is 0.95, so the signal is steady and not a burst. The first verdict's own rationale says no clean criterion is met, so labelling the case rfi_probable contradicts the rules, which call for unresolved. Context is strongly suspicious: GLONASS L1 allocation, a comb of lines about 1 kHz apart with the same slope in ON and OFF panels, 60 same-drift twins, and a seed drift of -0.69 against a catalogue drift of +0.71. That belongs in context_suspicion, not in the verdict. Priority is low because only one ON scan exceeds its controls and the context is loud."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1559.0,
+    "hi": 1610.0,
+    "kind": "sat_down",
+    "service": "Radionavigation satellite"
+   }
+  ],
+  "share_of_full_snr": 0.95,
+  "satellite": {
+   "name": "SIRIUS-2",
+   "separation_deg": 2.0,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.185
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_41/holding/spliced_blc02030405_2bit_guppi_57430_12799_HIP40910_0012.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.8355,
+   "tsamp_s": 17.986,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1601.766442,
+   "catalogue_drift": 0.709419,
+   "ra_deg": 125.230538,
+   "dec_deg": 14.071333,
+   "header_dec_deg": 14.07
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload SIRIUS-2 at 2.0 deg, -39 s from the peak; a pass this close in 18% of other times that night"
+}

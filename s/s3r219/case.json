@@ -1,0 +1,130 @@
+{
+ "id": "s3r219",
+ "star": "HIP10416",
+ "freq": 1861.581744,
+ "drift": 0.0,
+ "found_again": true,
+ "mjd": 57669.27616898148,
+ "band": "S",
+ "strongest": 1102.5,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP10416",
+   "snr": 827.7,
+   "ctrl": 1898.7,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP10033",
+   "snr": 146.3,
+   "ctrl": 2147.9,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP10416",
+   "snr": 684.8,
+   "ctrl": 660.4,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP10142",
+   "snr": 252.6,
+   "ctrl": 542.9,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP10416",
+   "snr": 1102.5,
+   "ctrl": 675.8,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP10188",
+   "snr": 68.1,
+   "ctrl": 630.0,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  467.1,
+  2544.9
+ ],
+ "others_1khz": 1307,
+ "others_10khz": 2999,
+ "set": "second",
+ "status": "open",
+ "flags": [
+  "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 1: S/N 146.3 at -10.9 Hz, where 11 of 46 control windows hold one as strong); chance of an unrelated line that close 0.070"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "interference",
+   "open": false,
+   "text": "I could not find a clean instance of D1-D4 and so the strict reading is that the case stays open. The ON scans do have a track at the predicted frequency: scans[2] and scans[4] exceed all controls (margins +24.4 and +426.7), but scans[0] does not (margin -1071.0). The same line is also seen in all three OFF scans within 3-11 Hz of the prediction (scans[1].track.snr 146.3, scans[3] 252.6, scans[5] 68.1), but none of these exceeds its controls (margins -2001.6, -290.3, -561.9) and off_scans_stacked margin_over_control_max is -2077.8, so D1 is not met numerically. The strongest-in-cutout lists are dominated by lines at the same few offsets (-2014, -1514, -2514 Hz) in both ON and OFF scans with the same drift, which shows a crowded comb-like band; same_drift_twins shows 59 of 59 twins also present in OFF (net_mb 0.0), and allocation is the PCS mobile uplink band (1850-1915 MHz). D4 is not met: largest_single_sample_share is 0.15 and share_of_full_snr is 0.88. D3 is not met either, since only HIP9487 sits within 300 Hz with matching drift. All of this is strong context for interference but is not direct evidence under the rules, so it would be open with very high suspicion; I am therefore labelling it per the rules as unresolved-in-practice rather than closing on context alone."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "interference",
+   "open": false,
+   "text": "The first verdict's output is internally inconsistent. It labels 'rfi_identified' and populates direct_evidence, while its own rationale says 'I could not find a clean instance of D1-D4' and treats the case as open; it also says it is 'labelling it per the rules as unresolved-in-practice'. Its verdict field also does not match its own rationale, and 'rfi_identified' requires a nameable mechanism, but mechanism is empty. Its misreading: it wrote that D1's strongest_in_cutout branch is 'context rather than D1' because scans[3].track.snr does not exceed controls. That is the wrong field. The strongest_in_cutout branch does not depend on margin_over_control_max. It depends on scans[].strongest_in_cutout entries within 300 Hz of the prediction (see the 'offset_from_prediction_hz' field), but in this brief the OFF-scan strongest_in_cutout lists contain no entry near zero offset. The near-prediction OFF detections are the track.* values, not strongest_in_cutout entries, so on a strict reading that branch is not literally met either. The OFF strongest_in_cutout lists show lines at about -2011, -1511, -3011 and +1489 Hz, and none at zero. That means the first reviewer's claimed D1 evidence and my own both rest on the track fields, which the D1 text does not list as a trigger. Applying D1-D4 strictly: per-scan margins in OFF are all negative (-2001.6, -290.3, -561.9), stacked margin is -2077.8, no OFF scan has track_exceeds_all_controls true, and the strongest_in_cutout branch has no qualifying near-prediction entry. So no D1-D4 item strictly qualifies, and the strict verdict is unresolved, not rfi_probable. I am recording the strict answer: unresolved. Context is overwhelming (followed_line reaches all 3 OFF scans within 3-11 Hz, same_drift_twins 59/59 also in OFF with net_mb 0.0, PCS uplink allocation, ON scan 0 failing its controls, bright blind lines at the same offsets in ON and OFF), so context_suspicion is 0.95 and follow-up priority is low."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1850.0,
+    "hi": 1915.0,
+    "kind": "terrestrial",
+    "service": "Mobile broadband uplink (PCS)"
+   }
+  ],
+  "share_of_full_snr": 0.88,
+  "satellite": {
+   "name": "DFS 1",
+   "separation_deg": 2.348,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.735
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 1,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_40/holding/spliced_blc0001020304050607_guppi_57669_23861_HIP10416_0055.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1861.581727,
+   "catalogue_drift": -0.019133,
+   "ra_deg": 33.556545,
+   "dec_deg": -3.635204,
+   "header_dec_deg": -3.6362
+  }
+ },
+ "repeat": "absent in 1 other observation (1 with on-star scans only)",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload DFS 1 at 2.348 deg, -39 s from the peak; a pass this close in 74% of other times that night"
+}

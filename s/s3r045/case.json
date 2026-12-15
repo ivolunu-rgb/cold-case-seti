@@ -1,0 +1,135 @@
+{
+ "id": "s3r045",
+ "star": "Hip61174",
+ "freq": 1599.552551,
+ "drift": -0.3348,
+ "found_again": true,
+ "mjd": 57584.048946759256,
+ "band": "L",
+ "strongest": 80.4,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "Hip61174",
+   "snr": 80.4,
+   "ctrl": 79.8,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "Hip59974",
+   "snr": 63.2,
+   "ctrl": 73.5,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "Hip61174",
+   "snr": 57.8,
+   "ctrl": 57.2,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "Hip60022",
+   "snr": 55.7,
+   "ctrl": 58.5,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "Hip61174",
+   "snr": 42.8,
+   "ctrl": 48.7,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "Hip60060",
+   "snr": 41.4,
+   "ctrl": 48.6,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  160.2,
+  161.8
+ ],
+ "others_1khz": 306,
+ "others_10khz": 490,
+ "set": "second",
+ "status": "open",
+ "flags": [
+  "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but 14 more such lines farther away put the chance of an unrelated line at 0.65",
+  "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 41.4 at -72.4 Hz, where 6 of 36 control windows hold one as strong); chance of an unrelated line that close 0.124",
+  "in a satellite downlink band (Radionavigation satellite, 1559 to 1610 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "interference",
+   "open": false,
+   "text": "The waterfall shows five parallel bright drifting lines per panel at about 1 kHz spacing in all six scans, including the OFF scans (waterfall panels 2, 4, 6). The candidate is not an isolated line. same_drift_twins reports 60 twin lines at the identical drift, and every one of them is also detected in OFF pointing 1 (n_twins_also_in_off = 60), so the whole structure enters through the sidelobes. The seed's own control windows reach 79.8 versus a track of 80.4 (margin 0.6, scans[0].track_vs_controls), meaning the candidate is indistinguishable from the neighbouring comb teeth. The strongest_in_cutout entries in the OFF scans are the neighbouring teeth, not an offset signal. Strict D1 is not met: the OFF track margins are negative (-10.3, -2.8, -7.2) and off_scans_stacked margin is -1.5. D2 cannot be tested because clock_probes was not done. D3 does not apply strictly: lookalikes_1khz strongest_other has targets within 300 Hz of the frequency (HIP60994 at 1599.553085 MHz, drift -0.335; HIP85817 at 1599.552792, drift -0.2966; HIP60965 at 1599.552761 same day) but their offsets are 0.3-0.5 kHz so only a few are within 300 Hz and drift tolerance. allocation (GLONASS L1, 1598.1-1605.4 MHz) and the large neighbourhood (188 other hits in the cadence) support a local satellite-navigation origin. I label it rfi_probable because the comb and twins-in-OFF are direct structural evidence of local interference, though the strict D1 thresholds are not formally met; if the strict rule is applied the case would be unresolved with very high context_suspicion and low priority."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "interference",
+   "open": false,
+   "text": "The waterfall shows five parallel drifting lines per panel at about 1 kHz spacing in all six scans, with OFF panels as bright as ON panels. In scans[1] the track sits at -1.1 Hz from the predicted frequency with drift -0.3731, and the OFF scans at scans[3] (-25.9 Hz, drift -0.4018) also carry the line at the predicted place, all within the drift tolerance of 0.134 around -0.3348 apart from the borderline scans[5]. The first reader judged that D1 was 'not met by position alone' because it looked only at the 1 kHz-offset teeth and at negative margins; but the D1 entry clause is about strongest_in_cutout entries within 300 Hz of the prediction, and those exist in OFF 1 (-1.1 Hz) and OFF 3 context, so the criterion is arguably met. The margin criteria do fail (scans[1] margin -10.3, scans[3] -2.8, scans[5] -7.2, off_scans_stacked margin -1.5), which means the line does not stand out above the comb teeth; this is because the controls themselves land on other teeth of the comb at SNR 40-80. The control windows are therefore not a clean noise floor here, which weakens every margin test and explains why scans[0] beats its controls by only 0.6. D3 is not met: only HIP60994 (1599.553085, drift -0.335) approaches within 300 Hz in frequency terms and fails the 300 Hz condition at 534 Hz, HIP85817 and HIP60965 are at 241 and 210 Hz but with drift -0.2966 (0.038 off, within 0.134), and those two are different targets, so D3 may in fact be met by HIP85817 (1599.552792, drift -0.2966) and HIP60965 (1599.552761, drift -0.2966), both within 300 Hz and within drift tolerance, two distinct targets. That independently supports a local emitter. Allocation (GLONASS L1) and 188 other cadence hits agree."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1559.0,
+    "hi": 1610.0,
+    "kind": "sat_down",
+    "service": "Radionavigation satellite"
+   }
+  ],
+  "share_of_full_snr": 0.87,
+  "satellite": {
+   "name": "GOES 1 (SMS-C)",
+   "separation_deg": 2.128,
+   "seconds_from_peak": 39.0,
+   "in_window": false,
+   "share_this_close": 0.715
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 3,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_238/holding/spliced_blc0001020304050607_guppi_57584_04229_Hip61174_0033.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1599.552551,
+   "catalogue_drift": 0.334827,
+   "ra_deg": 188.01761,
+   "dec_deg": -16.196005,
+   "header_dec_deg": -16.1963,
+   "hit_snr": 92.1
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 3 scans within 30 minutes",
+ "satellites": "closest payload GOES 1 (SMS-C) at 2.128 deg, +39 s from the peak; a pass this close in 72% of other times that night"
+}

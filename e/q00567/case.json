@@ -1,0 +1,140 @@
+{
+ "id": "q00567",
+ "star": "HIP114622",
+ "freq": 1558.570337,
+ "drift": 0.0191,
+ "found_again": true,
+ "mjd": 57680.02935185185,
+ "band": "L",
+ "strongest": 68.5,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP114622",
+   "snr": 68.5,
+   "ctrl": 50.4,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP114163",
+   "snr": 2.0,
+   "ctrl": 4.3,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP114622",
+   "snr": 2.1,
+   "ctrl": 4.0,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP114253",
+   "snr": 2.7,
+   "ctrl": 4.5,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP114622",
+   "snr": 2.9,
+   "ctrl": 3.7,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP114563",
+   "snr": 3.2,
+   "ctrl": 4.3,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  8.0,
+  11.0
+ ],
+ "others_1khz": 0,
+ "others_10khz": 15,
+ "status": "open",
+ "repeat": "absent in 8 other observations (1 with on-star scans only)",
+ "session": "no other star observed within 30 minutes",
+ "satellites": "closest payload COSMOS 2235 [GLONASS] at 6.278 deg, +39 s from the peak; a pass this close in 97% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "the line drifts +0.0191 Hz/s, within 2 search steps of zero, while a source on the sky would drift -0.083 Hz/s here (11 steps away): like a transmitter on the ground; not enough to close a case",
+  "in a satellite downlink band (Mobile satellite downlink, 1525 to 1559 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "ground-like drift (D12)",
+  "satellite band"
+ ],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1525.0,
+    "hi": 1559.0,
+    "kind": "sat_down",
+    "service": "Mobile satellite downlink"
+   }
+  ],
+  "curvature": {
+   "flag": false,
+   "times_sky": 51.9
+  },
+  "share_of_full_snr": 0.88,
+  "satellite": {
+   "name": "COSMOS 2235 [GLONASS]",
+   "separation_deg": 6.278,
+   "seconds_from_peak": 39.0,
+   "in_window": false,
+   "share_this_close": 0.97
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 8,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "no_other_star",
+   "scans_counted": 0,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_48/holding/spliced_blc0001020304050607_guppi_57680_02536_HIP114622_0003.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1558.570337,
+   "catalogue_drift": -0.019133,
+   "ra_deg": 348.320729,
+   "dec_deg": 57.168357,
+   "header_dec_deg": 57.1692,
+   "hit_snr": 44.54
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed is recovered in ON scan 0 (seed.recovered true, snr 53.2) and only just exceeds its controls: scans[0].track_vs_controls.margin_over_control_max is 2.8 against a control max of 50.4. That narrow margin is a weak detection, but it passes the 'exceeds controls' bar. D1 does not apply. The three OFF scans have track margins of -1.6, -2.3 and -0.9 (track_vs_controls), and off_scans_stacked.margin_over_control_max is -2.2 with exceeds_all_controls false. Their strongest_in_cutout lists are empty. D2 cannot be tested because clock_probes was not done. D3 does not apply: lookalikes_1khz.strongest_other is empty. D4 does not apply: track_time_profile.largest_single_sample_share is 0.23, not 0.5 or more, although the power is concentrated around 164 s, so it is not a steady tone. The signal is absent in ON scans 2 and 4 (margins -1.5 and -0.8, no exceedance), so it is intermittent; the plot shows the ON panel 0 band active only over roughly 0-200 s. Context is strongly suspicious but not direct evidence. The frequency sits in the 1525-1559 MHz mobile satellite downlink allocation (allocation). The seed scan is very crowded: 21 other hits within 50 kHz appear only in scan 0 (neighbourhood.other_hits_per_scan), and brightest_sample_in_cutout reaches 177.9 noise units at -3.3 kHz. The same_drift_twins list is dominated by lines that also appear in the OFF scan, which suggests a dirty band. The zero measured drift against the expected -0.083 Hz/s (expected_drift_barycentric_rest) also looks terrestrial, but an emitter on a planet has its own acceleration, so this stays context. The case remains open at low priority because only one ON scan shows it, the detection is marginal and the band is rich in interference."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I checked D1-D4 against the brief. D1: the three OFF scans have track margins of -1.6, -2.3 and -0.9 (scans[1,3,5].track_vs_controls.margin_over_control_max). The stacked OFF margin is -2.2 (off_scans_stacked.margin_over_control_max). No OFF scan has track_exceeds_all_controls true. strongest_in_cutout is empty in every OFF scan, so the near-prediction-entry clause cannot trigger either. D1 does not apply. D2: clock_probes.done is false, so n_matching_one_oscillator is absent and the test cannot be run. D3: lookalikes_1khz.strongest_other is empty and other_targets is 0, so no target qualifies. The 10 kHz lookalikes are outside the D3 window. D4: scans[0].track_time_profile.largest_single_sample_share is 0.23, below 0.5, so D4 does not apply. The seed is recovered (seed.recovered true) and the track exceeds all controls in scan 0 (margin 2.8 over a control max of 50.4). With no qualifying D1-D4 item, closing the case would be an error, so unresolved is correct. The first verdict is right on the verdict and the tests. Its priority of low is defensible: only one ON scan detects the signal, and the context is very noisy (allocation is a mobile satellite downlink, 21 other hits in scan 0 only, brightest_sample_in_cutout of 177.9 at -3.3 kHz). One detail is worth recording: 59 of 60 same_drift_twins also appear in the OFF scan, but those are other lines, not the candidate, so they are context only. The candidate's own band at zero drift sits in a crowded, high-power stretch of the scan (strongest_in_cutout entries of 112-136 SNR), where the 53.2 SNR track is weak by comparison."
+  }
+ ]
+}

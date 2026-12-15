@@ -1,0 +1,129 @@
+{
+ "id": "s4a093",
+ "star": "HIP18280",
+ "freq": 1104.944654,
+ "drift": -0.8079,
+ "found_again": true,
+ "mjd": 57543.74475694444,
+ "band": "L",
+ "strongest": 6.5,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP18280",
+   "snr": 6.5,
+   "ctrl": 6.5,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP17233",
+   "snr": 6.2,
+   "ctrl": 18.4,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP18280",
+   "snr": 3.9,
+   "ctrl": 19.5,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP17268",
+   "snr": 3.2,
+   "ctrl": 19.1,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP18280",
+   "snr": 3.9,
+   "ctrl": 16.9,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP17275",
+   "snr": 3.9,
+   "ctrl": 4.5,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  13.2,
+  27.0
+ ],
+ "others_1khz": 0,
+ "others_10khz": 5,
+ "set": "third",
+ "status": "open",
+ "flags": [],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed is recovered, but the track does not exceed its controls in any ON scan: scans[0].track_exceeds_all_controls is false and its margin is 0.0, scans[2] and scans[4] have margins of -15.6 and -13.0. D1 fails because no OFF scan exceeds controls. scans[1].track_vs_controls.margin_over_control_max is -12.2, scans[3] is -15.9, scans[5] is -0.6, and off_scans_stacked.margin_over_control_max is -13.8. D2 cannot be tested because clock_probes was not run. D3 fails because lookalikes_1khz.hits_other_targets is 0; the 10 kHz hits are outside the one-target-plus-drift test and do not match. D4 fails because the seed track_time_profile.largest_single_sample_share is 0.16 and track_without_strongest_sample.full_snr (6.48) is not above full_control_max_snr (6.54). The case therefore has no direct evidence of interference. It is also not a clean detection, since the seed scan's track sits at its control maximum, which is the weakest case for the unresolved definition. Context is suspicious: the band is crowded, with about 60 same-drift twins at SNR 60-90 in the ON scans, 44 of which also appear in OFF pointing 1. That points to a busy local drifting-line environment (allocation is aeronautical; DME/ADS-B), and the candidate's measured drift of -0.8079 Hz/s has the opposite sign to the catalogue +0.8079 Hz/s, while the barycentric expectation is -0.0714 Hz/s. The candidate's own track is weak and intermittent (two ON scans with hits), so follow-up priority is low."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I checked D1-D4 number by number and none qualifies, so closing the case would be wrong. D1 fails: off_scans_stacked.margin_over_control_max is -13.8; the OFF margins are -12.2 (scans[1]), -15.9 (scans[3]) and -0.6 (scans[5]), none at or above 1.5, and track_exceeds_all_controls is false in all three. The OFF strongest_in_cutout lists have no entry within 300 Hz of the prediction (nearest are about -2117 Hz and -1717 Hz), so the proximity clause also fails. D2 is untested because clock_probes.done is false, so it cannot close the case. D3 fails because lookalikes_1khz.hits_other_targets is 0 and strongest_other is empty. D4 fails: scans[0].track_time_profile.largest_single_sample_share is 0.16 (needs 0.5), and track_without_strongest_sample has full_snr 6.48 not above full_control_max_snr 6.54. The first verdict's D-test arithmetic is correct. One point it skips: the unresolved definition requires the track to exceed controls in at least one ON scan, and scans[0].track_vs_controls.margin_over_control_max is 0.0 with track_exceeds_all_controls false, while scans[2] (-15.6) and scans[4] (-13.0) are well below. Strictly, the case is a non-detection at the control floor, not a clean unresolved one. Among the seven verdicts, unresolved remains the closest fit because no D1-D4 item applies and recovery is true. The context is substantial: same_drift_twins.n_twins_on is 60, 44 of them also appear in OFF pointing 1 (snr_off 20-45), and the measured drift -0.8079 has the opposite sign to the catalogue value (drift_sign_differs_from_catalogue true), which points to a busy local drifting-line environment in an aeronautical band. None of this is direct evidence, so it does not close the case. Follow-up is low priority because the seed track is at its controls and hits appear in only two ON scans."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 960.0,
+    "hi": 1164.0,
+    "kind": "aero",
+    "service": "Aeronautical radionavigation"
+   }
+  ],
+  "share_of_full_snr": 0.9,
+  "satellite": {
+   "name": "ARABSAT-2B",
+   "separation_deg": 0.656,
+   "seconds_from_peak": 39.0,
+   "in_window": true,
+   "share_this_close": 0.35
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 4,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_214/holding/spliced_blc0001020304050607_guppi_57543_64347_HIP18280_0009.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.8355,
+   "tsamp_s": 17.986,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1104.944654,
+   "catalogue_drift": 0.807949,
+   "ra_deg": 58.647775,
+   "dec_deg": -6.826015,
+   "header_dec_deg": -6.8236,
+   "hit_snr": 16.02
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 4 scans within 30 minutes",
+ "satellites": "closest payload ARABSAT-2B at 0.656 deg, +39 s from the peak; a pass this close in 35% of other times that night"
+}

@@ -1,0 +1,132 @@
+{
+ "id": "s4a079",
+ "star": "HIP677",
+ "freq": 2481.957584,
+ "drift": 0.7749,
+ "found_again": true,
+ "mjd": 57838.931122685186,
+ "band": "S",
+ "strongest": 30.1,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP677",
+   "snr": 30.1,
+   "ctrl": 11.8,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP1024",
+   "snr": 3.2,
+   "ctrl": 4.2,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP677",
+   "snr": 3.7,
+   "ctrl": 4.6,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP114",
+   "snr": 3.7,
+   "ctrl": 4.3,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP677",
+   "snr": 3.6,
+   "ctrl": 4.3,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP1344",
+   "snr": 4.5,
+   "ctrl": 4.5,
+   "above": true
+  }
+ ],
+ "off_summed": [
+  11.4,
+  11.8
+ ],
+ "others_1khz": 0,
+ "others_10khz": 0,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "53% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 20.44 against 9.56)",
+  "the track keeps 68% of its S/N without its strongest time sample (S/N 30.14 on the whole scan, 20.44 without it); steady test signals kept 74% or more"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "D1 is not met. The seed scan's track is 18.3 above its control maximum, but the OFF scans are not: OFF pointing 1 has margin -1.0, OFF pointing 2 has -0.9 (index 3 is -0.6), OFF pointing 3 has 0.0, and off_scans_stacked margin is -0.5. Every OFF strongest_in_cutout list is empty, so no OFF detection sits near the prediction. D2 is not met because clock_probes was not run. D3 is not met because lookalikes_1khz.strongest_other is empty and there are zero other-target hits. D4's first clause is met literally: the seed scan's largest_single_sample_share is 0.53, above the 0.5 threshold. The second D4 clause is not met: removing the strongest sample leaves snr 20.44 against control_max_snr 9.56, so the track is not gone, and share_of_full_snr is 0.68. That conflicts with a single-burst reading, and the plot shows the yellow track spread over many time rows rather than one spike. I apply D4 as written but with low confidence. Context is mixed: the drift is +0.77 Hz/s against a barycentric expectation of 0.004 Hz/s and a catalogue sign flip. The band is ISM, where Wi-Fi and Bluetooth are common, and there is a dense family of same-drift lines about 73.5 kHz away that are very bright on-target and absent off-target (same_drift_twins). Those are context only."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "D1 is not met. The seed scan's track margin is 18.3, but every OFF scan is below its controls: scans[1] margin -1.0, scans[3] -0.6, scans[5] 0.0, and off_scans_stacked margin -0.5. No OFF scan has track_exceeds_all_controls true, and all OFF strongest_in_cutout lists are empty. D2 is not met because clock_probes was not run (HDF5). D3 is not met because lookalikes_1khz.strongest_other is empty and there are zero other-target hits. The first verdict's D4 rests on the first clause alone: largest_single_sample_share is 0.53 in scans[0]. The second D4 clause, which tests the same scan, is not met. track_without_strongest_sample shows full_snr 30.14 against full_control_max_snr 11.84, but snr 20.44 is still above control_max_snr 9.56, and share_of_full_snr is 0.68. The brief states that a share under 0.70 with snr still above its controls is a strongly varying signal and is context only. That is this case, so the single-sample share is not a burst signature here. The other ON scans show track snr 3.6 to 3.7 with no detection, so on_scans_with_a_hit is 1. The plot shows the seed-scan band as a staircase of saturated segments spread across many time rows, not a single spike, which is consistent with a strongly varying signal and does not establish a burst by itself. Context is mixed: the drift of +0.77 Hz/s differs from the barycentric expectation of 0.004 Hz/s and the catalogue drift sign is flipped, the band is ISM, and same_drift_twins lists 39 bright lines about 73.5 kHz away that are absent off-target. These are context only, so the case stays open at low follow-up priority because the detection is confined to one ON scan."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2400.0,
+    "hi": 2483.5,
+    "kind": "ism",
+    "service": "ISM band"
+   }
+  ],
+  "share_of_full_snr": 0.68,
+  "satellite": {
+   "name": "GLOBALSTAR M081",
+   "separation_deg": 1.874,
+   "seconds_from_peak": 5.0,
+   "in_window": true,
+   "share_this_close": 0.435
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 1,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_32/holding/spliced_blc0001020304050607_guppi_57838_80449_HIP677_0050.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2481.957598,
+   "catalogue_drift": -0.698354,
+   "ra_deg": 2.096916,
+   "dec_deg": 29.090431,
+   "header_dec_deg": 29.0894,
+   "hit_snr": 16.15
+  }
+ },
+ "repeat": "absent in 1 other observation (1 with on-star scans only)",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload GLOBALSTAR M081 at 1.874 deg, +5 s from the peak; a pass this close in 44% of other times that night"
+}

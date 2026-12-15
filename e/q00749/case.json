@@ -1,0 +1,125 @@
+{
+ "id": "q00749",
+ "star": "HIP10644",
+ "freq": 1929.074804,
+ "drift": 0.0957,
+ "found_again": true,
+ "mjd": 57723.07178240741,
+ "band": "S",
+ "strongest": 8.9,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP10644",
+   "snr": 8.9,
+   "ctrl": 10.4,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP10022",
+   "snr": 9.0,
+   "ctrl": 10.8,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP10644",
+   "snr": 5.1,
+   "ctrl": 5.1,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP10077",
+   "snr": 4.2,
+   "ctrl": 5.8,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP10644",
+   "snr": 6.8,
+   "ctrl": 6.5,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP10222",
+   "snr": 3.6,
+   "ctrl": 5.6,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  16.8,
+  20.8
+ ],
+ "others_1khz": 0,
+ "others_10khz": 11,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "the same line toward other stars in 1 of 4 scans within 30 minutes (D7)",
+ "satellites": "closest payload COSMOS 2076 at 3.962 deg, +39 s from the peak; a pass this close in 36% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but 2 more such lines farther away put the chance of an unrelated line at 0.12",
+  "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 1: S/N 9.0 at -15.7 Hz, where 9 of 46 control windows hold one as strong); chance of an unrelated line that close 0.320",
+  "a line near the event's frequency toward another star in 1 of 4 scans within half an hour; one scan is not enough to close a case"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "detail": {
+  "share_of_full_snr": 1.02,
+  "satellite": {
+   "name": "COSMOS 2076",
+   "separation_deg": 3.962,
+   "seconds_from_peak": 39.0,
+   "in_window": false,
+   "share_this_close": 0.365
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "seen_toward_other_stars",
+   "scans_counted": 4,
+   "scans_matched": 1
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_80/holding/spliced_blc1011121314151617_guppi_57723_06202_HIP10644_0039.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1929.074878,
+   "catalogue_drift": 0.076532,
+   "ra_deg": 34.26346,
+   "dec_deg": 34.224232,
+   "header_dec_deg": 34.2231
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed was recovered (seed.recovered true, snr 6.9), but no direct-evidence test is met. D1: the stacked OFF scans are below their controls (off_scans_stacked.margin_over_control_max -4.0). The OFF scans' track margins are -1.8, -1.6 and -2.0, none above 1.5, and no OFF scan has track_exceeds_all_controls true. No strongest_in_cutout entry in the OFF scans lies near the prediction with a matching drift. D2: clock_probes was not done, so it cannot be tested. D3: lookalikes_1khz has zero hits toward other targets, so there is no same-signal hit toward other stars. D4: the seed scan's largest_single_sample_share is 0.13 against an even share of 0.06, and track_without_strongest_sample shows share_of_full_snr 1.02, so the signal does not depend on one sample. The signal is also weak. In the seed scan the track (snr 8.9) lies below its control maximum (10.4, margin -1.5). Only the ON scan at pos 4 exceeds its controls (margin +0.3, a marginal exceedance of about the p floor), and its burst-dominated share of 0.67 comes from an unrelated bright burst, 1 kHz off. The same-drift twins are numerous and mostly strong in OFF scans, which points to a crowded band of interference with drift near 0.06-0.1 Hz/s, but this is context only. The measured drift of +0.096 Hz/s differs from the expected barycentric value of -0.168 Hz/s, which is also context only. The case stays open at low priority because the signal is faint, marginal against controls and in the bright comb-like band structure."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I applied D1-D4 to the brief and none qualifies. D1: off_scans_stacked.margin_over_control_max is -4.0. The OFF track margins are -1.8, -1.6 and -2.0, so none reaches 1.5, and no OFF scan has track_exceeds_all_controls true. The OFF scans' strongest_in_cutout lists nothing near the prediction with a matching drift. In OFF pointing 1 the entries are at +177 to +1186 Hz with drifts of -0.02 to +0.11 Hz/s. The entry at 177 Hz has drift 0.1148 and the candidate's drift is 0.0957, so it passes the 0.05 + 0.024 = 0.074 drift limit. It lies inside 300 Hz, but entries with the same drift sit farther away (381 Hz at drift 0.0957), so the band is crowded and, with only one OFF scan holding one, it is context only. D2: clock_probes.done is false, so it cannot be tested. D3: lookalikes_1khz.strongest_other is empty. D4: scans[0].track_time_profile.largest_single_sample_share is 0.13 and share_of_full_snr is 1.02, so the seed scan is not a burst. The burst share of 0.67 at scans[4] comes from a bright sample 1 kHz from the track and does not apply to the seed scan, which is what D4 tests. The first verdict is correct on the tests, but its context_suspicion of 0.45 is low. The seed scan itself sits below its controls (scans[0] margin -1.5). Only scans[4] exceeds its controls, by 0.3, essentially at the p floor. same_drift_twins shows 43 of 59 twins also strong in the OFF scan, and the waterfall for ON 1 and OFF 1 shows the same comb-like striped band structure. This points to a crowded interference band, so I rate suspicion at 0.7. The case stays open only because it technically exceeds controls in one ON scan, and the low priority fits a faint signal in a contaminated band."
+  }
+ ]
+}

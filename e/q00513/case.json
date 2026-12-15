@@ -1,0 +1,140 @@
+{
+ "id": "q00513",
+ "star": "Hip55718",
+ "freq": 1350.091908,
+ "drift": -0.1339,
+ "found_again": true,
+ "mjd": 57626.74119212963,
+ "band": "L",
+ "strongest": 287.6,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "Hip55718",
+   "snr": 287.6,
+   "ctrl": 3.4,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "Hip54614",
+   "snr": 2.6,
+   "ctrl": 4.0,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "Hip55718",
+   "snr": 3.1,
+   "ctrl": 4.4,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "Hip54658",
+   "snr": 3.2,
+   "ctrl": 4.4,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "Hip55718",
+   "snr": 4.1,
+   "ctrl": 4.8,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "Hip54663",
+   "snr": 3.5,
+   "ctrl": 4.2,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  9.2,
+  11.0
+ ],
+ "others_1khz": 0,
+ "others_10khz": 5,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 4 scans within 30 minutes",
+ "satellites": "closest payload MOLNIYA 1-87 at 7.122 deg, +39 s from the peak; a pass this close in 74% of other times that night",
+ "probe": "toward other stars the event's frequency does not stand out from the rest of the same spectra: 0 of 52 scans, chance 0.14 (window +-2000 Hz), 1 with the factor of 32 set for up to 32 events",
+ "companions": "5 lead(s) measured; none rises and falls with it",
+ "flags": [
+  "the line's drift changes by +5.3e-04 +- 8e-05 Hz/s^2 within a scan, 528 times what the Earth's motion gives a source on the sky (-9.9e-07): a transmitter moving past the telescope, or one that turns fast; not enough to close a case"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1350.0,
+    "hi": 1390.0,
+    "kind": "radar",
+    "service": "Fixed/mobile/radiolocation"
+   }
+  ],
+  "curvature": {
+   "flag": true,
+   "times_sky": 528.0
+  },
+  "share_of_full_snr": 0.9,
+  "satellite": {
+   "name": "MOLNIYA 1-87",
+   "separation_deg": 7.122,
+   "seconds_from_peak": 39.0,
+   "in_window": false,
+   "share_this_close": 0.735
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 4,
+   "scans_matched": 0
+  },
+  "probe": {
+   "scans": 52,
+   "standing_out": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_15/holding/spliced_blc0001020304050607_guppi_57626_64039_Hip55718_0009.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1350.091908,
+   "catalogue_drift": 0.124364,
+   "ra_deg": 171.249083,
+   "dec_deg": 40.003521,
+   "header_dec_deg": 40.0033,
+   "hit_snr": 66.36
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "medium",
+   "open": true,
+   "text": "The signal is recovered in the first ON scan (seed.snr 287.6, scans[0].track_vs_controls.margin_over_control_max 284.2) and is absent from the later ON scans (scans[2] and scans[4] margins are -1.3 and -0.7). D1 does not apply: all three OFF scans have negative margins (-1.4, -1.2, -0.7), no OFF scan lists any strongest_in_cutout entry, and off_scans_stacked.margin_over_control_max is -1.7. D2 cannot be tested because clock_probes was not done. D3 does not apply: lookalikes_1khz has no other-target hits, and the 10 kHz lookalikes (5 other targets, none at similar drift or on the same day) are context only. D4 does not apply: track_time_profile.largest_single_sample_share is 0.11, against 0.06 for an even track. With the strongest sample removed, snr stays at 259.47, well above control_max_snr 3.62, with share_of_full_snr 0.9, so the signal is a steady tone and not a burst. Context raises suspicion. The band is military radar (1350-1390 MHz allocation). The measured drift of -0.134 Hz/s differs from the expected barycentric drift of -0.069 Hz/s, and the catalogue drift has the opposite sign. The signal appears in only one of three ON scans. The same_drift_twins entry is stale and unusable: it was measured for an earlier seed, though the seed has not moved. None of this is direct evidence, so the case stays open."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "medium",
+   "open": true,
+   "text": "I checked D1-D4 against the numbers in the brief and none qualifies. D1: the OFF scans' track_vs_controls.margin_over_control_max are -1.4, -1.2 and -0.7, all below the 1.5 threshold, and none has track_exceeds_all_controls true. off_scans_stacked.margin_over_control_max is -1.7, below 1.0. All OFF scans have empty strongest_in_cutout lists, so the near-prediction-entry branch of D1 does not apply. D2: clock_probes.done is false, so there is no n_matching_one_oscillator and D2 cannot be tested. D3: lookalikes_1khz.strongest_other is empty (other_targets 0), so fewer than two targets are within 300 Hz; the 10 kHz hits are context only. D4: scans[0].track_time_profile.largest_single_sample_share is 0.11, below 0.5, and track_without_strongest_sample.snr is 259.47, far above control_max_snr 3.62, with share_of_full_snr 0.9, so this is a steady tone and not a burst. The first reader's open verdict is therefore correct. On context: the allocation is military radar (1350-1390 MHz), the measured drift of -0.134 Hz/s differs from expected_drift_barycentric_rest of -0.069 Hz/s and has the opposite sign to the catalogue drift, and the signal appears in only one ON scan (seed.on_scans_with_a_hit 1). None of this is direct evidence. The later ON scans have margins of -1.3 and -0.7 and show nothing at the predicted tracks, which fits intermittent interference but also an intermittent sky signal. same_drift_twins is flagged stale and its twins at about 0.019 Hz/s drift, with off detections, are for another track, so I do not use them."
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "id": "q00731",
+ "star": "HIP59608",
+ "freq": 1700.897887,
+ "drift": 4.158,
+ "found_again": true,
+ "mjd": 57454.373564814814,
+ "band": "L",
+ "strongest": 8.3,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP59608",
+   "snr": 6.3,
+   "ctrl": 4.8,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP59608_OFF",
+   "snr": 4.2,
+   "ctrl": 5.4,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP59608",
+   "snr": 5.6,
+   "ctrl": 7.2,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP59608_OFF",
+   "snr": 3.9,
+   "ctrl": 5.7,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP59608",
+   "snr": 8.3,
+   "ctrl": 9.8,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP59608_OFF",
+   "snr": 3.9,
+   "ctrl": 5.9,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  11.9,
+  14.0
+ ],
+ "others_1khz": 0,
+ "others_10khz": 1,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 1 scans within 30 minutes",
+ "satellites": "closest payload MOLNIYA 3-31 at 5.986 deg, -39 s from the peak; a pass this close in 78% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 6.3, 7%, scan 2: S/N 5.6, 6%, scan 4: S/N 8.3, 19%)",
+  "in a satellite downlink band (Meteorological satellite downlink; mobile uplink, 1695 to 1710 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1695.0,
+    "hi": 1710.0,
+    "kind": "sat_down",
+    "service": "Meteorological satellite downlink; mobile uplink"
+   }
+  ],
+  "share_of_full_snr": 1.08,
+  "satellite": {
+   "name": "MOLNIYA 3-31",
+   "separation_deg": 5.986,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.785
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 1,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_76/holding/spliced_blc02030405_2bit_guppi_57454_32276_HIP59608_0019.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.8355,
+   "tsamp_s": 17.986,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1700.897924,
+   "catalogue_drift": -3.872244,
+   "ra_deg": 183.35808,
+   "dec_deg": 10.26234,
+   "header_dec_deg": 10.2622,
+   "hit_snr": 26.32
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "D1: no OFF scan has a track above its controls (scans[1] margin -1.2, scans[3] -1.8, scans[5] -2.0), no OFF scan lists any strongest_in_cutout entry, and off_scans_stacked.margin_over_control_max is -2.0, so there is no off-target detection. D2: clock_probes is absent. D3: lookalikes_1khz.strongest_other is empty and lookalikes_1khz.other_targets is 0; only one other target within 10 kHz, which is context only. D4: seed-scan largest_single_sample_share is 0.30 (<0.5), and track_without_strongest_sample gives share_of_full_snr 1.08 with the track still at 8.96 versus control max 8.98, so the burst test is not met either. No direct evidence applies, so the case stays open. However, the candidate is weak: the seed scan track (snr 8.3) does not exceed its own controls (scans[4] margin -1.5, 8 of 46 controls at least as strong, p95 8.6), and the ON scan at pos 2 is also below its controls (margin -1.6). Only scans[0] exceeds all controls (margin 1.5, 13 controls, p about 0.07), a marginal result; on_scans_with_a_hit is 1. The seed drift (+4.158 Hz/s) has the opposite sign to the catalogue drift (-3.87), and the strongest_in_cutout entries are numerous with similar snr, indicating a noisy band. The band is a polar weather satellite downlink allocation (1695-1710 MHz) and the plot shows strong broadband interference-like bursts in the seed ON panel and an OFF panel. The context is suspicious but not direct evidence, and the signal is weak and in at most one or two ON scans, so priority is low."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "D1: off_scans_stacked.margin_over_control_max is -2.0 (not above 1.0). OFF scans 1, 3 and 5 have track_vs_controls margins of -1.2, -1.8 and -2.0 (none at or above 1.5), none has track_exceeds_all_controls true, and each has an empty strongest_in_cutout, so the strongest_in_cutout clause cannot apply. D2: clock_probes is absent. D3: lookalikes_1khz.strongest_other is empty and other_targets is 0; the single 10 kHz hit is context only and is not a 1 kHz match. D4: scans[4].track_time_profile.largest_single_sample_share is 0.30 (below 0.5), and in track_without_strongest_sample the snr 8.96 is not below control_max_snr 8.98 by the test's logic (full_snr 8.33 is also not above full_control_max_snr 9.79), so the burst test fails. No D1-D4 item qualifies, so the first verdict of unresolved is correct. The case is very weak, though. scans[4] does not exceed its own controls (margin -1.5, 8 of 46 controls at least as strong), scans[2] is also below its controls (margin -1.6), and only scans[0] exceeds its controls (margin 1.5, empirical_p_floor 0.071). seed.on_scans_with_a_hit is 1. The seed drift sign differs from the catalogue (seed.drift_sign_differs_from_catalogue), the seed-scan cutout holds many equally strong blind detections (strongest_in_cutout, snr 8.2-8.8), and the band is a weather satellite downlink (allocation 1695-1710 MHz). All of this is context that raises suspicion but cannot close the case. Low follow-up priority follows from a weak signal in at most one or two ON scans, with a suspicious context."
+  }
+ ]
+}

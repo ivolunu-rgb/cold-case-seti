@@ -1,0 +1,132 @@
+{
+ "id": "s4a386",
+ "star": "HIP86282",
+ "freq": 2482.429525,
+ "drift": 0.3061,
+ "found_again": true,
+ "mjd": 57901.330983796295,
+ "band": "S",
+ "strongest": 97.2,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP86282",
+   "snr": 97.2,
+   "ctrl": 4.0,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP85504",
+   "snr": 2.1,
+   "ctrl": 4.5,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP86282",
+   "snr": 2.8,
+   "ctrl": 4.6,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP85542",
+   "snr": 3.5,
+   "ctrl": 4.5,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP86282",
+   "snr": 3.7,
+   "ctrl": 5.1,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP85565",
+   "snr": 3.7,
+   "ctrl": 4.2,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  9.3,
+  11.3
+ ],
+ "others_1khz": 0,
+ "others_10khz": 0,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "82% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 16.87 against 4.09)",
+  "the track keeps 17% of its S/N without its strongest time sample (S/N 97.24 on the whole scan, 16.87 without it); steady test signals kept 74% or more"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "D1 is not met. off_scans_stacked.margin_over_control_max is -2.0, the three OFF scans have margins of -2.4, -1.8 and -1.0 (track_vs_controls), none reaches 1.5, no OFF scan has track_exceeds_all_controls true, and their strongest_in_cutout lists are empty. D2 is not met because clock_probes was not done. D3 is not met because lookalikes_1khz has strongest_other empty and hits_other_targets 0. D4 is ambiguous. The literal first clause fires: scans[0].track_time_profile.largest_single_sample_share is 0.82, which is at or above 0.5. The second clause does not fire, because track_without_strongest_sample.snr is 16.87, above control_max_snr 4.09. That result is hard to square with a single brief burst, since removing the strongest sample leaves a track still about four times its control maximum. The plot agrees: the excess in scans[0] is spread over roughly three time samples near 120-160 s rather than one spike. I therefore do not close the case on D4, and I flag that my confidence in applying it is limited. Context raises suspicion modestly. The band is ISM (allocation), so Wi-Fi-type emitters are plausible. The measured drift +0.306 Hz/s has the opposite sign to the catalogue drift and does not match the barycentric expectation of -0.22 Hz/s (expected_drift_barycentric_rest), though a transmitter's own acceleration could explain part of that. The signal is present in only one of three ON scans (on_scans_with_a_hit = 1), which lowers follow-up priority. The same-drift twins are on-target lines in a busy band with 2 of 5 also in OFF pointing 1, which is context only. Follow-up priority is low because the signal is strong but appears in one ON scan and the band context is not quiet."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "The first verdict says the D4 first clause fires but declines to close on the second clause. The rule lists the two D4 clauses as alternatives joined by 'Also D4', so one qualifying clause is enough. scans[0].track_time_profile.largest_single_sample_share is 0.82, which meets the 0.5 threshold, so D4 applies. The second clause does not fire (track_without_strongest_sample.snr 16.87 is above control_max_snr 4.09), but that does not cancel the first. The plot is consistent with a dominant burst: the seed-scan excess sits in about three rows near 120-160 s, and the brightest sample is far above the track snr. D1 is not met: off_scans_stacked.margin_over_control_max is -2.0 and no OFF scan reaches a margin of 1.5 (track_vs_controls -2.4, -1.8, -1.0). D3 is not met because lookalikes_1khz.strongest_other is empty. The same-drift twins in same_drift_twins sit about 398 kHz away, so they are not the candidate and are context only. The drift sign mismatch and the ISM allocation are context and raise context_suspicion modestly. The residual track in track_without_strongest_sample keeps my confidence below certainty, since the plot shows more than a single sample."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2400.0,
+    "hi": 2483.5,
+    "kind": "ism",
+    "service": "ISM band"
+   }
+  ],
+  "share_of_full_snr": 0.17,
+  "satellite": {
+   "name": "SDO",
+   "separation_deg": 1.989,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.19
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_72/holding/spliced_blc0001020304050607_guppi_57901_28597_HIP86282_0008.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2482.429511,
+   "catalogue_drift": -0.401793,
+   "ra_deg": 264.452918,
+   "dec_deg": 22.955581,
+   "header_dec_deg": 22.9547,
+   "hit_snr": 22.99
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload SDO at 1.989 deg, -39 s from the peak; a pass this close in 19% of other times that night"
+}

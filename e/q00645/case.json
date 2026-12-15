@@ -1,0 +1,133 @@
+{
+ "id": "q00645",
+ "star": "HIP59496",
+ "freq": 1492.610386,
+ "drift": -2.2662,
+ "found_again": true,
+ "mjd": 57548.971041666664,
+ "band": "L",
+ "strongest": 214.8,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP59496",
+   "snr": 214.8,
+   "ctrl": 37.5,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP58458",
+   "snr": 3.8,
+   "ctrl": 5.0,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP59496",
+   "snr": 3.9,
+   "ctrl": 5.3,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP58502",
+   "snr": 4.1,
+   "ctrl": 5.0,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP59496",
+   "snr": 4.3,
+   "ctrl": 4.7,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP58665",
+   "snr": 4.3,
+   "ctrl": 4.9,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  12.2,
+  13.3
+ ],
+ "others_1khz": 0,
+ "others_10khz": 0,
+ "status": "open",
+ "repeat": "absent in 1 other observation",
+ "session": "no other star observed within 30 minutes",
+ "satellites": "closest payload NAVSTAR 54 (USA 177) at 3.582 deg, -39 s from the peak; a pass this close in 56% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "70% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 78.69 against 40.65)",
+  "the track keeps 37% of its S/N without its strongest time sample (S/N 214.8 on the whole scan, 78.69 without it); steady test signals kept 74% or more"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1435.0,
+    "hi": 1525.0,
+    "kind": "aero",
+    "service": "Aeronautical mobile telemetry"
+   }
+  ],
+  "share_of_full_snr": 0.37,
+  "satellite": {
+   "name": "NAVSTAR 54 (USA 177)",
+   "separation_deg": 3.582,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.565
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 1,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "no_other_star",
+   "scans_counted": 0,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_217/holding/spliced_blc0001020304050607_guppi_57548_83898_HIP59496_0002.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.8355,
+   "tsamp_s": 17.986,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1492.610386,
+   "catalogue_drift": 2.246493,
+   "ra_deg": 183.021763,
+   "dec_deg": 58.926391,
+   "header_dec_deg": 58.9264,
+   "hit_snr": 32.97
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed scan is recovered at SNR 214.8, but scans[0].track_time_profile.largest_single_sample_share is 0.7 at t=18 s, against an even share of 0.06 for a steady tone. The brightest sample in the cutout is 612 noise units at that same time (brightest_sample_in_cutout), 39.7 Hz from the prediction. The plot agrees: the ON-1 panel shows a bright yellow block only in the first ~50 s, spreading over several hundred Hz, with nothing afterwards, followed by a dark depressed region. It is not a continuous drifting line. This meets D4 by the share criterion (0.5 or more). The second D4 criterion is not met: track_without_strongest_sample still has snr 78.69 above control_max_snr 40.65, and the share_of_full_snr of 0.37 is below 0.70, so the line is strongly varying rather than gone. The first criterion alone is enough. No other ON scan shows anything: scans[2] and scans[4] have track margins of -1.4 and -0.4 over their controls, and the plot shows no signal in those panels. No OFF scan exceeds its controls (D1 not met). The off_scans_stacked margin is -1.0. lookalikes_1khz has no entries (D3 not met), clock_probes was not done (D2 not assessable). The catalogue drift has the opposite sign to the measured one (seed.drift_sign_differs_from_catalogue), which also fits a burst being fit as a drifting tone. The band is aeronautical mobile telemetry (allocation), which is context only here. The many same_drift_twins with SNR over 1600 around +1530 kHz are different lines, are stale (measured for an earlier seed), and are not used."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "scans[0].track_time_profile.largest_single_sample_share is 0.7, above the 0.5 threshold and far above the 0.06 an even tone would give. That meets D4 on its own. brightest_sample_in_cutout (612.4 noise units at t=18 s) falls in the same sample, which agrees. D1: scans[1], [3], [5] have margins of -1.2, -0.9 and -0.6, none of them exceeds its controls, strongest_in_cutout is empty in every OFF scan, and off_scans_stacked.margin_over_control_max is -1.0, so D1 does not apply. D2: clock_probes was not done, so it cannot be assessed. D3: lookalikes_1khz.strongest_other is empty, so D3 does not apply. The second D4 leg does not apply either: track_without_strongest_sample has snr 78.69 above control_max_snr 40.65, with a share of 0.37, so the signal is strongly varying rather than gone. Only the share criterion closes the case. The other ON scans, scans[2] and scans[4], have margins of -1.4 and -0.4, so the signal is not seen again. The sign of the measured drift also differs from the catalogue drift (seed.drift_sign_differs_from_catalogue), which fits a burst being fit as a tone but is only context. The band is aeronautical mobile telemetry (allocation), also context. The same_drift_twins block is flagged stale (measured for an earlier seed), so it is not used."
+  }
+ ]
+}

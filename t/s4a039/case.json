@@ -1,0 +1,134 @@
+{
+ "id": "s4a039",
+ "star": "HIP85295",
+ "freq": 2266.843798,
+ "drift": -2.9943,
+ "found_again": true,
+ "mjd": 57915.262766203705,
+ "band": "S",
+ "strongest": 7.5,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP85295",
+   "snr": 3.9,
+   "ctrl": 5.5,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP84495",
+   "snr": 4.2,
+   "ctrl": 5.0,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP85295",
+   "snr": 7.5,
+   "ctrl": 4.8,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP84515",
+   "snr": 4.2,
+   "ctrl": 4.9,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP85295",
+   "snr": 4.3,
+   "ctrl": 4.8,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP84594",
+   "snr": 4.4,
+   "ctrl": 5.2,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  12.8,
+  14.0
+ ],
+ "others_1khz": 1,
+ "others_10khz": 5,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "61% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 8.2 against 7.45)",
+  "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed hit is in scans[2] (ON, third panel). Its track_time_profile gives a largest single-sample share of 0.61 against an even share of 0.06, and the strongest sample in the cutout (180.6 noise units at 164.3 s) is at the same time as the track's peak. That meets the first D4 condition, so the detection is a burst rather than a tone. The second D4 test does not apply: track_without_strongest_sample has snr 8.2, above control_max_snr 7.45, and share_of_full_snr is 1.09. I therefore rest the verdict only on the largest-sample criterion. The waterfall matches this: panel 3 shows a saturated, full-cutout horizontal band at roughly 145-180 s, and the track is inside it, not a line that drifts through the band. The OFF scans give no direct evidence of off-target detection: off_scans_stacked margin is -1.2 and no OFF scan's track_vs_controls margin reaches 1.5. The only lookalike, HIP55705 (lookalikes_1khz), is 380 Hz away with drift -1.05 against -2.99, so it fails D3. The context also raises suspicion: the band is allocated to space downlinks (allocation), and the measured drift is far from the expected barycentric drift of -0.235 Hz/s, though a transmitter's own acceleration could explain part of that. The large same_drift_twins population (about 1,450 ON-only lines near +1320 MHz offset) is context only."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed is in scans[2], the only ON scan with a hit (seed.on_scans_with_a_hit = 1). Its largest_single_sample_share is 0.61 against an even share of 0.06, which meets the D4 threshold of 0.5. The cutout's brightest sample (180.6 noise units) falls at the same time as the track's peak, 164.3 s, so one sample dominates the detection. The second D4 clause does not apply: track_without_strongest_sample has share_of_full_snr 1.09 and snr 8.2 above control_max_snr 7.45, so the first verdict was right to rest on the largest-sample test alone. The waterfall agrees: the ON panel in scans[2] shows a saturated horizontal band across the full cutout at about 145-180 s, and the track lies inside it rather than running as a separate line. The OFF scans give no D1: off_scans_stacked.margin_over_control_max is -1.2, and no OFF scan's track_vs_controls margin reaches 1.5. The lookalike HIP55705 sits about 380 Hz away with drift -1.05 against -2.99 (lookalikes_1khz.strongest_other[0]), so it fails D3. D2 cannot apply because clock_probes was not run. The context is heavily contaminated: same_drift_twins lists about 1,450 ON-only lines of 1,400+ SNR, and neighbourhood shows other hits in the same scan, which points to a broadband event in the ON data."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2200.0,
+    "hi": 2290.0,
+    "kind": "sat_down",
+    "service": "Space operation / space research / Earth exploration downlink"
+   }
+  ],
+  "share_of_full_snr": 1.09,
+  "satellite": {
+   "name": "SOLRAD 3 & INJUN 1",
+   "separation_deg": 2.834,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.34
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_82/holding/spliced_blc3031323334353637_guppi_57915_22703_HIP85295_0016.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2266.843797,
+   "catalogue_drift": 2.984745,
+   "ra_deg": 261.438468,
+   "dec_deg": 2.111423,
+   "header_dec_deg": 2.1061,
+   "hit_snr": 22.76
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload SOLRAD 3 & INJUN 1 at 2.834 deg, -39 s from the peak; a pass this close in 34% of other times that night"
+}

@@ -1,0 +1,134 @@
+{
+ "id": "s4a280",
+ "star": "HIP112774",
+ "freq": 1694.668901,
+ "drift": -0.1971,
+ "found_again": true,
+ "mjd": 57486.608125,
+ "band": "L",
+ "strongest": 86.2,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP112774",
+   "snr": 3.1,
+   "ctrl": 4.5,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP112774_OFF",
+   "snr": 2.6,
+   "ctrl": 4.3,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP112774",
+   "snr": 86.2,
+   "ctrl": 3.5,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP112774_OFF",
+   "snr": 2.5,
+   "ctrl": 3.9,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP112774",
+   "snr": 3.2,
+   "ctrl": 4.4,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP112774_OFF",
+   "snr": 2.7,
+   "ctrl": 27.2,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  7.8,
+  33.8
+ ],
+ "others_1khz": 0,
+ "others_10khz": 54,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "the track keeps 68% of its S/N without its strongest time sample (S/N 86.19 on the whole scan, 58.42 without it); steady test signals kept 74% or more",
+  "in a satellite downlink band (Meteorological satellite downlink, 1675 to 1695 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed in scans[2] is strong (track.snr 86.2, margin_over_control_max 82.7), so the signal is real in that scan. D1 fails. off_scans_stacked.margin_over_control_max is -26.1, no OFF scan reaches a margin of 1.5 (scans[1] -1.7, scans[3] -1.4, scans[5] -24.5), and no two OFF scans exceed all controls. No OFF strongest_in_cutout entry lies within 300 Hz of the prediction with a matching drift; the nearest entries are about 3.2-3.9 kHz away. D2 cannot be tested because clock_probes was not run. D3 fails because lookalikes_1khz.strongest_other is empty. D4 fails: in track_without_strongest_sample, snr 58.42 is still above control_max_snr 3.77, and the largest_single_sample_share in the seed scan is 0.35, below 0.5. The track loses 32% of its SNR without the strongest sample, which is a strongly varying signal and is context only. The ON scans at positions 0 and 4 show no track above controls (margins -1.4 and -1.2), so the signal is confined to one ON scan. Context raises suspicion: the band is listed as a meteorological satellite downlink (allocation), the geostationary belt lies 0.92 deg away (geometry), the measured drift of -0.197 Hz/s has the opposite sign to the catalogue drift and differs from the expected barycentric drift of -0.122 Hz/s, and the neighbourhood has about 5 other hits per scan. None of this is direct evidence, so the case stays open."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "The seed is recovered in scans[2] with track.snr 86.2 and margin_over_control_max 82.7, so the case is recovered and exceeds its controls in one ON scan. D1 fails: off_scans_stacked.margin_over_control_max is -26.1, the OFF margins are -1.7, -1.4 and -24.5 (none reaches 1.5), and no OFF scan has track_exceeds_all_controls true. The second D1 clause also fails: every OFF strongest_in_cutout entry (scans[1] at 3159.5 and -3889.5 Hz, scans[3] at 3294.5 and -3760.2 Hz, scans[5] at -3171.6 Hz) lies thousands of Hz from the prediction, not within 300 Hz. D2 cannot be applied because clock_probes.done is false. D3 fails: lookalikes_1khz.hits_other_targets is 0 and strongest_other is empty. The lookalikes_10khz entries (56 hits, 4 with similar drift) are outside the 300 Hz criterion and no frequencies are listed for them, so they cannot be tested. D4 fails: largest_single_sample_share is 0.35 (needs 0.5 or more), and in track_without_strongest_sample the snr of 58.42 is still above control_max_snr 3.77, so the second clause's condition that snr not exceed its control fails; share_of_full_snr 0.68 is below 0.70 but that alone is not enough. No direct evidence applies, so the case stays unresolved, and known_spacecraft does not fit without a Doppler or structure match. Context raises suspicion: allocation lists a meteorological satellite downlink, geometry.geo_belt_separation_deg is 0.92, the measured drift -0.197 has the opposite sign to the catalogue drift and differs from expected_drift_barycentric_rest -0.122, and neighbourhood shows about 5 other hits per scan. The signal appears in only one ON scan, which argues for low priority despite its strength."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1675.0,
+    "hi": 1695.0,
+    "kind": "sat_down",
+    "service": "Meteorological satellite downlink"
+   }
+  ],
+  "share_of_full_snr": 0.68,
+  "satellite": {
+   "name": "APRIZESAT 10",
+   "separation_deg": 0.524,
+   "seconds_from_peak": 13.0,
+   "in_window": true,
+   "share_this_close": 0.18
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 2,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_134/holding/spliced_blc02030405_2bit_guppi_57486_52542_HIP112774_0005.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.8355,
+   "tsamp_s": 17.986,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1694.668904,
+   "catalogue_drift": 0.216767,
+   "ra_deg": 342.580935,
+   "dec_deg": -7.090105,
+   "header_dec_deg": -7.0896,
+   "hit_snr": 21.41
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 2 scans within 30 minutes",
+ "satellites": "closest payload APRIZESAT 10 at 0.524 deg, +13 s from the peak; a pass this close in 18% of other times that night"
+}

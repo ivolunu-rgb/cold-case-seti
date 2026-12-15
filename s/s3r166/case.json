@@ -1,0 +1,133 @@
+{
+ "id": "s3r166",
+ "star": "HIP74981",
+ "freq": 1381.069306,
+ "drift": -0.3054,
+ "found_again": true,
+ "mjd": 57523.2593287037,
+ "band": "L",
+ "strongest": 5609.2,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP74981",
+   "snr": 4249.2,
+   "ctrl": 1708.8,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP74284",
+   "snr": 3.7,
+   "ctrl": 31.0,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP74981",
+   "snr": 4356.9,
+   "ctrl": 4373.3,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP74315",
+   "snr": 3.5,
+   "ctrl": 4.9,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP74981",
+   "snr": 5609.2,
+   "ctrl": 6123.1,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP74439",
+   "snr": 10.6,
+   "ctrl": 190.4,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  17.8,
+  201.1
+ ],
+ "others_1khz": 574,
+ "others_10khz": 991,
+ "set": "second",
+ "status": "open",
+ "flags": [
+  "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 5: S/N 10.6 at +3.0 Hz, where 17 of 37 control windows hold one as strong); chance of an unrelated line that close 0.058",
+  "50% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 2351.06 against 898.07)",
+  "the track keeps 55% of its S/N without its strongest time sample (S/N 4249.17 on the whole scan, 2351.06 without it); steady test signals kept 74% or more"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed scan's brightest time sample is at 161.9 s, and the same 'flash' passed over in scans[2] puts 0.53 of its track power in one sample (track_time_profile.largest_single_sample_share = 0.53 at 269.8 s), which meets the D4 threshold of 0.5. In the seed scan the share is exactly 0.50 and the track without its strongest sample keeps 0.55 of its full SNR (share_of_full_snr), below the 0.70 that steady test signals kept, though it still beats its controls so that check alone does not close the case. The waterfall shows the same picture: in the ON panels, one or two time rows are bright across the whole 5 kHz cutout, with several equally spaced bright blobs at roughly 1 kHz intervals, which is a burst with a comb-like spectrum rather than a continuous line. The OFF panels show nothing comparable and off_scans_stacked margin is -183.3, so D1 is not met; the case rests on D4 only. D3 is not satisfied cleanly: lookalikes_1khz lists many targets near this frequency with similar drift (e.g. HIP73100 at 1381.069482 MHz, drift -0.266), but those were on other days and the catalogue match is context. The band is allocated to military radar with a GPS L3 neighbour at 1381.05, and same_drift_twins shows 59 ON-only lines at the same drift, consistent with a burst train spanning a wide band. The catalogue drift sign disagrees with the measured drift (seed.drift_sign_differs_from_catalogue), further indicating the catalogue hit was not a stable tone."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "D4 reads the seed scan only, and there scans[0].track_time_profile.largest_single_sample_share is 0.50, which meets the 'is 0.5 or more' threshold exactly. The first verdict leaned mainly on scans[2], which is not the seed scan (seed_pos is 0), and it called the seed scan 'at the threshold' without saying it qualifies. It does qualify. The first verdict also mixed in the share_of_full_snr 0.55 figure. That item is context only, because snr 2351.06 is above control_max_snr 898.07. It is not the basis for the closure. The waterfall supports a burst: in each ON panel one time row (about 150 s, 265 s, 50 s) is bright across the whole cutout and no tilted narrow line is visible. D1 is not met (off_scans_stacked.margin_over_control_max -183.3; OFF track margins -27.3, -1.4, -179.8, and none above 1.5). D2 is not available (clock_probes not done). D3 is not met: the lookalike list has many targets near this frequency with similar drift, but the brief gives no scan-by-scan check of 300 Hz and the drift tolerance (0.05 + 0.25*0.3054 = about 0.126 Hz/s) beyond a few entries, so I treat it as context. The call rests on D4 in the seed scan, which is a borderline value (0.50 exactly, and 0.53 in the corroborating scan), so confidence is moderate. Context (military radar band, 59 ON-only same-drift twins, drift-sign disagreement with the catalogue) raises suspicion but is not what closes the case."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1350.0,
+    "hi": 1390.0,
+    "kind": "radar",
+    "service": "Fixed/mobile/radiolocation"
+   }
+  ],
+  "share_of_full_snr": 0.55,
+  "satellite": {
+   "name": "INTEGRAL",
+   "separation_deg": 2.25,
+   "seconds_from_peak": 39.0,
+   "in_window": true,
+   "share_this_close": 0.36
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "no_other_star",
+   "scans_counted": 0,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_191/holding/spliced_blc0001020304050607_guppi_57523_22406_HIP74981_0003.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.8355,
+   "tsamp_s": 17.986,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1381.069292,
+   "catalogue_drift": 0.216767,
+   "ra_deg": 229.838138,
+   "dec_deg": 29.206174,
+   "header_dec_deg": 29.2078,
+   "hit_snr": 1200.71
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "no other star observed within 30 minutes",
+ "satellites": "closest payload INTEGRAL at 2.25 deg, +39 s from the peak; a pass this close in 36% of other times that night"
+}

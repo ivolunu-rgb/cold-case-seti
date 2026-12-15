@@ -1,0 +1,129 @@
+{
+ "id": "s4a316",
+ "star": "Hip17496",
+ "freq": 1147.060501,
+ "drift": -0.3061,
+ "found_again": true,
+ "mjd": 57592.57212962963,
+ "band": "L",
+ "strongest": 20.4,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "Hip17496",
+   "snr": 20.4,
+   "ctrl": 19.6,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "Hip16359",
+   "snr": 2.5,
+   "ctrl": 4.7,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "Hip17496",
+   "snr": 3.6,
+   "ctrl": 4.1,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "Hip16399",
+   "snr": 3.6,
+   "ctrl": 4.7,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "Hip17496",
+   "snr": 3.2,
+   "ctrl": 4.9,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "Hip16445",
+   "snr": 3.8,
+   "ctrl": 4.4,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  9.9,
+  11.3
+ ],
+ "others_1khz": 1,
+ "others_10khz": 1041,
+ "set": "third",
+ "status": "open",
+ "flags": [],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed was recovered (seed.recovered true), so the question is whether D1-D4 apply. D1 does not: off_scans_stacked.margin_over_control_max is -1.4, and every OFF scan has track_vs_controls.margin_over_control_max below 1.5 (-2.2, -1.1, -0.6). No OFF scan has track_exceeds_all_controls true, and every OFF strongest_in_cutout list is empty, so no off-target entry sits near the prediction. D2 does not apply: clock_probes was not run. D3 does not apply: lookalikes_1khz.strongest_other holds one target (HIP48987) at -928 Hz with drift +0.3449, which fails the drift match against -0.3061. D4 does not apply: track_without_strongest_sample has snr 21.5 above control_max_snr 20.78, and share_of_full_snr is 1.06, so the track survives removal of its strongest sample. The seed track itself is weak: track.snr 20.4 against a control maximum of 19.6 (margin 0.8, empirical_p_floor 0.021), and it appears in only one of three ON scans (ON scans 2 and 4 are at or below their controls). Context is unfavourable: the band is aeronautical (DME/TACAN, 960-1164 MHz), the neighbourhood has 10 other hits in the seed scan (neighbourhood.other_hits_per_scan), there are many same_drift_twins that are strong in ON and absent in OFF, and the measured drift -0.306 Hz/s differs from the barycentric expectation -0.088 Hz/s, though that mismatch alone proves nothing. None of this closes the case."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I checked each D-test against its brief field. D1 fails: off_scans_stacked.margin_over_control_max is -1.4, the three OFF track_vs_controls margins are -2.2, -1.1 and -0.6 (none at 1.5 or above), no OFF scan has track_exceeds_all_controls true, and every OFF strongest_in_cutout list is empty. D2 cannot apply because clock_probes.done is false. D3 fails: lookalikes_1khz.strongest_other has one entry, HIP48987 at 1147.059573 MHz, which is 928 Hz from the candidate (over the 300 Hz limit) with drift +0.3449 against -0.3061 (wrong sign, outside the 0.05 Hz/s window). D4 fails: largest_single_sample_share is 0.15 (below 0.5), and in track_without_strongest_sample snr 21.5 is above control_max_snr 20.78, so the second clause is not met. Nothing qualifies, so the case stays open. The seed margin is only track.snr 20.4 against control max 19.6 (margin 0.8, empirical_p_floor 0.021), and the ON scans at positions 2 and 4 (snr 3.6 and 3.2) are below their control maxima, so the detection is marginal and not persistent. Context is unfavourable: drift_sign_differs_from_catalogue is true, the band is aeronautical (allocation), neighbourhood.other_hits_per_scan shows 10 hits in the seed scan, and the control windows reach 19.6 (p95 16.6), so the band is busy. The first verdict's claim that the twins are 'absent in OFF' is slightly overstated, since same_drift_twins.n_twins_also_in_off is 3 with a few strong OFF values (for example snr_off 6056.8 and 52.8), though those lines lie at offsets of 1377 kHz, 2839 kHz or 5.7 kHz, far from the candidate and not relevant to D1."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 960.0,
+    "hi": 1164.0,
+    "kind": "aero",
+    "service": "Aeronautical radionavigation"
+   }
+  ],
+  "share_of_full_snr": 1.06,
+  "satellite": {
+   "name": "OPS 6392 (FLTSATCOM 2)",
+   "separation_deg": 2.357,
+   "seconds_from_peak": 39.0,
+   "in_window": false,
+   "share_this_close": 0.43
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 1,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 4,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_244/holding/spliced_blc0001020304050607_guppi_57592_49432_Hip17496_0014.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1147.060501,
+   "catalogue_drift": 0.296561,
+   "ra_deg": 56.213023,
+   "dec_deg": 11.920004,
+   "header_dec_deg": 11.9206,
+   "hit_snr": 20.21
+  }
+ },
+ "repeat": "absent in 1 other observation",
+ "session": "absent toward other stars in 4 scans within 30 minutes",
+ "satellites": "closest payload OPS 6392 (FLTSATCOM 2) at 2.357 deg, +39 s from the peak; a pass this close in 43% of other times that night"
+}

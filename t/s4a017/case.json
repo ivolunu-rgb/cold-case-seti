@@ -1,0 +1,134 @@
+{
+ "id": "s4a017",
+ "star": "Hip5110",
+ "freq": 1699.726548,
+ "drift": -3.664,
+ "found_again": true,
+ "mjd": 57614.40846064815,
+ "band": "L",
+ "strongest": 8.9,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "Hip5110",
+   "snr": 4.3,
+   "ctrl": 5.1,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "Hip3985",
+   "snr": 3.8,
+   "ctrl": 6.6,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "Hip5110",
+   "snr": 8.9,
+   "ctrl": 10.0,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "Hip3998",
+   "snr": 3.1,
+   "ctrl": 7.8,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "Hip5110",
+   "snr": 3.4,
+   "ctrl": 5.4,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "Hip4303",
+   "snr": 3.9,
+   "ctrl": 5.4,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  10.9,
+  19.6
+ ],
+ "others_1khz": 1,
+ "others_10khz": 11,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 4.3, 21%, scan 2: S/N 8.9, 11%, scan 4: S/N 3.4, 82%)",
+  "in a satellite downlink band (Meteorological satellite downlink; mobile uplink, 1695 to 1710 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "No D1-D4 test is met. D1 fails: off_scans_stacked.margin_over_control_max is -8.7, no OFF scan has track_vs_controls.margin_over_control_max of 1.5 or more, and the OFF-scan strongest_in_cutout lists are empty, so no OFF detection lies within 300 Hz of the prediction. D2 is not applicable because clock_probes was not run. D3 fails: the only lookalike is HIP64924 at drift -2.16 Hz/s, while the candidate drift is -3.66 Hz/s, well outside the tolerance of about 0.97 Hz/s. D4 fails: largest_single_sample_share is 0.23, and track_without_strongest_sample gives full_snr 8.88 against full_control_max_snr 10.04, with share_of_full_snr 1.1. The seed scan track (snr 8.9) is only 1.1 below its control maximum (10.04), and the track is detected in just one ON scan (on_scans_with_a_hit = 1). The other ON scans are below their controls (margins -0.8 and -2.0). Context raises suspicion: the band is the polar weather satellite HRPT allocation, the drift sign differs from the catalogue, and the measured drift differs from the barycentric expectation (-0.158 Hz/s). The cutout is crowded, with six blind detections within about 600 Hz at similar drifts (strongest_in_cutout), and the neighbourhood has other hits. Broadband bright structure appears in OFF pointings 1 and 2 at offsets of -2.5 to -1 kHz, away from the candidate, which is context only. Because the case is not closed, it stays open as unresolved, with low follow-up priority given the single-scan detection and the sub-control margins."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "D1 fails: off_scans_stacked.margin_over_control_max is -8.7, the three OFF scans have track_vs_controls.margin_over_control_max of -2.8, -4.7 and -1.5 (none at 1.5 or more), track_exceeds_all_controls is false in all three, and every OFF strongest_in_cutout list is empty. D2 does not apply because clock_probes.done is false. D3 fails: the only lookalike_1khz entry (HIP64924, drift -2.1578 Hz/s) differs from the candidate's -3.664 Hz/s by about 1.5 Hz/s, against a tolerance of about 0.97 Hz/s, and the same-drift twins are on-target only. D4 fails: the seed scan largest_single_sample_share is 0.23 (threshold 0.5), and in track_without_strongest_sample full_snr 8.88 is below full_control_max_snr 10.04, so the required condition is not met, with share_of_full_snr 1.1 (not under 0.70). So no D1-D4 item qualifies, and the first verdict is right not to close the case. The precondition for unresolved is weaker than the first verdict implies: no ON scan exceeds its controls (scans[2] track snr 8.9 against control_max 10.0, scans[0] 4.3 against 5.1, scans[4] 3.4 against 5.4), so the candidate does not meet the stated definition of recovered, above controls in an ON scan. Unresolved is still the only open verdict left, so I keep it, but the case is effectively a noise-level detection. Context is suspicious: the plot shows broad, bright horizontal bands across most of the seed ON scan (roughly 50-130 s and 150-180 s) and broadband structure in OFF pointings 1 and 2 at the left of the cutout, which look wideband and time-varying rather than narrowband; the allocation is the HRPT weather-satellite band; and the 10 kHz neighbourhood has 14 hits. That supports a higher context_suspicion, but none of it is direct evidence. The low priority is justified by the sub-control margins in every ON scan and the single-scan detection."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1695.0,
+    "hi": 1710.0,
+    "kind": "sat_down",
+    "service": "Meteorological satellite downlink; mobile uplink"
+   }
+  ],
+  "share_of_full_snr": 1.1,
+  "satellite": {
+   "name": "OMNI-M1",
+   "separation_deg": 3.634,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.355
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 4,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_09/holding/spliced_blc0001020304050607_guppi_57614_35291_Hip5110_0041.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1699.72652,
+   "catalogue_drift": 3.290872,
+   "ra_deg": 16.374645,
+   "dec_deg": 15.390059,
+   "header_dec_deg": 15.3892,
+   "hit_snr": 21.37
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 4 scans within 30 minutes",
+ "satellites": "closest payload OMNI-M1 at 3.634 deg, -39 s from the peak; a pass this close in 36% of other times that night"
+}

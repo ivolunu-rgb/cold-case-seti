@@ -1,0 +1,133 @@
+{
+ "id": "q00753",
+ "star": "HIP21029",
+ "freq": 2500.146934,
+ "drift": 0.4305,
+ "found_again": true,
+ "mjd": 57740.25513888889,
+ "band": "S",
+ "strongest": 131.2,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP21029",
+   "snr": 2.7,
+   "ctrl": 4.3,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP19975",
+   "snr": 3.0,
+   "ctrl": 4.5,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP21029",
+   "snr": 131.2,
+   "ctrl": 6.3,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP20041",
+   "snr": 4.4,
+   "ctrl": 4.3,
+   "above": true
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP21029",
+   "snr": 3.6,
+   "ctrl": 4.4,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP20056",
+   "snr": 4.1,
+   "ctrl": 4.3,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  11.5,
+  11.8
+ ],
+ "others_1khz": 0,
+ "others_10khz": 4,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 4 scans within 30 minutes",
+ "satellites": "closest payload GSAT0202 (GALILEO 6) at 3.496 deg, +39 s from the peak; a pass this close in 38% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "75% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 32.6 against 6.92)",
+  "the track keeps 25% of its S/N without its strongest time sample (S/N 131.18 on the whole scan, 32.6 without it); steady test signals kept 74% or more"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2496.0,
+    "hi": 2690.0,
+    "kind": "terrestrial",
+    "service": "Broadband radio / educational broadband"
+   }
+  ],
+  "share_of_full_snr": 0.25,
+  "satellite": {
+   "name": "GSAT0202 (GALILEO 6)",
+   "separation_deg": 3.496,
+   "seconds_from_peak": 39.0,
+   "in_window": false,
+   "share_this_close": 0.385
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 4,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_93/holding/spliced_blc0001020304050607_guppi_57740_22044_HIP21029_0035.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2500.146929,
+   "catalogue_drift": -0.478324,
+   "ra_deg": 67.640136,
+   "dec_deg": 16.194014,
+   "header_dec_deg": 16.1939,
+   "hit_snr": 25.53
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed is recovered only in ON scan pos 2 (scans[2].track.snr 131.2). Its track_time_profile.largest_single_sample_share is 0.75 against an even share of 0.06, and brightest_sample_in_cutout is 386.9 noise units at the same time (91.3 s). That meets D4's 0.5 threshold, so the 'hit' is dominated by one brief burst. The plot agrees: the ON panel shows a few-sample smear around 50-130 s spanning roughly -0.9 to +0.1 kHz, with a very bright patch near 90-110 s. That is not a thin continuous drifting line. Removing the strongest sample drops the SNR to 32.6 (share_of_full_snr 0.25, well under the 0.70 that steady signals keep), so the track is not steady. The other two ON scans show nothing above controls (scans[0] margin -1.6, scans[4] margin -0.8), consistent with a one-off transient. The OFF scans do not show it (off_scans_stacked margin -0.3, no D1 trigger), and no D2 or D3 evidence exists (lookalikes_1khz has 0 hits). The case closes on D4 alone, as a burst and not a narrowband tone."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "Applying D4 myself: scans[2].track_time_profile.largest_single_sample_share is 0.75, above the 0.5 threshold, with the strongest sample at 91.3 s. The brightest cutout sample (386.9 noise units) sits at the same time and only 39.5 Hz from the prediction. The second D4 clause also qualifies in full: full_snr 131.18 is above full_control_max_snr 6.31, while the leave-one-out snr 32.6 is not above control_max_snr 6.92, and share_of_full_snr is 0.25, under 0.70. The first verdict called this second item 'supporting' and described the snr drop to 32.6 as the evidence, but the correct reading is that the remaining 32.6 does not beat its own controls, which is a clean D4 trigger rather than a 'strongly varying signal' case. D1 does not apply: off_scans_stacked margin is -0.3 and the OFF scans' margins are 0.1 (scans[3], under 1.5 and only one scan with track_exceeds_all_controls true), -1.5 and -0.2. D2 has no data (clock_probes not done). D3 does not apply: lookalikes_1khz.strongest_other is empty. The case therefore closes on D4 alone. The plot agrees: the seed panel shows a blocky smear across roughly 50-130 s and about -0.9 to 0 kHz, not a thin steady diagonal line."
+  }
+ ]
+}

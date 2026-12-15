@@ -1,0 +1,129 @@
+{
+ "id": "s4a104",
+ "star": "Hip68184",
+ "freq": 1644.338513,
+ "drift": -3.6544,
+ "found_again": true,
+ "mjd": 57650.66342592592,
+ "band": "L",
+ "strongest": 10.0,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "Hip68184",
+   "snr": 4.3,
+   "ctrl": 5.0,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "Hip67023",
+   "snr": 4.7,
+   "ctrl": 5.8,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "Hip68184",
+   "snr": 10.0,
+   "ctrl": 6.3,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "Hip67045",
+   "snr": 4.4,
+   "ctrl": 5.4,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "Hip68184",
+   "snr": 5.3,
+   "ctrl": 5.2,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "Hip67129",
+   "snr": 4.8,
+   "ctrl": 5.5,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  13.8,
+  14.4
+ ],
+ "others_1khz": 0,
+ "others_10khz": 0,
+ "set": "third",
+ "status": "open",
+ "flags": [],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed is recovered (seed.recovered true) at SNR 10.0 in scans[2], and it exceeds its controls there (scans[2].track_vs_controls.margin_over_control_max 3.7). D1 fails: the three OFF scans have margins of -1.1, -1.0 and -0.7 (scans[1], scans[3], scans[5]), no OFF scan exceeds all its controls, and off_scans_stacked.margin_over_control_max is -0.5. No clock_probes were run, so D2 is not tested, and lookalikes_1khz shows zero other-target hits, so D3 fails. D4 fails: the seed scan's largest_single_sample_share is 0.29, and without its strongest sample full_snr 10.05 falls to snr 7.74, still above control_max_snr 5.72, so the share is 0.77 (not under 0.70). The context is suspicious, though it cannot close the case. The seed scan alone holds 11 other catalogue hits within a 50 kHz span (neighbourhood.other_hits_per_scan), and none appear in any other scan. The same-drift twins are very bright (SNR about 700) at about -783 kHz offset, and one of them also appears off-target at SNR about 4. The signal is in only one ON scan (on_scans_with_a_hit 1). The measured drift of -3.65 Hz/s has the opposite sign to the catalogue drift and is far from the barycentric expectation of -0.03 Hz/s, though a transmitter's own acceleration can account for that. The band is an Inmarsat-type mobile satellite uplink allocation, which makes a terrestrial-style emitter plausible. The plot shows that the seed panel has bright broadband-looking activity across much of the cutout in its first roughly 60 s, which overlaps the track's strongest sample at 36.5 s."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I checked each direct-evidence test against its brief field. D1 fails: scans[1], scans[3] and scans[5] have track_vs_controls.margin_over_control_max of -1.1, -1.0 and -0.7, all track_exceeds_all_controls are false, their strongest_in_cutout lists are empty, and off_scans_stacked.margin_over_control_max is -0.5. D2 is not tested because clock_probes.done is false, so it cannot close the case. D3 fails: lookalikes_1khz.strongest_other is empty and hits_other_targets is 0. The same-drift twins in same_drift_twins sit at offsets of about -783 kHz or +20 to +150 kHz, not within 300 Hz of the candidate, so they do not count. D4 fails: the seed scan's largest_single_sample_share is 0.29 (below 0.5), and in track_without_strongest_sample the snr of 7.74 is still above control_max_snr of 5.72, so the second clause requires a value that is not present, and share_of_full_snr is 0.77 (not under 0.70). With no direct evidence and the seed recovered with track_exceeds_all_controls true in scans[2], unresolved is the correct verdict. Context is notably suspicious: neighbourhood.other_hits_per_scan puts 11 hits in the seed scan alone and none elsewhere, and the seed panel shows a time-localised broadband burst in its first roughly 50 s, which sits off the track's frequency (brightest_sample_in_cutout at 0 s, offset -5071 Hz) rather than on it. The signal also appears in only one ON scan (seed.on_scans_with_a_hit 1), the measured drift has the opposite sign to the catalogue drift, and the band is a mobile satellite uplink allocation. The first verdict's arithmetic is correct and it did not misstate any qualifying number."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1626.5,
+    "hi": 1660.5,
+    "kind": "sat_up",
+    "service": "Mobile satellite uplink"
+   }
+  ],
+  "share_of_full_snr": 0.77,
+  "satellite": {
+   "name": "SACI 1",
+   "separation_deg": 2.145,
+   "seconds_from_peak": 29.0,
+   "in_window": true,
+   "share_this_close": 0.3
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_25/holding/spliced_blc0001020304050607_guppi_57650_57320_Hip68184_0011.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1644.338513,
+   "catalogue_drift": 3.654399,
+   "ra_deg": 209.383576,
+   "dec_deg": 61.492861,
+   "header_dec_deg": 61.4936,
+   "hit_snr": 15.74
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload SACI 1 at 2.145 deg, +29 s from the peak; a pass this close in 30% of other times that night"
+}

@@ -1,0 +1,142 @@
+{
+ "id": "q00634",
+ "star": "Hip109388",
+ "freq": 1530.513173,
+ "drift": -0.0096,
+ "found_again": true,
+ "mjd": 57580.39026620371,
+ "band": "L",
+ "strongest": 71.3,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "Hip109388",
+   "snr": 71.3,
+   "ctrl": 31.6,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "Hip108459",
+   "snr": 12.7,
+   "ctrl": 22.5,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "Hip109388",
+   "snr": 45.6,
+   "ctrl": 39.8,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "Hip108460",
+   "snr": 22.2,
+   "ctrl": 65.8,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "Hip109388",
+   "snr": 13.5,
+   "ctrl": 28.6,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "Hip108550",
+   "snr": 10.1,
+   "ctrl": 26.2,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  45.0,
+  85.1
+ ],
+ "others_1khz": 0,
+ "others_10khz": 889,
+ "status": "open",
+ "repeat": "absent in 1 other observation",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload GALAXY 19 (G-19) at 1.582 deg, +39 s from the peak; a pass this close in 88% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but 17 more such lines farther away put the chance of an unrelated line at 0.74",
+  "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 3: S/N 22.2 at +12.6 Hz, where 16 of 46 control windows hold one as strong); chance of an unrelated line that close 0.112",
+  "the line drifts -0.0096 Hz/s, within 2 search steps of zero, while a source on the sky would drift -0.150 Hz/s here (15 steps away): like a transmitter on the ground; not enough to close a case",
+  "in a satellite downlink band (Mobile satellite downlink, 1525 to 1559 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "ground-like drift (D12)",
+  "satellite band"
+ ],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1525.0,
+    "hi": 1559.0,
+    "kind": "sat_down",
+    "service": "Mobile satellite downlink"
+   }
+  ],
+  "curvature": {
+   "flag": false,
+   "times_sky": 15.4
+  },
+  "share_of_full_snr": 0.95,
+  "satellite": {
+   "name": "GALAXY 19 (G-19)",
+   "separation_deg": 1.582,
+   "seconds_from_peak": 39.0,
+   "in_window": false,
+   "share_this_close": 0.875
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 1,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_237/holding/spliced_blc0001020304050607_guppi_57580_33719_Hip109388_0045.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1530.513173,
+   "catalogue_drift": 0.009566,
+   "ra_deg": 332.418101,
+   "dec_deg": -4.640736,
+   "header_dec_deg": -4.0372,
+   "hit_snr": 33.84
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "D1 does not apply. The OFF scans' track margins are -11.0, -43.6 and -16.1 (scans[1,3,5].track_vs_controls.margin_over_control_max), no OFF scan has track_exceeds_all_controls true, and off_scans_stacked.margin_over_control_max is -38.2. No OFF strongest_in_cutout entry lies within 300 Hz of the prediction with a drift near zero. The nearest ones are at about +433 and +534 Hz, which are outside the 300 Hz limit. The OFF cutouts are also crowded with many zero-drift lines, which makes any near-prediction entry weak evidence. D2 cannot be tested because clock_probes.done is false. D3 does not apply because lookalikes_1khz.hits_other_targets is 0. D4 does not apply: the seed-scan largest_single_sample_share is 0.19, with 0.49 in the third scan, both below 0.5. The candidate exceeds all its controls in only one ON scan (scans[2], margin +5.8). It is below its controls in the other two ON scans (-7.6 and -15.1), and its measured drift varies from scan to scan (+0.029, -0.048, 0). So the evidence for a real signal is weak and intermittent. The context is strongly suspicious. The frequency is in a mobile satellite downlink allocation, the GEO belt is 2.1 degrees away, and the cutout holds dozens of strong zero-drift lines in both ON and OFF scans (same_drift_twins: 54 of 60 also appear in the OFF scan). A single ON scan above its controls is not direct evidence of interference, so the case stays open at low priority."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I checked D1-D4 number by number. D1: the OFF track margins are -11.0, -43.6 and -16.1 (scans[1,3,5].track_vs_controls.margin_over_control_max), all below 1.5. No OFF scan has track_exceeds_all_controls true, and off_scans_stacked.margin_over_control_max is -38.2, below 1.0. The OFF strongest_in_cutout lists show no entry within 300 Hz of the prediction. The nearest are at -469 to +534 Hz (scans[1,3,4,5]); even scans[1]'s entry at +31 Hz has drift 0.0, but it ranks sixth in that scan, and the OFF cutouts are crowded with similar zero-drift lines farther away, so it is context only. D2: clock_probes.done is false, so it cannot be tested. D3: lookalikes_1khz.hits_other_targets is 0 and strongest_other is empty, so it does not apply. D4: the seed-scan (scans[0]) largest_single_sample_share is 0.19, below 0.5. The 0.49 in scans[2] is below 0.5 and is not the seed scan, so D4 does not apply either. No D1-D4 item qualifies, and the candidate exceeds its controls in one ON scan (scans[2], margin +5.8, with the brightest sample 668.7 noise units 2336 Hz from the prediction). That is enough to stay unresolved rather than being closed on context alone. Context is strongly suspicious: the band is a mobile satellite downlink (allocation), geo_belt_separation_deg is 2.1, 54 of 60 same_drift_twins also appear in the OFF scan, and the fitted drift is inconsistent between scans (+0.029, -0.048, 0.0). Weak, intermittent evidence and heavy band crowding justify low priority."
+  }
+ ]
+}

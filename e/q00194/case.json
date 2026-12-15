@@ -1,0 +1,92 @@
+{
+ "id": "q00194",
+ "star": "HIP41307",
+ "freq": 2751.399492,
+ "drift": -3.1378,
+ "found_again": true,
+ "mjd": 57838.099814814814,
+ "band": "S",
+ "strongest": 53.0,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP41307",
+   "snr": 4.1,
+   "ctrl": 5.1,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP40087",
+   "snr": 6.9,
+   "ctrl": 54.4,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP41307",
+   "snr": 53.0,
+   "ctrl": 32.2,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP40426",
+   "snr": 3.4,
+   "ctrl": 4.9,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP41307",
+   "snr": 4.1,
+   "ctrl": 4.9,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP40858",
+   "snr": 4.6,
+   "ctrl": 5.2,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  14.9,
+  32.8
+ ],
+ "others_1khz": 1,
+ "others_10khz": 5,
+ "status": "member",
+ "parent": "q00192",
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2700.0,
+    "hi": 2900.0,
+    "kind": "radar",
+    "service": "Aeronautical radionavigation and weather radar"
+   }
+  ],
+  "share_of_full_snr": 0.59,
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_31/holding/spliced_blc0001020304050607_guppi_57838_08624_HIP41307_0034.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2751.399492,
+   "catalogue_drift": 3.137809,
+   "ra_deg": 126.415133,
+   "dec_deg": -3.906427,
+   "header_dec_deg": -2.7714,
+   "hit_snr": 27.1
+  }
+ }
+}

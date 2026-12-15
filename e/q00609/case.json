@@ -1,0 +1,134 @@
+{
+ "id": "q00609",
+ "star": "Hip115331",
+ "freq": 1700.104569,
+ "drift": 2.5543,
+ "found_again": true,
+ "mjd": 57622.35791666667,
+ "band": "L",
+ "strongest": 8.2,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "Hip115331",
+   "snr": 8.2,
+   "ctrl": 7.5,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "Hip114174",
+   "snr": 3.5,
+   "ctrl": 5.2,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "Hip115331",
+   "snr": 4.3,
+   "ctrl": 5.3,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "Hip114353",
+   "snr": 4.3,
+   "ctrl": 4.9,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "Hip115331",
+   "snr": 4.4,
+   "ctrl": 5.2,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "Hip114441",
+   "snr": 4.4,
+   "ctrl": 5.9,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  12.2,
+  14.0
+ ],
+ "others_1khz": 0,
+ "others_10khz": 1,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload COSMOS 1223 at 6.036 deg, -39 s from the peak; a pass this close in 84% of other times that night",
+ "probe": null,
+ "companions": "5 lead(s) measured; none rises and falls with it",
+ "flags": [
+  "in a satellite downlink band (Meteorological satellite downlink; mobile uplink, 1695 to 1710 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1695.0,
+    "hi": 1710.0,
+    "kind": "sat_down",
+    "service": "Meteorological satellite downlink; mobile uplink"
+   }
+  ],
+  "share_of_full_snr": 0.89,
+  "satellite": {
+   "name": "COSMOS 1223",
+   "separation_deg": 6.036,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.835
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_13/holding/spliced_blc0001020304050607_guppi_57622_30924_Hip115331_0033.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1700.104572,
+   "catalogue_drift": -2.50642,
+   "ra_deg": 350.402135,
+   "dec_deg": 44.097882,
+   "header_dec_deg": 44.0986,
+   "hit_snr": 36.4
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "None of D1-D4 is met. D1: off_scans_stacked.margin_over_control_max is -1.8 (below 1.0), and the three OFF scans have track margins of -1.7, -0.6 and -1.5 (all under 1.5), with none exceeding its controls; strongest_in_cutout is empty in every OFF scan. D2: clock_probes was not done, so it cannot be applied. D3: lookalikes_1khz.strongest_other is empty (0 hits toward other targets), and the single 10 kHz hit is context only. D4: in the seed scan, largest_single_sample_share is 0.28 (under 0.5), and track_without_strongest_sample keeps share_of_full_snr 0.89 with snr 7.31 still above control_max_snr 7.24, so the track survives removal of its strongest sample (the margin is thin, but it still passes). The signal exceeds its controls in only one ON scan (scans[0], margin +0.7, SNR 8.2, p floor about 0.02). In scans[2] and scans[4] it is not above controls. It is weak and only marginally above the noise floor, which lowers follow-up priority. Context raises suspicion: the band is a meteorological satellite downlink (1695-1710 MHz, allocation); the measured drift is +2.55 Hz/s, while the catalogue drift is -2.51 and the expected barycentric drift is -0.11 (a mismatch proves nothing). The same_drift_twins list is stale (measured for an earlier seed), and the twins are strong signals at other offsets with drift of the opposite sign, so I treat them as context only. In the plot the ON panel 1 is dominated by bright, broad horizontal bands covering the whole cutout, i.e. broadband bursts rather than a narrow drifting line. ON panel 2 shows a bright burst near 20-40 s across most of the band. This looks like a noisy, burst-ridden environment. The OFF panels look like noise. The case stays open with low priority."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I checked D1-D4 against the brief numbers. D1: off_scans_stacked.margin_over_control_max is -1.8 (not above 1.0). The OFF track margins are -1.7, -0.6 and -1.5 (none reaches +1.5), and track_exceeds_all_controls is false in all three OFF scans. strongest_in_cutout is empty in every OFF scan. D2: clock_probes.done is false, so the test cannot be applied. D3: lookalikes_1khz.strongest_other is empty, and lookalikes_10khz shows one other target, which is context only. D4: scans[0].track_time_profile.largest_single_sample_share is 0.28 (under 0.5). In track_without_strongest_sample, snr 7.31 is above control_max_snr 7.24 and share_of_full_snr is 0.89 (over 0.70), so the track survives removal of its strongest sample; the margin is thin (0.07). No D1-D4 item qualifies, so closing the case would be an error and 'unresolved' is correct. The context is very suspicious. The seed drift is +2.55 Hz/s against a catalogue drift of -2.51, with the sign differing (seed.drift_sign_differs_from_catalogue). The band is a polar weather-satellite downlink (allocation). The ON panels show very strong broadband structure, with brightest_sample_in_cutout at 16.4 and 18.8 noise units far from the prediction. The scans[0] and scans[2] panels show bright full-band time bands, which look like broadband bursts rather than a narrow tone. The seed hit is only +0.7 above the control maximum in one ON scan (seed.on_scans_with_a_hit = 1) and is absent in scans[2] and scans[4]. The same_drift_twins list is marked stale, so I treat it as context. I disagree with the first verdict on one detail: its remark that same_drift_twins have drift of 'opposite sign' is not a reason to discount them, since their drift matches the catalogue sign and the seed drift is the odd one out. This is context, not direct evidence, so it only raises context_suspicion. With a single ON detection barely above the controls, follow-up priority stays low."
+  }
+ ]
+}

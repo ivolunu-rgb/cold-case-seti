@@ -1,0 +1,135 @@
+{
+ "id": "q00665",
+ "star": "HIP51248",
+ "freq": 1695.063269,
+ "drift": -2.5716,
+ "found_again": true,
+ "mjd": 57536.04084490741,
+ "band": "L",
+ "strongest": 25.8,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP51248",
+   "snr": 25.8,
+   "ctrl": 24.6,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP50302",
+   "snr": 3.3,
+   "ctrl": 5.6,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP51248",
+   "snr": 4.1,
+   "ctrl": 5.1,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP50318",
+   "snr": 4.3,
+   "ctrl": 4.8,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP51248",
+   "snr": 4.0,
+   "ctrl": 4.8,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP50372",
+   "snr": 4.5,
+   "ctrl": 4.7,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  12.1,
+  13.2
+ ],
+ "others_1khz": 0,
+ "others_10khz": 8,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "no other star observed within 30 minutes",
+ "satellites": "closest payload MOLNIYA 3-31 at 3.025 deg, +39 s from the peak; a pass this close in 45% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "50% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 31.16 against 30.96)",
+  "in a satellite downlink band (Meteorological satellite downlink; mobile uplink, 1695 to 1710 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1695.0,
+    "hi": 1710.0,
+    "kind": "sat_down",
+    "service": "Meteorological satellite downlink; mobile uplink"
+   }
+  ],
+  "share_of_full_snr": 1.21,
+  "satellite": {
+   "name": "MOLNIYA 3-31",
+   "separation_deg": 3.025,
+   "seconds_from_peak": 39.0,
+   "in_window": true,
+   "share_this_close": 0.45
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "no_other_star",
+   "scans_counted": 0,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_206/holding/spliced_blc0001020304050607_guppi_57536_03529_HIP51248_0021.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.8355,
+   "tsamp_s": 17.986,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1695.0633,
+   "catalogue_drift": 2.719439,
+   "ra_deg": 157.016179,
+   "dec_deg": 48.784901,
+   "header_dec_deg": 48.7808,
+   "hit_snr": 30.88
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed scan (scans[0]) has largest_single_sample_share 0.5 against an even-share expectation of 0.06, which meets the D4 burst threshold. The brightest sample in the cutout (87.4 noise units) falls at the same time, 215.8 s, as the track's strongest sample. The waterfall shows the same thing: two bright horizontal bands spanning the full cutout at about 205-235 s, with nothing visible in the other time rows. That is a broadband burst, not a narrowband line. The 'track_without_strongest_sample' test does not clear the candidate: share_of_full_snr is 1.21 (above 0.70) and snr stays above control_max_snr (31.16 vs 30.96), so the second D4 criterion is not met. The first criterion (share >= 0.5) is met on its own, though only at the threshold. The measured drift (-2.57 Hz/s) has the opposite sign to the catalogue drift (+2.72 Hz/s) and is far from the expected barycentric drift (-0.08 Hz/s), consistent with a burst fitted to a spurious slope. The signal appears in only one ON scan (scans[2] and scans[4] show nothing above controls), and the OFF scans are quiet (off_scans_stacked margin -1.2), so no D1 evidence. The strongest twins show a broadband artefact at about -615 kHz, which is the same offset as the brightest sample (-615.6 kHz). That fits an interference burst in the band, which allocation lists as a meteorological satellite downlink."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "D4 first criterion: scans[0].track_time_profile.largest_single_sample_share is 0.5 against even_share_would_be 0.06. This meets the threshold, though only at its edge, and the value is probably rounded to two decimals, so it could be slightly under or over 0.5. Other fields in the brief corroborate the burst reading independently of that edge value. scans[0].brightest_sample_in_cutout is 87.4 noise units at 215.8 s, the same time as the track's strongest sample, at offset -615.6 Hz from the prediction. The plot shows two bright full-width horizontal bands at roughly 205-235 s with no diagonal structure. The second D4 criterion is not met: track_without_strongest_sample has share_of_full_snr 1.21 and snr 31.16 against control_max_snr 30.96, so removing the sample does not leave nothing. This is not a good argument against the burst reading, though. The control windows are contaminated by the same bright sample, which is why the control maximum rises from 24.6 to 30.96 once the sample is removed. The track margin over controls is only 1.2 (scans[0].track_vs_controls) against a control maximum of 24.6, which makes the 'detection' fragile even before the burst reading. Other D1-D3 evidence is absent: off_scans_stacked margin is -1.2, no OFF scan has a margin of 1.5 or more, lookalikes_1khz has no entries, and clock_probes was not run. The signal is also absent in the later ON scans (scans[2], scans[4]), and the allocation (meteorological satellite downlink) makes interference a likely source of the burst. That lowers follow-up value but is context only."
+  }
+ ]
+}

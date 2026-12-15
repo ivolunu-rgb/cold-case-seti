@@ -1,0 +1,132 @@
+{
+ "id": "s4a311",
+ "star": "HIP77725",
+ "freq": 2032.166441,
+ "drift": -0.0096,
+ "found_again": true,
+ "mjd": 57902.07738425926,
+ "band": "S",
+ "strongest": 154.5,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP77725",
+   "snr": 154.5,
+   "ctrl": 5.3,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP77202",
+   "snr": 3.2,
+   "ctrl": 3.5,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP77725",
+   "snr": 2.7,
+   "ctrl": 4.1,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP77214",
+   "snr": 3.0,
+   "ctrl": 4.0,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP77725",
+   "snr": 2.3,
+   "ctrl": 3.6,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP77244",
+   "snr": 2.5,
+   "ctrl": 4.2,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  8.6,
+  10.1
+ ],
+ "others_1khz": 0,
+ "others_10khz": 20,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "72% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 43.4 against 3.88)",
+  "the track keeps 28% of its S/N without its strongest time sample (S/N 154.52 on the whole scan, 43.4 without it); steady test signals kept 74% or more"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed detection (scans[0].track.snr 154.5) is dominated by one time sample: largest_single_sample_share is 0.72 against an even share of 0.06, and the strongest sample sits at t=0.0 s. That meets the first D4 clause, so the hit is a burst rather than a steady tone. The second D4 clause does not hold: track_without_strongest_sample.snr is 43.4, still above control_max_snr 3.88, so some track power remains. That residual makes the burst reading less clean and I weight confidence accordingly. The plot agrees: the bright feature near 0 kHz is a short vertical streak confined to the first few dozen seconds of the top ON panel, not a continuous slanted track. None of the OFF scans shows a track: margins are -0.3, -1.4 (OFF 2 is -1.0 and OFF 3 is -1.7 by the same measure), and off_scans_stacked.margin_over_control_max is -1.5, so D1 is absent. lookalikes_1khz reports zero other-target hits, so D3 is absent, and clock_probes was not run, so D2 cannot be assessed. Context: the band is a space-to-Earth/uplink allocation, the measured drift (-0.0096 Hz/s) differs from the barycentric expectation (-0.162 Hz/s), and neighbourhood shows 9 other hits in this scan alone within 50 kHz, a busy band. The drift mismatch proves nothing on its own, and the same_drift_twins are strong lines in the band, so they are context only."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed scan (scans[0].track.snr 154.5) has largest_single_sample_share 0.72 against an even share of 0.06, which meets the first D4 clause on its own, so the verdict not_a_tone is correct. The second D4 clause does not hold: track_without_strongest_sample.snr is 43.4, above control_max_snr 3.88, so it cannot close the case, and the first verdict is right not to rely on it. Its residual-power caveat is unnecessary, since clause 1 alone qualifies. The first verdict's D1 numbers are read correctly: scans[1] margin -0.3, scans[3] (OFF pointing 2) -1.0, scans[5] (OFF pointing 3) -1.7, off_scans_stacked margin -1.5, so no D1 item qualifies. lookalikes_1khz.hits_other_targets is 0, so D3 is absent. clock_probes.done is false, so D2 cannot be assessed. The plot matches: a short vertical streak near 0 kHz in the first ~30 s of the top ON panel, and no slanted track in the other panels. Context is busy: neighbourhood reports 9 other hits in the seed scan within 50 kHz, and strongest_in_cutout lists several bright lines at other drifts, all context only. The drift mismatch (-0.0096 against -0.162 barycentric) and the same_drift_twins are context only."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2025.0,
+    "hi": 2110.0,
+    "kind": "sat_up",
+    "service": "Space operation and research uplink; broadcast auxiliary"
+   }
+  ],
+  "share_of_full_snr": 0.28,
+  "satellite": {
+   "name": "COSMOS 2375 [GLONASS]",
+   "separation_deg": 7.081,
+   "seconds_from_peak": 15.0,
+   "in_window": true,
+   "share_this_close": 0.915
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_73/holding/spliced_blc0001020304050607_guppi_57902_06686_HIP77725_0008.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2032.166441,
+   "catalogue_drift": -0.019133,
+   "ra_deg": 238.034321,
+   "dec_deg": 10.874467,
+   "header_dec_deg": 10.8733,
+   "hit_snr": 22.36
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload COSMOS 2375 [GLONASS] at 7.081 deg, +15 s from the peak; a pass this close in 92% of other times that night"
+}

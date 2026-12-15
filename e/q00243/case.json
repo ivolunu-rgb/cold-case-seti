@@ -1,0 +1,136 @@
+{
+ "id": "q00243",
+ "star": "HIP54651",
+ "freq": 1633.468067,
+ "drift": -0.7558,
+ "found_again": true,
+ "mjd": 57899.04917824074,
+ "band": "L",
+ "strongest": 33.2,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP54651",
+   "snr": 3.1,
+   "ctrl": 4.6,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP54002",
+   "snr": 3.6,
+   "ctrl": 4.8,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP54651",
+   "snr": 33.2,
+   "ctrl": 10.2,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP54015",
+   "snr": 3.1,
+   "ctrl": 4.3,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP54651",
+   "snr": 3.6,
+   "ctrl": 4.4,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP54078",
+   "snr": 3.5,
+   "ctrl": 4.7,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  10.2,
+  12.4
+ ],
+ "others_1khz": 0,
+ "others_10khz": 3,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload OPS 9331 (IDSCS 16) at 0.031 deg, -39 s from the peak; a pass this close in 0% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "86% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 11.84 against 9.96)",
+  "the track keeps 36% of its S/N without its strongest time sample (S/N 33.25 on the whole scan, 11.84 without it); steady test signals kept 74% or more",
+  "the payload OPS 9331 (IDSCS 16) (catalogue number 2862) passed 0.031 deg from the line of sight -39 s from the signal's peak; a payload came that close in 0.5% of 200 other times that night. Not counted as evidence: the catalogue does not say whether it was still working"
+ ],
+ "rfi_signs": [],
+ "members": [
+  "q00245"
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1626.5,
+    "hi": 1660.5,
+    "kind": "sat_up",
+    "service": "Mobile satellite uplink"
+   }
+  ],
+  "share_of_full_snr": 0.36,
+  "satellite": {
+   "name": "OPS 9331 (IDSCS 16)",
+   "separation_deg": 0.031,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.005
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_69/holding/spliced_blc0001020304050607_guppi_57899_04249_HIP54651_0041.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1633.468064,
+   "catalogue_drift": 0.727053,
+   "ra_deg": 167.794586,
+   "dec_deg": -10.950887,
+   "header_dec_deg": -9.7297,
+   "hit_snr": 39.31
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "The only scan in which the track exceeds its controls is the seed scan (scans[2], ON), and 86% of the track's power sits in one time sample (scans[2].track_time_profile.largest_single_sample_share = 0.86, against an even share of 0.06). That sample is 629 noise units at t=127.8 s (brightest_sample_in_cutout), far brighter than anything else in the cutout. The plot agrees: the third panel shows a bright yellow band across the full 5 kHz width between roughly 130 and 185 s, with nothing narrowband or drifting in it. This is a wideband burst, not a tone. The in-track check agrees: with the strongest sample removed, SNR falls from 33.25 to 11.84 (share_of_full_snr = 0.36), only just above the control maximum of 9.96. The drift in the seed scan (-0.76 Hz/s) also has the opposite sign from the catalogue drift (+0.73 Hz/s), and the brief notes the blind search found no matching-drift hit, so the 'track' is not a coherent line. The other five scans show nothing: scans[0], [4] have margins of -1.5 and -0.8, and the OFF scans are likewise under their controls, so there is no repeated ON-scan signal. The band is the Inmarsat mobile uplink (allocation), and 59 same-drift twins plus 11 other hits in the same scan (neighbourhood) are consistent with the burst lighting up the whole band. That is context only. D1-D3 do not apply: stacked OFF margin is -2.2 and lookalikes_1khz is empty. The case closes on D4 alone."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "D4 first form is met on its own: scans[2].track_time_profile.largest_single_sample_share is 0.86, above the 0.5 threshold, in the seed scan (seed_pos 2 is scans[2]), against an even share of 0.06. The brightest sample in the cutout (scans[2].brightest_sample_in_cutout) is 629 noise units at 127.8 s, the same time as the track's strongest sample, and its offset from the prediction is -97.5 Hz, so the power is not at a single frequency. The waterfall shows a saturated band across the whole 5 kHz width from about 130 to 185 s with no narrowband drifting line, which fits a broadband burst. The first verdict also cites the leave-one-out result as supporting D4, but this is a misapplication: the rule requires snr not above control_max_snr, and here snr 11.84 exceeds control_max_snr 9.96. Under the brief's own rule that is a strongly varying signal and context only. It changes nothing, because D4 first form qualifies without it. Other points: the seed drift (-0.7558) has the opposite sign from the catalogue (+0.727), and seed.method says no blind hit had a matching drift, so the 'track' is poorly defined; all other ON scans fall under their controls (margins -1.5 and -0.8); D1 does not apply (off_scans_stacked margin -2.2, every OFF scan margin negative); D3 does not apply (lookalikes_1khz is empty); D2 cannot be tested (clock_probes not done)."
+  }
+ ]
+}

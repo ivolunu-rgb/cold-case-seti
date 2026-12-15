@@ -1,0 +1,139 @@
+{
+ "id": "q00184",
+ "star": "HIP39494",
+ "freq": 2263.054795,
+ "drift": -1.4828,
+ "found_again": true,
+ "mjd": 57817.088159722225,
+ "band": "S",
+ "strongest": 733.8,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP39494",
+   "snr": 733.8,
+   "ctrl": 4.9,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP38254",
+   "snr": 4.7,
+   "ctrl": 4.7,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP39494",
+   "snr": 4.0,
+   "ctrl": 5.0,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP38266",
+   "snr": 4.3,
+   "ctrl": 4.7,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP39494",
+   "snr": 4.5,
+   "ctrl": 5.2,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP38403",
+   "snr": 3.8,
+   "ctrl": 4.9,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  12.8,
+  12.9
+ ],
+ "others_1khz": 1,
+ "others_10khz": 3,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "a line at the same frequency toward another star in 1 of 4 scans, not counted: chance of unrelated lines 0.0394",
+ "satellites": "closest payload MOLNIYA 1-87 at 5.243 deg, -39 s from the peak; a pass this close in 62% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "61% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 300.35 against 5.28)",
+  "the track keeps 41% of its S/N without its strongest time sample (S/N 733.79 on the whole scan, 300.35 without it); steady test signals kept 74% or more",
+  "a line near the event's frequency toward another star in 1 of 4 scans within half an hour; one scan is not enough to close a case",
+  "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [
+  "q00185"
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2200.0,
+    "hi": 2290.0,
+    "kind": "sat_down",
+    "service": "Space operation / space research / Earth exploration downlink"
+   }
+  ],
+  "share_of_full_snr": 0.41,
+  "satellite": {
+   "name": "MOLNIYA 1-87",
+   "separation_deg": 5.243,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.625
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "match_not_counted",
+   "scans_counted": 4,
+   "scans_matched": 1
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_19/holding/spliced_blc0001020304050607_guppi_57817_07617_HIP39494_0014.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2263.054795,
+   "catalogue_drift": 1.482806,
+   "ra_deg": 121.094724,
+   "dec_deg": 43.961683,
+   "header_dec_deg": 43.9614,
+   "hit_snr": 167.84
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "In the seed scan (scans[0]) 61% of the track's power is in a single time sample at t=0 s (track_time_profile.largest_single_sample_share = 0.61, versus 0.06 expected for a steady signal), and brightest_sample_in_cutout is the same sample (1784 noise units at t=0, offset 0.2 Hz from the prediction). That meets D4: the hit is a burst that a drift search fitted with a drifting track, not a narrowband tone. The remaining samples still carry some excess (track_without_strongest_sample snr 300 vs control max 5.3), so the burst is not wholly confined to one sample, but the largest-sample criterion alone triggers D4. The signal is absent in both later ON scans (scans[2] and scans[4], margins -1.0 and -0.7), so it does not persist. It is also not seen off-target (off_scans_stacked margin -0.1; no OFF scan exceeds its controls), so D1 does not apply. D2 is not testable (clock_probes not done), and D3 does not apply since lookalikes_1khz has only one other target (HIP38248, drift -0.55). Context: the band is a space-research downlink allocation, the catalogue drift sign differs from the measured one, and the same_drift_twins list is stale (measured for another seed) so I ignored it. The plot agrees: a bright blob at the very top (first ~40 s) of the first ON panel near zero offset, and nothing visible in the other panels."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "D4 first criterion: scans[0].track_time_profile.largest_single_sample_share is 0.61, above the 0.5 threshold, with an even share of 0.06 and the peak at t=0 s. brightest_sample_in_cutout (1784 noise units at t=0, offset 0.2 Hz) is the same sample, so the 'hit' is one time sample that the drift search fitted with a track. D4 second criterion: track_without_strongest_sample has share_of_full_snr 0.41 (<0.70), but snr 300.35 is still above control_max_snr 5.28, so by the written rule that is context only. The first criterion alone is enough and the case is closed correctly. D1 does not apply: off_scans_stacked.margin_over_control_max is -0.1, every OFF scan has track_exceeds_all_controls false with margins of 0.0, -0.4 and -1.1, and no OFF scan has any strongest_in_cutout entry. D2 cannot be tested because clock_probes.done is false. D3 does not apply: lookalikes_1khz has only one other target (HIP38248, drift -0.55 against the candidate's -1.48), and the rule needs two. same_drift_twins is flagged stale (measured for an earlier seed on another track), and its drift window of about +1.0 Hz/s has the opposite sign from the measured drift of -1.48, so it was not used. The plot agrees: a bright patch only in the first ~40 s of the first ON panel, and nothing in the other five panels."
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+{
+ "id": "s4a282",
+ "star": "HIP54651",
+ "freq": 1633.482596,
+ "drift": -0.5262,
+ "found_again": true,
+ "mjd": 57899.04917824074,
+ "band": "L",
+ "strongest": 13.1,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP54651",
+   "snr": 3.0,
+   "ctrl": 4.1,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP54002",
+   "snr": 3.4,
+   "ctrl": 4.0,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP54651",
+   "snr": 13.1,
+   "ctrl": 9.2,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP54015",
+   "snr": 3.8,
+   "ctrl": 4.3,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP54651",
+   "snr": 3.5,
+   "ctrl": 4.2,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP54078",
+   "snr": 3.7,
+   "ctrl": 4.3,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  10.9,
+  11.6
+ ],
+ "others_1khz": 0,
+ "others_10khz": 3,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "59% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 14.63 against 9.69)",
+  "the payload OPS 9331 (IDSCS 16) (catalogue number 2862) passed 0.031 deg from the line of sight -39 s from the signal's peak; a payload came that close in 0.5% of 200 other times that night. Not counted as evidence: the catalogue does not say whether it was still working"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed hit is scans[2] (ON target, pos 2) with snr 13.1 and drift -0.5262 Hz/s. Its track_time_profile puts 59% of the track's power in one sample at 127.8 s, against an even share of 0.06, which meets the D4 threshold of 0.5. The plot agrees: the ON pointing 2 panel shows a bright yellow band spanning the full cutout from roughly 120 to 180 s, and the seed track peaks at the leading edge of that band. The brightest sample in the cutout is 326.6 noise units at the same time, and neighbourhood.other_hits_per_scan shows 11 other hits in that scan alone, which is consistent with a broadband event rather than a narrowband carrier. track_without_strongest_sample gives snr 14.63 against a control maximum of 9.69, so the track is not fully absent once its peak is removed. That is why the D4 test is based on the share and not the snr criterion, and the residual is weaker evidence. None of the OFF scans shows the candidate: margins are -0.6, -0.5 and -0.6, and off_scans_stacked margin is -0.7, so D1 does not apply. lookalikes_1khz has no other-target hits, so D3 does not apply, and clock_probes was not run, so D2 cannot be assessed. The allocation (Inmarsat-type mobile satellite uplink) and the off-drift mismatch are context only."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed is scans[2], an ON scan, with track snr 13.1 and drift -0.5262 Hz/s. Its track_time_profile.largest_single_sample_share is 0.59 against an even share of 0.06, which meets the D4 first-clause threshold of 0.5, so D4 applies. The second D4 clause does not hold: track_without_strongest_sample has snr 14.63 against control_max_snr 9.69, so the track is still above its controls once the peak is removed. The first verdict correctly rests on the share and treats that residual as a caveat, not as a reason to reject D4. The plot supports a burst: the ON pointing 2 panel shows a broadband yellow band from about 120 to 180 s across the cutout. brightest_sample_in_cutout is 326.6 noise units at 127.8 s, though at -4554 Hz offset rather than on the track. neighbourhood.other_hits_per_scan gives 11 hits in scan 2 and none elsewhere, which fits one event. D1 does not apply: off_scans_stacked margin is -0.7 and the single OFF margins are -0.6, -0.5 and -0.6. D3 does not apply: lookalikes_1khz.hits_other_targets is 0. D2 cannot be assessed because clock_probes was not run. The allocation, the drift mismatch (barycentric -0.1477 versus measured -0.5262) and the same_drift_twins and lookalikes_10khz entries are context only."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1626.5,
+    "hi": 1660.5,
+    "kind": "sat_up",
+    "service": "Mobile satellite uplink"
+   }
+  ],
+  "share_of_full_snr": 1.12,
+  "satellite": {
+   "name": "OPS 9331 (IDSCS 16)",
+   "separation_deg": 0.031,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.005
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_69/holding/spliced_blc0001020304050607_guppi_57899_04249_HIP54651_0041.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1633.482593,
+   "catalogue_drift": 0.507024,
+   "ra_deg": 167.794586,
+   "dec_deg": -10.950887,
+   "header_dec_deg": -10.948,
+   "hit_snr": 16.76
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload OPS 9331 (IDSCS 16) at 0.031 deg, -39 s from the peak; a pass this close in 0% of other times that night"
+}

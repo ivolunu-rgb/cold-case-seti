@@ -1,0 +1,135 @@
+{
+ "id": "q00745",
+ "star": "Hip54426",
+ "freq": 1489.730517,
+ "drift": -2.9656,
+ "found_again": true,
+ "mjd": 57591.88878472222,
+ "band": "L",
+ "strongest": 201.2,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "Hip54426",
+   "snr": 201.2,
+   "ctrl": 74.5,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "Hip53350",
+   "snr": 4.0,
+   "ctrl": 5.0,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "Hip54426",
+   "snr": 3.7,
+   "ctrl": 5.4,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "Hip53405",
+   "snr": 4.0,
+   "ctrl": 5.2,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "Hip54426",
+   "snr": 4.3,
+   "ctrl": 4.9,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "Hip53483",
+   "snr": 4.4,
+   "ctrl": 4.8,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  12.4,
+  13.6
+ ],
+ "others_1khz": 0,
+ "others_10khz": 0,
+ "status": "open",
+ "repeat": "absent in 1 other observation (1 with on-star scans only)",
+ "session": "a line at the same frequency toward another star in 1 of 5 scans, not counted: chance of unrelated lines 0.049",
+ "satellites": "closest payload COSMOS 1199 at 0.274 deg, +1 s from the peak; a pass this close in 3% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "55% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 113.1 against 77.0)",
+  "the track keeps 56% of its S/N without its strongest time sample (S/N 201.24 on the whole scan, 113.1 without it); steady test signals kept 74% or more",
+  "a line near the event's frequency toward another star in 1 of 5 scans within half an hour; one scan is not enough to close a case",
+  "the payload COSMOS 1199 (catalogue number 11882) passed 0.274 deg from the line of sight +1 s from the signal's peak; a payload came that close in 3.0% of 200 other times that night. Not counted as evidence: the catalogue does not say whether it was still working"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1435.0,
+    "hi": 1525.0,
+    "kind": "aero",
+    "service": "Aeronautical mobile telemetry"
+   }
+  ],
+  "share_of_full_snr": 0.56,
+  "satellite": {
+   "name": "COSMOS 1199",
+   "separation_deg": 0.274,
+   "seconds_from_peak": 1.0,
+   "in_window": true,
+   "share_this_close": 0.03
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 1,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "match_not_counted",
+   "scans_counted": 5,
+   "scans_matched": 1
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_243/holding/spliced_blc0001020304050607_guppi_57591_76791_Hip54426_0019.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1489.730517,
+   "catalogue_drift": 2.965612,
+   "ra_deg": 167.058394,
+   "dec_deg": 38.426632,
+   "header_dec_deg": 38.4267,
+   "hit_snr": 25.77
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "In the seed scan (scans[0]) 55% of the track's power sits in one time sample (track_time_profile.largest_single_sample_share = 0.55), against an even share of 0.06 for a steady tone; the brightest sample in the cutout is 475.5 noise units at t=0, exactly on the prediction. With that sample removed (track_without_strongest_sample), the track SNR falls from 201.24 to 113.1 and no longer exceeds its control maximum of 77.0, with share_of_full_snr of 0.56, below the 0.70 that steady test signals retained. Both conditions of D4 are met, so the hit is a burst rather than a sustained narrowband tone. This is the only ON scan with any signal (on_scans_with_a_hit = 1); the other two ON scans are at or below their controls (margins -1.7 and -0.6), and the OFF scans are also at noise level, so there is no D1 or D3 evidence, and lookalikes are empty. Context also points to interference: the band 1435-1525 MHz is aeronautical mobile telemetry, and the measured drift sign is opposite to the catalogue drift. The twin list is stale (measured for an earlier seed) and reports strong 1729-1736 SNR lines about 1450 MHz away; I did not use it."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "I applied D4 to the numbers, not the plot. scans[0].track_time_profile.largest_single_sample_share is 0.55, which meets the 0.5 threshold, and the brightest sample (475.5 noise units at t=0, offset 0.4 Hz) is the same sample. In track_without_strongest_sample, full_snr (201.24) exceeds full_control_max_snr (74.52), but the remaining snr (113.1) is not above control_max_snr (77.0), and share_of_full_snr is 0.56, under 0.70. So the second D4 condition is met in full, not only the first. No D1, D2 or D3 evidence exists: the off_scans_stacked margin is -1.2, no OFF scan has a margin of 1.5 or more, no OFF scan has track_exceeds_all_controls true, strongest_in_cutout is empty for the OFF scans, clock_probes was not done, and lookalikes_1khz.strongest_other is empty. D4 is therefore the only direct evidence, and it is sufficient. Context only adds to suspicion: the 1435-1525 MHz allocation is aeronautical telemetry, the seed drift sign differs from the catalogue (drift_sign_differs_from_catalogue true), and the signal appears in one ON scan only (on_scans_with_a_hit = 1). same_drift_twins is flagged stale for an earlier seed and its lines lie about 1450 kHz away, so I did not use it."
+  }
+ ]
+}

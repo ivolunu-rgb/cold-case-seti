@@ -1,0 +1,135 @@
+{
+ "id": "q00383",
+ "star": "HIP75101",
+ "freq": 2490.580213,
+ "drift": 1.588,
+ "found_again": true,
+ "mjd": 57753.74689814815,
+ "band": "S",
+ "strongest": 11.4,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP75101",
+   "snr": 3.6,
+   "ctrl": 4.6,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP74051",
+   "snr": 3.2,
+   "ctrl": 5.4,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP75101",
+   "snr": 11.4,
+   "ctrl": 6.2,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP74106",
+   "snr": 3.7,
+   "ctrl": 5.5,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP75101",
+   "snr": 3.8,
+   "ctrl": 5.2,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP74170",
+   "snr": 4.2,
+   "ctrl": 5.0,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  11.0,
+  12.7
+ ],
+ "others_1khz": 1,
+ "others_10khz": 6,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload PALAPA C2 at 2.875 deg, +39 s from the peak; a pass this close in 78% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "57% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 17.26 against 14.44)",
+  "in a satellite downlink band (Mobile satellite downlink, 2483.5 to 2500 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2483.5,
+    "hi": 2500.0,
+    "kind": "sat_down",
+    "service": "Mobile satellite downlink"
+   }
+  ],
+  "share_of_full_snr": 1.52,
+  "satellite": {
+   "name": "PALAPA C2",
+   "separation_deg": 2.875,
+   "seconds_from_peak": 39.0,
+   "in_window": false,
+   "share_this_close": 0.775
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_106/holding/spliced_blc0001020304050607_guppi_57753_64532_HIP75101_0011.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2490.580224,
+   "catalogue_drift": -1.501939,
+   "ra_deg": 230.195921,
+   "dec_deg": -2.413336,
+   "header_dec_deg": -2.2639,
+   "hit_snr": 37.69
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed scan (scans[2], ON) reaches SNR 11.4 against a control maximum of 6.2, but scans[2].track_time_profile.largest_single_sample_share is 0.57, where a steady tone would give about 0.06. That meets D4. The brightest sample in the cutout is 149.5 noise units at t=127.8 s (scans[2].brightest_sample_in_cutout), the same sample that carries the track power. The plot agrees: in the third panel a bright yellow band spans the whole 5 kHz width at about t=130-150 s, with a step at about t=150 s, and there is no diagonal line. The 'tone' is an artefact of a broadband transient. The track_without_strongest_sample test does not trigger D4: removing the sample raises the SNR (17.26 vs control max 14.44). That fails the D4 condition for that sub-test, but the share criterion already holds on its own. The other ON scans (0 and 4) show nothing above controls (margins -1.0 and -1.4), and the drift sign disagrees with the catalogue. The 59 same-drift twins at +240 kHz and -45 to -3 kHz in the ON scan are all consistent with the same broadband burst smearing across many bins, not independent tones. OFF scans are not above controls (stacked margin -1.7), so D1 does not apply. The band is Globalstar mobile satellite downlink, which fits a human-made transient."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed scan scans[2] has track_time_profile.largest_single_sample_share of 0.57 against an even-share expectation of 0.06, so the D4 threshold of 0.5 is met by the share criterion alone. The brightest cutout sample (149.5 noise units at 127.8 s) is the same time sample that carries the track power, and its offset of -4976 Hz from the prediction shows the burst reaches across the cutout and is not located on the track. The plot supports this: panel 3 shows a full-width bright horizontal band at ~130-150 s and no diagonal line. The first verdict correctly notes that the track_without_strongest_sample sub-test does not trigger (snr 17.26 > control_max_snr 14.44, share 1.52), but D4 needs only one of its two conditions. No D1 evidence: scans[1], [3], [5] all have negative margins (-2.2, -1.8, -0.8) and off_scans_stacked.margin_over_control_max is -1.7. D2 is not available (clock_probes not done and stale). D3 is not met: lookalikes_1khz lists one other target (HIP79863), at about 615 Hz offset. The Globalstar downlink allocation and the 59 same-drift twins are context only and do not change the closure."
+  }
+ ]
+}

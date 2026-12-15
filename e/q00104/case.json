@@ -1,0 +1,136 @@
+{
+ "id": "q00104",
+ "star": "HIP21421",
+ "freq": 2191.557306,
+ "drift": 0.0191,
+ "found_again": true,
+ "mjd": 57792.05390046296,
+ "band": "S",
+ "strongest": 6.7,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP21421",
+   "snr": 6.7,
+   "ctrl": 3.8,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP20369",
+   "snr": 2.7,
+   "ctrl": 3.8,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP21421",
+   "snr": 3.4,
+   "ctrl": 4.0,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP20482",
+   "snr": 3.4,
+   "ctrl": 4.0,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP21421",
+   "snr": 3.3,
+   "ctrl": 4.1,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP20563",
+   "snr": 2.9,
+   "ctrl": 4.3,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  9.0,
+  11.3
+ ],
+ "others_1khz": 0,
+ "others_10khz": 0,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "no other star observed within 30 minutes",
+ "satellites": "closest payload DSCS 3-1 at 6.209 deg, +39 s from the peak; a pass this close in 87% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "the line drifts +0.0191 Hz/s, within 2 search steps of zero, while a source on the sky would drift -0.199 Hz/s here (23 steps away): like a transmitter on the ground; not enough to close a case",
+  "in a satellite downlink band (Mobile satellite downlink, 2180 to 2200 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "ground-like drift (D12)",
+  "satellite band"
+ ],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2110.0,
+    "hi": 2200.0,
+    "kind": "terrestrial",
+    "service": "Mobile broadband downlink (AWS)"
+   }
+  ],
+  "share_of_full_snr": 0.81,
+  "satellite": {
+   "name": "DSCS 3-1",
+   "separation_deg": 6.209,
+   "seconds_from_peak": 39.0,
+   "in_window": false,
+   "share_this_close": 0.87
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "no_other_star",
+   "scans_counted": 0,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_02/holding/spliced_blc0001020304050607_guppi_57792_04657_HIP21421_0038.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2191.557303,
+   "catalogue_drift": -0.028699,
+   "ra_deg": 68.980163,
+   "dec_deg": 16.509302,
+   "header_dec_deg": 16.5083,
+   "hit_snr": 52.58
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "D1 not met: off_scans_stacked.exceeds_all_controls is false (margin -2.4); no OFF scan has a margin of 1.5 or more (OFF margins are -1.1, -0.6 and -1.4); no OFF scan has track_exceeds_all_controls true. D2 not met: clock_probes was not done, so it cannot be applied. D3 not met: lookalikes_1khz.strongest_other is empty, with no hits toward other targets. D4 not met: track_time_profile.largest_single_sample_share in the seed scan is 0.25, below 0.5. The seed was recovered, but its drift is poorly defined (seed.method), and its sign differs from the catalogue drift. The seed track in scans[0] (snr 6.7, margin 2.9 over controls) exceeds all controls in the ON scans. The later ON scans, scans[2] and scans[4], do not exceed their controls (margins -0.6 and -0.8), so the signal is seen in only one of the three ON scans. Context leans toward interference: the band is a terrestrial mobile-downlink allocation, there is a very bright broadband blob in the first ON scan within the cutout (brightest sample 85.6 noise units), 4 other hits in that scan's neighbourhood, and a large set of same-drift twins, most of them zero-drift lines clustered near -550 kHz and -530 kHz. That is a busy first scan, but these are context only and do not close the case. Because the case is seen in a single ON scan with a weak SNR of 6.7, follow-up priority is low."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "D1: off_scans_stacked.exceeds_all_controls is false (margin -2.4). The OFF margins are -1.1 (scans[1]), -0.6 (scans[3]) and -1.4 (scans[5]), so none reaches 1.5. No OFF scan has track_exceeds_all_controls true, so D1 fails. D2: clock_probes.done is false, so it cannot be applied. D3: lookalikes_1khz.strongest_other is empty, so it fails. D4: scans[0].track_time_profile.largest_single_sample_share is 0.25, below 0.5, so it fails. The seed is recovered and scans[0] exceeds its controls (snr 6.7, margin 2.9, controls max 3.8), so not_recovered does not apply. No D1-D4 item qualifies, so closing the case would be an error and unresolved is correct. The context is quite suspicious, so I rate suspicion higher than the first reader's 0.6. The band 2110-2200 MHz is a terrestrial mobile allocation (allocation). scans[0] has a saturated broadband brightest sample of 85.6 noise units at 182.5 s, 2.9 kHz from the track (brightest_sample_in_cutout). The neighbourhood shows 4 other hits in scan 0 and none elsewhere. same_drift_twins lists 58 ON lines, mostly clustered near -550 kHz and -530 kHz. The seed drift, +0.0191 Hz/s, has the opposite sign to the catalogue drift and is poorly defined (seed.method). The track is also at the first scan's own interference. The signal is absent from the other two ON scans (margins -0.6 and -0.8). Follow-up priority is low: one weak ON detection of 6.7 sigma, a poorly defined drift and a noisy first scan."
+  }
+ ]
+}

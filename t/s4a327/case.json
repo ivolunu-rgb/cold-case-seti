@@ -1,0 +1,135 @@
+{
+ "id": "s4a327",
+ "star": "HIP64577",
+ "freq": 1617.929424,
+ "drift": 0.1576,
+ "found_again": true,
+ "mjd": 57459.30159722222,
+ "band": "L",
+ "strongest": 55.5,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP64577",
+   "snr": 55.5,
+   "ctrl": 3.7,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP64577_OFF",
+   "snr": 3.4,
+   "ctrl": 4.2,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP64577",
+   "snr": 3.1,
+   "ctrl": 5.0,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP64577_OFF",
+   "snr": 3.1,
+   "ctrl": 3.9,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP64577",
+   "snr": 3.2,
+   "ctrl": 4.8,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP64577_OFF",
+   "snr": 3.3,
+   "ctrl": 4.3,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  9.8,
+  10.9
+ ],
+ "others_1khz": 1,
+ "others_10khz": 3,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "59% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 23.14 against 3.87)",
+  "the track keeps 42% of its S/N without its strongest time sample (S/N 55.52 on the whole scan, 23.14 without it); steady test signals kept 74% or more",
+  "in a satellite downlink band (Mobile satellite, 1613.8 to 1626.5 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed ON scan (scans[0]) has a strong track (snr 55.5 vs control max 3.7, margin 51.8), so the candidate is recovered and exceeds its controls in one ON scan. No OFF scan shows the track: margins are -0.8, -0.8 and -1.0 (scans[1,3,5].track_vs_controls), no OFF scan lists a strongest_in_cutout entry near the prediction, and off_scans_stacked margin is -1.1, so D1 does not apply. clock_probes was not run, so D2 cannot be assessed. The only lookalike meeting the frequency window is HIP104521 at -828 Hz with drift -0.2392 Hz/s (lookalikes_1khz.strongest_other). Its drift differs from the candidate's by about 0.40 Hz/s, far outside the D3 tolerance, and it is one target anyway, so D3 does not apply. D4's first clause is nominally met: largest_single_sample_share is 0.59 (track_time_profile). However, track_without_strongest_sample keeps snr 23.1 against a control max of 3.87, so the track survives removal of its brightest sample. The brief's own rule treats this as a strongly varying signal (context only), not a single burst. The case therefore stays open. Context is unfavourable: the measured drift +0.1576 Hz/s has the opposite sign to the expected barycentric drift of -0.1618 Hz/s (expected_drift_barycentric_rest), though a rotating transmitter can differ. The band is an active Globalstar/Iridium allocation (allocation). The hit appears in only one of three ON scans (on_scans_with_a_hit = 1). The plot shows the seed-scan hit as a short, time-localised streak, with a horizontal dark band across the full cutout at about the same time, and other short streaks at about -2.2 and +1.7 kHz in that scan. None of this is direct evidence, and the neighbourhood field reports no other hits in cadence."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "The first verdict misapplied D4. The brief defines D4 with two alternative clauses, and the first one alone is sufficient: largest_single_sample_share of 0.59 in the seed scan meets the 0.5 threshold (scans[0].track_time_profile). The first verdict instead required the second clause, which is a separate test, and it cited the 0.42 share as if it were the D4 criterion. The second clause also fails on its own terms: snr 23.14 is above control_max_snr 3.87, so the track does not vanish without its strongest sample. The first verdict's reading that this is a strongly varying signal (context only) applies to the sub-0.70 share case, not to the 0.5 burst clause. The first verdict's D1, D3 and D2 reasoning is otherwise sound: the OFF margins are -0.8, -0.8 and -1.0 (scans[1,3,5].track_vs_controls), off_scans_stacked is -1.1, and the HIP104521 lookalike drift differs by about 0.40 Hz/s, so none of those apply. The plot shows the seed-scan hit as a short streak at about 0 kHz with a dark band across the cutout near 90 to 115 s, plus streaks at about -2.2 and +1.7 kHz in the same scan. That is consistent with one short event, though the exact time alignment is hard to read from the image. The drift sign flip against expected_drift_barycentric_rest and the Globalstar/Iridium allocation are context only and add suspicion. The hit appears in one ON scan only, which would make the case weaker still as a sky signal."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1610.0,
+    "hi": 1626.5,
+    "kind": "sat_down",
+    "service": "Mobile satellite"
+   }
+  ],
+  "share_of_full_snr": 0.42,
+  "satellite": {
+   "name": "COSMOS 530",
+   "separation_deg": 1.511,
+   "seconds_from_peak": -9.0,
+   "in_window": true,
+   "share_this_close": 0.34
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "no_other_star",
+   "scans_counted": 0,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_84/holding/spliced_blc02030405_2bit_guppi_57459_26058_HIP64577_0003.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.8355,
+   "tsamp_s": 17.986,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1617.929429,
+   "catalogue_drift": -0.088677,
+   "ra_deg": 198.545396,
+   "dec_deg": -19.930946,
+   "header_dec_deg": -19.9302,
+   "hit_snr": 15.07
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "no other star observed within 30 minutes",
+ "satellites": "closest payload COSMOS 530 at 1.511 deg, -9 s from the peak; a pass this close in 34% of other times that night"
+}

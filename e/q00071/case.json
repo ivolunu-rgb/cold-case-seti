@@ -1,0 +1,92 @@
+{
+ "id": "q00071",
+ "star": "HIP49699",
+ "freq": 1628.447826,
+ "drift": -0.1379,
+ "found_again": true,
+ "mjd": 57521.032118055555,
+ "band": "L",
+ "strongest": 6.7,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP49699",
+   "snr": 2.8,
+   "ctrl": 5.3,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP48952",
+   "snr": 2.7,
+   "ctrl": 4.3,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP49699",
+   "snr": 6.7,
+   "ctrl": 6.6,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP49056",
+   "snr": 3.0,
+   "ctrl": 5.3,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP49699",
+   "snr": 3.8,
+   "ctrl": 4.1,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP49066",
+   "snr": 2.6,
+   "ctrl": 4.5,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  8.3,
+  12.7
+ ],
+ "others_1khz": 0,
+ "others_10khz": 2,
+ "status": "member",
+ "parent": "q00072",
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1626.5,
+    "hi": 1660.5,
+    "kind": "sat_up",
+    "service": "Mobile satellite uplink"
+   }
+  ],
+  "share_of_full_snr": 1.02,
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_186/holding/spliced_blc0001020304050607_guppi_57521_02775_HIP49699_0011.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.8355,
+   "tsamp_s": 17.986,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1628.447826,
+   "catalogue_drift": 0.118236,
+   "ra_deg": 152.179752,
+   "dec_deg": 34.242263,
+   "header_dec_deg": 34.242,
+   "hit_snr": 28.19
+  }
+ }
+}

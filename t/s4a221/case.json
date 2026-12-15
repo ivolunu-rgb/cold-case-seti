@@ -1,0 +1,133 @@
+{
+ "id": "s4a221",
+ "star": "HIP67808",
+ "freq": 1541.128796,
+ "drift": 0.0099,
+ "found_again": true,
+ "mjd": 57487.21828703704,
+ "band": "L",
+ "strongest": 112.2,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP67808",
+   "snr": 112.2,
+   "ctrl": 46.5,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP67808_OFF",
+   "snr": 2.2,
+   "ctrl": 4.7,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP67808",
+   "snr": 2.8,
+   "ctrl": 4.4,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP67808_OFF",
+   "snr": 2.8,
+   "ctrl": 3.7,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP67808",
+   "snr": 3.0,
+   "ctrl": 4.0,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP67808_OFF",
+   "snr": 2.6,
+   "ctrl": 4.4,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  7.7,
+  10.4
+ ],
+ "others_1khz": 1,
+ "others_10khz": 4,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "in a satellite downlink band (Mobile satellite downlink, 1525 to 1559 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "D1 is not met. Every OFF scan has a negative margin over its controls (scans[1] -2.5, scans[3] -0.9, scans[5] -1.8, and pos 2 at -1.6), off_scans_stacked.margin_over_control_max is -2.7, and no OFF scan lists any strongest_in_cutout entry near the prediction. D2 cannot be tested because clock_probes was not run. D3 is not met: the only lookalike, HIP104521 at 1541.129707 MHz with drift -0.2105 Hz/s, is 911 Hz away and its drift is far outside the window. D4 is not met: the seed scan's largest_single_sample_share is 0.21, and in track_without_strongest_sample the snr (97.2) is still above control_max_snr (50.46), so the signal does not vanish when its strongest sample is removed. The signal does exceed its controls in the seed scan (margin 65.7, scans[0]) and is absent from ON scans 2 and 4. The context is suspicious. The seed scan holds 26 other hits in a 50 kHz span, all in that scan (neighbourhood.other_hits_per_scan), and the plot shows broadband vertical streaks across the first ~130 s of ON scan 0 that are absent later. The measured drift (+0.0099 Hz/s) has the opposite sign to the barycentric expectation (-0.159 Hz/s), though a rotating transmitter can be accelerated, so this proves nothing alone. The same_drift_twins list has 60 zero-drift lines at SNR of several hundred, which points to a busy band. Taken together this is a single-scan, time-localised event, so I leave the case open with low follow-up priority rather than closing it."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "D1: off_scans_stacked.margin_over_control_max is -2.7, not above 1.0. The three OFF scans have track_vs_controls.margin_over_control_max of -2.5 (scans[1]), -0.9 (scans[3]) and -1.8 (scans[5]), none at 1.5 or more, and track_exceeds_all_controls is false for all three. Every OFF scan's strongest_in_cutout is empty, so the second D1 clause fails too. D2: clock_probes.done is false, so the comb test was not run and cannot qualify. D3: lookalikes_1khz.strongest_other has one entry, HIP104521 at 1541.129707 MHz, which is about 911 Hz from the seed (outside 300 Hz) and has drift -0.2105 Hz/s (far outside the drift window). Only one target is listed in any case. D4: scans[0].track_time_profile.largest_single_sample_share is 0.21, below 0.5. In track_without_strongest_sample, snr (97.2) is above control_max_snr (50.46), so the second D4 clause fails and the share of 0.87 is above 0.70. No D1-D4 item qualifies, so unresolved is correct. The context is suspicious: neighbourhood.other_hits_per_scan is [26,0,0,0,0,0], so all the other hits sit in the seed scan, and the plot shows broadband streaks confined to the first ~130 s of ON scan 0. The signal is strong (scans[0].snr 112.2, margin 65.7) but appears in only one ON scan (on_scans_with_a_hit = 1, with scans[2] and scans[4] below controls), which argues for low priority."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1525.0,
+    "hi": 1559.0,
+    "kind": "sat_down",
+    "service": "Mobile satellite downlink"
+   }
+  ],
+  "share_of_full_snr": 0.87,
+  "satellite": {
+   "name": "COSMOS 1652 [GLONASS]",
+   "separation_deg": 6.265,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.815
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "no_other_star",
+   "scans_counted": 0,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_135/holding/spliced_blc02030405_2bit_guppi_57487_18860_HIP67808_0004.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.8355,
+   "tsamp_s": 17.986,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1541.128796,
+   "catalogue_drift": -0.009853,
+   "ra_deg": 208.364837,
+   "dec_deg": 12.942384,
+   "header_dec_deg": 12.9397,
+   "hit_snr": 18.0
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "no other star observed within 30 minutes",
+ "satellites": "closest payload COSMOS 1652 [GLONASS] at 6.265 deg, -39 s from the peak; a pass this close in 82% of other times that night"
+}

@@ -1,0 +1,131 @@
+{
+ "id": "s4a124",
+ "star": "Hip19335",
+ "freq": 1140.980015,
+ "drift": 0.2009,
+ "found_again": true,
+ "mjd": 57599.57355324074,
+ "band": "L",
+ "strongest": 40.3,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "Hip19335",
+   "snr": 2.7,
+   "ctrl": 3.9,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "Hip18532",
+   "snr": 19.2,
+   "ctrl": 15.5,
+   "above": true
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "Hip19335",
+   "snr": 40.3,
+   "ctrl": 39.3,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "Hip18688",
+   "snr": 3.2,
+   "ctrl": 4.8,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "Hip19335",
+   "snr": 3.7,
+   "ctrl": 4.5,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "Hip18770",
+   "snr": 3.2,
+   "ctrl": 4.9,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  25.5,
+  22.3
+ ],
+ "others_1khz": 0,
+ "others_10khz": 0,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "off-star scan(s) 1 hold a stronger line of another drift beside the predicted place, so their tracks are not counted"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "interference",
+   "open": false,
+   "text": "The D1 test is met on two literal criteria: the stacked OFF margin is 3.2 and OFF pointing 1 exceeds its controls by 3.7. Both depend on that one OFF scan, whose track drift (0.2966, 95% range 0.287 to 0.306) lies outside the candidate's own drift range and only just inside the D1 tolerance, so the match is marginal. The OFF scan's control maximum is inflated (15.5, p95 10.6), and the plot shows dense broadband vertical streaks in its lower half, so the track value may partly reflect that background. OFF pointing 1's strongest_in_cutout entries have drifts of 0.55 to 0.56 Hz/s and do not match the candidate, so the band is not cleanly showing a matching line. OFF pointing 2 and 3 are both below their controls (margins -1.6 and -1.7), so the detection is not reproduced in them. The seed scan is weak relative to its own controls: track SNR 40.3 against a control maximum of 39.3 (margin 1.0), and ON scans 0 and 4 are below controls. Strip-out D4 fails because the share of full SNR is 0.80, not under 0.70. Context is unfavourable: the catalogue drift has the opposite sign to the measured drift (barycentric expectation -0.067 Hz/s), there are 9 neighbourhood hits in the seed scan only, and there are about 59 same-drift lines in the ON band that are absent or faint off-target. The mechanism for D1 is not established, so the verdict stays at rfi_probable with moderate confidence."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "interference",
+   "open": false,
+   "text": "The first D1 clause is met literally by two items: off_scans_stacked.margin_over_control_max is 3.2, and scans[1].track_vs_controls.margin_over_control_max is 3.7. Both come from the same OFF scan, so they are one event, not two. The 'two or more OFF scans with track_exceeds_all_controls' clause fails, since only scans[1] is true, but the single-scan 1.5 clause does not require that. The first verdict's drift argument (0.2966 against 0.2009, 'inside the 0.10 tolerance') applies the D1 drift tolerance to the track, but that tolerance governs strongest_in_cutout entries only; those in scans[1] have drifts of 0.55 to 0.56 and fail it. The drift mismatch is therefore context, not a reason to reject the track clause. D2 does not apply because clock_probes was not done. D3 does not apply because lookalikes_1khz.strongest_other is empty. D4 does not apply: the seed scan's largest_single_sample_share is 0.25, and share_of_full_snr is 0.80, not under 0.70. The OFF scan's margin rests on a burst: its track share is 0.36 at 273.8 s, the same time as its brightest sample (57.3 noise units), and its control max is inflated (15.5). The plot shows broadband vertical streaks in OFF pointing 1 and in the seed scan. Since the literal D1 test is met, rfi_probable is the correct verdict, with the mechanism left unestablished."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 960.0,
+    "hi": 1164.0,
+    "kind": "aero",
+    "service": "Aeronautical radionavigation"
+   }
+  ],
+  "share_of_full_snr": 0.8,
+  "satellite": {
+   "name": "NAVSTAR 10 (USA 5)",
+   "separation_deg": 16.438,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 1.0
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 3,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_249/holding/spliced_blc0001020304050607_guppi_57599_49555_Hip19335_0029.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1140.980015,
+   "catalogue_drift": -0.200896,
+   "ra_deg": 62.152571,
+   "dec_deg": 38.039739,
+   "header_dec_deg": 38.0386,
+   "hit_snr": 19.28
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 3 scans within 30 minutes",
+ "satellites": "closest payload NAVSTAR 10 (USA 5) at 16.438 deg, -39 s from the peak; a pass this close in 100% of other times that night"
+}

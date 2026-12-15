@@ -1,0 +1,129 @@
+{
+ "id": "s4a168",
+ "star": "HIP86340",
+ "freq": 1649.396036,
+ "drift": -0.9853,
+ "found_again": true,
+ "mjd": 57710.85162037037,
+ "band": "L",
+ "strongest": 7.5,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP86340",
+   "snr": 3.5,
+   "ctrl": 4.6,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP85509",
+   "snr": 4.2,
+   "ctrl": 4.9,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP86340",
+   "snr": 7.5,
+   "ctrl": 6.5,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP86102",
+   "snr": 3.6,
+   "ctrl": 5.2,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP86340",
+   "snr": 3.7,
+   "ctrl": 4.5,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP86137",
+   "snr": 4.4,
+   "ctrl": 4.7,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  12.2,
+  12.8
+ ],
+ "others_1khz": 1,
+ "others_10khz": 8,
+ "set": "third",
+ "status": "open",
+ "flags": [],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed is recovered in ON scan 2 at SNR 7.5 with track_exceeds_all_controls true, but the seed scan's margin_over_control_max is only 1.0, and the ON scans at positions 0 and 4 are below their controls (margins -1.1 and -0.8). D1 fails: the three OFF scans have track_vs_controls margins of -1.1, -0.7 and -1.6, none reaching 1.5, so no OFF scan exceeds its controls. off_scans_stacked margin is -0.7, not above 1.0. D2 does not apply because clock_probes was not run. D3 fails: the only lookalikes_1khz hit is HIP41488 at 1649.39596 MHz with drift 3.2526 Hz/s, which is neither within 300 Hz with a matching drift nor from two targets. D4 fails: track_without_strongest_sample has snr 7.51 above control_max_snr 7.04 and share_of_full_snr 1.01, so the track survives removal of its strongest sample. Context raises suspicion: the allocation is a mobile satellite uplink band (sat_up, 1626.5-1660.5 MHz); the measured drift -0.9853 Hz/s conflicts with expected_drift_barycentric_rest -0.0456 Hz/s; the seed scan holds a second compatible line 19 Hz away; neighbourhood shows 42 other hits in cadence (14 and 28 per scan in two scans); and same_drift_twins lists 60 ON lines with the same drift, several of which also appear in OFF pointing 2 (for example snr_off 651.6). These are context only and do not close the case. The signal appears in only one ON scan, which lowers follow-up priority."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "D1 does not apply. The OFF-scan track margins are -0.7 (scans[1]), -1.6 (scans[3]) and -0.3 (scans[5]), all far below 1.5. off_scans_stacked.margin_over_control_max is -0.7, below 1.0. All three OFF strongest_in_cutout lists are empty, so the second D1 clause is not met. D2 does not apply: clock_probes.done is false. D3 does not apply: the single lookalikes_1khz hit (HIP41488, 1649.39596 MHz, drift 3.2526 Hz/s) is within 300 Hz in frequency but its drift differs from -0.9853 by about 4.2 Hz/s, far beyond the 0.30 Hz/s tolerance, and it comes from one target only. D4 does not apply: the seed scan's track_time_profile.largest_single_sample_share is 0.40, under 0.5. In track_without_strongest_sample, snr 7.51 is above control_max_snr 7.04, so the second D4 clause fails, and share_of_full_snr is 1.01, not under 0.70. The seed scan (scans[2]) does exceed its controls (7.5 against a control maximum of 6.5, margin 1.0, track_exceeds_all_controls true), so the case is recovered and not closed, which makes unresolved the correct verdict. Context is suspicious: the allocation is sat_up (seed freq in 1626.5-1660.5 MHz), the measured drift -0.9853 is far from expected_drift_barycentric_rest -0.0456 and has the opposite sign to the catalogue, the seed scan holds a second compatible line 19 Hz away, and neighbourhood shows 42 other hits in cadence. The signal is in only one ON scan, which supports low priority."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1626.5,
+    "hi": 1660.5,
+    "kind": "sat_up",
+    "service": "Mobile satellite uplink"
+   }
+  ],
+  "share_of_full_snr": 1.01,
+  "satellite": {
+   "name": "NAVSTAR 8 (OPS 9794)",
+   "separation_deg": 4.191,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.725
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 2,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_71/holding/spliced_blc0001020304050607_guppi_57710_73580_HIP86340_0004.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1649.396069,
+   "catalogue_drift": 1.176678,
+   "ra_deg": 264.642065,
+   "dec_deg": 71.332315,
+   "header_dec_deg": 71.3333,
+   "hit_snr": 24.06
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 2 scans within 30 minutes",
+ "satellites": "closest payload NAVSTAR 8 (OPS 9794) at 4.191 deg, -39 s from the peak; a pass this close in 72% of other times that night"
+}

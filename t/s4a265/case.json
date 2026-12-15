@@ -1,0 +1,134 @@
+{
+ "id": "s4a265",
+ "star": "HIP9829",
+ "freq": 2212.208651,
+ "drift": -2.6595,
+ "found_again": true,
+ "mjd": 57900.674363425926,
+ "band": "S",
+ "strongest": 11.2,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP9829",
+   "snr": 11.2,
+   "ctrl": 8.7,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP9111",
+   "snr": 3.7,
+   "ctrl": 5.1,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP9829",
+   "snr": 4.0,
+   "ctrl": 5.1,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP9197",
+   "snr": 4.2,
+   "ctrl": 5.3,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP9829",
+   "snr": 4.4,
+   "ctrl": 5.1,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP9383",
+   "snr": 4.6,
+   "ctrl": 5.0,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  12.5,
+  13.7
+ ],
+ "others_1khz": 1,
+ "others_10khz": 23,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "56% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 8.97 against 8.75)",
+  "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed ON scan's track has its strongest time sample holding 0.56 of the track power (even share would be 0.06), which meets the literal D4 threshold of 0.5 in track_time_profile. D4's second clause does not apply: without that sample, track snr 8.97 is still above control_max_snr 8.75, and share_of_full_snr is 0.80, so something remains of the track. That makes the burst reading less certain than the first clause alone suggests. No OFF scan shows a detection: margins are -1.4, -1.1 and -0.4, no strongest_in_cutout entries lie near the prediction, and off_scans_stacked margin is -1.2, so D1 fails. The HIP910 lookalike sits 644 Hz away with drift -0.53 Hz/s, so D3 fails, and clock_probes was not run, so D2 cannot be assessed. The context is suspicious: the seed scan shows broad saturated bars around the track's time window in the plot, the measured drift (-2.66 Hz/s) differs in sign from the barycentric expectation (-0.13 Hz/s), and the neighbourhood is dense with strong ON-only lines. None of this is direct evidence. The verdict rests on the D4 trigger, which is a judgement call given the surviving track."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "The first clause of D4 is a literal threshold on scans[0].track_time_profile.largest_single_sample_share, which is 0.56 against a required 0.5, so it qualifies on its own. The first verdict cited this correctly. The second D4 clause does not apply: track_without_strongest_sample.snr is 8.97, which is above control_max_snr 8.75, and share_of_full_snr is 0.80, so the 'context only' caveat for shares under 0.70 is also not triggered. The first verdict's description of the D4 trigger as a 'judgement call' is therefore mis-hedged, since the first clause needs no judgement. D1 fails on the cited fields: off_scans_stacked.margin_over_control_max is -1.2, and the OFF scans' track_vs_controls margins are -1.4, -1.1 and -0.4, with empty strongest_in_cutout near the prediction. D3 fails: the HIP910 hit at 644 Hz offset has drift -0.53 Hz/s against the seed's -2.66, far outside the 0.05 + 0.25×2.66 window. D2 cannot be assessed because clock_probes was not run. The plot shows broad saturated yellow bars in the seed ON panel near 165-170 s and 185-200 s, consistent with the brightest cutout sample of 64 noise units at 200.8 s (scans[0].brightest_sample_in_cutout). The context (drift sign mismatch against drift_barycentric_rest, dense neighbourhood with other_hits_per_scan [3,1,1,1,1,1]) is suspicious but does not close the case. The verdict is rule-compliant, and I agree with it."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2200.0,
+    "hi": 2290.0,
+    "kind": "sat_down",
+    "service": "Space operation / space research / Earth exploration downlink"
+   }
+  ],
+  "share_of_full_snr": 0.8,
+  "satellite": {
+   "name": "ORBCOMM FM14",
+   "separation_deg": 2.567,
+   "seconds_from_peak": -23.0,
+   "in_window": true,
+   "share_this_close": 0.265
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_71/holding/spliced_blc0001020304050607_guppi_57900_58265_HIP9829_0031.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2212.208687,
+   "catalogue_drift": 2.86038,
+   "ra_deg": 31.626015,
+   "dec_deg": 24.333992,
+   "header_dec_deg": 24.3333,
+   "hit_snr": 16.75
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload ORBCOMM FM14 at 2.567 deg, -23 s from the peak; a pass this close in 26% of other times that night"
+}

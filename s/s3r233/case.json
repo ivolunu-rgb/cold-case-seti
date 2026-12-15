@@ -1,0 +1,133 @@
+{
+ "id": "s3r233",
+ "star": "HIP43790",
+ "freq": 1679.958995,
+ "drift": 0.0478,
+ "found_again": true,
+ "mjd": 57927.871030092596,
+ "band": "L",
+ "strongest": 898.1,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP43790",
+   "snr": 96.7,
+   "ctrl": 467.5,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP43070",
+   "snr": 67.2,
+   "ctrl": 3.9,
+   "above": true
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP43790",
+   "snr": 746.5,
+   "ctrl": 79.2,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP43136",
+   "snr": 59.2,
+   "ctrl": 17.6,
+   "above": true
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP43790",
+   "snr": 898.1,
+   "ctrl": 26.8,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP43211",
+   "snr": 7.5,
+   "ctrl": 86.8,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  133.9,
+  106.5
+ ],
+ "others_1khz": 366,
+ "others_10khz": 684,
+ "set": "second",
+ "status": "open",
+ "flags": [
+  "off-star scan(s) 1, 3 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
+  "in a satellite downlink band (Meteorological satellite downlink, 1675 to 1695 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "interference",
+   "open": false,
+   "text": "The candidate is detected in OFF scans, which closes the case under D1. OFF pointing 1 (scans[1]) has a track SNR of 67.2 against a control maximum of 3.9, a margin of 63.3 (track_vs_controls.margin_over_control_max), far above the 1.5 threshold. OFF pointing 2 (scans[3]) also exceeds all controls with a margin of 41.6, but its track is dominated by one time sample (largest_single_sample_share 0.79), so I rely on scans[1] and the stacked OFF sum (margin 27.4, exceeds_all_controls true) rather than scans[3]. The waterfall agrees: OFF pointing 1 shows a bright, broad, intermittent signal centred on the predicted frequency, much like the ON panels, and OFF pointing 2 shows a bright patch near the end. The context also points to interference. The band is allocated to meteorological satellite downlinks and radiosondes (allocation), and the 1 kHz lookalike search finds 512 hits toward 366 other targets (lookalikes_1khz). Several of those fall within 300 Hz with small drift, for example HIP91521 at 1679.959000 MHz with drift 0.0191 and HIP66249 at 1679.959003 with drift 0.0478. Lookalikes alone would count only as context unless they meet D3, but D1 is already met. The seed drift (+0.0478 Hz/s) has the opposite sign from the catalogue drift (-0.019) and from the expected barycentric value (-0.123), which suggests an emitter with its own motion; this is context only. The same_drift_twins list shows 59 lines with similar drift in the same band, all also present in the OFF scan, which fits a crowded local band. The signal is also bright in all three ON scans, so a signal present on-target is not enough to separate it from the local emitter."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "interference",
+   "open": false,
+   "text": "I checked D1-D4 against the numbers. D1 holds on the OFF pointing 1 track alone: scans[1].track_vs_controls.margin_over_control_max is 63.3, far above 1.5, and the track is at the seed's own drift (0.0478, drift_range_95pct [0.0478, 0.0478]) and within 50 Hz of the prediction (offset 49.9 Hz). The control window max there is only 3.9 (control_windows.max_snr), so this is not a chance fluctuation. The track is also not dominated by one sample (largest_single_sample_share 0.20, versus 0.06 expected if even), so the detection is a sustained line. The stacked OFF margin is 27.4 (off_scans_stacked), above the 1.0 threshold; it is mostly driven by scans[1], and scans[3] contributes less because 0.79 of its track power sits in one sample, so I do not lean on scans[3] for the claim. Taking scans[3] out, the evidence stands on scans[1] and the stack. Other tests: D2 cannot be evaluated (clock_probes.done false). D3 is not met: within 300 Hz and with drift within 0.05 + 0.25*0.0478 = about 0.062 Hz/s, strongest_other has HIP91521 (drift 0.0191, 1679.959000), HIP66249 (-0.0383, 1679.959011; and 0.0478 at 1679.959003), HIP22812 (-0.0383, 1679.959014) and HIP86400 (-0.0096, 1679.959004), so at least two distinct targets qualify. D4 is not met: the seed scan largest_single_sample_share is 0.26 and track_without_strongest_sample keeps 0.88 of the full SNR (793.75 versus control max 30.17). Context supports interference: the 1675-1695 MHz meteorological satellite and radiosonde allocation, the high counts at similar drift (other_targets_similar_drift 105), and 59 same-drift twins also present in the OFF scan. The mechanism is not established, so rfi_probable is appropriate rather than rfi_identified."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1675.0,
+    "hi": 1695.0,
+    "kind": "sat_down",
+    "service": "Meteorological satellite downlink"
+   }
+  ],
+  "share_of_full_snr": 0.88,
+  "satellite": {
+   "name": "RADUGA 11",
+   "separation_deg": 0.512,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.095
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "no_other_star",
+   "scans_counted": 0,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_85/holding/spliced_blc1011121314151617_guppi_57927_75257_HIP43790_0042.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1679.958999,
+   "catalogue_drift": -0.019133,
+   "ra_deg": 133.781757,
+   "dec_deg": 1.546504,
+   "header_dec_deg": 1.5417
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "no other star observed within 30 minutes",
+ "satellites": "closest payload RADUGA 11 at 0.512 deg, -39 s from the peak; a pass this close in 10% of other times that night"
+}

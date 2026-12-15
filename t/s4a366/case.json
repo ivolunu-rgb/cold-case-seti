@@ -1,0 +1,135 @@
+{
+ "id": "s4a366",
+ "star": "HIP82003",
+ "freq": 2230.392038,
+ "drift": -0.8227,
+ "found_again": true,
+ "mjd": 57860.334027777775,
+ "band": "S",
+ "strongest": 35.2,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP82003",
+   "snr": 3.9,
+   "ctrl": 5.0,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP80958",
+   "snr": 3.8,
+   "ctrl": 4.3,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP82003",
+   "snr": 3.8,
+   "ctrl": 5.0,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP81052",
+   "snr": 3.8,
+   "ctrl": 4.4,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP82003",
+   "snr": 35.2,
+   "ctrl": 4.4,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP81210",
+   "snr": 3.5,
+   "ctrl": 4.4,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  11.1,
+  12.0
+ ],
+ "others_1khz": 0,
+ "others_10khz": 6,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "the track keeps 67% of its S/N without its strongest time sample (S/N 35.25 on the whole scan, 23.71 without it); steady test signals kept 74% or more",
+  "the payload NAVSTAR 60 (USA 196) (catalogue number 32260) passed 0.386 deg from the line of sight +7 s from the signal's peak; a payload came that close in 3.0% of 200 other times that night. Not counted as evidence: the catalogue does not say whether it was still working",
+  "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "medium",
+   "open": true,
+   "text": "The seed hit is strong in its ON scan (scans[4].track.snr 35.2, drift -0.8227 Hz/s, offset 0.4 Hz), and the plot shows a drifting bright track in that ON panel. D1 does not apply: off_scans_stacked.margin_over_control_max is -0.9, and the individual OFF scans have margins of -0.5, -0.6 and -0.9 (scans[1], scans[3], scans[5].track_vs_controls). No OFF scan lists an entry near the prediction in strongest_in_cutout. D2 cannot be tested because clock_probes was not run. D3 does not apply because lookalikes_1khz has zero hits at other targets. D4 does not apply: track_without_strongest_sample.snr is 23.71, which is above control_max_snr 4.24, and the largest single-sample share is 0.36 (below 0.5). The strong track gives share_of_full_snr 0.67, which is a strongly varying signal and therefore context only. The two other ON scans show the track below their controls (scans[0] and scans[2] margins -1.1 and -1.2), so the hit appears in only one of three ON scans. Context raises suspicion: allocation is a space-operation/downlink band, and same_drift_twins lists 53 other lines at similar drift, several with very high ON SNR and one (offset -313.9 kHz, drift -0.8323) detected in an OFF scan at SNR 1326. That twin is a different line, so it is not direct evidence against this candidate. The measured drift (-0.82) differs from the barycentric expectation (-0.18), but that mismatch is not proof either way."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "The seed track is strong in ON scan 4 (scans[4].track.snr 35.2, offset 0.4 Hz, drift -0.8227), and the plot shows a bright drifting track in that panel only. D1 does not apply: off_scans_stacked.margin_over_control_max is -0.9 (needs above 1.0), the three OFF scans have margins -0.5, -0.6 and -0.9 (scans[1], scans[3], scans[5].track_vs_controls; needs 1.5 or more in one scan), no OFF scan has track_exceeds_all_controls true, and every OFF strongest_in_cutout list is empty, so there is no entry near the prediction. D2 is not testable because clock_probes.done is false. D3 does not apply: lookalikes_1khz.strongest_other is empty and hits_other_targets is 0; the 13 hits in lookalikes_10khz lie outside the 300 Hz requirement and are not itemised. D4 does not apply: largest_single_sample_share is 0.36 (below 0.5), and in track_without_strongest_sample the snr 23.71 is still above control_max_snr 4.24, so the second clause fails and share_of_full_snr 0.67 is context only. The first verdict's D1-D4 application is therefore correct. The same_drift_twins block is context, not D3: its twins sit about 300 kHz to 1 MHz away from the candidate, not within 300 Hz of it. The one twin at -313.913 kHz (drift -0.8323) with snr_off 1326 in OFF pointing 2 is a different line, but it shows a strong off-target emitter with a similar drift in this band, which raises context suspicion. Context also includes a space-downlink allocation (allocation[0]), a drift that disagrees with the barycentric expectation (-0.18 Hz/s), and appearance in only one of three ON scans (scans[0] and scans[2] margins -1.1 and -1.2). These push the follow-up priority down, though the single-scan strength keeps the case open."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2200.0,
+    "hi": 2290.0,
+    "kind": "sat_down",
+    "service": "Space operation / space research / Earth exploration downlink"
+   }
+  ],
+  "share_of_full_snr": 0.67,
+  "satellite": {
+   "name": "NAVSTAR 60 (USA 196)",
+   "separation_deg": 0.386,
+   "seconds_from_peak": 7.0,
+   "in_window": true,
+   "share_this_close": 0.03
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 3,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_45/holding/spliced_blc0001020304050607_guppi_57860_28860_HIP82003_0042.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2230.392038,
+   "catalogue_drift": 0.813152,
+   "ra_deg": 251.276461,
+   "dec_deg": 33.509226,
+   "header_dec_deg": 33.5108,
+   "hit_snr": 15.75
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 3 scans within 30 minutes",
+ "satellites": "closest payload NAVSTAR 60 (USA 196) at 0.386 deg, +7 s from the peak; a pass this close in 3% of other times that night"
+}

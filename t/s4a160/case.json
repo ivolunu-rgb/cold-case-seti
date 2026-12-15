@@ -1,0 +1,129 @@
+{
+ "id": "s4a160",
+ "star": "HIP103800",
+ "freq": 2611.040027,
+ "drift": -0.0861,
+ "found_again": true,
+ "mjd": 57691.02581018519,
+ "band": "S",
+ "strongest": 55.5,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP103800",
+   "snr": 55.5,
+   "ctrl": 50.1,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP102679",
+   "snr": 3.2,
+   "ctrl": 4.0,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP103800",
+   "snr": 2.6,
+   "ctrl": 5.0,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP102894",
+   "snr": 4.1,
+   "ctrl": 4.1,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP103800",
+   "snr": 3.1,
+   "ctrl": 5.3,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP102936",
+   "snr": 3.2,
+   "ctrl": 3.9,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  10.5,
+  11.1
+ ],
+ "others_1khz": 0,
+ "others_10khz": 5,
+ "set": "third",
+ "status": "open",
+ "flags": [],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed ON scan (scans[0]) exceeds its controls: track snr 55.5 against a control max of 50.1, margin 5.4 (track_vs_controls). No OFF scan shows the candidate. Margins are -0.8, 0.0 and -0.7 (scans[1,3,5].track_vs_controls), off_scans_stacked margin is -0.6, and no OFF scan lists an entry in strongest_in_cutout, so D1 does not apply. clock_probes was not run (done false), so D2 cannot be assessed. lookalikes_1khz has zero hits from other targets (hits_other_targets 0, strongest_other empty), so D3 does not apply. D4 fails: track_without_strongest_sample has full_snr 55.45 above 50.09, but snr 42.73 is still above control_max_snr 40.8, and share_of_full_snr is 0.77, above 0.70. Context is heavily suspicious: the band is terrestrial broadband (allocation 2496-2690 MHz), the measured drift -0.0861 Hz/s differs from the barycentric expectation of -0.233 Hz/s, and same_drift_twins shows 60 same-drift lines on target, 49 of them also in OFF pointing 1 at high SNR, though 500+ kHz away from the candidate. The 13 other hits in neighbourhood all fall in scan 0 only, which makes this one family event. The image shows the seed ON scan with a broad, time-localised brightening (about 100-160 s) and vertical broadband streaks, while the other ON scans are empty noise. The candidate itself appears in one of three ON scans only, so follow-up priority is low."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "D1 fails. off_scans_stacked.margin_over_control_max is -0.6, not above 1.0. The OFF scans' track_vs_controls margins are -0.8, 0.0 and -0.7 (scans[1,3,5]), none at 1.5 or more, and track_exceeds_all_controls is false for all three. Every OFF strongest_in_cutout list is empty, so the second D1 clause also fails. D2 cannot be applied because clock_probes.done is false. D3 fails because lookalikes_1khz.hits_other_targets is 0 and strongest_other is empty; the 12 hits in lookalikes_10khz are outside the D3 definition. D4 fails on two counts: track_time_profile.largest_single_sample_share is 0.27, well under 0.5, and in track_without_strongest_sample, snr 42.73 is still above control_max_snr 40.8, so the 'not above' condition is not met (share_of_full_snr 0.77 is also above 0.70). The seed ON scan does exceed its controls (scans[0].track_vs_controls margin 5.4, track_exceeds_all_controls true), so the case is recovered and open. The context is strongly suspicious. neighbourhood.other_hits_per_scan is [13,0,0,0,0,0], so 13 hits sit in the seed scan alone, which points to a single time-localised event. The band is terrestrial broadband (allocation), and the drift mismatch against expected_drift_barycentric_rest (-0.233 versus -0.0861) is noted, though it proves nothing alone. same_drift_twins shows 60 on-target lines, 49 also in OFF pointing 1, mostly at high SNR, and the candidate's own track appears in only one of three ON scans (on_scans_with_a_hit 1). None of this closes the case under the rules."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2496.0,
+    "hi": 2690.0,
+    "kind": "terrestrial",
+    "service": "Broadband radio / educational broadband"
+   }
+  ],
+  "share_of_full_snr": 0.77,
+  "satellite": {
+   "name": "NIMIQ 6",
+   "separation_deg": 0.235,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.205
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_56/holding/spliced_blc1011121314151617_guppi_57691_02230_HIP103800_0039.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2611.040026,
+   "catalogue_drift": 0.076532,
+   "ra_deg": 315.494338,
+   "dec_deg": -6.318742,
+   "header_dec_deg": -6.3206,
+   "hit_snr": 22.4
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload NIMIQ 6 at 0.235 deg, -39 s from the peak; a pass this close in 20% of other times that night"
+}

@@ -1,0 +1,135 @@
+{
+ "id": "s4a385",
+ "star": "HIP76375",
+ "freq": 1559.063916,
+ "drift": 0.0096,
+ "found_again": true,
+ "mjd": 58064.84553240741,
+ "band": "L",
+ "strongest": 30.0,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP76375",
+   "snr": 2.5,
+   "ctrl": 4.0,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP75631",
+   "snr": 3.3,
+   "ctrl": 13.9,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP76375",
+   "snr": 4.8,
+   "ctrl": 5.7,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP75676",
+   "snr": 7.4,
+   "ctrl": 13.4,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP76375",
+   "snr": 30.0,
+   "ctrl": 31.7,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP76156",
+   "snr": 2.7,
+   "ctrl": 3.8,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  13.4,
+  25.0
+ ],
+ "others_1khz": 0,
+ "others_10khz": 403,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but 9 more such lines farther away put the chance of an unrelated line at 0.10",
+  "the payload COSMOS 1322 (catalogue number 12977) passed 0.656 deg from the line of sight -13 s from the signal's peak; a payload came that close in 4.0% of 200 other times that night. Not counted as evidence: the catalogue does not say whether it was still working",
+  "in a satellite downlink band (Radionavigation satellite, 1559 to 1610 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "interference",
+   "open": false,
+   "text": "The seed is recovered in the ON scan at pos 4 (snr 30.0, seed.recovered true), but the track does not exceed its own controls there: scans[4].track_vs_controls.margin_over_control_max is -1.7 and track_exceeds_all_controls is false. The D1 test applies through the strongest_in_cutout lists rather than the stacked margins. off_scans_stacked.margin_over_control_max is -11.6 and the individual OFF margins are -10.6, -6.0 and -1.1, so none of those clauses is met. Two OFF scans, pos 1 and pos 3, each list an entry within 300 Hz of prediction with a drift matching the candidate's within tolerance (96.5 Hz and 98.4 Hz offsets). The band is crowded with comparable entries, so these are context unless two OFF scans hold one, and here two do. I am applying that rule, but the entries are weak (snr 15.1 and 15.6, close to the control maxima of 13.9 and 13.4) and sit about 100 Hz from the predicted track. D2 is not run (clock_probes not done), D3 has no lookalikes_1khz hits, and D4 does not apply (full_snr 29.97 is below full_control_max_snr 31.66). Context points toward local emitters: the allocation is radionavigation (sat_down, 1559-1610 MHz), and same_drift_twins shows 55 of 60 same-drift lines also present in OFF pointing 3, some far brighter off-target. The expected barycentric drift (-0.067 Hz/s) does not match the measured +0.0096 Hz/s, but that mismatch is context only. Confidence is moderate because the D1 match rests on two weak entries near the noise ceiling."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "interference",
+   "open": false,
+   "text": "I checked the seed directly: scans[4].track.snr is 30.0 but track_vs_controls.margin_over_control_max is -1.7 and track_exceeds_all_controls is false, so the candidate does not exceed its own ON controls. The stacked-OFF margin (off_scans_stacked.margin_over_control_max -11.6) and the individual OFF margins (-10.6, -6.0, -1.1) fail the first two D1 clauses, and no OFF scan has track_exceeds_all_controls true. The third D1 clause is met by strongest_in_cutout in scans[1] (96.5 Hz, drift 0.0, snr 15.6) and scans[3] (98.4 Hz, drift 0.0096, snr 15.1), each within 300 Hz and inside the drift tolerance. Because two OFF scans each hold one, the crowded-band exemption does not make these context-only, so the literal D1 test is satisfied. D4 fails: full_snr 29.97 is below full_control_max_snr 31.66, and largest_single_sample_share is 0.17 in the seed scan. D2 was not run (clock_probes.done false). D3 fails: lookalikes_1khz.hits_other_targets is 0 and strongest_other is empty. The D1 match is marginal: the OFF entries are about 97 Hz from prediction, outside the OFF track search windows (89.4 and 61.5 Hz), and sit only about 1.7 above their OFF control maxima. Context points to a busy radionavigation band (allocation 1559-1610 MHz, sat_down) and same_drift_twins shows 55 of 60 same-drift lines also in OFF pointing 3, which raises context_suspicion without closing the case."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1559.0,
+    "hi": 1610.0,
+    "kind": "sat_down",
+    "service": "Radionavigation satellite"
+   }
+  ],
+  "share_of_full_snr": 0.82,
+  "satellite": {
+   "name": "COSMOS 1322",
+   "separation_deg": 0.656,
+   "seconds_from_peak": -13.0,
+   "in_window": true,
+   "share_this_close": 0.04
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 1,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 3,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17B_999_54/holding/spliced_blc0001020304050607_guppi_58064_73054_HIP76375_0035.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1559.063915,
+   "catalogue_drift": -0.009566,
+   "ra_deg": 233.985693,
+   "dec_deg": 39.831119,
+   "header_dec_deg": 39.8311,
+   "hit_snr": 18.56
+  }
+ },
+ "repeat": "absent in 1 other observation (1 with on-star scans only)",
+ "session": "absent toward other stars in 3 scans within 30 minutes",
+ "satellites": "closest payload COSMOS 1322 at 0.656 deg, -13 s from the peak; a pass this close in 4% of other times that night"
+}

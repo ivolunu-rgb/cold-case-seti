@@ -1,0 +1,134 @@
+{
+ "id": "q00606",
+ "star": "Hip42080",
+ "freq": 1427.765031,
+ "drift": 0.0957,
+ "found_again": true,
+ "mjd": 57598.782222222224,
+ "band": "L",
+ "strongest": 151.0,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "Hip42080",
+   "snr": 3.4,
+   "ctrl": 4.1,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "Hip41308",
+   "snr": 4.7,
+   "ctrl": 3.9,
+   "above": true
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "Hip42080",
+   "snr": 151.0,
+   "ctrl": 3.6,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "Hip41488",
+   "snr": 18.7,
+   "ctrl": 97.3,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "Hip42080",
+   "snr": 6.9,
+   "ctrl": 5.5,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "Hip41741",
+   "snr": 3.1,
+   "ctrl": 4.2,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  26.5,
+  103.1
+ ],
+ "others_1khz": 0,
+ "others_10khz": 3,
+ "status": "open",
+ "repeat": "absent in 2 other observations (1 with on-star scans only)",
+ "session": "absent toward other stars in 3 scans within 30 minutes",
+ "satellites": "closest payload MOLNIYA 1-71 at 0.751 deg, +19 s from the peak; a pass this close in 7% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "off-star scan(s) 3 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
+  "67% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 53.88 against 3.62)",
+  "the track keeps 36% of its S/N without its strongest time sample (S/N 151.02 on the whole scan, 53.88 without it); steady test signals kept 74% or more"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1427.0,
+    "hi": 1435.0,
+    "kind": "terrestrial",
+    "service": "Telemetry; medical telemetry 1427-1432"
+   }
+  ],
+  "share_of_full_snr": 0.36,
+  "satellite": {
+   "name": "MOLNIYA 1-71",
+   "separation_deg": 0.751,
+   "seconds_from_peak": 19.0,
+   "in_window": true,
+   "share_this_close": 0.07
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 2,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 3,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_248/holding/spliced_blc0001020304050607_guppi_57598_67584_Hip42080_0011.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1427.765045,
+   "catalogue_drift": -0.038266,
+   "ra_deg": 128.65075,
+   "dec_deg": 65.145113,
+   "header_dec_deg": 65.1447,
+   "hit_snr": 37.01
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed was recovered in scan 4 (ON), with SNR 8.4 and a margin over controls of 4.2 (scans[4].track_vs_controls.margin_over_control_max). Its time profile is not burst-like (largest_single_sample_share 0.30, below the 0.5 threshold for D4), so D4 does not apply. D1 is not met on the numbers. The OFF-scan margins are -1.2, -58.3 and -0.2, and no OFF scan has track_exceeds_all_controls true. The stacked OFF margin is -56.1 (off_scans_stacked), and the only OFF entry near the prediction (OFF pointing 2, offset 86 Hz) has drift -0.45 against the candidate's -0.086, so it does not match. D2 cannot be tested because clock_probes was not done. D3 does not apply because lookalikes_1khz has no entries. Several context items are strongly suspicious. The band is allocated to terrestrial telemetry (allocation). The bright lines near the prediction in ON scan 2 and OFF pointing 2 (OFF-2 track SNR 20.2, offset 2.4 Hz) share an offset near 0 and a second line near +1.55 kHz, and a same-drift twin pair about 1 MHz away is also in OFF 2 (same_drift_twins). OFF 2's control maximum of 78.5 is almost certainly inflated by those lines, which would explain the large negative margin. This looks like a local emitter in a busy band, but the brief does not show the candidate itself off-target under the stated rules, so the case stays open at low priority."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I re-applied D1-D4 to the numbers. D1 is not met. OFF margins are -1.2 (scans[1]), -58.3 (scans[3]) and -0.2 (scans[5]), none reaching 1.5. No OFF scan has track_exceeds_all_controls true. The stacked margin is -56.1 (off_scans_stacked.margin_over_control_max), not above 1.0. The only OFF entry within 300 Hz of the prediction is scans[3].strongest_in_cutout at offset 86.2 Hz with drift -0.4496. The allowed drift difference is 0.05 + 0.25*0.0861, about 0.072, and the actual difference is about 0.36, so it fails. D2 cannot be tested because clock_probes.done is false. D3 fails because lookalikes_1khz.strongest_other is empty. D4 fails because the seed scan's largest_single_sample_share is 0.30 (scans[4]), below 0.5. The 0.59 share in scans[2] is not the seed scan and does not count. The case therefore stays open under the rules. Context is strongly suspicious: the band is terrestrial telemetry (allocation), and a bright line with a companion near +1.55 kHz appears in both ON scan 2 and OFF pointing 2. The OFF-2 track (SNR 20.2, offset 2.4 Hz, drift -0.1148) sits at the seed's frequency and drift, and the same-drift twins are also present off-target. That OFF-2 track is not a D1 item, because its margin is -58.3 against a control maximum of 78.5, and its control windows plausibly pick up the neighbouring bright lines. Low priority is right: the seed in ON scan 4 is weak (SNR 8.4), and the context is loud."
+  }
+ ]
+}

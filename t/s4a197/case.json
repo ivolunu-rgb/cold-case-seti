@@ -1,0 +1,132 @@
+{
+ "id": "s4a197",
+ "star": "HIP98416",
+ "freq": 2482.118958,
+ "drift": 0.0383,
+ "found_again": true,
+ "mjd": 57929.25890046296,
+ "band": "S",
+ "strongest": 96.2,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP98416",
+   "snr": 96.2,
+   "ctrl": 8.1,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP97600",
+   "snr": 3.2,
+   "ctrl": 3.9,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP98416",
+   "snr": 3.2,
+   "ctrl": 4.1,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP97860",
+   "snr": 3.6,
+   "ctrl": 4.0,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP98416",
+   "snr": 2.9,
+   "ctrl": 4.4,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP97885",
+   "snr": 2.8,
+   "ctrl": 3.8,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  9.6,
+  10.2
+ ],
+ "others_1khz": 0,
+ "others_10khz": 6,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "60% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 39.56 against 8.31)",
+  "the track keeps 41% of its S/N without its strongest time sample (S/N 96.21 on the whole scan, 39.56 without it); steady test signals kept 74% or more"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed track is strong in ON scan 0 (snr 96.2, margin over controls 88.1, scans[0].track_vs_controls), so it exceeds its controls in an ON scan. No OFF scan shows the candidate: margins are -0.7, -0.4 and -1.0 (scans[1,3,5].track_vs_controls) and the stacked OFF margin is -0.6 (off_scans_stacked), so D1 does not apply. Clock probes were not run (clock_probes.done false), so D2 is untested and cannot be applied. Lookalikes_1khz has no hits on other targets (lookalikes_1khz.hits_other_targets 0), and the 10 kHz hits are outside the D3 window, so D3 does not apply. For D4, the seed scan's largest_single_sample_share is 0.6 (scans[0].track_time_profile), which meets the first clause, but track_without_strongest_sample gives snr 39.56 against control_max_snr 8.31 with share_of_full_snr 0.41. That is a varying signal, which the rules treat as context only, and the plot shows many bright samples along the path, not one burst, so I do not read D4 as applying. The context is suspicious. The band is ISM (allocation), where Wi-Fi and Bluetooth are present. The hit appears in only one of three ON scans (on_scans_with_a_hit 1). The cutout holds several same-drift twins (same_drift_twins.n_twins_on 6), including one strong line at -87.7 kHz that is also in OFF pointing 1, and the seed scan has a second compatible line 12.6 Hz away (seed.other_compatible). The measured drift (0.0383 Hz/s) differs from the barycentric expectation (-0.2536 Hz/s), though a transmitter's own acceleration can account for that. Visually, the bright structure in ON scan 0 is not a straight line at the predicted drift, so the morphology is questionable."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "The seed track exceeds its controls in ON scan 0 (scans[0].track_vs_controls.margin_over_control_max 88.1, snr 96.2), so the recovered-and-above-controls condition holds. D1 fails: off_scans_stacked.margin_over_control_max is -0.6, and OFF scans 1, 3 and 5 have margins of -0.7, -0.4 and -1.0, far below 1.0 and 1.5. The one OFF-scan twin at -87.7 kHz (same_drift_twins.twins[0]) is kHz away from the prediction and at a different drift, so it does not meet the D1 secondary clause. D2 cannot be applied because clock_probes.done is false. D3 fails: lookalikes_1khz.hits_other_targets is 0, and the 10 kHz hits are outside the 300 Hz window. D4's first clause is numerically met (scans[0].track_time_profile.largest_single_sample_share 0.6 is at least 0.5), but the test's own intent and carve-out settle it. track_without_strongest_sample.snr 39.56 remains well above control_max_snr 8.31, with share_of_full_snr 0.41. That is the carve-out case (share under 0.70 with snr above controls), which is context only. The plot agrees: the bright structure is a sustained, broken path across roughly 100 s, not one brief burst. Context is suspicious: the band is ISM (allocation), the hit is in one of three ON scans (seed.on_scans_with_a_hit 1), and the cutout holds several same-drift twins (same_drift_twins.n_twins_on 6). The drift mismatch with the barycentric expectation is not evidence on its own. The case therefore stays open."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2400.0,
+    "hi": 2483.5,
+    "kind": "ism",
+    "service": "ISM band"
+   }
+  ],
+  "share_of_full_snr": 0.41,
+  "satellite": {
+   "name": "CTS",
+   "separation_deg": 1.107,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.4
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_87/holding/spliced_blc1011121314151617_guppi_57929_22369_HIP98416_0014.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2482.118968,
+   "catalogue_drift": 0.038266,
+   "ra_deg": 299.947001,
+   "dec_deg": -9.958232,
+   "header_dec_deg": -9.9597,
+   "hit_snr": 24.75
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload CTS at 1.107 deg, -39 s from the peak; a pass this close in 40% of other times that night"
+}

@@ -1,0 +1,135 @@
+{
+ "id": "q00341",
+ "star": "HIP110951",
+ "freq": 2228.399951,
+ "drift": -3.243,
+ "found_again": true,
+ "mjd": 57722.97145833333,
+ "band": "S",
+ "strongest": 6.7,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP110951",
+   "snr": 6.7,
+   "ctrl": 3.6,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP109846",
+   "snr": 4.2,
+   "ctrl": 4.7,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP110951",
+   "snr": 4.2,
+   "ctrl": 5.2,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP109858",
+   "snr": 3.8,
+   "ctrl": 5.2,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP110951",
+   "snr": 4.2,
+   "ctrl": 5.2,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP109966",
+   "snr": 4.2,
+   "ctrl": 5.2,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  12.3,
+  14.1
+ ],
+ "others_1khz": 1,
+ "others_10khz": 60,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload PICOSAT 1 & 2 [TETHERED] at 4.67 deg, -19 s from the peak; a pass this close in 65% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "54% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 11.98 against 10.58)",
+  "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2200.0,
+    "hi": 2290.0,
+    "kind": "sat_down",
+    "service": "Space operation / space research / Earth exploration downlink"
+   }
+  ],
+  "share_of_full_snr": 1.8,
+  "satellite": {
+   "name": "PICOSAT 1 & 2 [TETHERED]",
+   "separation_deg": 4.67,
+   "seconds_from_peak": -19.0,
+   "in_window": true,
+   "share_this_close": 0.65
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_80/holding/spliced_blc1011121314151617_guppi_57722_83934_HIP110951_0015.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2228.39998,
+   "catalogue_drift": 3.836162,
+   "ra_deg": 337.191408,
+   "dec_deg": 18.931697,
+   "header_dec_deg": 18.9311,
+   "hit_snr": 54.18
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed scan (scans[0]) has largest_single_sample_share of 0.54, above the 0.5 threshold, so more than half of the track's power sits in one of 16 time samples (even share would be 0.06) rather than being spread along a steady drifting line (D4). The plot agrees: the ON panel shows two bright, full-width horizontal bars at about t=60-75 s and t=75-90 s, covering the whole frequency span, and no diagonal tone. The brightest sample in the cutout is 221 noise units at t=91 s, which is a burst, not a tone. The blind search also lists no detections (strongest_in_cutout is empty) in any scan. The remeasured track without its strongest sample (track_without_strongest_sample) does not by itself meet the D4 criterion, because snr of 11.98 is above control_max_snr of 10.58. This is likely an artefact of the excision lowering the noise estimate, since share_of_full_snr is 1.8, and I rely on the share criterion instead. No other ON scan exceeds its controls (margins of -1.0 and -1.0), and the OFF scans stay below theirs, so there is no D1 evidence. The seed drift of -3.243 Hz/s also has the opposite sign to the catalogue drift of +3.836 Hz/s. The band is allocated to spacecraft downlinks, and one lookalike target (HIP113963) shows a similar frequency and drift, which is context only (D3 would need two targets)."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "I applied D1-D4 number by number. D4 first branch: scans[0].track_time_profile.largest_single_sample_share is 0.54 with an even share of 0.06, so it meets the 0.5 threshold and the case qualifies on its own. D4 second branch: track_without_strongest_sample has snr 11.98 above control_max_snr 10.58 and share_of_full_snr 1.8, so it does not qualify. The first verdict is right that this branch is not met, and right that it is not needed. D1: no OFF scan has margin_over_control_max of 1.5 or more (-0.5, -1.4, -1.0), none has track_exceeds_all_controls true, off_scans_stacked.margin_over_control_max is -1.9, and every strongest_in_cutout list is empty. D2: no clock_probes block is present. D3: lookalikes_1khz.strongest_other has one target, HIP113963, so it is context only. The plot supports D4: the first ON panel shows two bright horizontal bars spanning the full frequency width at about 60-90 s and no diagonal track. scans[0].brightest_sample_in_cutout is 221 noise units, against about 5 in every other scan. Only the seed scan exceeds its controls (scans[2] and scans[4] have margins of -1.0), so the seed is a single-scan event, and a single burst accounts for it."
+  }
+ ]
+}

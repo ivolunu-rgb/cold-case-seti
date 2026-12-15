@@ -1,0 +1,136 @@
+{
+ "id": "q00182",
+ "star": "HIP77257",
+ "freq": 2487.998536,
+ "drift": 3.53,
+ "found_again": true,
+ "mjd": 58008.82596064815,
+ "band": "S",
+ "strongest": 57.3,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP77257",
+   "snr": 5.0,
+   "ctrl": 4.7,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP76543",
+   "snr": 4.5,
+   "ctrl": 5.0,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP77257",
+   "snr": 4.5,
+   "ctrl": 4.7,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP76700",
+   "snr": 4.1,
+   "ctrl": 5.0,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP77257",
+   "snr": 57.3,
+   "ctrl": 56.7,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP76910",
+   "snr": 4.2,
+   "ctrl": 4.8,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  12.9,
+  13.5
+ ],
+ "others_1khz": 1,
+ "others_10khz": 2,
+ "status": "open",
+ "repeat": "absent in 1 other observation (1 with on-star scans only)",
+ "session": "absent toward other stars in 1 scans within 30 minutes",
+ "satellites": "closest payload COSMOS 2444 [GLONASS-M] at 3.824 deg, +39 s from the peak; a pass this close in 51% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "100% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 3.96 against 3.85)",
+  "the track keeps 7% of its S/N without its strongest time sample (S/N 57.28 on the whole scan, 3.96 without it); steady test signals kept 74% or more",
+  "in a satellite downlink band (Mobile satellite downlink, 2483.5 to 2500 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2483.5,
+    "hi": 2500.0,
+    "kind": "sat_down",
+    "service": "Mobile satellite downlink"
+   }
+  ],
+  "share_of_full_snr": 0.07,
+  "satellite": {
+   "name": "COSMOS 2444 [GLONASS-M]",
+   "separation_deg": 3.824,
+   "seconds_from_peak": 39.0,
+   "in_window": false,
+   "share_this_close": 0.51
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 1,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 1,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17B_999_30/holding/spliced_blc1011121314151617_guppi_58008_71363_HIP77257_0048.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2487.998548,
+   "catalogue_drift": -3.482202,
+   "ra_deg": 236.610893,
+   "dec_deg": 7.353069,
+   "header_dec_deg": 7.3528,
+   "hit_snr": 45.38
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "The only ON scan with a hit is the seed scan (scans[4]; seed.on_scans_with_a_hit = 1), and there 100% of the track power (scans[4].track_time_profile.largest_single_sample_share = 1.0, against an even share of 0.06) is in a single time sample at 219 s. With that sample removed, the track falls from SNR 57.3 to 3.96, which is no longer above its control maximum of 3.85 (scans[4].track_without_strongest_sample). Only 7% of the SNR remains, far below the 0.70 that steady test signals keep. The control windows in this scan reach 56.7 SNR, so the 'detection' is barely above the controls (margin 0.6). The waterfall panel for ON target 3 shows a dark, saturated region about 1.7 kHz wide with a single bright yellow horizontal stripe near 220 s across the full width of that region, i.e. a broadband time-domain burst rather than a slanted narrowband track; I cannot see a diagonal tone in any panel. The other ON scans (scans[0], scans[2]) have track margins of 0.3 and -0.2 over their controls, so there is no repeated signal. This is D4 and closes the case as not a tone. The context (2487.999 MHz inside the Globalstar mobile-satellite downlink band, `allocation`) is consistent with interference but is not what decides this."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "In the seed scan (scans[4]) the track's largest_single_sample_share is 1.0 against an even share of 0.06, which passes the D4 threshold of 0.5 by a wide margin. The without-strongest-sample test also qualifies: full_snr 57.28 exceeds full_control_max_snr 56.75, but snr 3.96 does not exceed control_max_snr 3.85, and share_of_full_snr is 0.07, far under 0.70. Both D4 conditions hold independently. The control windows in the same scan have median snr 25.9 and max 56.7, so the scan is dominated by broadband saturation. The brightest cutout sample is 365.6 noise units at 182.5 s, and the strongest_in_cutout lines have drifts from -2.4 to 0 Hz/s, which is not coherent tone behaviour. The other ON scans show no repeat: scans[0] has margin 0.3 over its controls and scans[2] has -0.2, with seed.on_scans_with_a_hit = 1. D1-D3 are not met: off_scans_stacked margin is -0.7, no OFF scan has margin of 1.5 or more, and lookalikes_1khz has a single target, HIP75458, whose drift of 1.8655 is far from 3.53. The Globalstar downlink allocation and the 1 and 2 MHz harmonic residuals are context only and do not decide this."
+  }
+ ]
+}

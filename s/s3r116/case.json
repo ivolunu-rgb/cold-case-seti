@@ -1,0 +1,134 @@
+{
+ "id": "s3r116",
+ "star": "HIP26624",
+ "freq": 2188.392507,
+ "drift": -0.0096,
+ "found_again": true,
+ "mjd": 57869.882060185184,
+ "band": "S",
+ "strongest": 8052.7,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP26624",
+   "snr": 8052.7,
+   "ctrl": 4697.5,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP25365",
+   "snr": 4042.5,
+   "ctrl": 10651.2,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP26624",
+   "snr": 6888.9,
+   "ctrl": 3945.6,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP25368",
+   "snr": 2991.4,
+   "ctrl": 6823.3,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP26624",
+   "snr": 6545.9,
+   "ctrl": 11891.1,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP25394",
+   "snr": 79.1,
+   "ctrl": 139.2,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  7113.0,
+  12126.4
+ ],
+ "others_1khz": 596,
+ "others_10khz": 1138,
+ "set": "second",
+ "status": "open",
+ "flags": [
+  "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 79.1 at -17.5 Hz, where 8 of 46 control windows hold one as strong); chance of an unrelated line that close 0.059",
+  "in a satellite downlink band (Mobile satellite downlink, 2180 to 2200 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "interference",
+   "open": false,
+   "text": "D3 is met: lookalikes_1khz.strongest_other lists at least three other targets (HIP24689, HIP6069, HIP59406) within 300 Hz of 2188.392507 MHz with drifts within 0.05 Hz/s plus a quarter of the candidate's drift (-0.0096), and the field reports 585 similar-drift other-target hits within 1 kHz and 3 other targets on the same day. The same-frequency, same-drift signal toward many stars marks a local emitter. The waterfall plot also shows a regular comb with ~0.5 kHz spacing in every ON and OFF panel except OFF pointing 3, and scans[1] and scans[3] (OFF pointings 1 and 2) have strong detections (SNR 4042.5 and 2991.4 on the track, and blind detections above 10000 in scans[1].strongest_in_cutout) so the emitter enters through the sidelobes. The strict D1 margin criteria are not met (off_scans_stacked.margin_over_control_max is -5013.5) because the control windows are themselves full of comb lines, so D3 is the basis for closing the case. The allocation table lists 2110-2200 MHz as mobile broadband downlink and mobile satellite downlink, which fits a terrestrial source. The track is not a burst: largest_single_sample_share is 0.25 and share_of_full_snr is 0.82, so D4 does not apply, and the drift of -0.0096 Hz/s differs from the expected -0.1661, which is context only."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "interference",
+   "open": false,
+   "text": "D3 is met: lookalikes_1khz.strongest_other lists HIP24689 (+55 Hz), HIP6069 (-238 Hz) and HIP59406 (-260 Hz), three different targets inside 300 Hz with drifts within 0.0524 Hz/s of -0.0096, and lookalikes_1khz.other_targets_similar_drift is 585. D4 does not apply: largest_single_sample_share is 0.25 (under 0.5) and share_of_full_snr is 0.82 (above 0.70), with snr still above control_max_snr. The margin-based D1 criteria fail (off_scans_stacked.margin_over_control_max -5013.5; no OFF scan has margin of 1.5 or more; no two OFF scans have track_exceeds_all_controls true). The D1 proximity clause also fails, because no OFF-scan entry lies within 300 Hz of the prediction. D2 cannot be tested because clock_probes.done is false. The allocation (2110-2200 MHz mobile downlink) and the waterfall comb, equally strong in OFF pointings 1 and 2, are context that supports the verdict and are not what closes it. The strongest D3 rows are nearly 10 times the candidate's SNR, which fits a persistent local emitter."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2110.0,
+    "hi": 2200.0,
+    "kind": "terrestrial",
+    "service": "Mobile broadband downlink (AWS)"
+   }
+  ],
+  "share_of_full_snr": 0.82,
+  "satellite": {
+   "name": "OPS 9316 (IDSCS 6)",
+   "separation_deg": 2.367,
+   "seconds_from_peak": 39.0,
+   "in_window": false,
+   "share_this_close": 0.855
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "no_other_star",
+   "scans_counted": 0,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_54/holding/spliced_blc0001020304050607_guppi_57869_76210_HIP26624_0002.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2188.392505,
+   "catalogue_drift": 0.009566,
+   "ra_deg": 84.879794,
+   "dec_deg": -3.564704,
+   "header_dec_deg": -3.5644,
+   "hit_snr": 3595.76
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "no other star observed within 30 minutes",
+ "satellites": "closest payload OPS 9316 (IDSCS 6) at 2.367 deg, +39 s from the peak; a pass this close in 86% of other times that night"
+}

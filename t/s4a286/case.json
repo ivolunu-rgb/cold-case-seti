@@ -1,0 +1,131 @@
+{
+ "id": "s4a286",
+ "star": "HIP103800",
+ "freq": 2612.103442,
+ "drift": 0.0383,
+ "found_again": true,
+ "mjd": 57691.02581018519,
+ "band": "S",
+ "strongest": 54.5,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP103800",
+   "snr": 54.5,
+   "ctrl": 37.9,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP102679",
+   "snr": 3.1,
+   "ctrl": 4.4,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP103800",
+   "snr": 2.5,
+   "ctrl": 4.7,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP102894",
+   "snr": 3.4,
+   "ctrl": 4.6,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP103800",
+   "snr": 3.0,
+   "ctrl": 4.4,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP102936",
+   "snr": 2.6,
+   "ctrl": 4.2,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  9.1,
+  10.6
+ ],
+ "others_1khz": 0,
+ "others_10khz": 5,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "the track keeps 60% of its S/N without its strongest time sample (S/N 54.48 on the whole scan, 32.69 without it); steady test signals kept 74% or more"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed is recovered (seed.recovered true) at snr 54.5 in the seed ON scan, but seed.on_scans_with_a_hit is 1, so it appears in only one ON scan. D1 fails: no OFF scan reaches margin 1.5 (track_vs_controls margins are -1.3, -2.2, -1.2, -1.4, -1.6 for scans 1, 2, 3, 4, 5), no OFF scan has track_exceeds_all_controls true, off_scans_stacked.margin_over_control_max is -1.6, and every OFF strongest_in_cutout list is empty. D2 cannot be tested because clock_probes was not run. D3 fails: lookalikes_1khz.strongest_other is empty, and the 10 kHz hits are outside the 300 Hz match window. D4 fails: largest_single_sample_share is 0.43 (below 0.5), and in track_without_strongest_sample the snr (32.69) is still above control_max_snr (28.33), so the second clause does not hold; the share of 0.60 with snr above controls is context only. The context is strongly suspicious: neighbourhood reports 11 other hits in the same cadence within 50 kHz, same_drift_twins lists 60 on-target lines with the same drift, 46 of which are also detected in OFF pointing 1 (some with off-target SNR above 16000, e.g. snr_off 16717), and the band is allocated to terrestrial broadband. The measured drift (+0.0383 Hz/s) has the opposite sign to the catalogue drift and is far from the barycentric expectation (-0.233 Hz/s), though a transmitter's own acceleration could explain part of that. Because the candidate is not detected off-target and no D1-D4 test applies, the case stays open. Follow-up priority is low because the hit is confined to one ON scan in a crowded band."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "The seed scan track is strong (seed.snr 54.5, scans[0].track.snr 54.5, control max 37.9, margin 16.6), but seed.on_scans_with_a_hit is 1 and the other ON scans (scans[2], scans[4]) sit at snr 2.5 and 3.0 against control maxima of about 4.7 and 4.4. D1 fails: the OFF margins are -1.3, -2.2, -1.2, -1.4 and -1.6 (scans[1,3,5]), no OFF scan has track_exceeds_all_controls true, off_scans_stacked.margin_over_control_max is -1.6, and every OFF strongest_in_cutout list is empty, so the second D1 clause cannot be met. D2 is not testable because clock_probes.done is false. D3 fails: lookalikes_1khz.strongest_other is empty, and the 10 kHz hits fall outside the 300 Hz window. D4 fails: scans[0].track_time_profile.largest_single_sample_share is 0.43, below 0.5, and in track_without_strongest_sample the snr (32.69) is still above control_max_snr (28.33), so the second clause does not hold; the share of 0.60 with snr above its controls is context only. The first verdict's reading of these numbers is correct, so `unresolved` is right. The context is strongly suspicious: neighbourhood.other_hits_per_scan puts all 11 other hits in the seed scan alone, the seed panel shows a broad bright horizontal band across the whole cutout around rows 100-180 s, and same_drift_twins shows 46 of 60 on-target lines also present in OFF pointing 1. Priority is low because the hit is confined to one ON scan with a burst-like profile."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2496.0,
+    "hi": 2690.0,
+    "kind": "terrestrial",
+    "service": "Broadband radio / educational broadband"
+   }
+  ],
+  "share_of_full_snr": 0.6,
+  "satellite": {
+   "name": "NIMIQ 6",
+   "separation_deg": 0.302,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.295
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_56/holding/spliced_blc1011121314151617_guppi_57691_02230_HIP103800_0039.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2612.103441,
+   "catalogue_drift": -0.038266,
+   "ra_deg": 315.494338,
+   "dec_deg": -6.318742,
+   "header_dec_deg": -6.3206,
+   "hit_snr": 17.6
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload NIMIQ 6 at 0.302 deg, -39 s from the peak; a pass this close in 30% of other times that night"
+}

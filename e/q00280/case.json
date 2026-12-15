@@ -1,0 +1,92 @@
+{
+ "id": "q00280",
+ "star": "HIP1242",
+ "freq": 1703.300737,
+ "drift": -2.5925,
+ "found_again": true,
+ "mjd": 57573.56165509259,
+ "band": "L",
+ "strongest": 13.6,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP1242",
+   "snr": 13.6,
+   "ctrl": 5.7,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP1012",
+   "snr": 3.6,
+   "ctrl": 5.1,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP1242",
+   "snr": 4.3,
+   "ctrl": 5.5,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP1161",
+   "snr": 4.5,
+   "ctrl": 5.1,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP1242",
+   "snr": 4.2,
+   "ctrl": 4.8,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP1185",
+   "snr": 4.0,
+   "ctrl": 4.8,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  12.2,
+  13.5
+ ],
+ "others_1khz": 0,
+ "others_10khz": 6,
+ "status": "member",
+ "parent": "q00279",
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1695.0,
+    "hi": 1710.0,
+    "kind": "sat_down",
+    "service": "Meteorological satellite downlink; mobile uplink"
+   }
+  ],
+  "share_of_full_snr": 1.08,
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_232/holding/spliced_blc0001020304050607_guppi_57573_48527_HIP1242_0015.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1703.300734,
+   "catalogue_drift": 2.554253,
+   "ra_deg": 3.867129,
+   "dec_deg": -16.133786,
+   "header_dec_deg": -16.5414,
+   "hit_snr": 31.43
+  }
+ }
+}

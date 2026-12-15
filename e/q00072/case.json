@@ -1,0 +1,136 @@
+{
+ "id": "q00072",
+ "star": "HIP49699",
+ "freq": 1628.441675,
+ "drift": -0.1084,
+ "found_again": true,
+ "mjd": 57521.032118055555,
+ "band": "L",
+ "strongest": 7.5,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP49699",
+   "snr": 2.0,
+   "ctrl": 4.7,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP48952",
+   "snr": 2.9,
+   "ctrl": 4.3,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP49699",
+   "snr": 7.5,
+   "ctrl": 5.7,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP49056",
+   "snr": 3.8,
+   "ctrl": 3.9,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP49699",
+   "snr": 2.6,
+   "ctrl": 4.2,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP49066",
+   "snr": 3.5,
+   "ctrl": 4.2,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  10.2,
+  10.6
+ ],
+ "others_1khz": 0,
+ "others_10khz": 3,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 4 scans within 30 minutes",
+ "satellites": "closest payload SPEKTR-R at 6.566 deg, -39 s from the peak; a pass this close in 96% of other times that night",
+ "probe": null,
+ "companions": "5 lead(s) measured; none rises and falls with it",
+ "flags": [],
+ "rfi_signs": [],
+ "members": [
+  "q00076",
+  "q00073",
+  "q00075",
+  "q00071",
+  "q00074"
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1626.5,
+    "hi": 1660.5,
+    "kind": "sat_up",
+    "service": "Mobile satellite uplink"
+   }
+  ],
+  "share_of_full_snr": 0.93,
+  "satellite": {
+   "name": "SPEKTR-R",
+   "separation_deg": 6.566,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.955
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 4,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_186/holding/spliced_blc0001020304050607_guppi_57521_02775_HIP49699_0011.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.8355,
+   "tsamp_s": 17.986,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1628.441675,
+   "catalogue_drift": 0.108383,
+   "ra_deg": 152.179752,
+   "dec_deg": 34.242263,
+   "header_dec_deg": 34.242,
+   "hit_snr": 28.18
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "D1 does not apply: off_scans_stacked.margin_over_control_max is -0.5 (below 1.0). Every OFF scan has track_vs_controls.margin_over_control_max below 1.5 (-1.4, -0.1, -0.7), and no OFF scan has track_exceeds_all_controls true. All OFF strongest_in_cutout lists are empty. D2 does not apply: there is no clock_probes block. D3 does not apply: lookalikes_1khz.strongest_other is empty, with 0 other targets within 1 kHz. D4 does not apply: in the seed scan (pos 2) largest_single_sample_share is 0.27 (under 0.5). Without the strongest sample the track keeps snr 7.0 against a control max of 5.45, and share_of_full_snr is 0.93, so the signal is steady and not a burst. The seed track (snr 7.5) exceeds all 46 controls (max 5.7) in the seed ON scan. That is the only ON scan with a hit: the other two ON scans have track SNR of 2.0 and 2.6, below their controls. This lowers follow-up priority. Context raises suspicion: the band is a Mobile satellite uplink (Inmarsat terminals), the family block shows 6 lines across 79 kHz switching on in the same ON scan (a structured multi-carrier event), and 62 other hits sit in the neighbourhood. The measured drift (-0.1084) is close to the expected barycentric drift (-0.1169), but the catalogue drift has the opposite sign. None of this is direct evidence, so the case stays open. Priority is low because only one of three ON scans shows the signal and the context is busy."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I re-applied D1-D4 to the brief fields. D1: off_scans_stacked.margin_over_control_max is -0.5 (needs above 1.0); the OFF scan margins are -1.4 (scans[1]), -0.1 (scans[3]) and -0.7 (scans[5]), all under 1.5; no OFF scan has track_exceeds_all_controls true; every OFF strongest_in_cutout is empty, so no near-prediction OFF entry exists. D2: there is no clock_probes block. D3: lookalikes_1khz.strongest_other is empty and other_targets is 0. D4: scans[2].track_time_profile.largest_single_sample_share is 0.27, below 0.5; track_without_strongest_sample gives snr 7.0 against control_max_snr 5.45 and share_of_full_snr 0.93, so the track stays above its controls and is steady rather than a burst. The seed track (snr 7.5, margin +1.8) beats all 46 controls only in scans[2]; the other ON scans fall below their controls (margins -2.7 and -1.6). Context is suspicious but never closes a case: the band is a mobile satellite uplink (allocation), and the family block shows 6 lines across 79 kHz in the same ON scan (the first verdict's reading, which I accept). The 10 kHz lookalikes (9 hits, 3 targets, 0 with similar drift) and 62 neighbourhood hits show a busy band. The measured drift of -0.1084 is near the expected -0.1169, though the catalogue drift has the opposite sign. The first verdict's D1-D4 evaluation is correct and its context_suspicion of 0.6 is reasonable. Priority is low because only one of three ON scans shows the signal and the context is busy."
+  }
+ ]
+}

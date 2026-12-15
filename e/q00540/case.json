@@ -1,0 +1,137 @@
+{
+ "id": "q00540",
+ "star": "HIP51814",
+ "freq": 2413.985298,
+ "drift": -3.8649,
+ "found_again": true,
+ "mjd": 57869.94944444444,
+ "band": "S",
+ "strongest": 192.9,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP51814",
+   "snr": 4.8,
+   "ctrl": 5.3,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP50760",
+   "snr": 4.5,
+   "ctrl": 5.2,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP51814",
+   "snr": 4.5,
+   "ctrl": 4.9,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP50900",
+   "snr": 4.3,
+   "ctrl": 5.2,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP51814",
+   "snr": 192.9,
+   "ctrl": 133.0,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP51468",
+   "snr": 4.4,
+   "ctrl": 51.3,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  13.2,
+  60.0
+ ],
+ "others_1khz": 1,
+ "others_10khz": 9,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 4 scans within 30 minutes",
+ "satellites": "closest payload MOLNIYA 1-69 at 4.266 deg, +39 s from the peak; a pass this close in 60% of other times that night",
+ "probe": "toward other stars the event's frequency does not stand out from the rest of the same spectra: 1 of 54 scans, chance 0.1 (window +-2000 Hz), 1 with the factor of 32 set for up to 32 events",
+ "companions": "not measured",
+ "flags": [
+  "62% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 83.93 against 19.92)",
+  "the track keeps 44% of its S/N without its strongest time sample (S/N 192.86 on the whole scan, 83.93 without it); steady test signals kept 74% or more"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2400.0,
+    "hi": 2483.5,
+    "kind": "ism",
+    "service": "ISM band"
+   }
+  ],
+  "share_of_full_snr": 0.44,
+  "satellite": {
+   "name": "MOLNIYA 1-69",
+   "separation_deg": 4.266,
+   "seconds_from_peak": 39.0,
+   "in_window": false,
+   "share_this_close": 0.6
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 4,
+   "scans_matched": 0
+  },
+  "probe": {
+   "scans": 54,
+   "standing_out": 1
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_54/holding/spliced_blc0001020304050607_guppi_57869_82032_HIP51814_0018.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2413.985296,
+   "catalogue_drift": 3.864862,
+   "ra_deg": 158.790391,
+   "dec_deg": 57.082635,
+   "header_dec_deg": 57.0828,
+   "hit_snr": 50.57
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed scan (scans[4], ON) has track.snr 192.9, but scans[4].track_time_profile.largest_single_sample_share is 0.62 against an even-share expectation of 0.06, so most of the track power comes from one time sample at 237.3 s. brightest_sample_in_cutout is 498.7 noise units at that same time, 917 Hz from the prediction, which is a wide-frequency burst rather than a steady narrow tone. The cutout lists several strong detections at drifts of about -3.9 to -4.0 Hz/s spread over 120 Hz (strongest_in_cutout), which is typical of one burst smeared across many drift hypotheses. The control windows in this scan also reach 133 SNR (control_windows.max_snr), so the scan is full of such burst energy. Removing the strongest sample leaves 0.44 of the SNR, far below the 0.74 that steady test signals keep, though it still exceeds its controls, so I rest the verdict on the 0.62 single-sample share only. The signal is also present in only 1 of 3 ON scans (on_scans_with_a_hit = 1), the measured drift has the opposite sign to the catalogue drift (drift_sign_differs_from_catalogue), and the band is the 2.4 GHz ISM band (allocation). The plot shows two bright, horizontally short smears in the seed panel (around 100 s and 240 s) that look like bursts, not a continuous diagonal line. OFF pointing 3 also contains a strong burst near t = 18 s (brightest_sample_in_cutout 372.5), supporting burst-type interference in this chunk. No OFF-scan detection of the candidate itself exists (off_scans_stacked.margin_over_control_max = -46.8), so D1 does not apply."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "scans[4].track_time_profile.largest_single_sample_share is 0.62, above the 0.5 threshold of D4 (steady expectation 0.06), and the peak time (237.3 s) coincides with brightest_sample_in_cutout (498.7 noise units), so the track power is dominated by one time sample. The cutout holds a cluster of detections at drift of about -3.9 to -4.0 Hz/s spread over about 120 Hz (strongest_in_cutout), and the control windows in the same scan reach 133 SNR (control_windows.max_snr, p95 130.4). That is burst energy covering the whole scan, not a narrow tone. The second D4 criterion is not met: track_without_strongest_sample.snr 83.93 is still above control_max_snr 19.92, and share_of_full_snr 0.44 under 0.70 with the track still above its controls is context only. The first criterion alone qualifies. D1 does not apply: off_scans_stacked.margin_over_control_max is -46.8, no OFF scan has margin of 1.5 or more, and no OFF scan has track_exceeds_all_controls true. D2 cannot be tested because clock_probes was not done. D3 does not apply: lookalikes_1khz.strongest_other has one entry (OFF pointing 3), and D3 needs two different targets. Context supports interference but is not used to close the case: the ISM band 2400-2483.5 MHz (allocation), the measured drift sign opposite to the catalogue (seed.drift_sign_differs_from_catalogue), and a signal in only 1 ON scan (seed.on_scans_with_a_hit)."
+  }
+ ]
+}

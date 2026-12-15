@@ -1,0 +1,132 @@
+{
+ "id": "s3r128",
+ "star": "HIP116106",
+ "freq": 1380.749708,
+ "drift": -0.335,
+ "found_again": true,
+ "mjd": 57516.58314814815,
+ "band": "L",
+ "strongest": 6764.2,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP116106",
+   "snr": 6764.2,
+   "ctrl": 2354.9,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP115260",
+   "snr": 3.2,
+   "ctrl": 4.4,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP116106",
+   "snr": 1624.0,
+   "ctrl": 1656.8,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP115294",
+   "snr": 3.0,
+   "ctrl": 5.0,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP116106",
+   "snr": 630.3,
+   "ctrl": 680.5,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP115302",
+   "snr": 806.2,
+   "ctrl": 840.4,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  812.4,
+  848.1
+ ],
+ "others_1khz": 652,
+ "others_10khz": 1001,
+ "set": "second",
+ "status": "open",
+ "flags": [
+  "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but 3 more such lines farther away put the chance of an unrelated line at 0.18",
+  "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 5: S/N 806.2 at -95.6 Hz, where 1 of 35 control windows hold one as strong); chance of an unrelated line that close 0.141"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "interference",
+   "open": false,
+   "text": "The seed is recovered in ON scan 0 at SNR 6764, and the signal is smooth in time (track_time_profile.largest_single_sample_share 0.17, track_without_strongest_sample.share_of_full_snr 0.86). It is a real, steady, drifting line, so D4 does not apply. D3 does apply: lookalikes_1khz.strongest_other contains two other targets, HIP53483 and HIP99655, at essentially the same frequency and a similar drift. This marks a local emitter, and the case is closed as probable RFI. The mechanism is not established. The band is allocated to military radar and radiolocation (allocation 1350-1390 MHz), and 852 other catalogue hits fall within 1 kHz, which fits a recurring local source. D1 is not formally met. The stacked OFF margin is -35.8, and no single OFF scan beats its controls. Only OFF pointing 3 lists an entry near the prediction (-95.6 Hz, drift -0.3054), and it sits among entries of the same drift at ±3 kHz, so the band is crowded. The control windows there are contaminated by the same lines, which makes the margins uninformative. The plot shows the same multi-line structure in ON scans 0, 2 and 4 and in OFF pointing 3. OFF 1 and OFF 2 are empty because they were taken at times when the ON scans show nothing either, so the ON/OFF timing is confounded. Spacing near 1.5-3 kHz and a common drift across about 60 twins (same_drift_twins) also suggest one transmitter with a structured signal."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "interference",
+   "open": false,
+   "text": "I applied D3 to lookalikes_1khz.strongest_other myself. HIP53483 sits 246 Hz from the candidate frequency with a drift difference of 0.038 Hz/s, and HIP99655 sits 42 Hz away with a drift difference of 0.105 Hz/s. The D3 limit is 300 Hz and 0.05 + 0.335/4 = 0.134 Hz/s, so both qualify and they are two different targets. That meets D3 and closes the case as rfi_probable. D4 does not apply: seed track_time_profile.largest_single_sample_share is 0.17 (below 0.5) and track_without_strongest_sample.share_of_full_snr is 0.86. D1 is not met: off_scans_stacked.margin_over_control_max is -35.8, no OFF scan has a track margin of 1.5 or more, and OFF 3's near entry is in a crowded band, so it is context only. D2 cannot be checked because clock_probes was not done. Context pushes strongly toward interference: allocation is military radar, there are 852 lookalikes within 1 kHz toward 652 other targets, and 60 same-drift twins appear across hundreds of kHz."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1350.0,
+    "hi": 1390.0,
+    "kind": "radar",
+    "service": "Fixed/mobile/radiolocation"
+   }
+  ],
+  "share_of_full_snr": 0.86,
+  "satellite": {
+   "name": "COSMOS 1295",
+   "separation_deg": 1.641,
+   "seconds_from_peak": 21.0,
+   "in_window": true,
+   "share_this_close": 0.515
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "no_other_star",
+   "scans_counted": 0,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_181/holding/spliced_blc0001020304050607_guppi_57516_50384_HIP116106_0003.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.8355,
+   "tsamp_s": 17.986,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1380.749708,
+   "catalogue_drift": 0.32515,
+   "ra_deg": 352.881262,
+   "dec_deg": -4.087403,
+   "header_dec_deg": -4.0883,
+   "hit_snr": 2564.69
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "no other star observed within 30 minutes",
+ "satellites": "closest payload COSMOS 1295 at 1.641 deg, +21 s from the peak; a pass this close in 52% of other times that night"
+}

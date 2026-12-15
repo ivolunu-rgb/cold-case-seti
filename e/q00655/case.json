@@ -1,0 +1,142 @@
+{
+ "id": "q00655",
+ "star": "HIP117795",
+ "freq": 2497.652251,
+ "drift": -0.4496,
+ "found_again": true,
+ "mjd": 57838.73585648148,
+ "band": "S",
+ "strongest": 63.6,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP117795",
+   "snr": 3.3,
+   "ctrl": 5.0,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP116707",
+   "snr": 4.7,
+   "ctrl": 14.8,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP117795",
+   "snr": 63.6,
+   "ctrl": 20.2,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP116944",
+   "snr": 3.0,
+   "ctrl": 4.7,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP117795",
+   "snr": 4.0,
+   "ctrl": 4.6,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP117217",
+   "snr": 3.2,
+   "ctrl": 10.4,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  10.9,
+  20.8
+ ],
+ "others_1khz": 0,
+ "others_10khz": 9,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 2 scans within 30 minutes",
+ "satellites": "closest payload COSMOS 2317 [GLONASS] at 6.141 deg, +39 s from the peak; a pass this close in 88% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "91% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 10.13 against 7.37)",
+  "the track keeps 16% of its S/N without its strongest time sample (S/N 63.57 on the whole scan, 10.13 without it); steady test signals kept 74% or more",
+  "in a satellite downlink band (Mobile satellite downlink, 2483.5 to 2500 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2483.5,
+    "hi": 2500.0,
+    "kind": "sat_down",
+    "service": "Mobile satellite downlink"
+   },
+   {
+    "lo": 2496.0,
+    "hi": 2690.0,
+    "kind": "terrestrial",
+    "service": "Broadband radio / educational broadband"
+   }
+  ],
+  "share_of_full_snr": 0.16,
+  "satellite": {
+   "name": "COSMOS 2317 [GLONASS]",
+   "separation_deg": 6.141,
+   "seconds_from_peak": 39.0,
+   "in_window": false,
+   "share_this_close": 0.875
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 2,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_32/holding/spliced_blc0001020304050607_guppi_57838_63578_HIP117795_0004.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2497.652251,
+   "catalogue_drift": 0.440059,
+   "ra_deg": 358.332693,
+   "dec_deg": 59.945116,
+   "header_dec_deg": 59.945,
+   "hit_snr": 31.76
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "The candidate is recovered in the seed scan (scans[2], ON) with snr 63.6 and a margin of 43.4 over the control maximum, but that detection is not a steady tone. scans[2].track_time_profile.largest_single_sample_share is 0.91, against an even share of 0.06, so nearly all the track power sits in one time sample at 127.8 s. The same sample is the brightest in the cutout (476.6 noise units, scans[2].brightest_sample_in_cutout). In the plot this appears as a single bright horizontal stripe across the full 5 kHz width of the third panel, not a diagonal line. This meets D4's first criterion. Without that sample the track keeps only 16% of its SNR (share_of_full_snr 0.16, snr 10.13), and the remaining value is only marginally above its re-measured control maximum of 7.37. That is far below the 0.74 or more retained by steady test signals. The other strong line in that scan (-3657 Hz, snr 41.4) probably comes from the same burst. Other findings are context only. The seed drift sign differs from the catalogue (-0.45 vs +0.44 Hz/s), and the same-drift twins are a large, unrelated family at the catalogue drift. The band is a Globalstar downlink (2483.5-2500 MHz). No other ON scan shows a hit (on_scans_with_a_hit = 1), and the OFF scans are not detected at the track position (off_scans_stacked margin -10.0, no OFF scan above 1.5). The case closes on the burst morphology alone, not on the band or the other context."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "D4's first test is met outright. In the seed scan, scans[2].track_time_profile.largest_single_sample_share is 0.91, against a threshold of 0.5 and an even share of 0.06. The brightest sample in the cutout (scans[2].brightest_sample_in_cutout, 476.6 noise units at 127.8 s) is the same sample that dominates the track (at_time_s 127.8). That matches the stripe across the full width of the third panel in the plot. A second strong blind detection in that scan sits 3657 Hz away (snr 41.4), which is what a broadband burst would leave. D1 and D3 do not apply: off_scans_stacked.margin_over_control_max is -10.0, no OFF scan has a track margin of 1.5 or more, and lookalikes_1khz.strongest_other is empty. D2 cannot be tested because clock_probes was not done. The first verdict's second D4 item is misapplied (see errors_in_first_verdict). It does not change the verdict, because the 0.91 share qualifies on its own, so the case closes as not_a_tone."
+  }
+ ]
+}

@@ -1,0 +1,131 @@
+{
+ "id": "q00462",
+ "star": "HIP18512",
+ "freq": 2492.124556,
+ "drift": 4.7258,
+ "found_again": true,
+ "mjd": 57699.36524305555,
+ "band": "S",
+ "strongest": 463.5,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP18512",
+   "snr": 463.5,
+   "ctrl": 19.4,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP17375",
+   "snr": 3.9,
+   "ctrl": 5.2,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP18512",
+   "snr": 5.0,
+   "ctrl": 5.4,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP17385",
+   "snr": 4.2,
+   "ctrl": 5.0,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP18512",
+   "snr": 4.2,
+   "ctrl": 5.6,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP17389",
+   "snr": 4.3,
+   "ctrl": 4.6,
+   "above": false
+  }
+ ],
+ "off_summed": null,
+ "others_1khz": 1,
+ "others_10khz": 7,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload VANGUARD 1 at 1.746 deg, -39 s from the peak; a pass this close in 56% of other times that night",
+ "probe": null,
+ "companions": "1 lead(s) measured; none rises and falls with it",
+ "flags": [
+  "in a satellite downlink band (Mobile satellite downlink, 2483.5 to 2500 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2483.5,
+    "hi": 2500.0,
+    "kind": "sat_down",
+    "service": "Mobile satellite downlink"
+   }
+  ],
+  "share_of_full_snr": 1.25,
+  "satellite": {
+   "name": "VANGUARD 1",
+   "separation_deg": 1.746,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.555
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_64/holding/spliced_blc0001020304050607_guppi_57699_31557_HIP18512_0033.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2492.124579,
+   "catalogue_drift": -3.654399,
+   "ra_deg": 59.369579,
+   "dec_deg": -1.159464,
+   "header_dec_deg": -1.5178,
+   "hit_snr": 126.46
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "No direct evidence applies. D1: all three OFF scans fall below their controls (scans[1].track_vs_controls.margin_over_control_max -1.3, scans[3] -0.8, scans[5] -0.3), none has track_exceeds_all_controls true, strongest_in_cutout is empty in every OFF scan, and off_scans_stacked is null. D2: clock_probes was not done, so there is no comb evidence. D3: lookalikes_1khz lists only one other target (HIP17205, about 800 Hz away, drift 1.72 Hz/s against 4.73), which is context only. D4: scans[0].track_time_profile.largest_single_sample_share is 0.42, below 0.5, and track_without_strongest_sample keeps snr 579 against control_max_snr 43 (share_of_full_snr 1.25), so the hit is not a single burst. The signal is very strong in the first ON scan (track snr 463.5, margin 444 over controls) but absent in the two later ON scans (scans[2] margin -0.4, scans[4] margin -1.4), which lowers follow-up priority but does not close the case. Context is suspicious: the band is the Globalstar mobile-satellite downlink (allocation), the measured drift of +4.7 Hz/s has the opposite sign from the catalogue drift and is far from the expected sky drift of -0.22 Hz/s (expected_drift_barycentric_rest), and same_drift_twins lists 22 ON lines near this frequency with none in the OFF scan (stale, measured for an earlier seed). In the plot the first ON panel shows a staircase track for about 100 s above a dark empty band, and the later panels show noise."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I applied D1-D4 number by number and none qualifies. D1: scans[1], scans[3] and scans[5] have track_vs_controls.margin_over_control_max of -1.3, -0.8 and -0.3, so none reaches 1.5. None has track_exceeds_all_controls true, strongest_in_cutout is empty in all three OFF scans, and off_scans_stacked is null. D2: clock_probes.done is false, so no comb evidence exists. D3: lookalikes_1khz.strongest_other holds one target (HIP17205). Its drift of 1.722 is not within 0.05 + 0.25*4.73 (about 1.23) of 4.73, and it is about 800 Hz away, so it fails on drift, and one target would be context only anyway. D4: scans[0].track_time_profile.largest_single_sample_share is 0.42, under 0.5. In track_without_strongest_sample, snr is 579 against control_max_snr 43, so the track survives removal of its strongest sample and share_of_full_snr is 1.25, above 0.70. The hit is therefore not a single burst. The first verdict's D1-D4 application is correct. It missed one thing in the context: same_drift_twins is marked stale, so the 22 ON lines at drift -2.4 to -2.9 Hz/s are not usable for this track. Several of them sit 1.3 MHz away at snr around 1000. Separately, the seed signal is far more intense than the usual sky-only candidate. Scans[0] shows a very bright adjacent set of lines (strongest_in_cutout snr 344, 251, 240 at drifts near +3.6, a bright sample of 839 noise units), the signal appears in only one ON scan, the band is the Globalstar downlink (allocation), and the drift sign differs from the catalogue and is far from the expected -0.22 Hz/s. Taken together this is very suspicious, but it is context and cannot close the case. The follow-up priority stays low because the signal is in only one ON scan and the context is loud."
+  }
+ ]
+}

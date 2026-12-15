@@ -1,0 +1,135 @@
+{
+ "id": "q00580",
+ "star": "HIP99427",
+ "freq": 2250.197637,
+ "drift": -2.6021,
+ "found_again": true,
+ "mjd": 57885.372465277775,
+ "band": "S",
+ "strongest": 21.9,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP99427",
+   "snr": 4.3,
+   "ctrl": 5.1,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP100670",
+   "snr": 4.0,
+   "ctrl": 5.1,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP99427",
+   "snr": 4.2,
+   "ctrl": 4.6,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP99560",
+   "snr": 3.9,
+   "ctrl": 4.5,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP99427",
+   "snr": 21.9,
+   "ctrl": 10.1,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP99759",
+   "snr": 3.9,
+   "ctrl": 4.8,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  11.8,
+  13.6
+ ],
+ "others_1khz": 0,
+ "others_10khz": 2,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 4 scans within 30 minutes",
+ "satellites": "closest payload COSMOS 2270 at 5.968 deg, +39 s from the peak; a pass this close in 61% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "53% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 23.86 against 17.59)",
+  "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2200.0,
+    "hi": 2290.0,
+    "kind": "sat_down",
+    "service": "Space operation / space research / Earth exploration downlink"
+   }
+  ],
+  "share_of_full_snr": 1.09,
+  "satellite": {
+   "name": "COSMOS 2270",
+   "separation_deg": 5.968,
+   "seconds_from_peak": 39.0,
+   "in_window": false,
+   "share_this_close": 0.61
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 4,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_64/holding/spliced_blc3031323334353637_guppi_57885_32181_HIP99427_0006.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2250.197636,
+   "catalogue_drift": 2.592519,
+   "ra_deg": 302.718406,
+   "dec_deg": 77.238973,
+   "header_dec_deg": 77.2411,
+   "hit_snr": 41.14
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed ON scan (scans[4]) puts 53% of the track's power into a single time sample at 109.5 s (track_time_profile.largest_single_sample_share = 0.53; a steady tone would give 0.06), which meets the D4 burst threshold. The brightest sample in the cutout is 108.1 noise units at that same time (brightest_sample_in_cutout), and the plot shows a saturated horizontal yellow band at about 100-125 s across the whole 5 kHz width in the fifth panel, with the rest of the scan unusually dark. That is a wideband transient, not a narrowband drifting tone. The track_without_strongest_sample test does not rescue it: share_of_full_snr is 1.09, and snr 23.86 stays above control_max_snr 17.59, but the control maximum itself jumps from 10.1 to 17.6 once the sample is removed, so the controls are also contaminated by the burst. D4's second condition (nothing left without the sample) is not met, only the first (burst-dominated single sample). The signal appears in only 1 of 3 ON scans (on_scans_with_a_hit = 1), and the other ON scans (scans[0], scans[2]) are below their controls by 0.8 and 0.4. The catalogue drift sign differs from the measured drift (seed.drift_sign_differs_from_catalogue), and the measured drift of -2.6 Hz/s does not match the barycentric expectation of -0.03 Hz/s (expected_drift_barycentric_rest). These are context only. The band is a spacecraft downlink allocation (allocation), which raises suspicion but is not direct evidence. The OFF scans show nothing (off_scans_stacked margin -1.8), so D1 is not met. Both lookalike windows are empty at 1 kHz, so D3 is not met."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "D4 qualifies through its first branch. scans[4].track_time_profile.largest_single_sample_share is 0.53, which is at or above 0.5 (a steady tone would give even_share_would_be 0.06). The strongest sample in the whole cutout (brightest_sample_in_cutout, 108.1 noise units) falls at the same 109.5 s. The plot shows a saturated yellow band across the full 5 kHz width at about 100-125 s, with the background darker around it. That is a broadband transient, not a narrowband tone. The track_without_strongest_sample test (share_of_full_snr 1.09, snr 23.86 above control_max_snr 17.59) is the second branch of D4 and is not met, as the first verdict says. This does not undo the first branch, which stands by itself. The first verdict explains this correctly: control_max_snr rises from 10.1 to 17.6 once the sample is removed, so the controls are also affected by the burst. A measured drift of -2.6 Hz/s against a catalogue drift of +2.59 Hz/s (seed.drift_sign_differs_from_catalogue) is consistent with a drift search fitting a line to a burst. D1 is not met (off_scans_stacked margin -1.8, no OFF track above its controls). D3 is not met (lookalikes_1khz is empty). D2 is not available (clock_probes not done). Context only: the band is a spacecraft downlink allocation (allocation), and the signal appears in 1 of 3 ON scans (on_scans_with_a_hit)."
+  }
+ ]
+}

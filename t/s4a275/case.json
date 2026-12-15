@@ -1,0 +1,132 @@
+{
+ "id": "s4a275",
+ "star": "HIP77257",
+ "freq": 2417.066636,
+ "drift": -1.7698,
+ "found_again": true,
+ "mjd": 58008.810590277775,
+ "band": "S",
+ "strongest": 47.7,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP77257",
+   "snr": 47.7,
+   "ctrl": 29.9,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP76543",
+   "snr": 4.1,
+   "ctrl": 4.5,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP77257",
+   "snr": 3.9,
+   "ctrl": 4.7,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP76700",
+   "snr": 3.5,
+   "ctrl": 5.1,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP77257",
+   "snr": 3.8,
+   "ctrl": 5.3,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP76910",
+   "snr": 4.1,
+   "ctrl": 4.7,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  11.6,
+  13.2
+ ],
+ "others_1khz": 0,
+ "others_10khz": 2,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "60% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 21.5 against 20.26)",
+  "the track keeps 45% of its S/N without its strongest time sample (S/N 47.75 on the whole scan, 21.5 without it); steady test signals kept 74% or more"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed-scan track is dominated by one sample: scans[0].track_time_profile.largest_single_sample_share is 0.6 against an even share of 0.06, which meets the D4 threshold of 0.5. The removal test agrees in direction. In track_without_strongest_sample, full_snr falls from 47.75 to 21.5 when that one sample (at 255.6 s) is removed, a share of 0.45, and the reduced snr of 21.5 still sits just above control_max_snr of 20.26, so the strict D4 clause is not met; this is context only. The plot shows the bright emission in ON scan 0 confined to the last few time rows (about 250 to 290 s) and spanning roughly -0.9 to -0.4 kHz, not a continuous track across the 16 samples. The brightest_sample_in_cutout is 124.5 noise units at 255.6 s, consistent with one burst. Nothing else is detected in the other scans: OFF pointing 1 has margin -0.4 and the stacked OFF margin is -1.5, so D1 is not met. The other ON scans show track snr of about 4, within their controls. Context is mildly suspicious: the band is ISM (2400 to 2483.5 MHz), and the measured drift (-1.77 Hz/s) has the opposite sign to the catalogue drift and to the barycentric expectation (-0.16 Hz/s), though a mismatch alone proves nothing. The same-drift twins are numerous but do not meet D3 (lookalikes_1khz has zero hits)."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed-scan share test is the decisive item. scans[0].track_time_profile.largest_single_sample_share is 0.6 against an even share of 0.06, so the first clause of D4 applies on its own. The plot agrees: the bright emission in ON scan 0 sits in a block of roughly the last few time rows (about 250 to 290 s) and spans only about -0.9 to -0.4 kHz, with no continuous track across the 16 samples. The first verdict's second D4 clause (track_without_strongest_sample) is not met, since snr 21.5 is above control_max_snr 20.26, but it did not need to be met because the first clause suffices. D1 is not met: OFF pointing 1 has margin_over_control_max -0.4, off_scans_stacked margin is -1.5, and no OFF scan exceeds its controls. D3 is not met: lookalikes_1khz has zero hits, and the 10 kHz hits do not fall within the 300 Hz window. D2 cannot be tested because clock_probes was not done. The other ON scans have track snr near 4, within their controls, so they add nothing. Context leans toward interference: the band is ISM (allocation), and a short broadband-in-time burst in that band is typical of local emitters. The drift sign also disagrees with the catalogue and barycentric expectation (expected_drift_barycentric_rest -0.16 Hz/s), though that alone proves nothing. The first verdict's reasoning is sound and its D4 citation is correct."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2400.0,
+    "hi": 2483.5,
+    "kind": "ism",
+    "service": "ISM band"
+   }
+  ],
+  "share_of_full_snr": 0.45,
+  "satellite": {
+   "name": "COSMOS 2342",
+   "separation_deg": 3.547,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.475
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 1,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17B_999_30/holding/spliced_blc1011121314151617_guppi_58008_70035_HIP77257_0044.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2417.066636,
+   "catalogue_drift": 1.769801,
+   "ra_deg": 236.610893,
+   "dec_deg": 7.353069,
+   "header_dec_deg": 7.3528,
+   "hit_snr": 15.71
+  }
+ },
+ "repeat": "absent in 1 other observation (1 with on-star scans only)",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload COSMOS 2342 at 3.547 deg, -39 s from the peak; a pass this close in 48% of other times that night"
+}

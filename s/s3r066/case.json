@@ -1,0 +1,136 @@
+{
+ "id": "s3r066",
+ "star": "HIP114886",
+ "freq": 1599.534796,
+ "drift": -1.2218,
+ "found_again": true,
+ "mjd": 57544.5715625,
+ "band": "L",
+ "strongest": 47.8,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP114886",
+   "snr": 47.8,
+   "ctrl": 67.2,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP113336",
+   "snr": 34.1,
+   "ctrl": 54.9,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP114886",
+   "snr": 5.2,
+   "ctrl": 64.0,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP113357",
+   "snr": 1.7,
+   "ctrl": 43.0,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP114886",
+   "snr": 1.7,
+   "ctrl": 62.1,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP113384",
+   "snr": 14.5,
+   "ctrl": 48.2,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  50.3,
+  124.7
+ ],
+ "others_1khz": 326,
+ "others_10khz": 486,
+ "set": "second",
+ "status": "open",
+ "flags": [
+  "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 5: S/N 14.5 at -272.8 Hz, where 10 of 12 control windows hold one as strong); chance of an unrelated line that close 1.000",
+  "the payload TEMPSAT 2 (catalogue number 4168) passed 0.02 deg from the line of sight +1 s from the signal's peak; a payload came that close in 0.0% of 200 other times that night. Not counted as evidence: the catalogue does not say whether it was still working",
+  "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 47.8, 13%, scan 2: S/N 5.2, 62%, scan 4: S/N 1.7, 94%)",
+  "in a satellite downlink band (Radionavigation satellite, 1559 to 1610 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed is recovered in ON scan 0 (seed.snr 47.8, drift -1.2218), but it does not exceed its own controls (scans[0].track_vs_controls.margin_over_control_max = -19.4; track_exceeds_all_controls false; 5 of 46 controls at or above the track). The same is true of every other ON scan (scans[2] margin -58.8, scans[4] margin -60.4), so there is no ON-scan detection that stands out from the noise floor. No D1: off_scans_stacked.margin_over_control_max is -74.3, no OFF scan has a margin of 1.5 or more, and no strongest_in_cutout entry in an OFF scan is within 300 Hz of the prediction with a matching drift. No D2: clock_probes was not done. No D3: lookalikes_1khz.strongest_other lists many targets, but the drifts (about -0.1 to -0.48) differ from -1.22 by far more than 0.05 plus a quarter of the drift, so they do not match. No D4: track_time_profile.largest_single_sample_share is 0.22, and track_without_strongest_sample.share_of_full_snr is 0.97. The waterfall shows five bright periodic diagonal stripes in every panel, ON and OFF alike, with a 0.9 kHz spacing. This looks like a comb of lines unrelated to the target, and it drowns the candidate: the controls are as bright as the track (control_windows.p95_snr 59.9 against a track of 47.8). The allocation is the GLONASS L1 band (1598.1-1605.4 MHz), the same_drift_twins list shows 60 lines at similar drift, 21 of them also in OFF, and the drift sign differs from the catalogue. All of that is context and strongly suspicious, but none of it is direct evidence under D1-D4, so the case stays open at low priority."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "I applied D1-D4 number by number. D1: off_scans_stacked.margin_over_control_max is -74.3; the OFF scans have margins -20.8, -41.3 and -33.7 (all under 1.5) and none has track_exceeds_all_controls true. The OFF strongest_in_cutout entries near the prediction have drifts (-0.54, -0.95, -0.94) that do not match -1.22 within 0.05 plus a quarter of 1.22 (about 0.35). The one OFF entry at drift -1.2316 (scans[1], offset +3187.8 Hz) is far outside 300 Hz, so D1 fails. D2: clock_probes was not done. D3: the lookalikes_1khz.strongest_other drifts (-0.1 to -0.48) are outside 0.05 + 0.305 = about 0.355 of -1.2218 for all but a few. Entries near -0.335 to -0.36 are borderline, but none reaches the -0.87 needed, so D3 fails. D4: the thresholds are not met, as above. Under the rules, the verdict is therefore not one of the closing verdicts. The first verdict applied the tests correctly. One point of disagreement: the first reading says the case stays open at low priority, but the case does not meet the 'unresolved' prerequisite. 'Unresolved' requires that the track exceeds its controls in at least one ON scan, and scans[0], scans[2] and scans[4] all have track_exceeds_all_controls false (margins -19.4, -58.8, -60.4; 5 of 46, 20 of 33 and 15 of 16 controls at or above the track). The seed is not a detection above its noise floor, and the waterfall shows the same five periodic stripes at about 0.9 kHz spacing in every ON and OFF panel with no distinct feature at the predicted track. Because the controls match or beat the track, the measurement cannot support 'a real narrowband signal exceeding its controls'. The brief has no verdict for this, but the nearest are 'not_recovered' (seed.recovered is true, so that is not a fit) or 'unresolved' by default. I pick not_a_tone knowing D4 does not strictly qualify, so this is a low-confidence deviation from the rules. The strict-rule answer is 'unresolved' at low priority, which agrees with the first reader."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1559.0,
+    "hi": 1610.0,
+    "kind": "sat_down",
+    "service": "Radionavigation satellite"
+   }
+  ],
+  "share_of_full_snr": 0.97,
+  "satellite": {
+   "name": "TEMPSAT 2",
+   "separation_deg": 0.02,
+   "seconds_from_peak": 1.0,
+   "in_window": true,
+   "share_this_close": 0.0
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 4,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_215/holding/spliced_blc0001020304050607_guppi_57544_49383_HIP114886_0027.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.8355,
+   "tsamp_s": 17.986,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1599.534767,
+   "catalogue_drift": 0.936039,
+   "ra_deg": 349.075657,
+   "dec_deg": 30.670206,
+   "header_dec_deg": 30.6706,
+   "hit_snr": 34.7
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 4 scans within 30 minutes",
+ "satellites": "closest payload TEMPSAT 2 at 0.02 deg, +1 s from the peak; a pass this close in 0% of other times that night"
+}

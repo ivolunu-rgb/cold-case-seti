@@ -1,0 +1,130 @@
+{
+ "id": "q00118",
+ "star": "HIP39157",
+ "freq": 1140.39236,
+ "drift": -2.0396,
+ "found_again": true,
+ "mjd": 57456.02271990741,
+ "band": "L",
+ "strongest": 6.0,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP39157",
+   "snr": 4.0,
+   "ctrl": 4.6,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP39157_OFF",
+   "snr": 4.2,
+   "ctrl": 4.8,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP39157",
+   "snr": 3.7,
+   "ctrl": 5.0,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP39157_OFF",
+   "snr": 3.5,
+   "ctrl": 5.6,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP39157",
+   "snr": 6.0,
+   "ctrl": 4.6,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP39157_OFF",
+   "snr": 4.3,
+   "ctrl": 4.9,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  12.1,
+  13.9
+ ],
+ "others_1khz": 0,
+ "others_10khz": 36,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 4 scans within 30 minutes",
+ "satellites": "closest payload GLOBALSTAR M043 at 1.562 deg, +23 s from the peak; a pass this close in 18% of other times that night",
+ "probe": null,
+ "companions": "5 lead(s) measured; none rises and falls with it",
+ "flags": [],
+ "rfi_signs": [],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 960.0,
+    "hi": 1164.0,
+    "kind": "aero",
+    "service": "Aeronautical radionavigation"
+   }
+  ],
+  "share_of_full_snr": 1.06,
+  "satellite": {
+   "name": "GLOBALSTAR M043",
+   "separation_deg": 1.562,
+   "seconds_from_peak": 23.0,
+   "in_window": true,
+   "share_this_close": 0.185
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 4,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_79/holding/spliced_blc02030405_2bit_guppi_57456_01963_HIP39157_0007.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.8355,
+   "tsamp_s": 17.986,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1140.39236,
+   "catalogue_drift": 2.029726,
+   "ra_deg": 120.133874,
+   "dec_deg": 29.212354,
+   "header_dec_deg": 29.2069,
+   "hit_snr": 34.2
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "No D1-D4 criterion is met. D1: the three OFF scans have track margins of -0.6, -2.1 and -0.6 (scans[1], [3], [5] track_vs_controls.margin_over_control_max), none exceeds all of its controls, and off_scans_stacked.margin_over_control_max is -1.8, so the candidate is not detected off-target; their strongest_in_cutout lists are empty. D2: no clock_probes block is present. D3: lookalikes_1khz.strongest_other is empty (0 hits), so at most the 10 kHz window has hits, which is context only. D4: in the seed scan the largest single-sample share is 0.30, below 0.5, and with the strongest sample removed the SNR is 6.36 versus a control max of 4.54 with share_of_full_snr 1.06, so the track is not made of one burst. The seed track (SNR 6.0) exceeds all 46 controls in only one ON scan (scans[4]), by a margin of 1.4; the other two ON scans (scans[0], [2]) are below their controls, so the signal is weak and appears in just one ON scan. Context raises suspicion: the band 960-1164 MHz is aeronautical radionavigation (DME/TACAN, allocation), the measured drift of -2.04 Hz/s is far from the expected -0.09 Hz/s, the catalogue drift has the opposite sign, and neighbourhood shows 16 other hits in the cadence, 10 of them in the seed scan. None of this is direct evidence, so the case stays open at low priority because it is weak and seen in a single ON scan."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I re-applied D1-D4 number by number and none qualifies. D1: the OFF scans have track_vs_controls.margin_over_control_max of -0.6 (scans[1]), -2.1 (scans[3]) and -0.6 (scans[5]); none is 1.5 or more, and none has track_exceeds_all_controls true. off_scans_stacked.margin_over_control_max is -1.8, below the 1.0 threshold. All OFF strongest_in_cutout lists are empty, so there is no blind-detection match near the prediction. D2: there is no clock_probes block, so the test cannot apply. D3: lookalikes_1khz.strongest_other is empty (other_targets 0); the 10 kHz window has 36 other targets, but that wider window is context only. D4: in the seed scan (scans[4]) largest_single_sample_share is 0.30, below 0.5. In track_without_strongest_sample, snr is 6.36 against control_max_snr 4.54, so the track still exceeds its controls and share_of_full_snr is 1.06, well above 0.70; the track is not a single burst. The seed track (snr 6.0) beats all 46 controls (at_least_track 0, margin 1.4) in the single ON scan scans[4], so the case meets the unresolved criteria. Context is suspicious: the band is aeronautical radionavigation (allocation), the measured drift of -2.04 Hz/s is far from the expected -0.09 Hz/s, the catalogue drift has opposite sign, and neighbourhood shows 10 other hits in the seed scan. None of this is direct evidence. The signal is weak and appears in only one ON scan (seed.on_scans_with_a_hit 1), so low follow-up priority fits."
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "id": "q00185",
+ "star": "HIP39494",
+ "freq": 2261.945185,
+ "drift": 1.301,
+ "found_again": true,
+ "mjd": 57817.088159722225,
+ "band": "S",
+ "strongest": 142.3,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP39494",
+   "snr": 142.3,
+   "ctrl": 4.2,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP38254",
+   "snr": 3.5,
+   "ctrl": 4.4,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP39494",
+   "snr": 3.3,
+   "ctrl": 4.6,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP38266",
+   "snr": 4.0,
+   "ctrl": 4.6,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP39494",
+   "snr": 4.0,
+   "ctrl": 4.9,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP38403",
+   "snr": 4.7,
+   "ctrl": 4.7,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  12.2,
+  12.3
+ ],
+ "others_1khz": 1,
+ "others_10khz": 1,
+ "status": "member",
+ "parent": "q00184",
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2200.0,
+    "hi": 2290.0,
+    "kind": "sat_down",
+    "service": "Space operation / space research / Earth exploration downlink"
+   }
+  ],
+  "share_of_full_snr": 0.45,
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_19/holding/spliced_blc0001020304050607_guppi_57817_07617_HIP39494_0014.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2261.945185,
+   "catalogue_drift": -1.262777,
+   "ra_deg": 121.094724,
+   "dec_deg": 43.961683,
+   "header_dec_deg": 43.9614,
+   "hit_snr": 33.85
+  }
+ }
+}

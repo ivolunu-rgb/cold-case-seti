@@ -5,9 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Closed cases · Cold Case</title>
 <meta name="description" content="An independent second look at signals a search for extraterrestrial technology detected and discarded: each rechecked in the open data, closed only by a written rule, with hidden test signals to measure the rules.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Serif:wght@400;500;600&amp;display=swap">
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-serif-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
@@ -21,12 +20,13 @@
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-<div class="wrap">
-<header class="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
 <a class="brand" href="/">Cold Case</a>
-<nav class="main" aria-label="Main"><a href="/open/">Open events</a><a href="/closed/" aria-current="page">Closed cases</a><a href="/second/">Second set</a><a href="/third/">Third set</a><a href="/blind/">Blind search</a><a href="/sky/">Sky</a><a href="/rules/">Rules</a><a href="/atlas/">Atlas</a><a href="/errors/">Errors</a><a href="/desk/">Desk</a><a href="/about/">About</a></nav>
-</header>
-
+<nav class="nav" aria-label="Main"><ul><li><a href="/open/" aria-current="true">Signals</a></li><li><a href="/rules/">How we decide</a></li><li><a href="/sky/">Sky</a></li><li><a href="/desk/">Help</a></li><li><a href="/about/">About</a></li></ul></nav>
+</div></header>
+<nav class="subnav" aria-label="In this section"><div class="wrap"><ul><li><a href="/open/">The 771, open</a></li><li><a href="/closed/" aria-current="page">The 771, closed</a></li><li><a href="/second/">Seen three times</a></li><li><a href="/third/">Just below the cut</a></li><li><a href="/blind/">Galaxies, searched blind</a></li></ul></div></nav><main id="main">
+<div class="wrap legacy">
 <section class="hero">
 <h1>Closed cases</h1>
 <p>602 of the 771 signals are closed, each by a rule that is code. 122 were shown to be local. 367 were a burst and not a steady tone. 113 were not found again at the catalogued place. 2 more have no public data and come last in the list.</p>
@@ -58,11 +58,8 @@
   });
 })();
 </script>
-
-<footer class="bottom">
-<div>Not affiliated with Breakthrough Listen, the SETI Institute or UC Berkeley.</div>
-<div>Data: Breakthrough Listen open data (Lebofsky et al. 2019) and the hit tables of Price et al. 2020. Code under the MIT licence. <a href="/data/ledger.json">The ledger as one file</a></div>
-</footer>
 </div>
+</main>
+<footer class="foot foot-gap"><div class="wrap"><p>Cold Case is run by one person with AI coding agents. Not affiliated with Breakthrough Listen, the SETI Institute or UC Berkeley. Data: Breakthrough Listen open data (Lebofsky et al. 2019) and the hit tables of Price et al. 2020. Code under the MIT licence.</p></div></footer>
 </body>
 </html>

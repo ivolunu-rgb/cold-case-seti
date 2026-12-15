@@ -1,0 +1,138 @@
+{
+ "id": "q00449",
+ "star": "HIP104521",
+ "freq": 1588.509106,
+ "drift": 0.6792,
+ "found_again": true,
+ "mjd": 58210.43372685185,
+ "band": "L",
+ "strongest": 408.7,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP104521",
+   "snr": 408.7,
+   "ctrl": 83.8,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP103730",
+   "snr": 9.2,
+   "ctrl": 4.6,
+   "above": true
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP104521",
+   "snr": 2.7,
+   "ctrl": 12.0,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP103778",
+   "snr": 3.7,
+   "ctrl": 4.4,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP104521",
+   "snr": 4.5,
+   "ctrl": 5.7,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP103798",
+   "snr": 3.6,
+   "ctrl": 4.5,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  16.6,
+  12.3
+ ],
+ "others_1khz": 1,
+ "others_10khz": 4,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload COSMOS 1547 at 4.922 deg, -39 s from the peak; a pass this close in 83% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "off-star scan(s) 1 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
+  "the line followed from scan to scan reaches off-star scan 1 only on a line of another drift (+0.985 Hz/s)",
+  "50% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 213.51 against 85.12)",
+  "the track keeps 52% of its S/N without its strongest time sample (S/N 408.68 on the whole scan, 213.51 without it); steady test signals kept 74% or more",
+  "in a satellite downlink band (Radionavigation satellite, 1559 to 1610 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1559.0,
+    "hi": 1610.0,
+    "kind": "sat_down",
+    "service": "Radionavigation satellite"
+   }
+  ],
+  "share_of_full_snr": 0.52,
+  "satellite": {
+   "name": "COSMOS 1547",
+   "separation_deg": 4.922,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.83
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT18A_999_36/holding/spliced_blc0001020304050607_guppi_58210_37474_HIP104521_0030.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1588.509102,
+   "catalogue_drift": -0.688787,
+   "ra_deg": 317.585417,
+   "dec_deg": 10.131581,
+   "header_dec_deg": 10.1308,
+   "hit_snr": 208.21
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "interference",
+   "open": false,
+   "text": "The candidate is recovered in the seed ON scan (scans[0].track.snr 408.7, controls max 83.8). D1 is met three ways: the stacked OFF-scan track sum exceeds all controls by 4.2 (off_scans_stacked.margin_over_control_max), OFF pointing 1 exceeds its controls by 4.6 (scans[1].track_vs_controls.margin_over_control_max, above the 1.5 chance threshold), and followed_line shows a line near the prediction in OFF pointing 1 (offset -29 Hz, drift 0.99). The seed-scan time profile gives largest_single_sample_share 0.5, exactly at the D4 threshold, and removing that sample leaves only 52% of the SNR (below the 0.70 steady-signal level). The plot agrees: the ON scan shows broadband horizontal stripes at 180-220 s and 255-275 s, so the energy is mostly wideband bursts and not a clean drifting tone. The measured drift is +0.68 Hz/s whereas the catalogue says -0.69 (drift_sign_differs_from_catalogue true), and the expected barycentric drift is only -0.07, which are more signs of a poorly defined track. Context: the band is a radionavigation satellite downlink allocation (1559-1610 MHz, GLONASS L1 nearby), and same_drift_twins lists many strong lines at the same drift. I did not use D2 or D3; clock_probes were not done and only one other target is within range, with a different drift. The mechanism is not established, so the verdict is rfi_probable."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "Re-reading the first verdict shows its D1 claims fail. scans[1].track_vs_controls.margin_over_control_max is 4.6, but the OFF-1 track snr is 9.2 against a control max of only 4.6, so the margin equals the control max by coincidence of the numbers; the margin is 4.6 and does clear the 1.5 bar on paper. However that OFF-1 track has largest_single_sample_share 0.6 at t=18.3 s, one burst, and the plot shows only a short patch near 30-40 s. A single burst does not show the candidate (a tone at the seed frequency and drift) is present off-target. Its strongest_in_cutout entries have drifts of 0.99, 1.05 and 1.30 against the candidate's 0.68, and the first verdict's own cutout-matching rule (within 0.05 + 0.17 = 0.22 Hz/s) rejects all three. Only one OFF scan has margin >= 1.5; the other two OFF scans are below their controls (-0.7, -0.9). off_scans_stacked.margin_over_control_max is 4.2, but the stacked sum is dominated by the OFF-1 burst (9.2 of 16.6), so it carries no independent information. Under a strict reading, D1 is therefore doubtful (stacked margin > 1.0 is nominally met, but it is a single burst). D2 not available, D3 not met (one other target, HIP74995, at drift -0.0, not matching 0.68). The strongest case is D4 on the first criterion: the seed-scan share is exactly 0.5, and the waterfall shows horizontal stripes spanning the whole panel at 180-220 s and 255-275 s, a broadband burst and not a drifting line; the brightest sample is 137 Hz from the prediction. The second D4 criterion fails (snr 213.5 > 85.1), so the D4 test as written needs both criteria, and the 'share >= 0.5' item alone qualifies as a burst per the brief. I judge the burst reading the best-supported, with the caveat that the 0.5 sits exactly at the threshold. Drift sign disagrees with the catalogue (seed.drift_sign_differs_from_catalogue), and the many strong same_drift_twins (snr_on > 1000 at -618 kHz, one also at snr_off 1147) point to a very noisy band."
+  }
+ ]
+}

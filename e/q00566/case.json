@@ -1,0 +1,130 @@
+{
+ "id": "q00566",
+ "star": "HIP21556",
+ "freq": 1647.639341,
+ "drift": 2.2465,
+ "found_again": true,
+ "mjd": 57541.71424768519,
+ "band": "L",
+ "strongest": 11.9,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP21556",
+   "snr": 11.9,
+   "ctrl": 11.3,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP20806",
+   "snr": 3.5,
+   "ctrl": 4.8,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP21556",
+   "snr": 4.0,
+   "ctrl": 5.0,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP21210",
+   "snr": 4.2,
+   "ctrl": 5.1,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP21556",
+   "snr": 4.4,
+   "ctrl": 4.3,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP21222",
+   "snr": 4.0,
+   "ctrl": 4.7,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  11.7,
+  13.3
+ ],
+ "others_1khz": 0,
+ "others_10khz": 13,
+ "status": "open",
+ "repeat": "absent in 1 other observation",
+ "session": "absent toward other stars in 4 scans within 30 minutes",
+ "satellites": "closest payload COSMOS 1317 at 4.508 deg, +39 s from the peak; a pass this close in 74% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [],
+ "rfi_signs": [],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1626.5,
+    "hi": 1660.5,
+    "kind": "sat_up",
+    "service": "Mobile satellite uplink"
+   }
+  ],
+  "share_of_full_snr": 0.87,
+  "satellite": {
+   "name": "COSMOS 1317",
+   "separation_deg": 4.508,
+   "seconds_from_peak": 39.0,
+   "in_window": true,
+   "share_this_close": 0.745
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 1,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 4,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_212/holding/spliced_blc0001020304050607_guppi_57541_61711_HIP21556_0020.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.8355,
+   "tsamp_s": 17.986,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1647.639341,
+   "catalogue_drift": -2.246493,
+   "ra_deg": 69.424441,
+   "dec_deg": -11.038881,
+   "header_dec_deg": -11.6381,
+   "hit_snr": 44.65
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "D1 does not apply: off_scans_stacked.margin_over_control_max is -1.6, and no OFF scan exceeds its controls (scans[1], [3] and [5] track_vs_controls margins are -1.3, -0.9 and -0.7). The OFF strongest_in_cutout lists are empty. D2 cannot be tested because clock_probes.done is false. D3 does not apply because lookalikes_1khz.strongest_other is empty; the 10 kHz lookalikes (13 other targets, 2 with similar drift) are context only. D4 does not apply: the seed-scan largest_single_sample_share is 0.49, just under the 0.5 threshold, and track_without_strongest_sample has snr 10.4 below control_max_snr 11.73 but share_of_full_snr is 0.87, above 0.70. Both D4 conditions are therefore not met, though the signal is close to burst-like. The detection is marginal: scans[0] margin over controls is only 0.6, the empirical p floor is 0.021, and the signal is gone without its strongest sample. It appears in only 1 of 3 ON scans; scans[4] has a margin of 0.1 and scans[2] is below its controls. The measured drift is +2.2465 against the catalogue's -2.2465, and the expected barycentric drift is -0.1168, a mismatch that proves nothing. The band is a mobile satellite uplink (allocation), and the same_drift_twins are huge-SNR lines in the ON scan, from an earlier seed on another track, so they are stale. The ON waterfall shows broadband bright bursts spanning the whole panel for roughly 70-180 s, which look like wideband interference rather than a narrowband tone. This raises context_suspicion but is not a closing criterion. No direct evidence meets D1-D4, so the case stays open at low priority."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "D1: off_scans_stacked.margin_over_control_max is -1.6. The OFF scans' track_vs_controls margins are -1.3 (scans[1]), -0.9 (scans[3]) and -0.7 (scans[5]). Every OFF strongest_in_cutout list is empty, so D1 does not apply. D2: clock_probes.done is false, so it cannot be tested. D3: lookalikes_1khz.strongest_other is empty, and the 10 kHz lookalikes are context only. D4: scans[0].track_time_profile.largest_single_sample_share is 0.49, which is under 0.5, so the first test fails by 0.01. For the second D4 condition, track_without_strongest_sample has snr 10.4 below control_max_snr 11.73 and full_snr 11.92 above full_control_max_snr 11.25, but share_of_full_snr is 0.87, which is not under 0.70. D4 therefore does not apply; the first verdict applied each threshold correctly. The signal is marginal, with a margin over controls of only 0.6 in the seed scan, 0.1 in scans[4] and a negative margin in scans[2]. The band is a mobile satellite uplink (allocation), the plot shows wideband bursts, and the drift sign differs from the catalogue. All of this raises context_suspicion but does not close the case. The same_drift_twins and clock_probes carry a 'stale' note, so I give them no weight. The first verdict's description of the ON panel is accurate. No D1-D4 item qualifies, so the case stays open at low priority."
+  }
+ ]
+}

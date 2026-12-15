@@ -1,0 +1,129 @@
+{
+ "id": "q00504",
+ "star": "HIP103800",
+ "freq": 2148.741587,
+ "drift": -4.965,
+ "found_again": true,
+ "mjd": 57691.02581018519,
+ "band": "S",
+ "strongest": 49.2,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP103800",
+   "snr": 49.2,
+   "ctrl": 88.7,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP102679",
+   "snr": 3.5,
+   "ctrl": 27.3,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP103800",
+   "snr": 4.0,
+   "ctrl": 31.4,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP102894",
+   "snr": 5.2,
+   "ctrl": 18.7,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP103800",
+   "snr": 4.3,
+   "ctrl": 4.8,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP102936",
+   "snr": 4.5,
+   "ctrl": 5.2,
+   "above": false
+  }
+ ],
+ "off_summed": null,
+ "others_1khz": 0,
+ "others_10khz": 0,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload NIMIQ 6 at 0.355 deg, -39 s from the peak; a pass this close in 44% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 49.2, 17%, scan 2: S/N 4.0, 67%, scan 4: S/N 4.3, 60%)"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2110.0,
+    "hi": 2200.0,
+    "kind": "terrestrial",
+    "service": "Mobile broadband downlink (AWS)"
+   }
+  ],
+  "share_of_full_snr": 1.0,
+  "satellite": {
+   "name": "NIMIQ 6",
+   "separation_deg": 0.355,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.445
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_56/holding/spliced_blc1011121314151617_guppi_57691_02230_HIP103800_0039.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2148.741485,
+   "catalogue_drift": 3.855295,
+   "ra_deg": 315.494338,
+   "dec_deg": -6.318742,
+   "header_dec_deg": -6.3206,
+   "hit_snr": 71.49
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed was recovered in scan 0 (seed.recovered true, snr 47.4), but the track does not exceed its noise floor: scans[0].track_vs_controls.margin_over_control_max is -39.5 and track_exceeds_all_controls is false (control max 88.7, 7 of 46 controls at least as strong as the track). The seed window is saturated, and strong neighbouring features in the cutout (strongest_in_cutout, e.g. snr 48.4 at -89.7 Hz offset) are of similar strength. The yellow track in the plot is real in the ON-1 panel, but it is a saturated band covering much of the panel. It is not a clean isolated tone. D1 does not apply: no OFF scan has a margin of 1.5 or more (OFF margins are -23.8, -13.5 and -0.7), no two OFF scans exceed all controls, and off_scans_stacked is null. D2 cannot be tested because clock_probes was not done. D3 does not apply: lookalikes_1khz has no entries from other targets. D4 does not apply: largest_single_sample_share is 0.41 (below 0.5) and track_without_strongest_sample keeps share_of_full_snr 1.0, so the track is not a single burst. The signal appears in only one ON scan (seed.on_scans_with_a_hit 1), the later ON scans show nothing, and the measured drift (-4.97 Hz/s) has the opposite sign from the catalogue drift (+3.86 Hz/s). The band is a terrestrial mobile downlink allocation (2110-2200 MHz), which raises suspicion, but context alone cannot close the case. The same_drift_twins block is stale (measured for an earlier seed) and was not used."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I applied D1-D4 number by number. D1 fails: OFF margins are scans[1] -23.8, scans[3] -13.5 and scans[5] -0.7 (all below the 1.5 bar), no OFF scan has track_exceeds_all_controls true, and off_scans_stacked is null. The strongest_in_cutout entries in the OFF scans sit 1.2 kHz or more from the prediction, so they are not near-prediction matches. D2 cannot be tested because clock_probes.done is false. D3 fails: lookalikes_1khz.strongest_other is empty and other_targets is 0. D4 fails: scans[0].track_time_profile.largest_single_sample_share is 0.41 (below 0.5) and track_without_strongest_sample has share_of_full_snr 1.0 with snr 49.37 not above control_max_snr 87.23, so the track is not a burst. The case stays open. The context is suspicious: allocation is a terrestrial mobile downlink band, the signal is in one ON scan only (seed.on_scans_with_a_hit 1), and the drift sign differs from the catalogue. The measured drift of -4.97 Hz/s is also far from the expected -0.19 Hz/s. None of this is direct evidence. One further point: the track does not exceed its controls in the seed scan (margin -39.5, 7 of 46 controls at least as strong). The window is saturated, so these controls are not a meaningful noise floor. The unresolved definition requires exceeding controls in at least one ON scan, which is not met here. That makes unresolved weaker than the first verdict implies, but no other verdict applies, since the signal is plainly in the plot and not_recovered is wrong."
+  }
+ ]
+}

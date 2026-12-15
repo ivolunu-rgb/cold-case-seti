@@ -1,0 +1,138 @@
+{
+ "id": "q00296",
+ "star": "HIP82003",
+ "freq": 2790.009155,
+ "drift": -2.3534,
+ "found_again": true,
+ "mjd": 57860.334027777775,
+ "band": "S",
+ "strongest": 213.2,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP82003",
+   "snr": 5.4,
+   "ctrl": 4.9,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP80958",
+   "snr": 4.1,
+   "ctrl": 5.7,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP82003",
+   "snr": 3.9,
+   "ctrl": 5.4,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP81052",
+   "snr": 5.6,
+   "ctrl": 5.5,
+   "above": true
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP82003",
+   "snr": 213.2,
+   "ctrl": 149.1,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP81210",
+   "snr": 3.8,
+   "ctrl": 4.8,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  13.4,
+  13.8
+ ],
+ "others_1khz": 0,
+ "others_10khz": 4,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 3 scans within 30 minutes",
+ "satellites": "closest payload NAVSTAR 60 (USA 196) at 0.386 deg, -11 s from the peak; a pass this close in 4% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "the payload NAVSTAR 60 (USA 196) (catalogue number 32260) passed 0.386 deg from the line of sight -11 s from the signal's peak; a payload came that close in 4.0% of 200 other times that night. Not counted as evidence: the catalogue does not say whether it was still working"
+ ],
+ "rfi_signs": [],
+ "members": [
+  "q00295"
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2700.0,
+    "hi": 2900.0,
+    "kind": "radar",
+    "service": "Aeronautical radionavigation and weather radar"
+   }
+  ],
+  "curvature": {
+   "flag": false,
+   "times_sky": 1483.6
+  },
+  "share_of_full_snr": 0.85,
+  "satellite": {
+   "name": "NAVSTAR 60 (USA 196)",
+   "separation_deg": 0.386,
+   "seconds_from_peak": -11.0,
+   "in_window": true,
+   "share_this_close": 0.04
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 3,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_45/holding/spliced_blc0001020304050607_guppi_57860_28860_HIP82003_0042.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2790.009128,
+   "catalogue_drift": 2.18116,
+   "ra_deg": 251.276461,
+   "dec_deg": 33.509226,
+   "header_dec_deg": 33.5108,
+   "hit_snr": 65.48
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "medium",
+   "open": true,
+   "text": "The seed is recovered in the ON scan at pos 4 with snr 213.2 against a control max of 149.1 (margin 64.1), and it persists without its strongest time sample (scans[4].track_without_strongest_sample: snr 180.8 > control_max 120.7, share 0.85), with largest_single_sample_share 0.33, so it is a drifting tone, not a burst (D4 fails). No OFF scan shows it: off_scans_stacked.margin_over_control_max is -0.4, individual OFF margins are -1.6, 0.1 and -1.0, and no OFF scan has strongest_in_cutout entries (D1 fails). lookalikes_1khz has no other targets (D3 fails), and clock_probes was not done so D2 cannot be tested. Context raises suspicion: the band is allocated to radar (allocation 2700-2900 MHz), and the measured drift of -2.35 Hz/s differs a lot from the expected -0.23 Hz/s, although a transmitter's own acceleration could explain that. Other ON scans only barely exceed their controls (scans[0] margin 0.5), so the signal is effectively seen in one ON scan, which lowers priority. same_drift_twins are far away and of opposite drift sign, so they are context only."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I applied D1-D4 to the numbers myself. D1: off_scans_stacked.margin_over_control_max is -0.4 (not above 1.0). The OFF scans' track_vs_controls margins are -1.6, 0.1 and -1.0, none at 1.5 or more. Only one OFF scan has track_exceeds_all_controls true (pos 3, margin 0.1), so there are not two. No OFF scan lists any strongest_in_cutout entry, so the near-prediction clause does not apply. D2: clock_probes.done is false, so the test cannot be run and gives no evidence. D3: lookalikes_1khz.strongest_other is empty (other_targets 0), so no targets qualify. D4: scans[4].track_time_profile.largest_single_sample_share is 0.33 (under 0.5). In track_without_strongest_sample, snr 180.81 is above control_max_snr 120.72 and share_of_full_snr is 0.85 (above 0.70), so the track survives removal of its strongest sample. The first verdict is correct on every test. The context is suspicious, since the band is allocated to radar. The measured drift of -2.35 Hz/s is far from the expected -0.23 Hz/s, which is context only. Several same_drift_twins lines (the strongest at snr_on above 41000, about 360 kHz away) are very strong, which hints at a busy band, but their drift sign is opposite and they are context only. The ON scans at pos 0 (margin 0.5) and pos 2 (margin -1.5) show no real detection. So the signal is effectively in one ON scan only, and that argues for lower priority; I would put it at low, one step below the first verdict's medium."
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "id": "q00532",
+ "star": "HIP49127",
+ "freq": 1654.181451,
+ "drift": 0.0099,
+ "found_again": true,
+ "mjd": 57464.18241898148,
+ "band": "L",
+ "strongest": 53.1,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP49127",
+   "snr": 53.1,
+   "ctrl": 31.2,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP49127_OFF",
+   "snr": 2.5,
+   "ctrl": 3.6,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP49127",
+   "snr": 3.2,
+   "ctrl": 4.0,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP49127_OFF",
+   "snr": 4.0,
+   "ctrl": 4.1,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP49127",
+   "snr": 3.1,
+   "ctrl": 3.9,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP49127_OFF",
+   "snr": 3.1,
+   "ctrl": 4.2,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  9.6,
+  10.2
+ ],
+ "others_1khz": 0,
+ "others_10khz": 3,
+ "status": "open",
+ "repeat": "absent in 1 other observation (1 with on-star scans only)",
+ "session": "no other star observed within 30 minutes",
+ "satellites": "closest payload COSMOS 1011 at 2.759 deg, -39 s from the peak; a pass this close in 42% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "the line drifts +0.0099 Hz/s, within 2 search steps of zero, while a source on the sky would drift -0.167 Hz/s here (18 steps away): like a transmitter on the ground; not enough to close a case"
+ ],
+ "rfi_signs": [
+  "ground-like drift (D12)"
+ ],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1626.5,
+    "hi": 1660.5,
+    "kind": "sat_up",
+    "service": "Mobile satellite uplink"
+   }
+  ],
+  "share_of_full_snr": 0.71,
+  "satellite": {
+   "name": "COSMOS 1011",
+   "separation_deg": 2.759,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.415
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 1,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "no_other_star",
+   "scans_counted": 0,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_95/holding/spliced_blc02030405_2bit_guppi_57464_15761_HIP49127_0002.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.8355,
+   "tsamp_s": 17.986,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1654.181451,
+   "catalogue_drift": 0.029559,
+   "ra_deg": 150.405395,
+   "dec_deg": -15.424785,
+   "header_dec_deg": -15.2533,
+   "hit_snr": 55.15
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed scan (scans[0]) shows a track SNR of 53.1, but the plot shows power across the entire 5 kHz cutout during roughly the first 70 s (about 4 time samples), then nothing. The strong 'detections' in scans[0].strongest_in_cutout (offsets of -255 Hz, +230 Hz, +837 Hz, +1968 Hz, +2002 Hz, with many different drifts) and the ~57 'same_drift_twins' spread over 3 kHz all come from this same burst, which is the signature of a time-limited broadband event smearing into many apparent narrow lines. The brightest single sample (69.5 noise units at t=0) sits at the predicted frequency, and largest_single_sample_share is 0.41 against an even share of 0.06; this is below the formal 0.5 criterion for D4, but the plot makes the burst nature unambiguous, so I judge it as the not-a-tone case. The signal is absent in every later ON scan (scans[2], scans[4]: margins -0.8 and -0.8) and in the OFF scans (off_scans_stacked margin -0.6), so D1 does not apply, and there are no other-target lookalikes within 1 kHz (D3 not met). The allocation is the Inmarsat user-terminal uplink (1626.5-1660.5 MHz), which fits a transient from a nearby terminal, and the track vs. controls margin is high only because of the burst. If a strict reading of the 0.5 threshold is required this would instead be unresolved with very high context suspicion and low priority."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I applied D1-D4 number by number. D4 requires scans[0].track_time_profile.largest_single_sample_share >= 0.5, and the brief gives 0.41, so D4 is not met. The first verdict admits this and closes the case on its reading of the plot, which the brief's rules do not allow. Closing on a visual impression below the stated threshold is the error the framework warns against. D1 does not apply: off_scans_stacked.margin_over_control_max is -0.6, the OFF-scan margins in scans[1], scans[3] and scans[5] are -1.1, -0.1 and -1.1, no OFF scan exceeds its controls, and every strongest_in_cutout list for the OFF scans is empty. D2 does not apply because clock_probes.done is false. D3 does not apply because lookalikes_1khz.strongest_other is empty and there are 0 other targets within 1 kHz. The case is recovered (seed.recovered is true) and scans[0] exceeds all controls (margin 21.9, snr 53.1 versus control max 31.2). That leaves unresolved by default. The context is very suspicious. The plot shows the first ~70 s of ON scan 1 saturated across the full 5 kHz, which means a broadband transient rather than a tone. The strongest_in_cutout entries are many different drifts, and same_drift_twins.n_twins_on is 57. All of this fits one burst smearing into many apparent lines. The signal is absent in the later ON scans (scans[2] margin -0.8, scans[4] margin -0.8), and the allocation is the Inmarsat user uplink. None of this is direct evidence, so it feeds context_suspicion and low priority, not a closure."
+  }
+ ]
+}

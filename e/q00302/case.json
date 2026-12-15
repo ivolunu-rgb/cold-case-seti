@@ -1,0 +1,135 @@
+{
+ "id": "q00302",
+ "star": "HIP85295",
+ "freq": 2280.758517,
+ "drift": 0.4018,
+ "found_again": true,
+ "mjd": 57915.262766203705,
+ "band": "S",
+ "strongest": 6.0,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP85295",
+   "snr": 3.5,
+   "ctrl": 4.7,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP84495",
+   "snr": 3.1,
+   "ctrl": 4.7,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP85295",
+   "snr": 6.0,
+   "ctrl": 4.6,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP84515",
+   "snr": 3.5,
+   "ctrl": 4.1,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP85295",
+   "snr": 3.7,
+   "ctrl": 4.4,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP84594",
+   "snr": 4.0,
+   "ctrl": 4.4,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  10.7,
+  12.1
+ ],
+ "others_1khz": 0,
+ "others_10khz": 5,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload SOLRAD 3 & INJUN 1 at 2.834 deg, -39 s from the peak; a pass this close in 34% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "63% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 8.37 against 8.25)",
+  "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2200.0,
+    "hi": 2290.0,
+    "kind": "sat_down",
+    "service": "Space operation / space research / Earth exploration downlink"
+   }
+  ],
+  "share_of_full_snr": 1.39,
+  "satellite": {
+   "name": "SOLRAD 3 & INJUN 1",
+   "separation_deg": 2.834,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.34
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_82/holding/spliced_blc3031323334353637_guppi_57915_22703_HIP85295_0016.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2280.758513,
+   "catalogue_drift": -0.411359,
+   "ra_deg": 261.438468,
+   "dec_deg": 2.111423,
+   "header_dec_deg": 2.1061,
+   "hit_snr": 26.9
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed scan (ON, pos 2) has 63% of the track's power in one time sample (scans[2].track_time_profile.largest_single_sample_share = 0.63, versus 0.06 for an even signal), which meets the D4 threshold. That same sample (164.3 s) is the brightest in the cutout at 258.9 noise units (scans[2].brightest_sample_in_cutout), and the plot shows it as a saturated horizontal band spanning the full 5 kHz width of the panel, with weaker bands at about 60 s and 160 s. That is a wideband time-domain burst, not a narrowband drifting tone. Only the strongest-sample-removed test does not confirm D4: scans[2].track_without_strongest_sample has snr 8.37 against control_max_snr 8.25 (share_of_full_snr 1.39), so the track is still marginally above its controls once that sample is removed. This is not what the rule asks for as the closing condition, but the first D4 clause (share >= 0.5) holds on its own. The remaining ON scans (pos 0 and 4) and all three OFF scans show nothing above their controls (margins -1.2, -1.6, -0.6, -0.7, -0.4), and the seed's margin of 1.4 over its controls is tiny and comes from the burst. The measured drift (+0.40 Hz/s) differs in sign from the catalogue drift (-0.41 Hz/s), which suggests the drift search latched on to the burst rather than a real line. The 2200-2290 MHz band is a space-research downlink allocation, which fits a human-made origin, but that is context only."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "The D4 test has two separate clauses, and the first one holds on its own. scans[2].track_time_profile.largest_single_sample_share is 0.63, above the 0.5 threshold and far above the 0.06 an even signal would give, so the track's power sits mostly in the sample at 164.3 s. That sample is also the brightest in the cutout (scans[2].brightest_sample_in_cutout.noise_units 258.9, same at_time_s), and the waterfall shows it as a saturated band across the full 5 kHz width of the ON panel at pos 2. That is a broadband burst, not a narrowband line. The second clause (track_without_strongest_sample) does not apply: snr 8.37 is above control_max_snr 8.25, so the condition 'snr not above control_max_snr' fails, and share_of_full_snr is 1.39, not under 0.70. The first verdict is right to say it does not rely on this clause. Its wording 'only the strongest-sample-removed test does not confirm D4' is loosely phrased but harmless, since the first clause qualifies independently. The track-without-sample numbers (snr 8.37 vs control_max 8.25) are probably inflated because the controls were re-measured with the same wide burst present, so they are weak evidence either way. D1 does not apply: off_scans_stacked.margin_over_control_max is -1.4, the OFF margins are -1.6, -0.6 and -0.4, and every strongest_in_cutout list is empty. D2 does not apply: clock_probes is absent. D3 does not apply: lookalikes_1khz.strongest_other is empty. The seed's drift sign also differs from the catalogue's (seed.drift_sign_differs_from_catalogue true), and its margin over controls is only 1.4, with p floor 0.021, which fits a fit latched onto a burst. The 2200-2290 MHz downlink allocation and the 4 other hits in the same scan (neighbourhood.other_hits_per_scan) are context only and fit a wideband interference event in that scan."
+  }
+ ]
+}

@@ -1,0 +1,131 @@
+{
+ "id": "s4a337",
+ "star": "HIP46843",
+ "freq": 1827.058018,
+ "drift": -2.1429,
+ "found_again": true,
+ "mjd": 57678.6166087963,
+ "band": "S",
+ "strongest": 6.1,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP46843",
+   "snr": 6.1,
+   "ctrl": 6.8,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP45686",
+   "snr": -0.3,
+   "ctrl": 9.3,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP46843",
+   "snr": 3.2,
+   "ctrl": 5.5,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP45913",
+   "snr": 2.9,
+   "ctrl": 5.1,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP46843",
+   "snr": 6.1,
+   "ctrl": 5.7,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP46269",
+   "snr": 4.8,
+   "ctrl": 5.3,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  7.4,
+  12.1
+ ],
+ "others_1khz": 0,
+ "others_10khz": 9,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 6.1, 9%, scan 2: S/N 3.2, 92%, scan 4: S/N 6.1, 5%)"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "No D1-D4 test applies. D1: off_scans_stacked.margin_over_control_max is -4.7, and the OFF track margins are -9.6 (scans[1]), -2.2 (scans[3]) and -0.5 (scans[5]), so no OFF scan exceeds controls by 1.5 and none has track_exceeds_all_controls. The OFF strongest_in_cutout lists hold no entry within 300 Hz of the prediction (scans[1] entries are about -5.3 kHz away; scans[3] and scans[5] are empty). D2: clock_probes was not run, so no comb test is possible. D3: lookalikes_1khz.hits_other_targets is 0. D4: the seed scan's largest_single_sample_share is 0.32, below 0.5, and track_without_strongest_sample gives full_snr 6.15 against full_control_max_snr 6.82, so the track is not above controls with its brightest sample removed. The seed track does not exceed its own controls (margin -0.7, scans[0]), but ON scan 4 does (margin 0.4, scans[4]), so the case is recovered and exceeds controls in an ON scan, which keeps it open. Context is unfavourable: the measured drift (-2.14 Hz/s) has the opposite sign to the catalogue drift (+2.69 Hz/s), the band is a space-operations uplink allocation (allocation), the neighbourhood is busy (24 other hits, span 50 kHz), and the 60 same-drift twins sit about 1.3 MHz away. Lookalikes_10khz has 12 hits and 2 with similar drift, but those lie outside the 1 kHz D3 window. The signal is weak and seen in only one of three ON scans as a clear track, so follow-up priority is low."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I checked each D1-D4 item against its field and none qualifies. D1: off_scans_stacked.margin_over_control_max is -4.7, the OFF track margins are -9.6, -2.2 and -0.5 (scans[1,3,5]), and no OFF scan has track_exceeds_all_controls. scans[1].strongest_in_cutout lies about 5.3 kHz from the prediction, and scans[3] and scans[5] are empty, so no entry falls within 300 Hz. D2: clock_probes.done is false, so no comb test exists. D3: lookalikes_1khz.hits_other_targets is 0 and strongest_other is empty. D4: the seed scan's largest_single_sample_share is 0.32, below 0.5. In track_without_strongest_sample, full_snr 6.15 is not above full_control_max_snr 6.82, so the second clause fails. The case is recovered and ON scan 4 exceeds its controls (track_exceeds_all_controls true, margin 0.4, scans[4]), so it stays open as unresolved. Context is unfavourable: the drift sign is opposite to the catalogue (seed.drift -2.14 against seed.catalogue_drift +2.69), the band is a space-operations uplink allocation, the neighbourhood is busy (neighbourhood.other_hits_in_cadence 24), and the same-drift twins include many at 27-115 kHz with high ON SNR, not only at 1.3 MHz. The signal is weak (seed snr 6.1, margins negative in most scans) and, in the first verdict's words, seen as a clear track in only one ON scan, so priority is low."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1780.0,
+    "hi": 1850.0,
+    "kind": "terrestrial",
+    "service": "Federal fixed/mobile; space operations uplink 1761-1842"
+   }
+  ],
+  "share_of_full_snr": 1.02,
+  "satellite": {
+   "name": "GLOBALSTAR M059",
+   "separation_deg": 1.681,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.135
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 1,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 4,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_47/holding/spliced_blc0001020304050607_guppi_57678_53275_HIP46843_0051.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1827.058068,
+   "catalogue_drift": 2.688184,
+   "ra_deg": 143.182331,
+   "dec_deg": 26.988529,
+   "header_dec_deg": 26.9872,
+   "hit_snr": 18.04
+  }
+ },
+ "repeat": "absent in 1 other observation (1 with on-star scans only)",
+ "session": "absent toward other stars in 4 scans within 30 minutes",
+ "satellites": "closest payload GLOBALSTAR M059 at 1.681 deg, -39 s from the peak; a pass this close in 14% of other times that night"
+}

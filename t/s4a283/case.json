@@ -1,0 +1,132 @@
+{
+ "id": "s4a283",
+ "star": "Hip544",
+ "freq": 1700.138921,
+ "drift": 3.5874,
+ "found_again": true,
+ "mjd": 57622.39834490741,
+ "band": "L",
+ "strongest": 7.2,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "Hip544",
+   "snr": 2.8,
+   "ctrl": 6.5,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "Hip1024",
+   "snr": 3.9,
+   "ctrl": 5.4,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "Hip544",
+   "snr": 5.8,
+   "ctrl": 6.6,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "Hip114",
+   "snr": 5.7,
+   "ctrl": 5.5,
+   "above": true
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "Hip544",
+   "snr": 7.2,
+   "ctrl": 8.0,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "Hip1344",
+   "snr": 5.4,
+   "ctrl": 8.2,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  15.0,
+  16.6
+ ],
+ "others_1khz": 2,
+ "others_10khz": 7,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "in a satellite downlink band (Meteorological satellite downlink; mobile uplink, 1695 to 1710 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "No direct evidence applies. D1 fails: no OFF scan has margin of 1.5 or more (pos3 margin 0.2, pos1 -1.5, pos5 -2.8), off_scans_stacked margin is -1.6, and no OFF scan's strongest_in_cutout holds an entry near the prediction. D2 is not tested (clock_probes not done). D3 fails: HIP5339 lies 402 Hz from the candidate (outside 300 Hz), and the only other qualifying hit is an OFF pointing rather than a second target. D4 fails: largest_single_sample_share is 0.26 (under 0.5), and in track_without_strongest_sample full_snr (7.21) is below full_control_max_snr (8.03), so the D4 condition is not met. Context is suspicious: the band is a meteorological downlink allocation (allocation), and the measured drift +3.59 Hz/s differs from the expected -0.13 Hz/s (expected_drift_barycentric_rest). Same-drift twins at about -139 and -920 kHz are very strong in ON scans and some reach snr_off near 2939 in OFF pointing 2 (same_drift_twins), which suggests a busy, contaminated band, but they are off the candidate's frequency and do not satisfy D1. The candidate itself does not exceed its controls in any ON scan (track_vs_controls margins -3.7, -0.8, -0.8), so the 'unresolved' precondition is not really met; this is a weak detection that should not be treated as a confirmed sky signal. The case stays open only because no D1-D4 test applies, and the priority is low."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "D1 does not apply. off_scans_stacked.margin_over_control_max is -1.6, the OFF-scan track_vs_controls margins are -1.5 (pos1), 0.2 (pos3) and -2.8 (pos5), none reaches 1.5, and only one OFF scan has track_exceeds_all_controls true. All three strongest_in_cutout lists are empty, so the second D1 route is also absent. D2 is untested because clock_probes.done is false. D3 fails: HIP5339 sits at 1700.139323 MHz, 402 Hz from the candidate, outside the 300 Hz window in lookalikes_1khz.strongest_other; the only other entry within 300 Hz is the OFF pointing 3 hit (61 Hz away, drift 3.92 within tolerance), which is one qualifying hit at most, so it is context only. D4 fails: track_time_profile.largest_single_sample_share is 0.26 (threshold 0.5), and in track_without_strongest_sample the share_of_full_snr of 0.87 is above the 0.70 limit. The first verdict's D4 reasoning cites full_snr below full_control_max_snr, which is true but not the operative condition; the outcome is still correct. The first verdict's own precondition check is the weak point: unresolved requires the track to exceed its controls in at least one ON scan, and here track_vs_controls margins are -3.7, -0.8 and -0.8 in the three ON scans, so the candidate never exceeds its controls. That makes this closer to a noise-level peak than an open signal, but the taxonomy offers no noise verdict and not_recovered requires seed.recovered false, so unresolved with low priority remains the least-wrong label. Context is somewhat suspicious: allocation lists a meteorological satellite HRPT band (1698-1707 MHz) covering the frequency, and the measured drift of +3.59 Hz/s differs from the expected -0.13 Hz/s, though a mismatch proves nothing. The same-drift twins at -139 and -920 kHz are very bright in ON scans, and some reach snr_off near 2939 in OFF pointing 2, showing a busy band, but they are off the candidate's frequency and do not satisfy D1."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1695.0,
+    "hi": 1710.0,
+    "kind": "sat_down",
+    "service": "Meteorological satellite downlink; mobile uplink"
+   }
+  ],
+  "share_of_full_snr": 0.87,
+  "satellite": {
+   "name": "MOLNIYA 2-10",
+   "separation_deg": 4.709,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.475
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 6,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 4,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_13/holding/spliced_blc0001020304050607_guppi_57622_34417_Hip544_0043.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1700.13649,
+   "catalogue_drift": -2.850814,
+   "ra_deg": 1.653267,
+   "dec_deg": 29.021504,
+   "header_dec_deg": 29.0206
+  }
+ },
+ "repeat": "absent in 6 other observations (6 with on-star scans only)",
+ "session": "absent toward other stars in 4 scans within 30 minutes",
+ "satellites": "closest payload MOLNIYA 2-10 at 4.709 deg, -39 s from the peak; a pass this close in 48% of other times that night"
+}

@@ -1,0 +1,133 @@
+{
+ "id": "q00472",
+ "star": "HIP59496",
+ "freq": 1489.680699,
+ "drift": -2.2662,
+ "found_again": true,
+ "mjd": 57548.971041666664,
+ "band": "L",
+ "strongest": 477.4,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP59496",
+   "snr": 477.4,
+   "ctrl": 86.8,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP58458",
+   "snr": 3.8,
+   "ctrl": 4.9,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP59496",
+   "snr": 3.8,
+   "ctrl": 4.8,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP58502",
+   "snr": 4.2,
+   "ctrl": 4.9,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP59496",
+   "snr": 4.6,
+   "ctrl": 4.7,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP58665",
+   "snr": 4.7,
+   "ctrl": 5.2,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  12.7,
+  13.7
+ ],
+ "others_1khz": 0,
+ "others_10khz": 0,
+ "status": "open",
+ "repeat": "absent in 1 other observation",
+ "session": "no other star observed within 30 minutes",
+ "satellites": "closest payload NAVSTAR 54 (USA 177) at 3.582 deg, -39 s from the peak; a pass this close in 56% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "69% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 220.34 against 113.62)",
+  "the track keeps 46% of its S/N without its strongest time sample (S/N 477.44 on the whole scan, 220.34 without it); steady test signals kept 74% or more"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1435.0,
+    "hi": 1525.0,
+    "kind": "aero",
+    "service": "Aeronautical mobile telemetry"
+   }
+  ],
+  "share_of_full_snr": 0.46,
+  "satellite": {
+   "name": "NAVSTAR 54 (USA 177)",
+   "separation_deg": 3.582,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.565
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 1,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "no_other_star",
+   "scans_counted": 0,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_217/holding/spliced_blc0001020304050607_guppi_57548_83898_HIP59496_0002.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.8355,
+   "tsamp_s": 17.986,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1489.680699,
+   "catalogue_drift": 2.266199,
+   "ra_deg": 183.021763,
+   "dec_deg": 58.926391,
+   "header_dec_deg": 58.9264,
+   "hit_snr": 111.22
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed scan's track has 69% of its power in a single time sample (scans[0].track_time_profile.largest_single_sample_share = 0.69, against an even-share expectation of 0.06), which meets D4. The waterfall agrees: the ON scan shows a saturated, wide yellow smear in the first three time rows (t of about 0-50 s) spanning roughly -0.6 to +0.5 kHz. Below it is a dark, noise-suppressed block that persists to the end of the scan, which looks like an AGC or gain transient from a strong burst. That is not a narrow tone drifting at 2.2 Hz/s. The brightest single sample in the cutout (1345.9 noise units at t=18 s) sits 40 Hz from the prediction, which also fits a burst. The seed drift sign (-2.27) differs from the catalogue (+2.27), so the drift-search 'track' is not a clean match to the catalogue line. Removing the strongest sample leaves a track still above its controls (220 vs 114), so I do not rely on the 'nothing left' branch of D4. The case closes on the burst share. The other two ON scans (scans[2], scans[4]) show nothing above controls, and the OFF scans are quiet (scans[1,3,5] margins -1.1, -0.7, -0.5). No D1 evidence, since off_scans_stacked margin is -1.0. D2 and D3 are not available: clock_probes were not done, and lookalikes_1khz has 0 other-target hits. The same_drift_twins list is stale, measured for an earlier seed on another track. The band is aeronautical mobile telemetry, which makes bursty interference plausible, but that is context only."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "scans[0].track_time_profile.largest_single_sample_share is 0.69, above the 0.5 D4 threshold, so the seed-scan track is dominated by a single time sample. That is the D4 test and it is met on its own. The brightest sample in the cutout is 1345.9 noise units at t=18 s (scans[0].brightest_sample_in_cutout), which coincides with the track's strongest sample. The waterfall shows a saturated smear in the first three time rows spanning roughly -0.6 to +0.5 kHz, followed by a dark suppressed block, rather than a thin drifting line. The remaining ON scans (scans[2], scans[4]) and the OFF scans are below their controls (margins -1.0, -0.1, and -1.1/-0.7/-0.5), and off_scans_stacked margin is -1.0, so D1 does not apply. D2 is unavailable (clock_probes not done) and D3 does not apply (lookalikes_1khz.strongest_other is empty). The first verdict is correct on the D4 criterion."
+  }
+ ]
+}

@@ -1,0 +1,131 @@
+{
+ "id": "s4a137",
+ "star": "HIP45493",
+ "freq": 1651.665682,
+ "drift": -2.0568,
+ "found_again": true,
+ "mjd": 57636.79074074074,
+ "band": "L",
+ "strongest": 7.7,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP45493",
+   "snr": 3.8,
+   "ctrl": 4.5,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP44638",
+   "snr": 4.7,
+   "ctrl": 5.2,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP45493",
+   "snr": 7.7,
+   "ctrl": 5.3,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP44654",
+   "snr": 3.5,
+   "ctrl": 5.9,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP45493",
+   "snr": 4.7,
+   "ctrl": 4.7,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP44877",
+   "snr": 3.6,
+   "ctrl": 5.2,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  11.8,
+  14.9
+ ],
+ "others_1khz": 1,
+ "others_10khz": 4,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "the track keeps 68% of its S/N without its strongest time sample (S/N 7.72 on the whole scan, 5.26 without it); steady test signals kept 74% or more"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "D1 does not apply. The three OFF scans have track margins of -0.5, -2.4 and -1.6 (scans[1], scans[3], scans[5].track_vs_controls.margin_over_control_max), no OFF scan has track_exceeds_all_controls true, and off_scans_stacked.margin_over_control_max is -3.1. Every OFF strongest_in_cutout list is empty, so no blind OFF detection sits near the prediction. D2 cannot be tested because clock_probes was not run. D3 fails: the only other-target hit, HIP44071 at 1651.666033 MHz with drift -1.1232 Hz/s (lookalikes_1khz.strongest_other), has a drift about 0.9 Hz/s from the candidate's -2.06, outside the 0.05 + 0.25|drift| tolerance, and comes from one target only. D4 fails: the seed scan's largest_single_sample_share is 0.29 (scans[2].track_time_profile), and in track_without_strongest_sample the reduced snr of 5.26 is still above control_max_snr of 4.9, so the track survives removal of its strongest sample. The candidate exceeds its controls in one ON scan (margin 2.4, scans[2]), so the case stays open. Context is unfavourable. The band is allocated to mobile satellite uplink (allocation), where ground terminals transmit. The measured drift of -2.06 Hz/s differs from the expected barycentric -0.034 Hz/s, though a transmitter's own motion can explain part of that. The same-drift twins list is dense, with 25 of 59 twins also visible in OFF pointing 2 at moderate SNR (same_drift_twins). Twelve other hits fall within 50 kHz, and all occur in this one ON scan (neighbourhood.other_hits_per_scan), which hints at a broadband event during that scan. The signal appears in only one ON scan, which lowers follow-up priority."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "D1 fails. off_scans_stacked.margin_over_control_max is -3.1, and the three OFF track margins are -0.5, -2.4 and -1.6 (scans[1], scans[3], scans[5].track_vs_controls). No OFF scan has track_exceeds_all_controls true, and every OFF strongest_in_cutout list is empty. D2 cannot be applied because clock_probes.done is false. D3 fails: the only other-target hit, HIP44071 at 1651.666033 MHz, drift -1.1232 (lookalikes_1khz.strongest_other), is about 351 Hz from the candidate, outside the 300 Hz window, and its drift differs by about 0.93 Hz/s, well beyond the 0.05 + 0.25|drift| (about 0.57) tolerance. It also comes from a single target. D4 fails: the seed scan's largest_single_sample_share is 0.29 (scans[2].track_time_profile), and in track_without_strongest_sample the snr of 5.26 is still above control_max_snr of 4.9, so the D4 condition that snr not exceed its controls is not met. The candidate therefore stays open. Context is unfavourable: allocation is mobile satellite uplink, neighbourhood.other_hits_per_scan puts all 12 other hits in the seed ON scan, which points to a broadband event, and the seed panel shows broadband streaks (plot). The drift sign also differs from the catalogue (seed.drift_sign_differs_from_catalogue). Against that, the detection is in a single ON scan, and the strongest single hit is only 2.4 above its controls (scans[2].track_vs_controls.margin_over_control_max)."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1626.5,
+    "hi": 1660.5,
+    "kind": "sat_up",
+    "service": "Mobile satellite uplink"
+   }
+  ],
+  "share_of_full_snr": 0.68,
+  "satellite": {
+   "name": "MERIDIAN 2",
+   "separation_deg": 7.931,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.985
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 1,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_251/holding/spliced_blc0001020304050607_guppi_57636_68320_HIP45493_0029.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1651.665682,
+   "catalogue_drift": 2.047229,
+   "ra_deg": 139.047196,
+   "dec_deg": 54.021857,
+   "header_dec_deg": 54.0219,
+   "hit_snr": 15.83
+  }
+ },
+ "repeat": "absent in 1 other observation",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload MERIDIAN 2 at 7.931 deg, -39 s from the peak; a pass this close in 98% of other times that night"
+}

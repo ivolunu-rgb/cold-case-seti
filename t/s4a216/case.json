@@ -1,0 +1,130 @@
+{
+ "id": "s4a216",
+ "star": "HIP26624",
+ "freq": 1828.282687,
+ "drift": -2.0759,
+ "found_again": true,
+ "mjd": 57869.89800925926,
+ "band": "S",
+ "strongest": 15.2,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP26624",
+   "snr": 15.2,
+   "ctrl": 3.7,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP25365",
+   "snr": 2.9,
+   "ctrl": 13.8,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP26624",
+   "snr": 3.7,
+   "ctrl": 8.0,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP25368",
+   "snr": 3.4,
+   "ctrl": 4.4,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP26624",
+   "snr": 10.1,
+   "ctrl": 10.5,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP25394",
+   "snr": 3.8,
+   "ctrl": 4.7,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  10.0,
+  22.2
+ ],
+ "others_1khz": 2,
+ "others_10khz": 7,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 15.2, 7%, scan 2: S/N 3.7, 32%, scan 4: S/N 10.1, 6%)"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "No D1-D4 criterion is met. D1: OFF scans do not exceed controls. off_scans_stacked.margin_over_control_max is -12.2, and the OFF track margins are -10.9 (scan 1), -1.0 (scan 3) and -0.9 (scan 5). Scan 1's strongest_in_cutout entries sit about 1.5 kHz from the prediction, not within 300 Hz, so none counts as a near-prediction off-target hit. D2: clock_probes was not run, so there is no comb evidence. D3: the lookalikes_1khz hits are OFF pointing 1 at drift -3.97 and HIP30112 at drift 0.0. Neither matches drift -2.08 Hz/s within the required window, so D3 is not met. D4: the seed scan's largest_single_sample_share is 0.49, just under 0.5. In track_without_strongest_sample, full_snr 10.06 is below full_control_max_snr 10.48, so the D4 condition (full_snr above controls) is not met. The seed track itself does not exceed its controls (track_vs_controls.margin_over_control_max -0.4). The case stays open because ON scan 0 exceeds its controls (margin 11.5) with a track consistent with the predicted path (drift -2.516 within the 95% range). Context weighs against a steady sky signal. In scan 0 the track's single strongest sample carries 0.77 of the power (time_profile), and the seed scan has a 16.9 SNR flash with largest_single_sample_share 0.76 at a different drift (+2.32). The band is a federal fixed/mobile and space-operations uplink allocation, which makes terrestrial origin plausible, though the allocation alone does not close the case. The signal is intermittent, appearing in only two ON scans, and is weak in the seed scan. Together these make follow-up priority low."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "D1 is not met. off_scans_stacked.margin_over_control_max is -12.2 and exceeds_all_controls is false. The OFF track margins are -10.9 (scans[1]), -1.0 (scans[3]) and -0.9 (scans[5]), so none is 1.5 or more and no OFF scan has track_exceeds_all_controls true. The near-prediction clause also fails: scans[1].strongest_in_cutout nearest entry is at -1496.7 Hz, and scans[3] and scans[5] have empty strongest_in_cutout lists. D2 does not apply because clock_probes.done is false. D3 is not met: lookalikes_1khz.strongest_other gives OFF pointing 1 at +459 Hz with drift -3.97, and HIP30112 at +409 Hz with drift 0.0. Both are outside 300 Hz and outside the drift window around -2.08 Hz/s. D4 is not met on the seed scan (scans[4]): largest_single_sample_share is 0.49, below 0.5, and in track_without_strongest_sample full_snr 10.06 is below full_control_max_snr 10.48, so the second clause fails. The 0.77 share in scans[0] is not the seed scan, so it is context only. The seed flash (flash_passed_over, drift +2.32, share 0.76) is 2.9 kHz from the candidate and is a different line, so it does not trigger D4. The case stays open because scans[0].track_vs_controls.margin_over_control_max is 11.5 with drift -2.516 inside the 95% range of the predicted path. Context raises suspicion: scans[0] is a single-sample burst (0.77), the band is a terrestrial allocation that includes space-operations uplink, and same_drift_twins shows many lines at the same drift that are on-target only. Follow-up priority is low because the seed track is at -0.4 and the signal appears in only two ON scans."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1780.0,
+    "hi": 1850.0,
+    "kind": "terrestrial",
+    "service": "Federal fixed/mobile; space operations uplink 1761-1842"
+   }
+  ],
+  "share_of_full_snr": 0.85,
+  "satellite": {
+   "name": "ICO G1",
+   "separation_deg": 2.039,
+   "seconds_from_peak": 39.0,
+   "in_window": false,
+   "share_this_close": 0.78
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 4,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_54/holding/spliced_blc0001020304050607_guppi_57869_77588_HIP26624_0006.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1828.285619,
+   "catalogue_drift": -1.779367,
+   "ra_deg": 84.879794,
+   "dec_deg": -3.564704,
+   "header_dec_deg": -3.5644
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 4 scans within 30 minutes",
+ "satellites": "closest payload ICO G1 at 2.039 deg, +39 s from the peak; a pass this close in 78% of other times that night"
+}

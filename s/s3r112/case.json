@@ -1,0 +1,124 @@
+{
+ "id": "s3r112",
+ "star": "HIP66249",
+ "freq": 1923.302453,
+ "drift": 0.0383,
+ "found_again": true,
+ "mjd": 57812.349375,
+ "band": "S",
+ "strongest": 81.5,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP66249",
+   "snr": 72.6,
+   "ctrl": 74.4,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP65119",
+   "snr": 59.7,
+   "ctrl": 63.9,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP66249",
+   "snr": 81.5,
+   "ctrl": 83.1,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP65121",
+   "snr": 53.3,
+   "ctrl": 57.6,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP66249",
+   "snr": 58.3,
+   "ctrl": 61.1,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP65198",
+   "snr": 98.0,
+   "ctrl": 99.3,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  211.0,
+  213.9
+ ],
+ "others_1khz": 566,
+ "others_10khz": 1913,
+ "set": "second",
+ "status": "open",
+ "flags": [
+  "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but 16 more such lines farther away put the chance of an unrelated line at 0.27",
+  "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 1: S/N 59.7 at -6.7 Hz, where 10 of 46 control windows hold one as strong); chance of an unrelated line that close 0.056",
+  "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 72.6, 19%, scan 2: S/N 81.5, 11%, scan 4: S/N 58.3, 9%)"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed is recovered (seed.recovered true), but the track does not exceed its controls in any ON scan: scans[0], scans[2] and scans[4] have track_vs_controls.margin_over_control_max of -1.8, -1.6 and -2.8, so the 'signal' sits at the noise-floor level of this statistic. D1 does not apply: off_scans_stacked.margin_over_control_max is -3.0, and no OFF scan has a margin of 1.5 or more or has track_exceeds_all_controls true. The strongest_in_cutout entries in the OFF scans are crowded with many lines at the same drift and are not specific to the prediction, so they are context only. D2 cannot be tested because clock_probes was not done. D3 does not apply: lookalikes_1khz.strongest_other has HIP82020 at 1923.302388 MHz (drift 0.0478) and HIP77409 at 1923.302295 MHz (drift 0.0191), but these are 65 Hz and 158 Hz from the candidate and have different drifts, with only one near drift-match. D4 does not apply: largest_single_sample_share is 0.11 in the seed scan (well under 0.5) and track_without_strongest_sample keeps share_of_full_snr at 0.97. Context is very suspicious: the field is a dense comb of near-vertical lines in all panels, many same-drift twins that also appear in the OFF scan (same_drift_twins n_twins_also_in_off 60), 41 other hits per cadence, 722 lookalike hits toward other targets, and a measured drift of +0.0383 Hz/s that has the opposite sign from the catalogue drift (-0.067). The followed_line chance of 0.31 also shows nothing stands out. No direct evidence closes the case, but the candidate is indistinguishable from a noise-limited, RFI-crowded band, so follow-up priority is low."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "interference",
+   "open": false,
+   "text": "D3 is met: three different targets (HIP82020, HIP77409, HIP45593) in lookalikes_1khz.strongest_other each lie within 300 Hz of the seed frequency 1923.302453 MHz, with drift differences of 0.0095, 0.0192 and 0.0383 Hz/s, all under the 0.0596 tolerance. D1 does not apply: off_scans_stacked.margin_over_control_max is -3.0, the OFF-scan track_vs_controls margins are -4.2, -4.3 and -1.3, and no OFF scan has track_exceeds_all_controls true. The near-prediction OFF entries in strongest_in_cutout sit among many same-drift lines farther away, so they are context only. D2 cannot be tested because clock_probes.done is false. D4 does not apply: largest_single_sample_share is 0.11 and track_without_strongest_sample.share_of_full_snr is 0.97. Context supports a local emitter: same_drift_twins.n_twins_also_in_off is 60, lookalikes_1khz reports 722 hits toward other targets, and the waterfall shows a dense comb of lines in every panel. The mechanism is not established, so rfi_probable rather than rfi_identified."
+  }
+ ],
+ "detail": {
+  "share_of_full_snr": 0.97,
+  "satellite": {
+   "name": "SATCOM C1",
+   "separation_deg": 2.955,
+   "seconds_from_peak": 39.0,
+   "in_window": false,
+   "share_this_close": 0.845
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 1,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_16/holding/spliced_blc0001020304050607_guppi_57812_30186_HIP66249_0016.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1923.302411,
+   "catalogue_drift": -0.066965,
+   "ra_deg": 203.673297,
+   "dec_deg": -0.595816,
+   "header_dec_deg": -0.5956
+  }
+ },
+ "repeat": "absent in 1 other observation (1 with on-star scans only)",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload SATCOM C1 at 2.955 deg, +39 s from the peak; a pass this close in 84% of other times that night"
+}

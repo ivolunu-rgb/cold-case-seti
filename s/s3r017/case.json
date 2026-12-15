@@ -1,0 +1,135 @@
+{
+ "id": "s3r017",
+ "star": "Hip40875",
+ "freq": 1597.909711,
+ "drift": -1.1288,
+ "found_again": true,
+ "mjd": 57598.75108796296,
+ "band": "L",
+ "strongest": 39.1,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "Hip40875",
+   "snr": 39.1,
+   "ctrl": 37.9,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "Hip39639",
+   "snr": 9.6,
+   "ctrl": 10.2,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "Hip40875",
+   "snr": 38.2,
+   "ctrl": 43.6,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "Hip39764",
+   "snr": 33.1,
+   "ctrl": 36.9,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "Hip40875",
+   "snr": 27.0,
+   "ctrl": 39.0,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "Hip40474",
+   "snr": 9.1,
+   "ctrl": 26.0,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  51.8,
+  65.1
+ ],
+ "others_1khz": 246,
+ "others_10khz": 322,
+ "set": "second",
+ "status": "open",
+ "flags": [
+  "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but 16 more such lines farther away put the chance of an unrelated line at 0.25",
+  "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 9.1 at +240.5 Hz, where 8 of 13 control windows hold one as strong); chance of an unrelated line that close 0.677",
+  "in a satellite downlink band (Radionavigation satellite, 1559 to 1610 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "interference",
+   "open": false,
+   "text": "The seed is recovered (snr 39.1) and exceeds its controls only in scan 0, and then only by +1.2 (scans[0].track_vs_controls.margin_over_control_max). In scans 2 and 4 it does not exceed the controls (margins -5.4 and -12.0). The control windows themselves reach snr 36-44 because the cutout is filled with similar lines. Every scan's strongest_in_cutout list shows lines near drift -0.9 to -1.0 about 0.9 to 1 kHz apart. The waterfall shows a regular comb of parallel drifting lines in every panel, including OFF 2 and OFF 3 (OFF 1 shows the same lines fainter, with a bright burst at 165-220 s). The stacked OFF track margin is -13.3, and no single OFF track clears 1.5 over its controls, so the D1 thresholds on track values are not met. However, the band is crowded with same-drift lines, and two OFF scans (scans[1] and scans[3]) each list a drift-compatible line within 300 Hz of the prediction. That is the stated exception for D1. The target is also in the GLONASS L1 downlink allocation (1598.1-1605.4 MHz, per `allocation`). D3 does not apply because the `lookalikes_1khz.strongest_other` entries have drifts of -0.28 to -0.51, outside the drift tolerance. D4 does not apply: the largest single-sample share is 0.14 and `track_without_strongest_sample` keeps 0.91 of the full snr. The D1 call is based on a crowded-band exception, so I give it moderate confidence. A clean OFF-scan check on this specific line would settle it."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "interference",
+   "open": false,
+   "text": "I redid D1-D4 number by number. The track-based D1 clauses all fail. The stacked margin is -13.3 (off_scans_stacked.margin_over_control_max). The OFF track margins are -0.6, -3.8 and -16.9, and no OFF scan has track_exceeds_all_controls true. The entry-based D1 clause is met as written. Scans[1] and scans[3] each list a line within 300 Hz of the prediction with a drift inside 0.332 Hz/s of -1.1288. Drift-compatible lines also appear farther out in the same lists, which makes the band crowded, and the 'two or more OFF scans each hold one' exception is satisfied. Scans[5] has no near entry in its strongest list, so the evidence rests on two scans. D2 cannot be tested, because clock_probes was not done. D3 fails: the strongest_other drifts of -0.28 to -0.51 are far outside the tolerance, and the brief contains no other-target entries near -1.13. D4 fails: largest_single_sample_share is 0.14 and share_of_full_snr is 0.91. The case is not unresolved-eligible only because of D1, and that rests on a thin margin. The candidate beats its controls by only 1.2 in scans[0], and its margins are -5.4 and -12.0 in the other ON scans. The cutout holds many lines of similar strength at drifts of -0.9 to -1.05, so a near-prediction match in an OFF scan could be chance. By the stated rule, though, the test is passed and the case should be closed rather than left open. The allocation (GLONASS L1 band) and the comb-like plot raise context suspicion but are not evidence on their own."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1559.0,
+    "hi": 1610.0,
+    "kind": "sat_down",
+    "service": "Radionavigation satellite"
+   }
+  ],
+  "share_of_full_snr": 0.91,
+  "satellite": {
+   "name": "BEIDOU-3S M1S",
+   "separation_deg": 1.314,
+   "seconds_from_peak": 39.0,
+   "in_window": false,
+   "share_this_close": 0.175
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 2,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "no_other_star",
+   "scans_counted": 0,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_248/holding/spliced_blc0001020304050607_guppi_57598_64894_Hip40875_0003.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1597.909663,
+   "catalogue_drift": 0.880117,
+   "ra_deg": 125.108583,
+   "dec_deg": 57.74328,
+   "header_dec_deg": 57.7434,
+   "hit_snr": 28.58
+  }
+ },
+ "repeat": "absent in 2 other observations",
+ "session": "no other star observed within 30 minutes",
+ "satellites": "closest payload BEIDOU-3S M1S at 1.314 deg, +39 s from the peak; a pass this close in 18% of other times that night"
+}

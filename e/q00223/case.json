@@ -1,0 +1,135 @@
+{
+ "id": "q00223",
+ "star": "HIP77655",
+ "freq": 1696.669137,
+ "drift": -1.5689,
+ "found_again": true,
+ "mjd": 57749.530590277776,
+ "band": "L",
+ "strongest": 7.2,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP77655",
+   "snr": 4.3,
+   "ctrl": 5.2,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP76452",
+   "snr": 4.0,
+   "ctrl": 4.7,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP77655",
+   "snr": 3.4,
+   "ctrl": 4.9,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP76773",
+   "snr": 3.6,
+   "ctrl": 4.9,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP77655",
+   "snr": 7.2,
+   "ctrl": 3.6,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP76814",
+   "snr": 3.6,
+   "ctrl": 5.2,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  11.2,
+  13.0
+ ],
+ "others_1khz": 1,
+ "others_10khz": 14,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 1 scans within 30 minutes",
+ "satellites": "closest payload COSMOS 2024 (ETALON 2) at 2.903 deg, +39 s from the peak; a pass this close in 50% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "52% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 15.73 against 12.93)",
+  "in a satellite downlink band (Meteorological satellite downlink; mobile uplink, 1695 to 1710 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1695.0,
+    "hi": 1710.0,
+    "kind": "sat_down",
+    "service": "Meteorological satellite downlink; mobile uplink"
+   }
+  ],
+  "share_of_full_snr": 2.19,
+  "satellite": {
+   "name": "COSMOS 2024 (ETALON 2)",
+   "separation_deg": 2.903,
+   "seconds_from_peak": 39.0,
+   "in_window": false,
+   "share_this_close": 0.495
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 1,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_101/holding/spliced_blc0001020304050607_guppi_57749_45843_HIP77655_0049.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1696.669137,
+   "catalogue_drift": 1.549771,
+   "ra_deg": 237.808047,
+   "dec_deg": 35.657382,
+   "header_dec_deg": 35.6558,
+   "hit_snr": 46.89
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed scan (scans[4]) has track.snr 7.2, but track_time_profile.largest_single_sample_share is 0.52 against an even share of 0.06, so more than half the track power sits in one time sample at 36.5 s (D4). The waterfall agrees: the ON panel for that scan shows two saturated yellow bands across the whole 5 kHz width around 20-50 s, with nothing persistent afterwards. This is a wideband burst, not a narrowband line, and brightest_sample_in_cutout is 315 noise units. The 'strongest_in_cutout' entries (5.3-5.7 kHz away at drift near zero) are most likely edge effects of that same burst. The catalogue drift is +1.55 Hz/s but the recovered drift is -1.57 Hz/s, a sign flip consistent with the detection not being a real drifting tone. The other ON scans (0 and 2) are below their controls (margins -0.9 and -1.5), so there is no repeat of the signal. OFF scans are also below controls and the stacked OFF margin is -1.7, so D1 does not apply. Context: the band is allocated to meteorological satellite downlinks (1695-1710 MHz), which raises suspicion, but that only adds to the case for the burst being interference. The lookalikes (one target within 1 kHz) are context only, not D3."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed scan's track_time_profile.largest_single_sample_share is 0.52, which meets the D4 threshold of 0.5, so D4 applies on that field alone. The seed scan's brightest_sample_in_cutout is 315 noise units at 0.0 s, while the track's own strongest sample is at 36.5 s. The plot shows the same thing: saturated yellow bands across the full width in the first ~50 s of the fifth panel, then only noise. So the seed hit is a burst. The two other ON scans fall below their controls (scans[0] margin -0.9, scans[2] margin -1.5), so nothing repeats. The OFF scans are below their controls and off_scans_stacked.margin_over_control_max is -1.7, so D1 does not apply. D2 does not apply because no clock_probes are present. D3 does not apply because lookalikes_1khz lists only one other target (HIP21670, 0.98 kHz away, drift -3.14 against -1.57, so also outside the drift tolerance). Context: allocation is a meteorological satellite downlink band, and the seed drift sign is opposite to the catalogue drift. Both raise suspicion without being direct evidence."
+  }
+ ]
+}

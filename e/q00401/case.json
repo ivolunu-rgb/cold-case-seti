@@ -1,0 +1,136 @@
+{
+ "id": "q00401",
+ "star": "HIP112935",
+ "freq": 2208.53508,
+ "drift": -3.7788,
+ "found_again": true,
+ "mjd": 57761.00699074074,
+ "band": "S",
+ "strongest": 24.1,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP112935",
+   "snr": 4.1,
+   "ctrl": 5.0,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP111754",
+   "snr": 4.0,
+   "ctrl": 4.8,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP112935",
+   "snr": 4.2,
+   "ctrl": 5.0,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP111871",
+   "snr": 4.2,
+   "ctrl": 5.6,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP112935",
+   "snr": 24.1,
+   "ctrl": 14.6,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP112008",
+   "snr": 4.1,
+   "ctrl": 4.9,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  12.2,
+  13.3
+ ],
+ "others_1khz": 0,
+ "others_10khz": 4,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 3 scans within 30 minutes",
+ "satellites": "closest payload BEIDOU-3S M3S at 6.244 deg, +39 s from the peak; a pass this close in 85% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "62% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 16.66 against 12.87)",
+  "the track keeps 69% of its S/N without its strongest time sample (S/N 24.06 on the whole scan, 16.66 without it); steady test signals kept 74% or more",
+  "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2200.0,
+    "hi": 2290.0,
+    "kind": "sat_down",
+    "service": "Space operation / space research / Earth exploration downlink"
+   }
+  ],
+  "share_of_full_snr": 0.69,
+  "satellite": {
+   "name": "BEIDOU-3S M3S",
+   "separation_deg": 6.244,
+   "seconds_from_peak": 39.0,
+   "in_window": false,
+   "share_this_close": 0.85
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 3,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_114/holding/spliced_blc0001020304050607_guppi_57761_00604_HIP112935_0019.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2208.535083,
+   "catalogue_drift": 3.797896,
+   "ra_deg": 343.10031,
+   "dec_deg": 9.835665,
+   "header_dec_deg": 9.8356,
+   "hit_snr": 34.13
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "The only scan where the track exceeds its controls is the seed ON scan (scans[4]), and there 62% of the track's power sits in a single time sample (scans[4].track_time_profile.largest_single_sample_share = 0.62 versus an even share of 0.06). That sample is a 209.9-noise-unit event at 109.5 s (brightest_sample_in_cutout), which the waterfall shows as a bright yellow horizontal stripe across the whole band around t~100-125 s, i.e. a broadband burst. The seed's measured drift (-3.78 Hz/s) has the opposite sign from the catalogue drift (+3.80), consistent with a drift search fitting a line through an impulse rather than following a steady tone. Removing the burst sample drops the track to 16.7 versus a control maximum of 12.9 (track_without_strongest_sample), with share_of_full_snr 0.69, which is under the 0.70 threshold, so D4 applies narrowly. The other five scans, ON and OFF, show nothing above their controls (all margins negative). No other direct evidence (D1-D3) is present: the OFF scans are quiet, there are no lookalikes within 1 kHz, and the clock probes were not done. The 2200-2290 MHz band is a spacecraft downlink allocation, which is context only. I am closing it on D4, not on the band."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "The qualifying item is the first D4 clause: scans[4].track_time_profile.largest_single_sample_share is 0.62, which is at or above the 0.5 threshold, so the case closes on that item alone. The seed's SNR of 24.1 is a statistic computed on a track in which 62% of the power sits in one time sample at 109.5 s, matching brightest_sample_in_cutout (209.9 noise units at 109.5 s). The waterfall shows a horizontal stripe across the whole 5 kHz band at about 100-125 s with no diagonal track, so this is a wideband burst and not a narrowband line. The opposite drift sign to the catalogue (seed.drift_sign_differs_from_catalogue) is consistent with a fit through an impulse. The first verdict's second argument is misapplied: track_without_strongest_sample shows snr 16.66 above control_max_snr 12.87, so the second D4 clause (snr not above controls) does not hold, and share_of_full_snr 0.69 with snr still above its controls is context only. The first verdict's claim that 'D4 applies narrowly' through that clause is therefore wrong, but the verdict does not depend on it. The other five scans are quiet (all margins negative), and D1-D3 do not apply: off_scans_stacked margin is -1.0, there are no 1 kHz lookalikes, and the clock probes were not done."
+  }
+ ]
+}

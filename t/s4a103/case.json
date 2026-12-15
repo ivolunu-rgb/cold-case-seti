@@ -1,0 +1,131 @@
+{
+ "id": "s4a103",
+ "star": "HIP105932",
+ "freq": 1117.928504,
+ "drift": 0.1818,
+ "found_again": true,
+ "mjd": 57659.98322916667,
+ "band": "L",
+ "strongest": 31.7,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP105932",
+   "snr": 31.7,
+   "ctrl": 22.2,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP104878",
+   "snr": 4.0,
+   "ctrl": 4.6,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP105932",
+   "snr": 3.5,
+   "ctrl": 4.2,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP104893",
+   "snr": 3.8,
+   "ctrl": 4.4,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP105932",
+   "snr": 3.5,
+   "ctrl": 4.1,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP105066",
+   "snr": 3.0,
+   "ctrl": 4.9,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  10.7,
+  11.0
+ ],
+ "others_1khz": 0,
+ "others_10khz": 1,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "off-star scan(s) 1 hold a stronger line of another drift beside the predicted place, so their tracks are not counted"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed is recovered (seed.recovered true) at 1117.928504 MHz with drift +0.1818 Hz/s, and it exceeds its controls in the first ON scan (scans[0].track_vs_controls.margin_over_control_max 9.5). D1 fails: the OFF scans show margins of -0.6, -0.6 and -1.9 (scans[1], [3], [5]), no OFF scan has track_exceeds_all_controls, and off_scans_stacked.margin_over_control_max is -0.2. The OFF-scan strongest_in_cutout lists nothing within 300 Hz of the prediction with a matching drift. D2 cannot be tested because clock_probes was not run. D3 fails because lookalikes_1khz.strongest_other is empty, and the 10 kHz hit is a single catalogue hit at a different frequency. D4 fails: the largest single-sample share is 0.33 (scans[0].track_time_profile), and without its strongest sample the track is still above its controls (track_without_strongest_sample.snr 26.33 against control_max_snr 23.0, share 0.83). Context is busy and raises suspicion: the band is aeronautical (allocation), the cutout holds ten other hits in the same ON scan (neighbourhood), and the measured drift (+0.18) does not match the barycentric expectation (-0.09). The signal is in only one of three ON scans, and the drift-matched same_drift_twins are mostly also seen off-target, though at different frequencies, so they are context only. With no direct evidence the case stays open at low follow-up priority."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "D1 fails: off_scans_stacked.margin_over_control_max is -0.2, and the OFF scans have track_vs_controls margins of -0.6 (scans[1]), -0.6 (scans[3]) and -1.9 (scans[5]), with no track_exceeds_all_controls. The OFF strongest_in_cutout entries near the prediction have drifts of 1.3584 (scans[1], -213 and -310.8 Hz), far outside the 0.095 Hz/s window for the candidate's drift of 0.1818, and the -3940 Hz entry is far off in frequency. D2 is not testable because clock_probes.done is false. D3 fails: lookalikes_1khz.strongest_other is empty and hits_other_targets is 0; the single 10 kHz hit is outside the 300 Hz window. D4 fails: scans[0].track_time_profile.largest_single_sample_share is 0.33, below 0.5, and in track_without_strongest_sample snr (26.33) is still above control_max_snr (23.0), so the second D4 clause is not met. Under the rules this is unresolved, and the first verdict applied each test correctly. The context is busy and deserves more suspicion than the first verdict's 0.55: the seed-scan track's brightest sample sits at 219 s, inside the broadband bright band seen in the ON scan 0 plot near 220-250 s (brightest_sample_in_cutout, track_time_profile), and the catalogue drift is -0.191 while the measured drift is +0.1818 (drift_sign_differs_from_catalogue). Those context points are not direct evidence and do not close the case. Priority stays low because the signal appears in only one of three ON scans (on_scans_with_a_hit 1) and the OFF scans are at noise."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 960.0,
+    "hi": 1164.0,
+    "kind": "aero",
+    "service": "Aeronautical radionavigation"
+   }
+  ],
+  "share_of_full_snr": 0.83,
+  "satellite": {
+   "name": "MUOS-5",
+   "separation_deg": 0.432,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.125
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 5,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "no_other_star",
+   "scans_counted": 0,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_31/holding/spliced_blc0001020304050607_guppi_57659_84951_HIP105932_0003.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1117.928501,
+   "catalogue_drift": -0.19133,
+   "ra_deg": 321.820237,
+   "dec_deg": -6.844272,
+   "header_dec_deg": -6.8461,
+   "hit_snr": 16.18
+  }
+ },
+ "repeat": "absent in 6 other observations (1 with on-star scans only)",
+ "session": "no other star observed within 30 minutes",
+ "satellites": "closest payload MUOS-5 at 0.432 deg, -39 s from the peak; a pass this close in 12% of other times that night"
+}

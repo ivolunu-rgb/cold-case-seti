@@ -1,0 +1,138 @@
+{
+ "id": "q00667",
+ "star": "HIP83591",
+ "freq": 1606.205405,
+ "drift": 1.7933,
+ "found_again": true,
+ "mjd": 57509.337476851855,
+ "band": "L",
+ "strongest": 32.7,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP83591",
+   "snr": 32.7,
+   "ctrl": 5.2,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP82626",
+   "snr": 3.9,
+   "ctrl": 4.6,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP83591",
+   "snr": 5.4,
+   "ctrl": 4.6,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP82635",
+   "snr": 4.0,
+   "ctrl": 4.9,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP83591",
+   "snr": 4.3,
+   "ctrl": 5.3,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP82999",
+   "snr": 4.2,
+   "ctrl": 4.5,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  12.1,
+  13.0
+ ],
+ "others_1khz": 0,
+ "others_10khz": 5,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload BRASILSAT B4 at 0.803 deg, -39 s from the peak; a pass this close in 19% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "in a satellite downlink band (Radionavigation satellite, 1559 to 1610 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1559.0,
+    "hi": 1610.0,
+    "kind": "sat_down",
+    "service": "Radionavigation satellite"
+   }
+  ],
+  "curvature": {
+   "flag": false,
+   "times_sky": 1059.8
+  },
+  "share_of_full_snr": 0.98,
+  "satellite": {
+   "name": "BRASILSAT B4",
+   "separation_deg": 0.803,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.19
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_168/holding/spliced_blc0001020304050607_guppi_57509_29158_HIP83591_0009.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.8355,
+   "tsamp_s": 17.986,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1606.205405,
+   "catalogue_drift": -1.822812,
+   "ra_deg": 256.264143,
+   "dec_deg": -5.066511,
+   "header_dec_deg": -5.0636,
+   "hit_snr": 30.82
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed is recovered in the first ON scan at SNR 32.7 (scans[0].track.snr), far above its control maximum of 5.2 (margin_over_control_max 27.5). D1 does not apply: the three OFF scans have margins of -0.7, -0.9 and -0.3, none exceeds its controls, and off_scans_stacked.margin_over_control_max is -0.9. The OFF scans' strongest_in_cutout lists are empty. D2 does not apply, since clock_probes was not done (and is marked stale). D3 does not apply: lookalikes_1khz.strongest_other is empty, and the 10 kHz lookalikes (5 other targets) have no listed frequencies and drifts to check. D4 does not apply: largest_single_sample_share is 0.14 (the even share would be 0.06), and with the strongest sample removed the SNR stays at 31.95 against a control max of 5.21, share_of_full_snr 0.98. So there is no direct evidence of interference, and the case stays open. Context is suspicious. The band is the 1559-1610 MHz radionavigation-satellite downlink (GLONASS L1 reaches 1605.4 MHz, just below this frequency). The measured drift is +1.79 Hz/s against an expected barycentric rest-frame drift of -0.17 Hz/s, and its sign differs from the catalogue drift of -1.82. A second line with a nearly identical drift (1.7834 Hz/s) sits 11.6 Hz away, which suggests a structured signal. The same-drift twins, though, were measured for an earlier seed and are not trustworthy here. The signal appears in only 1 of 3 ON scans: scans[2] has a margin of only 0.8 and scans[4] is below its controls. This lowers the follow-up priority."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I applied D1-D4 to the numbers. D1: scans[1], [3] and [5] have track_vs_controls.margin_over_control_max of -0.7, -0.9 and -0.3, and track_exceeds_all_controls is false for all three, so there is no OFF scan at 1.5 or more and no two OFF scans exceeding all controls. off_scans_stacked.margin_over_control_max is -0.9, which is below the 1.0 threshold. Every OFF strongest_in_cutout list is empty, so the near-prediction rule gives nothing. D2: clock_probes.done is false, so no comb count exists. D3: lookalikes_1khz.strongest_other is empty, and lookalikes_10khz only gives counts without frequencies, so no two-target match within 300 Hz can be shown. D4: scans[0].track_time_profile.largest_single_sample_share is 0.14, well under 0.5. With the strongest sample removed, track_without_strongest_sample gives snr 31.95 against control_max_snr 5.21 and share_of_full_snr 0.98, so the track survives. No D1-D4 item qualifies, so closing the case would be an error and the verdict stays unresolved. Context is very suspicious: allocation is the 1559-1610 MHz radionavigation-satellite downlink, a 1.79 Hz/s drift is far from expected_drift_barycentric_rest (-0.17 Hz/s), and the drift sign is opposite to the catalogue drift. A second line at 11.6 Hz offset has nearly the same drift (seed.other_compatible), consistent with a structured signal. Context never closes a case. The signal is present in only one of three ON scans (seed.on_scans_with_a_hit = 1; scans[2] margin 0.8 and scans[4] -1.0), which lowers follow-up priority."
+  }
+ ]
+}

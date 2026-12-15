@@ -1,0 +1,125 @@
+{
+ "id": "s4a392",
+ "star": "HIP77655",
+ "freq": 1927.322673,
+ "drift": 0.0765,
+ "found_again": true,
+ "mjd": 57868.28891203704,
+ "band": "S",
+ "strongest": 11.8,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP77655",
+   "snr": 2.5,
+   "ctrl": 4.2,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP76452",
+   "snr": 2.4,
+   "ctrl": 4.2,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP77655",
+   "snr": 2.4,
+   "ctrl": 4.8,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP76773",
+   "snr": 8.6,
+   "ctrl": 9.1,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP77655",
+   "snr": 11.8,
+   "ctrl": 12.3,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP76814",
+   "snr": 3.2,
+   "ctrl": 4.6,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  14.2,
+  15.4
+ ],
+ "others_1khz": 1,
+ "others_10khz": 26,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but 5 more such lines farther away put the chance of an unrelated line at 0.29",
+  "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 3: S/N 8.6 at +27.5 Hz, where 5 of 46 control windows hold one as strong); chance of an unrelated line that close 0.300",
+  "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 2.5, 96%, scan 2: S/N 2.4, 96%, scan 4: S/N 11.8, 11%)"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed was recovered (seed.recovered true), but the candidate does not exceed its own controls in any ON scan: scans[4].track_vs_controls.margin_over_control_max is -0.5, and scans[0] and scans[2] are -1.7 and -2.4. Its OFF detection is also below controls: scans[3].track_vs_controls.margin_over_control_max is -0.5, and off_scans_stacked.margin_over_control_max is -1.2, so D1 fails. No OFF scan has track_exceeds_all_controls true. D2 was not run (clock_probes.done false). D3 does not apply: lookalikes_1khz.strongest_other has one other-target hit (GJ866) at a drift of -2.35 Hz/s, which does not match this drift. D4 does not apply: track_without_strongest_sample.full_snr (11.77) is below full_control_max_snr (12.27), and its share_of_full_snr is 0.98. The case stays open only because no direct evidence exists, but the open-case precondition (exceeding controls in an ON scan) is not met, so the verdict is weak. The plot shows broadband, vertically striped pulsing across the full ±2.5 kHz span in the seed scan (ON target, panel 5) and in OFF pointing 2 (panel 4). These stripes are not a narrowband tone, and they suggest a wideband time-structured emitter or instrumental effect in the seed neighbourhood, which would also explain the many crowded candidates in same_drift_twins and the strong off-target twin at +997.6 kHz (snr_off 25523). Context is therefore suspicious, but none of it is direct evidence. The track also sits 0.2 Hz from the seed frequency where the seed's strongest sample lies in a dense field of nearby hits (strongest_in_cutout at 12.3 and 12.1 within 700 Hz)."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "D1 does not qualify. off_scans_stacked.margin_over_control_max is -1.2, and the per-scan margins are -1.8 (scans[1]), -0.5 (scans[3]) and -1.4 (scans[5]), so none reaches 1.5 and no OFF scan has track_exceeds_all_controls true. The only candidate for the D1 proximity clause is scans[3].strongest_in_cutout at offset +27.5 Hz with drift 0.0478, which is within the drift tolerance (0.0765 - 0.0478 = 0.029 < 0.069). But scans[3].strongest_in_cutout lists further entries of the same drift 0.0478 at -372.1, -972.8 and +527.6 Hz, so the band is crowded and this near entry is context only. D2 does not apply because clock_probes.done is false. D3 does not apply because lookalikes_1khz.hits_other_targets is 1 and strongest_other has a single target (GJ866) at drift -2.35 Hz/s, not the candidate's drift. D4 does not apply: scans[4].largest_single_sample_share is 0.1, and track_without_strongest_sample.full_snr (11.77) is below full_control_max_snr (12.27), so the D4 condition fails. The first verdict is right that no D1-D4 item qualifies. Its rationale is inconsistent, though: it notes that the unresolved precondition (exceeding controls in an ON scan) fails, yet it still uses unresolved. Every ON scan has a negative track_vs_controls.margin_over_control_max (scans[0] -1.7, scans[2] -2.4, scans[4] -0.5), so the candidate is not a detection above its controls at all. No listed verdict fits that exactly, and unresolved is the nearest label, with the caveat recorded. The plot supports a broadband, time-pulsed structure: in panels 4 and 5 (OFF pointing 2 and the seed ON scan) bright vertical stripes span the full ±2.5 kHz window, which is not a drifting narrowband tone and is consistent with the high context suspicion. Context cannot close the case, and the low priority follows from the absence of any ON-scan excess."
+  }
+ ],
+ "detail": {
+  "share_of_full_snr": 0.98,
+  "satellite": {
+   "name": "COSMOS 1884 [GLONASS]",
+   "separation_deg": 6.521,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.73
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 3,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_52/holding/spliced_blc0001020304050607_guppi_57868_24962_HIP77655_0036.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1927.322675,
+   "catalogue_drift": -0.057399,
+   "ra_deg": 237.808047,
+   "dec_deg": 35.657382,
+   "header_dec_deg": 35.6558,
+   "hit_snr": 15.9
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 3 scans within 30 minutes",
+ "satellites": "closest payload COSMOS 1884 [GLONASS] at 6.521 deg, -39 s from the peak; a pass this close in 73% of other times that night"
+}

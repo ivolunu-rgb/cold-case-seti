@@ -1,0 +1,143 @@
+{
+ "id": "q00491",
+ "star": "HIP116819",
+ "freq": 2271.214701,
+ "drift": -0.574,
+ "found_again": true,
+ "mjd": 57867.57355324074,
+ "band": "S",
+ "strongest": 306.9,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP116819",
+   "snr": 306.9,
+   "ctrl": 35.5,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP115976",
+   "snr": 3.1,
+   "ctrl": 4.2,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP116819",
+   "snr": 3.6,
+   "ctrl": 4.4,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP116051",
+   "snr": 2.9,
+   "ctrl": 4.7,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP116819",
+   "snr": 3.7,
+   "ctrl": 4.6,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP116215",
+   "snr": 3.8,
+   "ctrl": 4.7,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  9.9,
+  11.6
+ ],
+ "others_1khz": 0,
+ "others_10khz": 12,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload EUTELSAT 2-F2 at 4.183 deg, -39 s from the peak; a pass this close in 76% of other times that night",
+ "probe": "toward other stars the event's frequency does not stand out from the rest of the same spectra: 0 of 54 scans, chance 0.21 (window +-2000 Hz), 1 with the factor of 32 set for up to 32 events",
+ "companions": "2 lead(s) measured; none rises and falls with it",
+ "flags": [
+  "the line's drift changes by +7.8e-03 +- 2e-04 Hz/s^2 within a scan, 2104 times what the Earth's motion gives a source on the sky (-3.7e-06): a transmitter moving past the telescope, or one that turns fast; not enough to close a case",
+  "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2200.0,
+    "hi": 2290.0,
+    "kind": "sat_down",
+    "service": "Space operation / space research / Earth exploration downlink"
+   }
+  ],
+  "curvature": {
+   "flag": true,
+   "times_sky": 2103.9
+  },
+  "share_of_full_snr": 0.98,
+  "satellite": {
+   "name": "EUTELSAT 2-F2",
+   "separation_deg": 4.183,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.76
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "probe": {
+   "scans": 54,
+   "standing_out": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_51/holding/spliced_blc0001020304050607_guppi_57867_49555_HIP116819_0044.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2271.214701,
+   "catalogue_drift": 0.564423,
+   "ra_deg": 355.157725,
+   "dec_deg": -18.988894,
+   "header_dec_deg": -17.6889,
+   "hit_snr": 82.83
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "medium",
+   "open": true,
+   "text": "The signal is recovered in the seed scan (seed.recovered true, snr 306.9) and exceeds all 46 controls by a wide margin (scans[0].track_vs_controls.margin_over_control_max 271.4). D1 does not apply: off_scans_stacked.margin_over_control_max is -1.7, no OFF scan has a margin of 1.5 or more (OFF margins -1.1, -1.8, -0.9), no OFF scan has track_exceeds_all_controls true, and every OFF scan has an empty strongest_in_cutout. D2 cannot be tested because clock_probes was not done (HDF5 file). D3 does not apply: lookalikes_1khz has no entries from other targets, and the 10 kHz lookalikes (12 targets, no listed frequencies and drifts) do not meet the 300 Hz and drift criteria. D4 does not apply: largest_single_sample_share is 0.25, and with the strongest sample removed the track keeps snr 302.16 against control_max_snr 38.98 (share_of_full_snr 0.98). Context raises suspicion: the band is a spacecraft downlink allocation (2200-2290 MHz), the measured drift of -0.574 Hz/s differs from the expected -0.155 Hz/s and has the opposite sign from the catalogue drift, and the signal appears in only one of three ON scans (on_scans_with_a_hit 1). The same_drift_twins list is stale (measured for an earlier seed on another track) and shows a crowded band at drift of about +0.3 to +0.43 Hz/s, but it is not about this track. Nothing here is direct evidence of interference, so the case stays open, with moderate suspicion because of the allocation and the single-scan appearance."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "medium",
+   "open": true,
+   "text": "I checked D1-D4 against the brief and none qualifies. D1: off_scans_stacked.margin_over_control_max is -1.7, below the 1.0 threshold. The OFF margins are -1.1, -1.8 and -0.9 (scans[1], [3], [5]), below the 1.5 threshold. No OFF scan has track_exceeds_all_controls true, and every OFF strongest_in_cutout is empty, so the near-prediction-entry clause cannot apply. D2: clock_probes.done is false, so it is untestable and cannot be claimed. D3: lookalikes_1khz.strongest_other is empty with 0 other targets. The 10 kHz lookalikes (12 targets) are outside the 300 Hz window and list no frequencies or drifts, so at most they are context. D4: scans[0].track_time_profile.largest_single_sample_share is 0.25, below 0.5, and track_without_strongest_sample keeps snr 302.16 against control_max_snr 38.98 (share_of_full_snr 0.98), so the track is not a burst. The signal is recovered (seed.recovered true) and exceeds all 46 controls in the seed ON scan (margin 271.4). Context is suspicious: the band is a spacecraft downlink allocation (2200-2290 MHz), the drift is -0.574 versus the expected -0.155 Hz/s, and the sign is opposite to the catalogue drift. It appears in only 1 of 3 ON scans (on_scans_with_a_hit 1; scans[2] and [4] have margins -0.8 and -0.9). The same_drift_twins list is flagged stale for another track. Context only, so the case stays open."
+  }
+ ]
+}

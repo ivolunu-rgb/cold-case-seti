@@ -1,0 +1,131 @@
+{
+ "id": "s4a006",
+ "star": "HIP51547",
+ "freq": 1402.30349,
+ "drift": -2.5064,
+ "found_again": true,
+ "mjd": 57955.83045138889,
+ "band": "L",
+ "strongest": 11.5,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP51547",
+   "snr": 4.1,
+   "ctrl": 4.7,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP50900",
+   "snr": 5.9,
+   "ctrl": 24.1,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP51547",
+   "snr": 11.5,
+   "ctrl": 10.4,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP52064",
+   "snr": 4.1,
+   "ctrl": 4.7,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP51547",
+   "snr": 4.7,
+   "ctrl": 5.1,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP52093",
+   "snr": 4.2,
+   "ctrl": 5.1,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  14.2,
+  15.2
+ ],
+ "others_1khz": 0,
+ "others_10khz": 2,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "53% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 12.1 against 10.46)"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed scan (scans[2]) has track.snr 11.5 and margin_over_control_max 1.1, but its track power is concentrated in one sample: largest_single_sample_share is 0.53 at 127.8 s, against an even share of 0.06. That meets the D4 burst clause. The plot agrees: the ON target panel for scans[2] shows a full-width bright stripe near t of about 128 s, and OFF pointing 1 (scans[1]) shows the same stripe. Its track_time_profile peaks at the same time (0.82 at 127.8 s), and its strongest blind detections sit more than 4 kHz from the prediction, so this is a broadband transient, not the candidate. The second D4 clause does not hold: with the strongest sample removed, snr 12.1 still exceeds control_max_snr 10.46, so some track survives. I therefore rest the verdict on the first clause and flag that the residual track weakens the burst reading. D1 fails: off_scans_stacked.margin_over_control_max is -1.0, the OFF track margins are -18.2, -0.6 and -0.9, and no OFF scan lists an entry within 300 Hz of the prediction. D3 fails: lookalikes_1khz.strongest_other is empty. D2 was not run. Context is poor: expected_drift_barycentric_rest is -0.049 Hz/s against a measured -2.51 Hz/s, the drift sign differs from the catalogue, the allocation is passive HI-line (1400-1427 MHz, all emissions prohibited), and neighbourhood shows 32 other hits within 50 kHz."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed scan (scans[2]) has largest_single_sample_share 0.53 against a threshold of 0.5, so the first D4 clause is met on its face and closes the case as a burst. The second D4 clause does not apply: track_without_strongest_sample.snr is 12.1, above control_max_snr 10.46, so the clause's 'snr not above control' condition fails, and share_of_full_snr is 1.05, far above 0.70. The first verdict correctly states this and does not use the second clause. Its D1 reading also holds: OFF track margins are -18.2, -0.6 and -0.9 (scans[1], [3], [5]), off_scans_stacked.margin_over_control_max is -1.0, and no OFF strongest_in_cutout entry lies within 300 Hz of the prediction (nearest is about -4315 Hz). The plot supports the burst reading: a full-width bright stripe near 128 s appears in the scans[2] ON panel and in the scans[1] OFF panel, matching both track_time_profile.at_time_s values, and a second stripe near 25 s is visible in the ON seed panel. The shared 128 s broadband event in an OFF scan is strong context for local interference, but it does not itself meet D1, which concerns the candidate track. D3 does not apply: lookalikes_1khz.strongest_other is empty, and lookalikes_10khz is a wider window that does not qualify. The verdict stands by the letter of D4, with the residual track (snr 12.1 versus 10.46) noted as a weakness of the burst reading rather than a bar to it."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1400.0,
+    "hi": 1427.0,
+    "kind": "passive",
+    "service": "Radio astronomy and passive sensing (HI line)"
+   }
+  ],
+  "share_of_full_snr": 1.05,
+  "satellite": {
+   "name": "NAVSTAR 70 (USA 251)",
+   "separation_deg": 1.941,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.36
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_96/holding/spliced_blc0001020304050607_guppi_57955_71751_HIP51547_0033.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1402.303488,
+   "catalogue_drift": 2.50642,
+   "ra_deg": 157.930101,
+   "dec_deg": 57.115863,
+   "header_dec_deg": 57.1164,
+   "hit_snr": 19.28
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload NAVSTAR 70 (USA 251) at 1.941 deg, -39 s from the peak; a pass this close in 36% of other times that night"
+}

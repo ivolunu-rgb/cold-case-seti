@@ -5,9 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A blind search of nearby galaxies · Cold Case</title>
 <meta name="description" content="A blind search of Breakthrough Listen&#x27;s observations of nearby galaxies for narrow drifting lines, still running: the open lines by group, with hidden test signals to measure the search and the rules.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Serif:wght@400;500;600&amp;display=swap">
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-serif-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
@@ -21,12 +20,13 @@
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-<div class="wrap">
-<header class="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
 <a class="brand" href="/">Cold Case</a>
-<nav class="main" aria-label="Main"><a href="/open/">Open events</a><a href="/closed/">Closed cases</a><a href="/second/">Second set</a><a href="/third/">Third set</a><a href="/blind/" aria-current="page">Blind search</a><a href="/sky/">Sky</a><a href="/rules/">Rules</a><a href="/atlas/">Atlas</a><a href="/errors/">Errors</a><a href="/desk/">Desk</a><a href="/about/">About</a></nav>
-</header>
-
+<nav class="nav" aria-label="Main"><ul><li><a href="/open/" aria-current="true">Signals</a></li><li><a href="/rules/">How we decide</a></li><li><a href="/sky/">Sky</a></li><li><a href="/desk/">Help</a></li><li><a href="/about/">About</a></li></ul></nav>
+</div></header>
+<nav class="subnav" aria-label="In this section"><div class="wrap"><ul><li><a href="/open/">The 771, open</a></li><li><a href="/closed/">The 771, closed</a></li><li><a href="/second/">Seen three times</a></li><li><a href="/third/">Just below the cut</a></li><li><a href="/blind/" aria-current="page">Galaxies, searched blind</a></li></ul></div></nav><main id="main">
+<div class="wrap legacy">
 <section class="hero">
 <h1>A blind search of nearby galaxies</h1>
 <p>Everything else on this site starts from the survey's catalogue of signals. This search does not. Breakthrough Listen also observed nearby galaxies at Green Bank, each in three scans on the galaxy and three on a star beside it, and those files come with no catalogue. So we search them ourselves for narrow lines that drift: ten channels of 2.9 MHz in each observation, drawn at random by a rule written before any was measured. Every line found goes through the same rules as the other cases, except the two tests that need the catalogue.</p>
@@ -35,7 +35,7 @@
 <p>Three test signals are planted in every channel before the search, which is not told where. Of 405 placed on the galaxy only, it found 261, and the rules wrongly closed none of those. Of 203 placed in every scan, as local interference would be, it found 183 and the rules closed 135; the other 48 stayed open, so an open line here may well be local. 3 other test signals lay only in scans too crowded to search and are left out of these counts.</p>
 <p class="sub">A fault found on 14 December 2026: the first 203 channels were searched by a version that stopped after 21 steady lines, before it reached any that drift. They are being searched again, 25 so far; in the other 178 lines are still missing, most of all in satellite bands, which are full of steady lines. In satellite bands the search has found 33 of 88 test signals placed on the galaxy, against 228 of 319 elsewhere.</p>
 </section>
-<section class="pad"><div class="strip"><div class="strip-band" role="img" aria-label="All 79 signals placed by radio frequency from 1100 to 2800 MHz. The ones still open carry a flag above the band."><b style="left:1.000%"><i style="opacity:0.70"></i></b><b style="left:1.294%"><i style="opacity:0.85"></i></b><b style="left:1.941%"><i style="opacity:0.55"></i></b><b style="left:4.118%"><i style="opacity:0.55"></i></b><b style="left:4.529%"><i style="opacity:0.70"></i></b><b style="left:4.824%"><i style="opacity:0.55"></i></b><b style="left:26.118%"><i style="opacity:1.00"></i></b><b style="left:26.176%"><i style="opacity:0.85"></i></b><b style="left:26.882%"><i style="opacity:0.85"></i></b><b style="left:27.059%"><i style="opacity:0.55"></i></b><b style="left:27.941%"><i style="opacity:0.55"></i></b><b style="left:29.412%"><i style="opacity:0.85"></i></b><b style="left:29.471%"><i style="opacity:0.55"></i></b><b style="left:29.588%"><i style="opacity:0.55"></i></b><b style="left:29.647%"><i style="opacity:0.70"></i></b><b style="left:30.588%"><i style="opacity:0.70"></i></b><b style="left:30.647%"><i style="opacity:0.55"></i></b><b style="left:30.882%"><i style="opacity:1.00"></i></b><b style="left:30.941%"><i style="opacity:0.70"></i></b><b style="left:33.059%"><i style="opacity:0.85"></i></b><b style="left:34.176%"><i style="opacity:0.85"></i></b><b style="left:34.294%"><i style="opacity:0.85"></i></b><b style="left:36.000%"><i style="opacity:0.85"></i></b><b style="left:36.059%"><i style="opacity:1.00"></i></b><b style="left:39.706%"><i style="opacity:1.00"></i></b><b style="left:43.000%"><i style="opacity:0.55"></i></b><b style="left:44.471%"><i style="opacity:0.55"></i></b><b style="left:46.176%"><i style="opacity:0.55"></i></b><b style="left:46.471%"><i style="opacity:1.00"></i></b></div><div class="strip-axis"><i style="left:0.000%"></i><i style="left:5.882%"></i><i style="left:11.765%"></i><i style="left:17.647%"></i><i style="left:23.529%"></i><i style="left:29.412%"></i><i style="left:35.294%"></i><i style="left:41.176%"></i><i style="left:47.059%"></i><i style="left:52.941%"></i><i style="left:58.824%"></i><i style="left:64.706%"></i><i style="left:70.588%"></i><i style="left:76.471%"></i><i style="left:82.353%"></i><i style="left:88.235%"></i><i style="left:94.118%"></i><i style="left:calc(100% - 1px)"></i><span style="left:5.882%;transform:translateX(-50%)">1200</span><span style="left:17.647%;transform:translateX(-50%)">1400</span><span style="left:29.412%;transform:translateX(-50%)">1600</span><span style="left:41.176%;transform:translateX(-50%)">1800</span><span style="left:52.941%;transform:translateX(-50%)">2000</span><span style="left:64.706%;transform:translateX(-50%)">2200</span><span style="left:76.471%;transform:translateX(-50%)">2400</span><span style="left:88.235%;transform:translateX(-50%)">2600</span><span style="left:100.000%;transform:translateX(-100%)">2800</span></div><div class="strip-bands"><div class="l">L band · 1.10 to 1.90 GHz</div><div class="s">S band · 1.80 to 2.80 GHz</div></div></div></section>
+<section class="pad"><div class="spec-wide"><figure class="strip-wrap"><div class="strip"><img src="/strip-blind.svg" alt="The 79 lines placed by frequency from 1100 to 2800 MHz, with the 79 open ones flagged above."><span class="edge" aria-hidden="true"></span></div><div class="axisx" aria-hidden="true"><span style="left: 5.8824%">1200</span><span style="left: 17.6471%">1400</span><span style="left: 29.4118%">1600</span><span style="left: 41.1765%">1800</span><span style="left: 52.9412%">2000</span><span style="left: 64.7059%">2200</span><span style="left: 76.4706%">2400</span><span style="left: 88.2353%">2600</span><span class="end" style="left: 100%">2800 MHz</span></div><div class="bands"><span style="flex: 800 1 0px">L band, 1.1 to 1.9 GHz</span><span style="flex: 900 1 0px">S band, 1.9 to 2.8 GHz</span></div></figure></div><div class="spec-rows"><figure class="band-row"><p class="band-name">L band, 1.1 to 1.9 GHz</p><div class="crop crop-l"><img src="/strip-blind.svg" alt="Signals between 1100 and 1900 MHz, the open ones flagged above."></div><div class="axisx" aria-hidden="true"><span style="left: 12.5000%">1200</span><span style="left: 37.5000%">1400</span><span style="left: 62.5000%">1600</span><span style="left: 87.5000%">1800</span></div></figure><figure class="band-row"><p class="band-name">S band, 1.9 to 2.8 GHz</p><div class="crop crop-s"><img src="/strip-blind.svg" alt="Signals between 1900 and 2800 MHz, the open ones flagged above."></div><div class="axisx" aria-hidden="true"><span style="left: 11.1111%">2000</span><span style="left: 33.3333%">2200</span><span style="left: 55.5556%">2400</span><span class="end" style="left: 100%">2800 MHz</span></div></figure></div><p class="spec-key"><span><span class="k-tick" aria-hidden="true"></span>one signal, darker where several share a frequency</span><span><span class="k-flag" aria-hidden="true"></span>open</span></p></section>
 <section class="filters"><div role="group" aria-label="Groups"><span class="sub">Groups</span><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="clear" aria-pressed="false">Outside satellite bands, 13</button><button type="button" data-f="sat" aria-pressed="false">In a satellite band, 23</button><button type="button" data-f="many" aria-pressed="false">Two or more signs of interference, 5</button></div><div class="mono small sub">Showing <span id="shown">36</span> of 36</div></section>
 <section class="tablewrap"><div class="table groups">
 <div class="tr th"><div>Galaxy</div><div>MHz</div><div class="r">Lines</div><div>Drift, Hz/s</div><div class="r">Strongest</div><div>Signs of interference</div><div>Cases, strongest first</div></div>
@@ -63,11 +63,8 @@
   });
 })();
 </script>
-
-<footer class="bottom">
-<div>Not affiliated with Breakthrough Listen, the SETI Institute or UC Berkeley.</div>
-<div>Data: Breakthrough Listen open data (Lebofsky et al. 2019) and the hit tables of Price et al. 2020. Code under the MIT licence. <a href="/data/ledger.json">The ledger as one file</a></div>
-</footer>
 </div>
+</main>
+<footer class="foot foot-gap"><div class="wrap"><p>Cold Case is run by one person with AI coding agents. Not affiliated with Breakthrough Listen, the SETI Institute or UC Berkeley. Data: Breakthrough Listen open data (Lebofsky et al. 2019) and the hit tables of Price et al. 2020. Code under the MIT licence.</p></div></footer>
 </body>
 </html>

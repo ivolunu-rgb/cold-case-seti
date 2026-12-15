@@ -1,0 +1,134 @@
+{
+ "id": "s4a101",
+ "star": "HIP116727",
+ "freq": 2263.793629,
+ "drift": -4.2284,
+ "found_again": true,
+ "mjd": 57826.68106481482,
+ "band": "S",
+ "strongest": 9.5,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP116727",
+   "snr": 4.2,
+   "ctrl": 5.3,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP115764",
+   "snr": 4.5,
+   "ctrl": 4.8,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP116727",
+   "snr": 9.5,
+   "ctrl": 5.0,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP115773",
+   "snr": 4.1,
+   "ctrl": 5.1,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP116727",
+   "snr": 4.3,
+   "ctrl": 5.1,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP116026",
+   "snr": 4.6,
+   "ctrl": 5.7,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  13.2,
+  13.9
+ ],
+ "others_1khz": 0,
+ "others_10khz": 2,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "50% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 16.63 against 14.5)",
+  "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "D1 is not met: scans[1], scans[3] and scans[5] have margin_over_control_max of -0.3, -1.0 and -1.1, off_scans_stacked.margin_over_control_max is -0.7, and no OFF scan lists a strongest_in_cutout entry near the prediction. D2 is not applicable because clock_probes was not run. D3 is not met because lookalikes_1khz.strongest_other is empty and hits_other_targets is 0; the 10 kHz hits do not meet the 300 Hz criterion. D4 applies through the first clause: in the seed scan, scans[2].track_time_profile.largest_single_sample_share is 0.5, and the image shows a yellow stripe across the full cutout width at roughly the same time as the track's strongest sample (91.3 s). That is a broadband time-only event, not a narrowband line. The second D4 clause fails: track_without_strongest_sample.share_of_full_snr is 1.75, and its snr (16.63) exceeds control_max_snr (14.5). That result is odd, since removing a sample raised the track SNR, so the measure is unreliable here, but the first clause is sufficient. Context is weakly suspicious: the band is an Earth-exploration/space-research downlink allocation, and the same-drift twins at 1441 MHz and 2874 kHz offsets are very strong on-target but show off-target SNR in some cases. Those twins are context only."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "The first verdict's D4 application holds: scans[2].track_time_profile.largest_single_sample_share is exactly 0.5, which meets the 0.5 threshold, and the seed-scan panel shows the stripe spanning the whole cutout. The second D4 clause fails as the first verdict says: track_without_strongest_sample has snr 16.63 above control_max_snr 14.5, so it is not met. D1 is not met: scans[1], [3] and [5] have margins of -0.3, -1.0 and -1.1 (track_vs_controls), off_scans_stacked.margin_over_control_max is -0.7, and all OFF strongest_in_cutout lists are empty. D3 is not met: lookalikes_1khz.hits_other_targets and strongest_other are both zero/empty. D2 is not applicable because clock_probes.done is false. The on-target margin of 4.5 in scans[2] is not direct evidence by itself. Context is moderately suspicious: the band is an allocated space-operation/Earth-exploration downlink, the drift sign differs from the catalogue, and same_drift_twins show very bright ON lines with strong OFF detections (for example offset 1440.816 kHz, snr_off 1445.6), which suggests a busy, possibly local emitter environment, though those twins sit at different frequencies and are context only."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2200.0,
+    "hi": 2290.0,
+    "kind": "sat_down",
+    "service": "Space operation / space research / Earth exploration downlink"
+   }
+  ],
+  "share_of_full_snr": 1.75,
+  "satellite": {
+   "name": "COSMOS 2502",
+   "separation_deg": 1.365,
+   "seconds_from_peak": -9.0,
+   "in_window": true,
+   "share_this_close": 0.135
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 2,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_25/holding/spliced_blc0001020304050607_guppi_57826_58844_HIP116727_0040.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2263.793548,
+   "catalogue_drift": 3.329138,
+   "ra_deg": 354.837127,
+   "dec_deg": 77.632364,
+   "header_dec_deg": 77.6328,
+   "hit_snr": 22.61
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 2 scans within 30 minutes",
+ "satellites": "closest payload COSMOS 2502 at 1.365 deg, -9 s from the peak; a pass this close in 14% of other times that night"
+}

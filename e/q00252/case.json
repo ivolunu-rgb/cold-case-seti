@@ -1,0 +1,134 @@
+{
+ "id": "q00252",
+ "star": "HIP45493",
+ "freq": 1629.063142,
+ "drift": -0.2487,
+ "found_again": true,
+ "mjd": 57636.798634259256,
+ "band": "L",
+ "strongest": 6.5,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP45493",
+   "snr": 2.8,
+   "ctrl": 4.2,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP44638",
+   "snr": 3.3,
+   "ctrl": 4.5,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP45493",
+   "snr": 2.9,
+   "ctrl": 4.7,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP44654",
+   "snr": 3.3,
+   "ctrl": 4.6,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP45493",
+   "snr": 6.5,
+   "ctrl": 7.4,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP44877",
+   "snr": 2.2,
+   "ctrl": 4.6,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  8.8,
+  11.4
+ ],
+ "others_1khz": 1,
+ "others_10khz": 2,
+ "status": "open",
+ "repeat": "absent in 1 other observation",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload SAUDICOMSAT 2 at 7.585 deg, -39 s from the peak; a pass this close in 97% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 2.8, 96%, scan 2: S/N 2.9, 72%, scan 4: S/N 6.5, 6%)"
+ ],
+ "rfi_signs": [],
+ "members": [
+  "q00253"
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1626.5,
+    "hi": 1660.5,
+    "kind": "sat_up",
+    "service": "Mobile satellite uplink"
+   }
+  ],
+  "share_of_full_snr": 0.93,
+  "satellite": {
+   "name": "SAUDICOMSAT 2",
+   "separation_deg": 7.585,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.97
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 1,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_251/holding/spliced_blc0001020304050607_guppi_57636_69002_HIP45493_0031.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1629.06314,
+   "catalogue_drift": 0.200896,
+   "ra_deg": 139.047196,
+   "dec_deg": 54.021857,
+   "header_dec_deg": 54.0219,
+   "hit_snr": 32.01
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The brief contains no direct evidence under D1-D4. D1: off_scans_stacked.margin_over_control_max is -2.7 (below 1.0). All three OFF scans have track_vs_controls.margin_over_control_max negative (-1.2, -1.3, -2.4), and none has track_exceeds_all_controls true. No OFF scan has anything in strongest_in_cutout. D2: no clock_probes block is present, so no comb is shown. D3: lookalikes_1khz.strongest_other has a single entry, HIP44229, at 1629.064088 MHz (about 946 Hz away) with drift -0.0197, so it fails the 300 Hz and drift criteria, and it is only one target anyway. D4: in the seed scan track_time_profile.largest_single_sample_share is 0.22 (below 0.5), and track_without_strongest_sample keeps share_of_full_snr 0.93 with snr 6.1 against control_max_snr 7.06. The case does not satisfy the D4 'nothing left' condition. However, the seed itself is weak: seed.snr is 6.5, but track_vs_controls.margin_over_control_max is -0.9 and track_exceeds_all_controls is false (control max 7.4, only 2 of 46 controls at or above the track). The signal is therefore only marginally above the noise floor in a single ON scan (on_scans_with_a_hit = 1). The other ON scans (pos 0 and 2) have margins of -1.4 and -1.8, so nothing is seen there. The case stays open since no direct evidence exists, but the track does not exceed its controls even in the seed scan, which strongly limits its interest. Context raises suspicion: the band is the Inmarsat mobile satellite uplink (allocation), the measured drift of -0.2487 Hz/s differs in sign from the catalogue drift and from the expected barycentric drift of -0.0305, 15 other hits sit in the 50 kHz neighbourhood in the seed scan (neighbourhood.other_hits_per_scan), and a second line 17.3 kHz away with drift -0.7558 appears in the same ON scan (family), suggesting a structured multi-line event. None of this closes the case."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I applied D1-D4 number by number and no item qualifies. D1: off_scans_stacked.margin_over_control_max is -2.7 (needs above 1.0). The OFF scans' track_vs_controls.margin_over_control_max values are -1.2, -1.3 and -2.4 (none reaches 1.5), and track_exceeds_all_controls is false in all three. strongest_in_cutout is empty in every OFF scan, so the nearby-entry route is unavailable too. D2: there is no clock_probes block. D3: lookalikes_1khz.strongest_other has one entry (HIP44229 at 1629.064088 MHz), which is about 946 Hz away with drift -0.0197. That fails both the 300 Hz and the drift criteria, and one target is context only in any case. D4: the seed scan's largest_single_sample_share is 0.22 (needs 0.5 or more). In track_without_strongest_sample, full_snr 6.54 is below full_control_max_snr 7.41, so the 'nothing left' condition is not met. Share_of_full_snr is 0.93. The first verdict is correct on the D1-D4 outcome. Strictly, the unresolved definition requires exceeding the controls in at least one ON scan. Here seed.snr is 6.5 but margin_over_control_max is -0.9 and track_exceeds_all_controls is false in all three ON scans (-1.4, -1.8, -0.9). The case therefore sits at the edge of the unresolved definition, but it is a recovered signal with no direct evidence of interference, so it stays open at low priority. Context: the allocation is the Inmarsat mobile satellite uplink, and the measured drift (-0.2487) has the opposite sign to the catalogue drift (seed.drift_sign_differs_from_catalogue). The family block shows a second line 17.3 kHz away, and the neighbourhood has 15 other hits in the seed scan. Together these raise suspicion without closing the case."
+  }
+ ]
+}

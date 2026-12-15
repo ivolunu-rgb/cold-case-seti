@@ -1,0 +1,135 @@
+{
+ "id": "s4a330",
+ "star": "HIP64577",
+ "freq": 1617.252501,
+ "drift": -0.7685,
+ "found_again": true,
+ "mjd": 57459.30159722222,
+ "band": "L",
+ "strongest": 61.2,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP64577",
+   "snr": 61.2,
+   "ctrl": 4.3,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP64577_OFF",
+   "snr": 3.3,
+   "ctrl": 4.9,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP64577",
+   "snr": 3.3,
+   "ctrl": 5.1,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP64577_OFF",
+   "snr": 3.3,
+   "ctrl": 4.4,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP64577",
+   "snr": 3.5,
+   "ctrl": 4.3,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP64577_OFF",
+   "snr": 3.4,
+   "ctrl": 4.3,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  10.0,
+  12.1
+ ],
+ "others_1khz": 0,
+ "others_10khz": 7,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "71% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 18.67 against 4.34)",
+  "the track keeps 31% of its S/N without its strongest time sample (S/N 61.16 on the whole scan, 18.67 without it); steady test signals kept 74% or more",
+  "in a satellite downlink band (Mobile satellite, 1613.8 to 1626.5 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed ON scan (scans[0]) has a track SNR of 61.2, but 71% of the track's power sits in one time sample at 71.9 s (track_time_profile.largest_single_sample_share 0.71, even share 0.06). That meets the D4 burst criterion, so the detection is a single event rather than a drifting tone. The image agrees: the ON-target panel shows a bright blob about one time sample tall at about -0.06 kHz, with no visible diagonal track across the 288 s scan. The same time window also has a second bright burst at about +2.15 kHz, and brightest_sample_in_cutout (159.6 noise units at 71.9 s) matches the seed sample, which points to a transient event in the cutout. track_without_strongest_sample does not fully agree: snr 18.67 remains above control_max_snr 4.34, so some residual signal persists, and share_of_full_snr is 0.31. This is a caveat on the burst reading, but the first D4 clause is met as written. Direct tests D1 and D3 do not fire. The OFF scans all sit below their controls (margin_over_control_max -1.6, -1.8, -1.1, -0.8 for scans 1, 2, 3, 4 and 5 is -0.9; off_scans_stacked margin -2.1). lookalikes_1khz has zero hits, and the 10 kHz hits are at other frequencies. The drift of -0.7685 Hz/s has the opposite sign to the catalogue drift and does not match the barycentric expectation of -0.1618 Hz/s. same_drift_twins lists 60 ON-only lines at similar drift, which is context only. The 10 kHz family hits do not reach the threshold for a closed case, and the neighbourhood holds 5 other hits in the first scan only. Together these suggest a transient rather than a sky tone, though the burst is not proven to be interference."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "The first verdict's D4 reading rests on the first clause only: scans[0].track_time_profile.largest_single_sample_share is 0.71, which literally meets 0.5. But the same D4 entry says that a share under 0.70 with snr still above its controls is a strongly varying signal and is context only. Here track_without_strongest_sample.snr is 18.67 against control_max_snr 4.34, and share_of_full_snr is 0.31, so the track survives removal of its brightest sample well above the controls. The burst reading therefore does not hold as a closed case. The second D4 clause does not fire because snr is above control_max_snr, so D4 is not met. D1 does not fire: off_scans_stacked.margin_over_control_max is -2.1, and every OFF scan margin is below 1.5 (scans[1] -1.6, scans[3] -1.1, scans[5] -0.9). D3 does not fire: lookalikes_1khz.hits_other_targets is 0. D2 was not run (clock_probes.done false). The candidate exceeds its controls in one ON scan (scans[0].track_exceeds_all_controls true), so the case stays open. Context points toward a broadband or transient event: neighbourhood.other_hits_per_scan is 5 in scan 0 and 0 elsewhere, the plot shows a second burst near +2.15 kHz at the same time, and a dark dropout band sits at about 90-125 s. The drift is also inconsistent with the barycentric expectation (-0.7685 against -0.1618 Hz/s), with the opposite sign to the catalogue value. Only one of six scans shows the signal, which lowers follow-up priority. The first verdict's own rationale acknowledges the residual and still calls the case closed, so its conclusion does not follow from the stated tests."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1610.0,
+    "hi": 1626.5,
+    "kind": "sat_down",
+    "service": "Mobile satellite"
+   }
+  ],
+  "share_of_full_snr": 0.31,
+  "satellite": {
+   "name": "COSMOS 530",
+   "separation_deg": 1.511,
+   "seconds_from_peak": -9.0,
+   "in_window": true,
+   "share_this_close": 0.34
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "no_other_star",
+   "scans_counted": 0,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_84/holding/spliced_blc02030405_2bit_guppi_57459_26058_HIP64577_0003.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.8355,
+   "tsamp_s": 17.986,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1617.252484,
+   "catalogue_drift": 0.55177,
+   "ra_deg": 198.545396,
+   "dec_deg": -19.930946,
+   "header_dec_deg": -19.9302,
+   "hit_snr": 17.29
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "no other star observed within 30 minutes",
+ "satellites": "closest payload COSMOS 530 at 1.511 deg, -9 s from the peak; a pass this close in 34% of other times that night"
+}

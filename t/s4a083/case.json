@@ -1,0 +1,134 @@
+{
+ "id": "s4a083",
+ "star": "HIP57494",
+ "freq": 2263.817392,
+ "drift": -5.0415,
+ "found_again": true,
+ "mjd": 57838.132361111115,
+ "band": "S",
+ "strongest": 83.4,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP57494",
+   "snr": 4.9,
+   "ctrl": 5.2,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP56517",
+   "snr": 4.3,
+   "ctrl": 5.1,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP57494",
+   "snr": 4.1,
+   "ctrl": 5.2,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP56611",
+   "snr": 4.0,
+   "ctrl": 5.2,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP57494",
+   "snr": 83.4,
+   "ctrl": 77.0,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP56631",
+   "snr": 4.3,
+   "ctrl": 5.2,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  12.6,
+  13.8
+ ],
+ "others_1khz": 0,
+ "others_10khz": 2,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "60% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 79.74 against 77.14)",
+  "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed ON scan (scans[4]) has a track SNR of 83.4, but 60% of the track power sits in one time sample at 127.8 s (track_time_profile.largest_single_sample_share 0.6, against an even share of 0.06). That meets the D4 burst criterion. The plot agrees: the ON target panel shows a bright horizontal stripe about one sample tall near 115-130 s spanning the cutout, with a lower-frequency block near 130 s, rather than a drifting line. The second D4 clause does not hold: track_without_strongest_sample.snr (79.74) is still above control_max_snr (77.14), and share_of_full_snr is 0.96, so the track survives removal of its strongest sample. I rely only on the first clause. The OFF-target tests fail: off_scans_stacked.margin_over_control_max is -1.2 and each OFF scan's track_vs_controls margin is between -1.2 and -0.8, so D1 does not apply. D3 does not apply: lookalikes_1khz.strongest_other is empty. The candidate also appears in only one of three ON scans (scans[0], scans[2] margins -0.3 and -1.1), and the measured drift (-5.16) differs from the seed drift sign and from the expected barycentric drift (-0.22). Context is consistent with a broadband, time-localised artefact: same_drift_twins shows 59 ON lines in the band, and several of them also appear in OFF pointing 2 at high SNR. This is context only and does not close the case on its own."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed scan is scans[4] (seed_pos 4, recovered true). Its track_time_profile.largest_single_sample_share is 0.6 against the 0.5 threshold, so D4's first clause qualifies. The second D4 clause does not: track_without_strongest_sample has snr 79.74 above control_max_snr 77.14, and share_of_full_snr is 0.96, not under 0.70. The first verdict correctly limits itself to the first clause. D1 fails: off_scans_stacked.margin_over_control_max is -1.2, and the three OFF scans have track_vs_controls margins of -0.8, -1.2 and -0.9, none of which reaches 1.5 or the above-1.0 stacked threshold. D3 fails: lookalikes_1khz.strongest_other is empty and hits_other_targets is 0. D2 is not applicable because clock_probes was not run. The plot shows a bright yellow stripe one sample tall spanning most of the ON target cutout near 115-120 s, with a brighter block near 130 s on the negative-offset side, which fits a time-localised broadband burst rather than a steady tone. The context also points to a non-sky origin: the track appears in one of three ON scans, its measured drift (-5.16) disagrees with the seed drift sign and with the barycentric expectation (-0.22), and the band is crowded (same_drift_twins n_twins_on 59). Because D4 applies, the verdict is not_a_tone rather than unresolved."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2200.0,
+    "hi": 2290.0,
+    "kind": "sat_down",
+    "service": "Space operation / space research / Earth exploration downlink"
+   }
+  ],
+  "share_of_full_snr": 0.96,
+  "satellite": {
+   "name": "JILIN-1 03",
+   "separation_deg": 2.055,
+   "seconds_from_peak": -11.0,
+   "in_window": true,
+   "share_this_close": 0.69
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_31/holding/spliced_blc0001020304050607_guppi_57838_11436_HIP57494_0042.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2263.817308,
+   "catalogue_drift": 3.845729,
+   "ra_deg": 176.765971,
+   "dec_deg": -11.824038,
+   "header_dec_deg": -11.8244,
+   "hit_snr": 19.25
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload JILIN-1 03 at 2.055 deg, -11 s from the peak; a pass this close in 69% of other times that night"
+}

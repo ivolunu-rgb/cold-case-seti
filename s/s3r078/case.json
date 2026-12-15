@@ -1,0 +1,136 @@
+{
+ "id": "s3r078",
+ "star": "HIP43790",
+ "freq": 1547.08481,
+ "drift": -0.0096,
+ "found_again": true,
+ "mjd": 57927.871030092596,
+ "band": "L",
+ "strongest": 193.5,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP43790",
+   "snr": 102.2,
+   "ctrl": 93.6,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP43070",
+   "snr": 42.2,
+   "ctrl": 117.1,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP43790",
+   "snr": 79.1,
+   "ctrl": 67.4,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP43136",
+   "snr": 19.5,
+   "ctrl": 75.1,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP43790",
+   "snr": 193.5,
+   "ctrl": 128.2,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP43211",
+   "snr": 23.1,
+   "ctrl": 30.2,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  84.8,
+  148.4
+ ],
+ "others_1khz": 1184,
+ "others_10khz": 1434,
+ "set": "second",
+ "status": "open",
+ "flags": [
+  "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but 15 more such lines farther away put the chance of an unrelated line at 0.24",
+  "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 3: S/N 19.5 at -3.2 Hz, where 19 of 46 control windows hold one as strong); chance of an unrelated line that close 0.062",
+  "the line drifts -0.0096 Hz/s, within 2 search steps of zero, while a source on the sky would drift -0.113 Hz/s here (11 steps away): like a transmitter on the ground; not enough to close a case",
+  "in a satellite downlink band (Mobile satellite downlink, 1525 to 1559 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "ground-like drift (D12)",
+  "satellite band"
+ ],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "medium",
+   "open": true,
+   "text": "The seed was recovered in the ON scan at pos 4 (snr 193.5, drift -0.0096), and it exceeds all controls (scans[4].track_vs_controls.margin_over_control_max = 65.3). It also exceeds its controls in ON scans pos 0 (margin 8.6) and pos 2 (margin 11.7), so it is present in all three ON scans. D1 is not met. off_scans_stacked.margin_over_control_max is -63.6. The OFF scans' track margins are -74.9, -55.6 and -7.1, all below 1.5, and no OFF scan has track_exceeds_all_controls true. In the OFF scans, strongest_in_cutout has no entry near the prediction with a matching drift: the closest are at -302 and -298 Hz with drift 0 or -0.0096, which is more than 300 Hz from the prediction in two cases and at the edge in the others. The followed_line chance of 0.0858 is not significant. D2 is not applicable because clock_probes was not done, so no comb test is available. D3 is not met. lookalikes_1khz.strongest_other contains many targets, but they sit near 1547.0855 MHz, about 650 Hz above the candidate's 1547.08481 MHz, and are therefore outside the 300 Hz match window. D4 is not met. track_time_profile.largest_single_sample_share is 0.17 in the seed scan, and track_without_strongest_sample keeps share_of_full_snr 0.87, with snr 167.8 still above control_max_snr 118.76. Context is suspicious: the band is a mobile satellite downlink (allocation), the neighbourhood is crowded (other_hits_in_cadence 135), 59 same_drift_twins appear in the ON scan and 10 of them also in the OFF scan, there is a very large number of 1 kHz lookalikes toward other targets, and the measured drift differs in sign from the catalogue drift and from the expected barycentric drift. None of this is direct evidence, so the case stays open."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "interference",
+   "open": false,
+   "text": "The first verdict's checks on the margin-based D1 clauses are right. off_scans_stacked.margin_over_control_max is -63.6, the OFF track margins are -74.9, -55.6 and -7.1, and no OFF scan has track_exceeds_all_controls true. But it misread the third D1 clause. It claimed the closest OFF entries are 'at -302 and -298 Hz' and 'more than 300 Hz in two cases'. In fact scans[5] lists -298.2 Hz (inside the window) and also an entry at +0.8 Hz with drift 0.0. scans[1] lists an entry at +294.6 Hz with drift 0.0. The OFF1 and OFF3 entries are both within 300 Hz with drifts well inside 0.0524 Hz/s. The only OFF2 candidate, -302.1 Hz, is just outside the window and does not count. Because two OFF scans each hold a qualifying entry, the exception to the crowded-band rule applies, so this is direct evidence and not context. The evidence is weak in strength: the OFF3 entry is the track itself at snr 23.1, below its control maximum of 30.2, and the OFF1 entry at +294.6 Hz is a different persistent line that also appears in ON scans[0] and [4]. I therefore report it as probable and not identified interference. D3 is not met: the lookalikes_1khz.strongest_other entries sit near 1547.08545-1547.08552 MHz, about 650-700 Hz from the candidate's 1547.08481 MHz, so they are outside the 300 Hz window. D2 cannot be tested because clock_probes was not done. D4 is not met: largest_single_sample_share is 0.17 and share_of_full_snr is 0.87 with snr 167.8 still above control_max_snr 118.76. Context is strongly suspicious: the band is a mobile satellite downlink (allocation), lookalikes_10khz shows 1431 other targets with similar drift, and neighbourhood.other_hits_in_cadence is 135. same_drift_twins shows 10 of 59 twins also in the OFF scan, and the measured drift has the wrong sign against both the catalogue and the expected barycentric drift of -0.113 Hz/s."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1525.0,
+    "hi": 1559.0,
+    "kind": "sat_down",
+    "service": "Mobile satellite downlink"
+   }
+  ],
+  "share_of_full_snr": 0.87,
+  "satellite": {
+   "name": "RADUGA 11",
+   "separation_deg": 0.447,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.08
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "no_other_star",
+   "scans_counted": 0,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_85/holding/spliced_blc1011121314151617_guppi_57927_75257_HIP43790_0042.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1547.08482,
+   "catalogue_drift": 0.019133,
+   "ra_deg": 133.781757,
+   "dec_deg": 1.546504,
+   "header_dec_deg": 1.5417
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "no other star observed within 30 minutes",
+ "satellites": "closest payload RADUGA 11 at 0.447 deg, -39 s from the peak; a pass this close in 8% of other times that night"
+}

@@ -1,0 +1,133 @@
+{
+ "id": "q00524",
+ "star": "HIP42080",
+ "freq": 2500.18056,
+ "drift": -0.3922,
+ "found_again": true,
+ "mjd": 57817.12972222222,
+ "band": "S",
+ "strongest": 302.6,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP42080",
+   "snr": 3.3,
+   "ctrl": 4.4,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP41308",
+   "snr": 3.9,
+   "ctrl": 5.0,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP42080",
+   "snr": 3.1,
+   "ctrl": 3.9,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP41488",
+   "snr": 3.3,
+   "ctrl": 4.7,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP42080",
+   "snr": 302.6,
+   "ctrl": 18.6,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP41741",
+   "snr": 3.4,
+   "ctrl": 4.1,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  10.6,
+  11.9
+ ],
+ "others_1khz": 0,
+ "others_10khz": 3,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload NIMBUS 6 at 0.679 deg, +29 s from the peak; a pass this close in 10% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "70% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 92.0 against 19.46)",
+  "the track keeps 30% of its S/N without its strongest time sample (S/N 302.61 on the whole scan, 92.0 without it); steady test signals kept 74% or more"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2496.0,
+    "hi": 2690.0,
+    "kind": "terrestrial",
+    "service": "Broadband radio / educational broadband"
+   }
+  ],
+  "share_of_full_snr": 0.3,
+  "satellite": {
+   "name": "NIMBUS 6",
+   "separation_deg": 0.679,
+   "seconds_from_peak": 29.0,
+   "in_window": true,
+   "share_this_close": 0.095
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_19/holding/spliced_blc0001020304050607_guppi_57817_11208_HIP42080_0024.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2500.18056,
+   "catalogue_drift": 0.38266,
+   "ra_deg": 128.65075,
+   "dec_deg": 65.145113,
+   "header_dec_deg": 65.1447,
+   "hit_snr": 59.66
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed scan (scans[4], ON) has track_time_profile.largest_single_sample_share = 0.70, far above the 0.5 threshold and the even-share expectation of 0.06, and the brightest sample (760.3 noise units at t=0.0 s) is the same sample, so the candidate is dominated by one burst at the very start of the scan, which meets D4. Without that sample the share of full SNR falls to 0.30 (well below the 0.74 that steady test signals keep), though the remainder (snr 92.0) still exceeds its controls, so this is not a 'nothing left' case; the burst criterion alone applies. The plot agrees: the bright yellow stripe sits in the first ~150 s, with broadband green speckle across the whole frequency range at t=0-40 s, which looks like an impulsive broadband event plus a short drifting residue, not a continuous tone along the predicted track. The measured drift (-0.392 Hz/s) also has the opposite sign from the catalogue drift (+0.383 Hz/s), which fits the track being a smear of a transient. Other ON scans (0, 2) show no signal above controls, and the OFF scans are quiet (stacked margin -1.2), so D1 does not apply; D2 cannot be tested (clock probes not done) and D3 has no entries (lookalikes_1khz empty). The same_drift_twins list is stale and refers to an earlier seed, so I did not use it. The band (2496-2690 MHz, terrestrial broadband) is context only."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "I applied D1-D4 to the numbers myself. D4 qualifies on its first branch: scans[4].track_time_profile.largest_single_sample_share is 0.7, above 0.5. The sample sits at at_time_s 0.0 and matches brightest_sample_in_cutout (760.3 noise units at t=0.0, offset -0.2 Hz), so one time sample carries the track. The second D4 branch does not apply, because track_without_strongest_sample.snr 92.0 is still above control_max_snr 19.46. The share of 0.30 is below 0.70 but with snr above controls that is only context; the first verdict was right to say so. D1 does not apply: all three OFF scans have track_vs_controls.margin_over_control_max of -1.1, -1.4 and -0.7 (all negative), no OFF scan has track_exceeds_all_controls true, strongest_in_cutout is empty in every OFF scan, and off_scans_stacked.margin_over_control_max is -1.2. D2 is untested (clock_probes done false). D3 does not apply: lookalikes_1khz.strongest_other is empty. The plot shows the signal only in panel 5, at the top of the scan. The same_drift_twins block is stale (an earlier seed on another track) and I did not use it. Context: terrestrial 2496-2690 MHz allocation, and the measured drift sign differs from the catalogue drift. These are suspicious but are context only."
+  }
+ ]
+}

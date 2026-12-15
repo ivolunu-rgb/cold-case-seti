@@ -1,0 +1,141 @@
+{
+ "id": "q00495",
+ "star": "HIP75761",
+ "freq": 2282.561929,
+ "drift": -0.5262,
+ "found_again": true,
+ "mjd": 58008.77144675926,
+ "band": "S",
+ "strongest": 107.9,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP75761",
+   "snr": 3.7,
+   "ctrl": 4.5,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP75014",
+   "snr": 3.0,
+   "ctrl": 4.7,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP75761",
+   "snr": 107.9,
+   "ctrl": 14.6,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP75133",
+   "snr": 2.8,
+   "ctrl": 5.8,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP75761",
+   "snr": 3.3,
+   "ctrl": 5.0,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP75168",
+   "snr": 4.0,
+   "ctrl": 4.4,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  9.8,
+  12.7
+ ],
+ "others_1khz": 0,
+ "others_10khz": 8,
+ "status": "open",
+ "repeat": "absent in 1 other observation (1 with on-star scans only)",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload METEOR 1-12 at 0.552 deg, -35 s from the peak; a pass this close in 4% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "off-star scan(s) 3 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
+  "the payload METEOR 1-12 (catalogue number 6079) passed 0.552 deg from the line of sight -35 s from the signal's peak; a payload came that close in 3.5% of 200 other times that night. Not counted as evidence: the catalogue does not say whether it was still working",
+  "the line's drift changes by -6.3e-03 +- 3e-04 Hz/s^2 within a scan, 640 times what the Earth's motion gives a source on the sky (-9.9e-06): a transmitter moving past the telescope, or one that turns fast; not enough to close a case",
+  "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2200.0,
+    "hi": 2290.0,
+    "kind": "sat_down",
+    "service": "Space operation / space research / Earth exploration downlink"
+   }
+  ],
+  "curvature": {
+   "flag": true,
+   "times_sky": 639.8
+  },
+  "share_of_full_snr": 0.92,
+  "satellite": {
+   "name": "METEOR 1-12",
+   "separation_deg": 0.552,
+   "seconds_from_peak": -35.0,
+   "in_window": true,
+   "share_this_close": 0.035
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 1,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17B_999_30/holding/spliced_blc1011121314151617_guppi_58008_66653_HIP75761_0034.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2282.561934,
+   "catalogue_drift": 0.717487,
+   "ra_deg": 232.159321,
+   "dec_deg": 1.84208,
+   "header_dec_deg": 1.8417,
+   "hit_snr": 79.02
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed is recovered in the ON scan at pos 2 (scans[2].track.snr 107.9 vs control max 14.6, margin 93.3). D1 does not apply: off_scans_stacked.margin_over_control_max is -2.8, and all three OFF scans have track margins of -1.7, -3.0 and -0.4, none exceeding its controls. The OFF scans' strongest_in_cutout entries are at -4049 Hz, -3155 Hz and -224 Hz from prediction with drifts of -0.79, -3.96 and -3.68 Hz/s, far from this candidate's -0.526 Hz/s, so none matches it. D2 is not testable because clock_probes was not done. D3 does not apply because lookalikes_1khz has zero other targets. D4 does not apply: largest_single_sample_share is 0.15 (about even), and track_without_strongest_sample retains 0.92 of its SNR, above control. The case therefore stays open. Context is suspicious but is not direct evidence. The band 2200-2290 MHz is a spacecraft downlink allocation (allocation). Only 1 of 3 ON scans has a hit (seed.on_scans_with_a_hit), the other two ON scans show nothing. The seed has several compatible parallel lines at about -17, -28 and -61 Hz offset with similar drifts (seed.other_compatible), and the plot shows a bright, curved, structured track with a second weaker track to the left, which looks like a single structured transmitter. The measured drift of -0.526 Hz/s differs from the catalogue drift of +0.717 Hz/s in sign, and from the expected -0.129 Hz/s, which is only context. The same_drift_twins list is stale (measured for an earlier seed) and not usable. Priority is low: the signal is strong but present in only one ON scan, with several parallel lines in a spacecraft band."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I redid D1-D4 from the brief. D1 fails. off_scans_stacked.margin_over_control_max is -2.8, below the 1.0 threshold. The OFF track margins are -1.7, -3.0 and -0.4 (scans[1], [3], [5]), all below 1.5, and no OFF scan has track_exceeds_all_controls true. The OFF strongest_in_cutout entries also fail the proximity test. OFF1 has -4049 Hz at drift -0.79 and OFF2 has -224 Hz at drift -3.68, and the allowed drift tolerance is 0.05 + 0.25*0.526 = 0.18 Hz/s. The OFF2 entry is within 300 Hz of the prediction, but its drift differs by about 3.2 Hz/s. OFF3 has no entries. D2 cannot be tested because clock_probes.done is false. D3 fails because lookalikes_1khz.other_targets is 0 and strongest_other is empty. D4 fails because scans[2].track_time_profile.largest_single_sample_share is 0.15 (even share 0.06), and track_without_strongest_sample keeps 0.92 of full_snr, well above control_max_snr 15.73. No D1-D4 item qualifies, so closing the case would be an error and 'unresolved' is correct. Context is more suspicious than the first reader's 0.6. The band is a spacecraft downlink allocation (allocation). The signal appears in only one of three ON scans (seed.on_scans_with_a_hit = 1). It comes with several parallel compatible lines (seed.other_compatible) and a second line near -2 kHz (scans[2].strongest_in_cutout). The measured drift flips sign from the catalogue value. lookalikes_10khz shows 8 other targets. In the plot the seed-scan track is curved, and the noise floor steps down at about 165 s. The same_drift_twins block is stale and unusable. Strong signal but a single ON scan in a busy spacecraft band gives low priority."
+  }
+ ]
+}

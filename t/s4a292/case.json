@@ -1,0 +1,131 @@
+{
+ "id": "s4a292",
+ "star": "GJ725",
+ "freq": 1118.896767,
+ "drift": -0.4592,
+ "found_again": true,
+ "mjd": 57710.90039351852,
+ "band": "L",
+ "strongest": 24.8,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "GJ725",
+   "snr": 10.9,
+   "ctrl": 6.5,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP90542",
+   "snr": 10.5,
+   "ctrl": 14.3,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "GJ725",
+   "snr": 24.8,
+   "ctrl": 21.9,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP90685",
+   "snr": 19.3,
+   "ctrl": 15.1,
+   "above": true
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "GJ725",
+   "snr": 4.2,
+   "ctrl": 4.7,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP90783",
+   "snr": 3.2,
+   "ctrl": 4.7,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  33.0,
+  30.5
+ ],
+ "others_1khz": 1,
+ "others_10khz": 4,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "off-star scan(s) 1, 3 hold a stronger line of another drift beside the predicted place, so their tracks are not counted"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "interference",
+   "open": false,
+   "text": "The candidate is recovered in the seed scan (seed.snr 24.8, drift -0.4592 Hz/s), and its ON-scan track values exceed controls (scans[0] margin 4.4, scans[2] margin 2.9). The direct-evidence test is met through the OFF scans. scans[3] (OFF pointing 2) has a track margin of 4.2 over its controls, which passes the single-scan D1 clause. off_scans_stacked.margin_over_control_max is 2.5, which also passes the stacked clause. The OFF detection is weaker than the margins suggest. Its best-fit drift is -0.287 with a 95% range of [-0.3827, -0.287], which excludes the candidate's -0.4592. Its track_time_profile has largest_single_sample_share 0.38 at t=0, and the plot shows a bright broadband smear in the top rows of that panel. So the OFF hit may be driven by one time-localised event rather than a steady drifting tone. The other OFF scans do not support a detection: scans[1] margin is -3.8 and scans[5] margin is -1.5. Context is strongly suggestive of local origin. The band is aeronautical (allocation), and same_drift_twins shows 59 lines with similar drift in the ON scans, 45 of which also appear in OFF pointing 1. Several of these are very strong in both ON and OFF, which points to a busy local environment. The geometry and barycentric drift check do not decide the question. The measured drift of -0.459 differs from the expected -0.0455, but an artificial transmitter's own acceleration can explain that, so the mismatch adds no weight. lookalikes_1khz has only one hit, at 576 Hz offset, so D3 does not apply."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "The first verdict reads D1 from margin fields that do not measure this candidate. scans[3].track.drift is -0.287 with drift_range_95pct [-0.3827, -0.287], which excludes the candidate's -0.4592. The D1 drift tolerance is 0.05 plus a quarter of the candidate drift, about 0.165, so the OFF 2 best fit sits about 0.172 away, just outside it. The OFF 2 strongest_in_cutout entries also cluster at drift -0.23 to -0.27, none near -0.459. scans[1].track.drift_range_95pct [-0.3253, -0.3157] and scans[5].track.drift_range_95pct [-0.6027, -0.4783] also exclude -0.4592, so the off_scans_stacked sum (2.5) is built from tracks at other drifts. The OFF 2 margin of 4.2 is therefore a different signal's detection, not the candidate's, and D1 is not met. The other D1 routes fail: scans[1] margin is -3.8, scans[5] is -1.5, and only one OFF scan has track_exceeds_all_controls true. D2 is not done (clock_probes.done false). D3 is not met: lookalikes_1khz.strongest_other has one entry, 576 Hz away, and lookalikes_1khz.hits_other_targets is 1. D4 is not met: the seed largest_single_sample_share is 0.19, and track_without_strongest_sample.snr 19.97 is above control_max_snr 17.78, so the 'not above control' condition fails. The candidate is recovered (seed.snr 24.8) and exceeds its controls in ON scans 0 and 2 (margins 4.4 and 2.9), so it is an open case. Context is strongly suggestive: the allocation is aeronautical, same_drift_twins has 45 of 59 lines also present in OFF pointing 1, and scans[3].track_time_profile puts 0.38 of its power in one t=0 sample, consistent with the broadband top-row smear in the plot. Those points raise context_suspicion but cannot close the case."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 960.0,
+    "hi": 1164.0,
+    "kind": "aero",
+    "service": "Aeronautical radionavigation"
+   }
+  ],
+  "share_of_full_snr": 0.8,
+  "satellite": {
+   "name": "MOLNIYA 3-20",
+   "separation_deg": 2.472,
+   "seconds_from_peak": 25.0,
+   "in_window": true,
+   "share_this_close": 0.545
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 6,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_71/holding/spliced_blc0001020304050607_guppi_57710_77794_GJ725_0016.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1118.896767,
+   "catalogue_drift": 0.449625,
+   "ra_deg": 280.694602,
+   "dec_deg": 59.630392,
+   "header_dec_deg": 59.6344,
+   "hit_snr": 21.37
+  }
+ },
+ "repeat": "absent in 7 other observations (2 with on-star scans only)",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload MOLNIYA 3-20 at 2.472 deg, +25 s from the peak; a pass this close in 55% of other times that night"
+}

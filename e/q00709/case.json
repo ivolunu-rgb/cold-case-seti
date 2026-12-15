@@ -1,0 +1,135 @@
+{
+ "id": "q00709",
+ "star": "Hip75761",
+ "freq": 1699.856104,
+ "drift": -4.8215,
+ "found_again": true,
+ "mjd": 57598.05710648148,
+ "band": "L",
+ "strongest": 10.1,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "Hip75761",
+   "snr": 3.8,
+   "ctrl": 7.3,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "Hip74585",
+   "snr": 5.8,
+   "ctrl": 5.0,
+   "above": true
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "Hip75761",
+   "snr": 10.1,
+   "ctrl": 12.3,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "Hip74590",
+   "snr": 4.0,
+   "ctrl": 7.0,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "Hip75761",
+   "snr": 2.2,
+   "ctrl": 6.9,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "Hip74932",
+   "snr": 3.2,
+   "ctrl": 7.4,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  13.1,
+  18.4
+ ],
+ "others_1khz": 1,
+ "others_10khz": 10,
+ "status": "open",
+ "repeat": "absent in 1 other observation",
+ "session": "absent toward other stars in 4 scans within 30 minutes",
+ "satellites": "closest payload MOLNIYA 2-9 at 3.933 deg, -39 s from the peak; a pass this close in 42% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 3.8, 48%, scan 2: S/N 10.1, 17%, scan 4: S/N 2.2, 100%)",
+  "in a satellite downlink band (Meteorological satellite downlink; mobile uplink, 1695 to 1710 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1695.0,
+    "hi": 1710.0,
+    "kind": "sat_down",
+    "service": "Meteorological satellite downlink; mobile uplink"
+   }
+  ],
+  "share_of_full_snr": 0.97,
+  "satellite": {
+   "name": "MOLNIYA 2-9",
+   "separation_deg": 3.933,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.415
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 1,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 4,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_247/holding/spliced_blc0001020304050607_guppi_57598_04934_Hip75761_0023.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1699.856197,
+   "catalogue_drift": 3.730931,
+   "ra_deg": 232.159321,
+   "dec_deg": 1.84208,
+   "header_dec_deg": 1.8417,
+   "hit_snr": 27.41
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed is recovered in ON scan pos 2 (seed.recovered true, snr 8.2), but its ON-scan track (snr 10.1) is below the control maximum (scans[2].track_vs_controls.margin_over_control_max = -2.2, track_exceeds_all_controls false), so there is no standout narrowband signal on target. None of D1-D4 applies. D1: off_scans_stacked.margin_over_control_max is -5.3 (not above 1.0). The best single OFF scan, pos 1, has a margin of only 0.8 (under the 1.5 threshold) and is a context-only hit. Only one OFF scan has track_exceeds_all_controls true. No strongest_in_cutout entries appear in any OFF scan. D3: lookalikes_1khz lists a single other target (HIP96477), which is context only. D4: largest_single_sample_share is 0.16, and track_without_strongest_sample keeps share_of_full_snr at 0.97, so the track is steady, not a burst. D2: clock_probes was not done, so it cannot be tested. Context is suspicious: the band is the 1695-1710 MHz meteorological satellite downlink (allocation), the measured drift of about -4.8 Hz/s is far from the expected barycentric drift of -0.15 Hz/s, and the catalogue drift has the opposite sign (drift_sign_differs_from_catalogue true). The seed scan also contains several comparable compatible signals (compatible_signals_in_seed_scan 4), and the signal appears in only one ON scan (on_scans_with_a_hit 1). The OFF scans show broad, bright, time-variable interference in the cutouts. The case stays open only because no direct evidence closes it. Its priority is low because it is weak, appears in a single ON scan and sits in a satellite band."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I re-applied D1-D4 to the brief. D1: off_scans_stacked.margin_over_control_max is -5.3, which is not above 1.0. Only OFF pointing 1 (scans[1]) has track_exceeds_all_controls true, and its margin_over_control_max is 0.8, under the 1.5 threshold, so it is context only. No OFF scan has an entry in strongest_in_cutout (all three lists are empty), so the near-prediction-entry clause does not apply. D2: clock_probes.done is false, so no oscillator comb can be established. D3: lookalikes_1khz.other_targets is 1 (HIP96477, drift -2.94 against the seed's -4.82), which is one target and context only. D4: scans[2].track_time_profile.largest_single_sample_share is 0.16, below 0.5. track_without_strongest_sample has snr 9.72 against control_max_snr 11.21, and share_of_full_snr is 0.97, so the signal is steady and the criterion fails. The case stays open on the default path. Context is strongly suspicious: allocation puts 1699.856 MHz in the 1695-1710 MHz meteorological satellite downlink band. The seed drift of -4.82 Hz/s is far from the expected -0.15 Hz/s, and its sign differs from the catalogue drift. The signal exceeds controls in no ON scan (scans[2] margin -2.2, other ON scans negative). The seed scan has 4 compatible signals of similar SNR, and the ON-scan track measured at the prediction has drift -5.93, not the seed's -4.82. The OFF cutouts also show bright broadband interference. Note that the unresolved criterion requires the track to exceed its controls in at least one ON scan, and that is not met here: scans[0], [2] and [4] all have track_exceeds_all_controls false. On that strict reading the verdict `unresolved` is a weak fit, but none of the closing verdicts has direct evidence either, so I keep it open at low priority rather than invent a closure."
+  }
+ ]
+}

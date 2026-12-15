@@ -1,0 +1,133 @@
+{
+ "id": "s4a259",
+ "star": "HIP67808",
+ "freq": 1541.119847,
+ "drift": 0.0099,
+ "found_again": true,
+ "mjd": 57487.21828703704,
+ "band": "L",
+ "strongest": 92.1,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP67808",
+   "snr": 92.1,
+   "ctrl": 31.7,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP67808_OFF",
+   "snr": 2.4,
+   "ctrl": 3.9,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP67808",
+   "snr": 2.8,
+   "ctrl": 4.4,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP67808_OFF",
+   "snr": 2.8,
+   "ctrl": 4.4,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP67808",
+   "snr": 3.4,
+   "ctrl": 4.3,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP67808_OFF",
+   "snr": 2.8,
+   "ctrl": 3.8,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  8.0,
+  11.4
+ ],
+ "others_1khz": 0,
+ "others_10khz": 4,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "in a satellite downlink band (Mobile satellite downlink, 1525 to 1559 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed is recovered at 1541.119847 MHz with snr 92.1 in ON scan 0, and that scan's track exceeds its controls by 60.4 (track_vs_controls.margin_over_control_max). No D1 applies: the three OFF scans have margins of -1.5, -1.6 and -1.0 (scans[1], scans[3], scans[5].track_vs_controls), none exceeds 1.5, track_exceeds_all_controls is false in all three, the stacked OFF margin is -3.5 (off_scans_stacked), and every OFF scan's strongest_in_cutout is empty. D2 is not tested because clock_probes was not run. D3 does not apply: lookalikes_1khz has zero hits at other targets (strongest_other is empty). D4 does not apply: largest_single_sample_share is 0.23, and without the strongest sample snr is 83.39, well above control_max_snr 21.62 (track_without_strongest_sample, share_of_full_snr 0.91). The candidate is seen only in ON scan 0 (on_scans_with_a_hit = 1), and ON scans 2 and 4 are at or below their controls (margins -1.6 and -0.9). Context is unfavourable. The 50 kHz neighbourhood holds 25 other hits, all in ON scan 0 and none in the OFF scans (neighbourhood.other_hits_per_scan). Same-drift twins are numerous and bright, and many are also present off-target (same_drift_twins: 60 twins, n_twins_also_in_off 60). The measured drift has the opposite sign to the catalogue drift (scan drift +0.0099 against catalogue -0.00985). The band is a mobile satellite downlink allocation (allocation), and the drift is far from the barycentric expectation of -0.1587 Hz/s. None of this is direct evidence, so the case stays open."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "D1 does not qualify. off_scans_stacked.margin_over_control_max is -3.5, the three OFF scans have track_vs_controls margins of -1.5, -1.6 and -1.0 (scans[1], [3], [5]), none reaches 1.5, and their strongest_in_cutout lists are empty. D2 does not qualify because clock_probes.done is false. D3 does not qualify: lookalikes_1khz.strongest_other is empty and hits_other_targets is 0; the 9 hits in lookalikes_10khz lie outside the 300 Hz window. D4 does not qualify: scans[0].track_time_profile.largest_single_sample_share is 0.23, below 0.5, and in track_without_strongest_sample, snr 83.39 is far above control_max_snr 21.62, so the 'snr not above control max' condition fails, and share_of_full_snr is 0.91, above 0.70. The case therefore stays open, as the first verdict concluded. Context is strongly against the signal. neighbourhood.other_hits_per_scan shows 25 hits in ON scan 0 and none in any other scan, and the plot shows broadband vertical streaks across the full 50 kHz span only in the top ON panel. The seed is in that same scan and is absent from every other ON scan (seed.on_scans_with_a_hit = 1, scans[2] and scans[4] at or below controls). That pattern points to a local, time-limited disturbance, which is why I rate suspicion high and priority low."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1525.0,
+    "hi": 1559.0,
+    "kind": "sat_down",
+    "service": "Mobile satellite downlink"
+   }
+  ],
+  "share_of_full_snr": 0.91,
+  "satellite": {
+   "name": "GLOBALSTAR M093",
+   "separation_deg": 4.08,
+   "seconds_from_peak": -29.0,
+   "in_window": true,
+   "share_this_close": 0.52
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "no_other_star",
+   "scans_counted": 0,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_135/holding/spliced_blc02030405_2bit_guppi_57487_18860_HIP67808_0004.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.8355,
+   "tsamp_s": 17.986,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1541.119847,
+   "catalogue_drift": -0.009853,
+   "ra_deg": 208.364837,
+   "dec_deg": 12.942384,
+   "header_dec_deg": 12.9397,
+   "hit_snr": 15.46
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "no other star observed within 30 minutes",
+ "satellites": "closest payload GLOBALSTAR M093 at 4.08 deg, -29 s from the peak; a pass this close in 52% of other times that night"
+}

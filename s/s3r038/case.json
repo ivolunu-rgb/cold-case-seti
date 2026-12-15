@@ -1,0 +1,135 @@
+{
+ "id": "s3r038",
+ "star": "HIP75829",
+ "freq": 1575.845755,
+ "drift": -0.3253,
+ "found_again": true,
+ "mjd": 58014.77074074074,
+ "band": "L",
+ "strongest": 50.9,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP75829",
+   "snr": 50.9,
+   "ctrl": 45.4,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP75407",
+   "snr": 48.1,
+   "ctrl": 52.6,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP75829",
+   "snr": 31.7,
+   "ctrl": 27.6,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP75499",
+   "snr": 10.4,
+   "ctrl": 14.5,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP75829",
+   "snr": 19.4,
+   "ctrl": 28.7,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP75870",
+   "snr": 10.5,
+   "ctrl": 33.3,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  69.0,
+  87.8
+ ],
+ "others_1khz": 2046,
+ "others_10khz": 3019,
+ "set": "second",
+ "status": "open",
+ "flags": [
+  "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but 8 more such lines farther away put the chance of an unrelated line at 0.08",
+  "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 10.5 at -97.6 Hz, where 6 of 37 control windows hold one as strong); chance of an unrelated line that close 0.166",
+  "in a satellite downlink band (Radionavigation satellite, 1559 to 1610 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "interference",
+   "open": false,
+   "text": "I cannot support a direct-evidence verdict; correcting to the rules, this case should be treated as unresolved. Under D1: off_scans_stacked.margin_over_control_max is -18.8, so no stacked OFF detection; OFF scan margins are -4.5, -4.1 and -22.8, and none is 1.5 or more. Only OFF scan 1 has a same-drift entry within 300 Hz of the prediction (1575.845456 MHz, offset -193 Hz, drift -0.2392), but the cutout is crowded with the same drift ~-0.24 entries at -3194 Hz (snr 231.9) and +3805 Hz (snr 91.0), and two or more OFF scans do not each hold one near the prediction in the brief's lists in a way that overrides the crowding rule, so it is context only. D2 cannot be tested (clock_probes done false). D3 is not met: lookalikes_1khz.strongest_other has no two targets within 300 Hz with matching drift. D4 is not met: seed-scan largest_single_sample_share is 0.14 (below 0.5), and track_without_strongest_sample keeps share_of_full_snr 0.91 with snr 46.11 above control_max 40.59. Context is very suspicious: the allocation is a radionavigation satellite downlink band (GPS L1/Galileo E1 at 1575.42 MHz), the plot shows dozens of parallel drifting lines in every panel including OFF scans, and same_drift_twins shows 58 of 60 twins also present in the OFF scan. The ON/OFF followed_line chain stays on the line through 3 OFF scans, chance 0.138. Measured drift of -0.3253 Hz/s versus expected -0.015 Hz/s is a mismatch that proves nothing by itself."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "The first verdict's label is rfi_probable, but its own direct_evidence list and rationale say no D1-D4 item qualifies, so the label contradicts the rules. D1: off_scans_stacked.margin_over_control_max is -18.8; OFF scan margins are -4.5 (scans[1]), -4.1 (scans[3]) and -22.8 (scans[5]), none reaching 1.5, and none of the three has track_exceeds_all_controls true. The near-prediction entries in the OFF strongest_in_cutout lists are not candidate-drift matches. scans[1] has 1575.845456 MHz (offset -193 Hz) at drift -0.2392, and scans[5] has 1575.845095 MHz (offset -126 Hz) at -0.4688. Drift tolerance is 0.05 + 0.25*0.3253 = 0.131, so -0.2392 is within it (difference 0.086) but -0.4688 is not (difference 0.144). Even so, scans[1] lists same-drift entries at -3194 Hz (snr 231.9) and +3805 Hz (snr 91.0), so the band is crowded. One near-prediction entry in a crowded band is context only, and only one OFF scan qualifies, not two. D2 cannot be evaluated because clock_probes.done is false. D3: no strongest_other entry combines a frequency within 300 Hz with drift within 0.131 of -0.3253. HIP30568 (-0.1339) and HIP31703 (-0.1244) are about 230 Hz away but their drifts differ by about 0.19 to 0.20. Entries with matching drift (-0.287, -0.2583, -0.2679) sit about 900 to 1000 Hz away. D4: seed-scan largest_single_sample_share is 0.14, and track_without_strongest_sample keeps share_of_full_snr 0.91 with snr 46.11 above control_max_snr 40.59. The signal exceeds its controls in ON scans 0 and 2 (margins 5.5 and 4.1), so the case stays open. Context is strongly suspicious: the allocation is the GPS L1/Galileo E1 radionavigation downlink band, 58 of 60 same_drift_twins are also in OFF, and the followed_line chain reaches all 3 OFF scans (chance 0.138). None of this is direct evidence. Follow-up priority is low because the signal is in only two ON scans and the context is loud."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1559.0,
+    "hi": 1610.0,
+    "kind": "sat_down",
+    "service": "Radionavigation satellite"
+   }
+  ],
+  "share_of_full_snr": 0.91,
+  "satellite": {
+   "name": "GONETS-D1M 1",
+   "separation_deg": 3.614,
+   "seconds_from_peak": -1.0,
+   "in_window": true,
+   "share_this_close": 0.405
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 1,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17B_999_33/holding/spliced_blc2021222324252627_guppi_58014_66592_HIP75829_0039.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1575.845753,
+   "catalogue_drift": 0.325261,
+   "ra_deg": 232.348299,
+   "dec_deg": 80.450268,
+   "header_dec_deg": 80.4505,
+   "hit_snr": 33.81
+  }
+ },
+ "repeat": "absent in 2 other observations (1 with on-star scans only)",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload GONETS-D1M 1 at 3.614 deg, -1 s from the peak; a pass this close in 40% of other times that night"
+}

@@ -1,0 +1,131 @@
+{
+ "id": "s4a339",
+ "star": "HIP3876",
+ "freq": 1409.982671,
+ "drift": -0.2562,
+ "found_again": true,
+ "mjd": 57482.930138888885,
+ "band": "L",
+ "strongest": 11.0,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP3876",
+   "snr": 3.7,
+   "ctrl": 5.0,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP3876_OFF",
+   "snr": 3.4,
+   "ctrl": 5.6,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP3876",
+   "snr": 11.0,
+   "ctrl": 4.9,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP3876_OFF",
+   "snr": 3.0,
+   "ctrl": 4.2,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP3876",
+   "snr": 4.1,
+   "ctrl": 6.1,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP3876_OFF",
+   "snr": 2.7,
+   "ctrl": 5.9,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  9.0,
+  12.3
+ ],
+ "others_1khz": 1,
+ "others_10khz": 249,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "the track keeps 58% of its S/N without its strongest time sample (S/N 11.04 on the whole scan, 6.39 without it); steady test signals kept 74% or more"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed scan (scans[2]) is the only ON scan where the track clears its controls: track snr 11.0 against control max 4.9, margin 6.1 (track_vs_controls). The track is not seen in the other ON scans (scans[0] snr 3.7, scans[4] snr 4.1, both below their control maxima). D1 does not apply: no OFF scan has margin 1.5 or more (margins -2.2, -1.2, -3.2 in scans[1], [3], [5]), off_scans_stacked margin is -3.2, and no OFF scan lists an entry within 300 Hz of the prediction with a matching drift (the nearest OFF entries are at -686 Hz with drift +0.79, and at about -2.4 kHz). D3 does not apply: the only lookalike within 1 kHz is HIP518 at 1409.981851 MHz, about 820 Hz from the candidate, which is outside the 300 Hz window, and it comes from a single target. D2 is not tested (clock_probes not done). D4 does not apply: the seed-scan largest_single_sample_share is 0.34, and without its strongest sample the track snr 6.39 is still above control_max_snr 4.52, so this is a varying signal, context only. The case therefore stays open. Context is suspicious: the seed-scan plot shows a broadband bright band in the first ~30 s, and the track's strongest sample sits at 18 s near that edge (track_without_strongest_sample.sample_left_out_at_s). The measured drift -0.256 Hz/s has the opposite sign to the expected barycentric drift of +0.0021 Hz/s (expected_drift_barycentric_rest), though a transmitter's own acceleration could explain part of this. The band is crowded (neighbourhood other_hits_in_cadence 36; same_drift_twins n_twins_on 28, of which 25 also appear in OFF), and the allocation is passive HI-line protected band. The signal shows in one ON scan only, which lowers follow-up priority."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I checked each D-test against the brief. D1: the OFF track margins are -2.2, -1.2 and -3.2 (scans[1], [3], [5] track_vs_controls), and off_scans_stacked.margin_over_control_max is -3.2, so neither the stacked nor the per-scan threshold is met. The OFF strongest_in_cutout lists have no entry within 300 Hz of the prediction with drift between about -0.14 and -0.37 Hz/s: the nearest are -686 Hz at drift +0.79 (scans[1]) and roughly -2.3 to -2.5 kHz (scans[1], [3], [5]). D2: clock_probes.done is false, so the comb test is untested and cannot close the case. D3: the only lookalike is HIP518 at 1409.981851 MHz (about 820 Hz away, outside the 300 Hz window) with drift -0.1774, which is outside the drift window; both hits come from one target, so D3 needs two targets and fails. D4: scans[2].track_time_profile.largest_single_sample_share is 0.34, below 0.5, and track_without_strongest_sample.snr is 6.39, which is above control_max_snr 4.52, so the second D4 clause also fails. No direct evidence qualifies, so unresolved is correct; the first verdict's numbers all match the brief. Context is moderately suspicious: the seed panel shows a bright broadband band in the first ~30 s, and the strongest track sample (18 s, scans[2].track_without_strongest_sample.sample_left_out_at_s) sits in that region; the drift sign is opposite to expected_drift_barycentric_rest; and the band is crowded (same_drift_twins.n_twins_also_in_off = 25). The signal appears in only one ON scan (scans[0] and scans[4] are below their controls), which keeps follow-up priority low."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1400.0,
+    "hi": 1427.0,
+    "kind": "passive",
+    "service": "Radio astronomy and passive sensing (HI line)"
+   }
+  ],
+  "share_of_full_snr": 0.58,
+  "satellite": {
+   "name": "SHIJIAN-6 02B (SJ-6 02B)",
+   "separation_deg": 0.302,
+   "seconds_from_peak": -1.0,
+   "in_window": true,
+   "share_this_close": 0.06
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 1,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 3,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_127/holding/spliced_blc02030405_2bit_guppi_57482_80364_HIP3876_0017.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.8355,
+   "tsamp_s": 17.986,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1409.982671,
+   "catalogue_drift": 0.246326,
+   "ra_deg": 12.443679,
+   "dec_deg": 70.449487,
+   "header_dec_deg": 70.4503,
+   "hit_snr": 19.77
+  }
+ },
+ "repeat": "absent in 1 other observation (1 with on-star scans only)",
+ "session": "absent toward other stars in 3 scans within 30 minutes",
+ "satellites": "closest payload SHIJIAN-6 02B (SJ-6 02B) at 0.302 deg, -1 s from the peak; a pass this close in 6% of other times that night"
+}

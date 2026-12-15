@@ -1,0 +1,131 @@
+{
+ "id": "s4a009",
+ "star": "Hip544",
+ "freq": 1700.142802,
+ "drift": 4.2188,
+ "found_again": true,
+ "mjd": 57622.38260416667,
+ "band": "L",
+ "strongest": 7.1,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "Hip544",
+   "snr": 7.1,
+   "ctrl": 8.0,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "Hip1024",
+   "snr": 3.2,
+   "ctrl": 6.2,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "Hip544",
+   "snr": 3.1,
+   "ctrl": 7.4,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "Hip114",
+   "snr": 4.6,
+   "ctrl": 5.9,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "Hip544",
+   "snr": 3.8,
+   "ctrl": 8.3,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "Hip1344",
+   "snr": 4.5,
+   "ctrl": 9.1,
+   "above": false
+  }
+ ],
+ "off_summed": null,
+ "others_1khz": 1,
+ "others_10khz": 7,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 7.1, 17%, scan 2: S/N 3.1, 86%, scan 4: S/N 3.8, 92%)",
+  "in a satellite downlink band (Meteorological satellite downlink; mobile uplink, 1695 to 1710 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "No direct evidence applies. D1 fails: OFF pointing 1, 2 and 3 have track_vs_controls.margin_over_control_max of -3.0, -1.3 and -4.6, no OFF scan has track_exceeds_all_controls true, off_scans_stacked is null, and no OFF strongest_in_cutout entry lies near the prediction. D2 is not tested (clock_probes not done). D3 fails: the only other-target hit (HIP21670, 1700.143 MHz, drift 1.1575 Hz/s) has a drift about 3 Hz/s from the candidate's 4.22 Hz/s, outside the 0.05 + 0.25 x 4.22 tolerance. D4 fails: largest_single_sample_share is 0.2 (threshold 0.5), and in track_without_strongest_sample full_snr 7.06 is below full_control_max_snr 7.96. The candidate itself is weak. In the seed ON scan the track snr is 7.1 against a control maximum of 8.0 (margin -0.9), and track_exceeds_all_controls is false. The other ON scans give snr 3.1 and 3.8, also below their controls. So the brief does not meet the stated precondition for unresolved (exceeding controls in at least one ON scan); the case is effectively a noise-level non-detection and I am leaving it open only by default. Context raises suspicion somewhat: the band is an allocated polar-weather-satellite downlink (allocation), the measured drift disagrees with the barycentric expectation (-0.138 Hz/s, though this is context only), the drift sign differs from the catalogue (drift_sign_differs_from_catalogue), and same_drift_twins lists 45 strong ON-only lines, none of which appear off-target. Those twins are not what the candidate is, however, and none is in the plotted 5 kHz window."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I checked D1-D4 against the numbers. D1 fails: margins over control maximum are -3.0, -1.3 and -4.6 for OFF pointings 1, 2 and 3 (scans[1,3,5].track_vs_controls), track_exceeds_all_controls is false in every OFF scan, off_scans_stacked is null, and the only OFF strongest_in_cutout entry (scans[5], -10284.8 Hz) is far from the 300 Hz window. D2 is not tested (clock_probes.done false). D3 fails: lookalikes_1khz.strongest_other has one other-target hit (HIP21670, 1700.143 MHz, drift 1.1575), and its drift differs from the candidate's 4.2188 by about 3.06 Hz/s, well outside the 0.05 + 0.25 x 4.22 = 1.10 tolerance; a single target would not count anyway. D4 fails: scans[0].track_time_profile.largest_single_sample_share is 0.2, below 0.5, and in track_without_strongest_sample full_snr 7.06 is below full_control_max_snr 7.96. The first verdict's central point holds: no ON scan exceeds its controls (scans[0] margin -0.9, scans[2] -4.3, scans[4] -4.5), so the brief does not meet the stated precondition for unresolved. With no direct evidence, unresolved remains the default, and followup priority should be low because the signal is at noise level. Context is not negligible: the band is the polar-weather HRPT allocation (allocation), and same_drift_twins lists 45 ON-only lines with drift near the candidate's, some at snr_on in the thousands, checked against only one OFF scan. Those twins are context only and do not close the case."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1695.0,
+    "hi": 1710.0,
+    "kind": "sat_down",
+    "service": "Meteorological satellite downlink; mobile uplink"
+   }
+  ],
+  "share_of_full_snr": 0.96,
+  "satellite": {
+   "name": "MOLNIYA 1-40",
+   "separation_deg": 6.676,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.705
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 6,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_13/holding/spliced_blc0001020304050607_guppi_57622_33057_Hip544_0039.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1700.142785,
+   "catalogue_drift": -3.826596,
+   "ra_deg": 1.653267,
+   "dec_deg": 29.021504,
+   "header_dec_deg": 29.0206,
+   "hit_snr": 17.77
+  }
+ },
+ "repeat": "absent in 6 other observations (6 with on-star scans only)",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload MOLNIYA 1-40 at 6.676 deg, -39 s from the peak; a pass this close in 70% of other times that night"
+}

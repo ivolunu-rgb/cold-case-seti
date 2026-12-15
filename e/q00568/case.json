@@ -1,0 +1,136 @@
+{
+ "id": "q00568",
+ "star": "HIP113409",
+ "freq": 2172.207549,
+ "drift": -2.7551,
+ "found_again": true,
+ "mjd": 57929.40782407407,
+ "band": "S",
+ "strongest": 73.4,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP113409",
+   "snr": 73.4,
+   "ctrl": 51.4,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP112705",
+   "snr": 2.4,
+   "ctrl": 37.1,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP113409",
+   "snr": 3.4,
+   "ctrl": 24.4,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP112926",
+   "snr": 4.0,
+   "ctrl": 23.9,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP113409",
+   "snr": 4.0,
+   "ctrl": 5.7,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP112974",
+   "snr": 4.3,
+   "ctrl": 4.8,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  10.7,
+  44.8
+ ],
+ "others_1khz": 1,
+ "others_10khz": 10,
+ "status": "open",
+ "repeat": "absent in 1 other observation (1 with on-star scans only)",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload SATCOM 2R at 1.062 deg, -39 s from the peak; a pass this close in 64% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "the line's drift changes by +1.5e-02 +- 2e-03 Hz/s^2 within a scan, 14522 times what the Earth's motion gives a source on the sky (-8.3e-07): a transmitter moving past the telescope, or one that turns fast; not enough to close a case"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2110.0,
+    "hi": 2200.0,
+    "kind": "terrestrial",
+    "service": "Mobile broadband downlink (AWS)"
+   }
+  ],
+  "curvature": {
+   "flag": true,
+   "times_sky": 14522.1
+  },
+  "share_of_full_snr": 0.9,
+  "satellite": {
+   "name": "SATCOM 2R",
+   "separation_deg": 1.062,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.635
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 1,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_87/holding/spliced_blc1011121314151617_guppi_57929_35236_HIP113409_0050.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2172.207547,
+   "catalogue_drift": 2.745583,
+   "ra_deg": 344.526105,
+   "dec_deg": -13.642544,
+   "header_dec_deg": -13.6439,
+   "hit_snr": 43.88
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed is recovered (seed.recovered true, snr 73.4) and exceeds all 46 controls in the first ON scan (scans[0].track_vs_controls.margin_over_control_max 22.0). D1 does not apply: the stacked OFF track is far below its controls (off_scans_stacked.margin_over_control_max -34.1), and no OFF scan has a track margin above 1.5 (scans[1], [3], [5] margins -34.7, -19.9, -0.5). No OFF scan lists a strongest_in_cutout entry near the prediction with a matching drift. The OFF entries sit at -700 Hz or more with drifts near -3.9 Hz/s, and the nearest is a different line, so this is context only. D2 cannot be tested because clock_probes was not done. D3 does not apply: lookalikes_1khz has only one other target (HIP117410), 1.3 kHz away at a different drift. D4 does not apply: largest_single_sample_share is 0.13 (the even share would be 0.06), and with the strongest sample removed the track keeps a share of 0.90 and still exceeds its controls (66.2 vs 48.4). The signal is a steady drifting line, not a burst. Context is suspicious: it sits in a terrestrial mobile-broadband band (allocation 2110-2200 MHz), the measured drift of -2.76 Hz/s is far from the expected -0.20 Hz/s, and the catalogue drift has the opposite sign (drift_sign_differs_from_catalogue). It appears in only one of three ON scans (on_scans_with_a_hit 1; scans[2] and [4] are below their controls). The control windows are high (p95 35, max 51 in the first scan), so the band is noisy around it. The same_drift_twins list is stale, from an earlier seed on another track, and I did not use it. None of this is direct evidence, so the case stays open at low priority."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I applied D1-D4 to the numbers myself and agree that none qualifies. D1: off_scans_stacked.margin_over_control_max is -34.1, and the OFF track margins are -34.7, -19.9 and -0.5 (scans[1], [3], [5]), so none reaches 1.5 and no OFF scan has track_exceeds_all_controls true. The strongest_in_cutout entries in OFF scans 1 and 2 sit 630-1700 Hz from the prediction at drifts near -3.9 Hz/s. These are not within 300 Hz, so they fail the proximity test and are not a D1 hit. D2: clock_probes.done is false, so it cannot be tested. D3: lookalikes_1khz lists one other target (HIP117410), 1.2 kHz away (2172.206797 vs 2172.207549 MHz) at drift -3.72 against the candidate's -2.76. That is outside 300 Hz and outside the drift tolerance (0.05 + 0.69 = 0.74), and it is only one target. D4: largest_single_sample_share is 0.13, and track_without_strongest_sample gives snr 66.2 against a control max of 48.4 with share_of_full_snr 0.90, so it is not a burst. The first verdict is correct on every test. One flaw: it called the OFF-scan entries 'a different line', but the ON blind detections also sit near -4 Hz/s (357 Hz away at -4.01), so they look like the same local population rather than unrelated lines. I would raise context_suspicion to 0.85 for that reason. Context points strongly to interference. The line sits in the 2110-2200 MHz terrestrial mobile band (allocation), the drift of -2.76 Hz/s is far from the expected -0.20 Hz/s, and the catalogue drift has the opposite sign. The control windows in scan 0 are very high (p95 35.1, max 51.4), and bright drifting lines at similar drifts appear in every OFF scan, so the band is full of drifting local signals. Following the rules, this stays open: it appears in one of three ON scans (seed.on_scans_with_a_hit 1), and the clustered OFF lines cut the follow-up priority, so low is right."
+  }
+ ]
+}

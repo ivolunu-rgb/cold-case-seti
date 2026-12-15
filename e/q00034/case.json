@@ -1,0 +1,145 @@
+{
+ "id": "q00034",
+ "star": "HIP21421",
+ "freq": 2047.179834,
+ "drift": -0.0096,
+ "found_again": true,
+ "mjd": 57792.05390046296,
+ "band": "S",
+ "strongest": 349.6,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP21421",
+   "snr": 349.6,
+   "ctrl": 134.5,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP20369",
+   "snr": 3.5,
+   "ctrl": 4.0,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP21421",
+   "snr": 3.1,
+   "ctrl": 3.9,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP20482",
+   "snr": 2.5,
+   "ctrl": 4.2,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP21421",
+   "snr": 3.6,
+   "ctrl": 3.9,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP20563",
+   "snr": 2.8,
+   "ctrl": 4.0,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  8.9,
+  11.1
+ ],
+ "others_1khz": 0,
+ "others_10khz": 2,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "no other star observed within 30 minutes",
+ "satellites": "closest payload COSMOS 1417 at 2.877 deg, -7 s from the peak; a pass this close in 29% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "the line drifts -0.0096 Hz/s, within 2 search steps of zero, while a source on the sky would drift -0.186 Hz/s here (18 steps away): like a transmitter on the ground; not enough to close a case"
+ ],
+ "rfi_signs": [
+  "ground-like drift (D12)"
+ ],
+ "members": [
+  "q00037",
+  "q00035",
+  "q00040",
+  "q00036",
+  "q00039",
+  "q00038"
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2025.0,
+    "hi": 2110.0,
+    "kind": "sat_up",
+    "service": "Space operation and research uplink; broadcast auxiliary"
+   }
+  ],
+  "curvature": {
+   "flag": false,
+   "times_sky": 25.8
+  },
+  "share_of_full_snr": 0.93,
+  "satellite": {
+   "name": "COSMOS 1417",
+   "separation_deg": 2.877,
+   "seconds_from_peak": -7.0,
+   "in_window": true,
+   "share_this_close": 0.29
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "no_other_star",
+   "scans_counted": 0,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_02/holding/spliced_blc0001020304050607_guppi_57792_04657_HIP21421_0038.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2047.179834,
+   "catalogue_drift": 0.009566,
+   "ra_deg": 68.980163,
+   "dec_deg": 16.509302,
+   "header_dec_deg": 16.5083,
+   "hit_snr": 109.3
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "D1 does not apply. All three OFF scans have track values under their control maxima (scans[1] margin -0.5, scans[3] -1.7, scans[5] -1.2), none has track_exceeds_all_controls true, off_scans_stacked.margin_over_control_max is -2.2, and strongest_in_cutout is empty in every OFF scan. D2 cannot be tested because clock_probes was not done. D3 does not apply: lookalikes_1khz.strongest_other is empty and the 10 kHz hits are too few to meet the two-target criterion. D4 does not apply: largest_single_sample_share in the seed scan is 0.12, and track_without_strongest_sample keeps share_of_full_snr 0.93 with snr 324.3 still above its control max of 119.3. The seed signal (SNR 349.6) is far above its 46 controls (margin 215.1) in the first ON scan, so it is recovered and real in that scan. Against it: it is absent from the other two ON scans (scans[2] margin -0.8, scans[4] margin -0.3), so it appears in only 1 of 3 ON scans. The band is a space-operation uplink allocation, and `family` shows 7 co-occurring lines across 26.9 kHz in the same scan, with the same_drift_twins list reaching its cap of 60. This points to one structured transmitter, and it raises suspicion. These are context only, so the case stays open. The measured drift (-0.0096 Hz/s) is far from the expected barycentric drift (-0.186 Hz/s), and its sign differs from the catalogue; that is context only."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I checked D1-D4 against the brief and the first verdict's application of them holds. D1: the OFF-scan track margins are scans[1] -0.5, scans[3] -1.7 and scans[5] -1.2, no OFF scan has track_exceeds_all_controls true, off_scans_stacked.margin_over_control_max is -2.2, and strongest_in_cutout is empty in all three OFF scans, so no OFF detection exists. One thing the first verdict did not mention: same_drift_twins reports n_twins_also_in_off 1, but that twin is at offset 671.7 kHz (snr_on 3.08 million, snr_off 3.9), which is a different, far stronger line. It is not the candidate, so it is irrelevant to D1. D2: clock_probes.done is false, so the test cannot be run. D3: lookalikes_1khz.strongest_other is empty and lookalikes_1khz.other_targets is 0, so there are not two targets within 300 Hz. The 10 kHz window has 2 other targets, but the window is too wide and no frequency or drift is given, so it is context only. D4: seed-scan largest_single_sample_share is 0.12, against the 0.5 threshold. In track_without_strongest_sample, snr 324.3 is still well above control_max_snr 119.3 and share_of_full_snr is 0.93, so the signal does not depend on one sample. No D1-D4 item qualifies, so closing the case would be wrong and it stays open. The context is very suspicious. The seed signal (snr 349.6, margin 215.1) appears in only 1 of 3 ON scans (seed.on_scans_with_a_hit 1, with ON margins -0.8 and -0.3 in scans[2] and scans[4]). The band is a space-operation uplink allocation. family reports 7 lines over 26.9 kHz switching on together, and same_drift_twins hit its cap of 60 with snr_on in the hundreds, which looks like one structured emitter. The measured drift is -0.0096 Hz/s with a sign opposite to the catalogue and far from the expected -0.186 Hz/s. Only the first ON scan shows the signal and the control median there is 38, so the noise floor is elevated, consistent with a dense local band. All of this is context and does not close the case."
+  }
+ ]
+}

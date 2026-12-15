@@ -1,0 +1,135 @@
+{
+ "id": "s3r092",
+ "star": "HIP21402",
+ "freq": 1380.501299,
+ "drift": -0.5644,
+ "found_again": true,
+ "mjd": 57903.67623842593,
+ "band": "L",
+ "strongest": 429.0,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP21402",
+   "snr": 429.0,
+   "ctrl": 152.5,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP20745",
+   "snr": 99.8,
+   "ctrl": 190.0,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP21402",
+   "snr": 190.0,
+   "ctrl": 46.9,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP20762",
+   "snr": 154.0,
+   "ctrl": 288.1,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP21402",
+   "snr": 415.9,
+   "ctrl": 395.5,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP20826",
+   "snr": 63.1,
+   "ctrl": 421.7,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  316.9,
+  499.0
+ ],
+ "others_1khz": 569,
+ "others_10khz": 946,
+ "set": "second",
+ "status": "open",
+ "flags": [
+  "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but 13 more such lines farther away put the chance of an unrelated line at 0.19",
+  "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 63.1 at -123.9 Hz, where 7 of 25 control windows hold one as strong); chance of an unrelated line that close 0.259",
+  "41 lines toward 5 other stars within 30 kHz and 30 min share the line's drift (-0.5644 Hz/s, to 0.02 Hz/s): it may be one tooth of a comb of interference; 0.5% of drifts match as many; not enough to close a case"
+ ],
+ "rfi_signs": [
+  "comb toward other stars (D13)"
+ ],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "interference",
+   "open": false,
+   "text": "The seed is recovered in the ON scans at SNR 429, 190 and 416, with track_exceeds_all_controls true in all three (margins +276, +143, +20). However, none of the OFF-scan statistics clears D1 cleanly: off_scans_stacked.margin_over_control_max is -182 and every OFF track margin is negative (-90, -134, -359), so the stacked-sum and margin criteria are not met. D1's third branch, though, is met in three separate OFF scans. In scans[1], scans[3] and scans[5], strongest_in_cutout or the track entry holds a line within roughly 2 to 165 Hz of the prediction with drift -0.51 to -0.57. That is a drift within 0.05 Hz/s plus a quarter of 0.56 of the candidate's. The 'followed_line' chain shows the same line tracked across all six scans, ON and OFF, at 0.4 Hz/s-scale consistency. The caveat is that the band is crowded: the OFF scans contain many other lines at the same drift at 1 kHz spacing (+2820, -2180, -1180, +817, -183 Hz), and same_drift_twins reports 26 of 60 twins also present in OFF. That spacing, with identical drift across the whole cutout in every scan, is a signature of one comb-like emitter or a bank of locked oscillators. The ON-scan waterfall shows the same repeating drifting lines at roughly 0.5 kHz spacing. They also appear in the OFF panels at similar strength. The allocation is military radar at 1350-1390 MHz, and expected_drift_barycentric_rest is -0.089 Hz/s against a measured -0.56 Hz/s, so a sky origin would need a large self-acceleration. D3 is not met on its own terms: lookalikes_1khz lists many other targets (HIP4436, HIP103441, HIP16852 and others), with some in the right frequency and drift range, but only a few fall within 300 Hz and the drift tolerance, and the 10 kHz counts (7189 hits, 458 at similar drift) are consistent with local interference in this band. D4 does not apply: the largest single-sample share is 0.25 and the track without its strongest sample keeps 0.79 of its SNR, above its controls."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "interference",
+   "open": false,
+   "text": "The candidate is recovered and clears its controls in all three ON scans (margins +276.5, +143.1 and +20.4 in scans[0], [2] and [4]). Every numeric D1 route fails. off_scans_stacked.margin_over_control_max is -182.1, which is below 1.0. The OFF track margins are -90.2, -134.1 and -358.6, all below 1.5. No OFF scan has track_exceeds_all_controls true. The line-near-prediction branch decides it. OFF pointing 2 and OFF pointing 3 each hold a strongest_in_cutout entry near the prediction with a matching drift (scans[3] at +15.3 Hz and -183.0 Hz, scans[5] at -165.8 Hz). Entries of that drift also sit farther away, at about -2180, -1180, +820 and +2820 Hz, so the band is crowded. The exception, two or more OFF scans each holding a near-prediction entry, still applies, so D1 is met. The 1 kHz spacing and common drift of these lines across ON and OFF scans (and across the 'same_drift_twins' list) point to a local comb-like emitter, but clock_probes was not run, so D2 is unavailable and the mechanism is not established. That makes the verdict rfi_probable, not rfi_identified. D3 is not met: no strongest_other entry in lookalikes_1khz lies within 300 Hz of 1380.501299 MHz (the nearest are HIP99031 at -486 Hz, HIP14632 at +501 Hz and HIP4436 at +545 Hz). D4 is not met: largest_single_sample_share is 0.25, and track_without_strongest_sample keeps 0.79 of its SNR with snr 339.2 above control_max_snr 157.1. Context is strongly suspicious: the allocation is military radar, the measured drift of -0.56 Hz/s is far from the expected -0.089 Hz/s, and 26 of 60 same-drift twins also appear in the OFF scan."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1350.0,
+    "hi": 1390.0,
+    "kind": "radar",
+    "service": "Fixed/mobile/radiolocation"
+   }
+  ],
+  "share_of_full_snr": 0.79,
+  "satellite": {
+   "name": "KIKU-5 (ETS-V)",
+   "separation_deg": 0.589,
+   "seconds_from_peak": 39.0,
+   "in_window": false,
+   "share_this_close": 0.255
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_74/holding/spliced_blc0001020304050607_guppi_57903_58427_HIP21402_0033.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1380.501302,
+   "catalogue_drift": 0.573989,
+   "ra_deg": 68.913609,
+   "dec_deg": 10.160753,
+   "header_dec_deg": 10.1606,
+   "hit_snr": 137.93
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload KIKU-5 (ETS-V) at 0.589 deg, +39 s from the peak; a pass this close in 26% of other times that night"
+}

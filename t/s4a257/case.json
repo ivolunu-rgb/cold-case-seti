@@ -1,0 +1,131 @@
+{
+ "id": "s4a257",
+ "star": "Hip66704",
+ "freq": 1106.957333,
+ "drift": 0.067,
+ "found_again": true,
+ "mjd": 57650.63943287037,
+ "band": "L",
+ "strongest": 26.8,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "Hip66704",
+   "snr": 3.0,
+   "ctrl": 7.1,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "Hip65678",
+   "snr": 3.1,
+   "ctrl": 4.2,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "Hip66704",
+   "snr": 26.8,
+   "ctrl": 22.7,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "Hip65946",
+   "snr": 6.2,
+   "ctrl": 4.6,
+   "above": true
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "Hip66704",
+   "snr": 3.3,
+   "ctrl": 4.2,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "Hip66192",
+   "snr": 3.8,
+   "ctrl": 4.1,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  13.0,
+  11.1
+ ],
+ "others_1khz": 0,
+ "others_10khz": 3,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "off-star scan(s) 3 hold a stronger line of another drift beside the predicted place, so their tracks are not counted"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "interference",
+   "open": false,
+   "text": "The seed is recovered in the seed scan (scans[2].track.snr 26.8, margin 4.1 over its controls, not a D4 burst since track_without_strongest_sample.share_of_full_snr is 0.85). The D1 test is met on the stated thresholds, though the support is thin. The stacked OFF margin is 1.9 (off_scans_stacked), and scans[3] alone reaches margin 1.6 with track_exceeds_all_controls true. However, that OFF hit sits at drift 0.0957 rather than the candidate's 0.067, with its strongest time sample holding a share of 0.39 (scans[3].track_time_profile), so it is closer to a burst than a steady tone. Its frequency offset is -8.7 Hz from prediction, within the 300 Hz tolerance. The other two OFF scans are below their controls (scans[1] margin -1.1, scans[5] margin -0.3). D2 is not tested (clock_probes not done). D3 is not met: lookalikes_1khz has no hits, and the 10 kHz hits are not within 300 Hz. Context is suspicious: the aero band (960–1164 MHz, DME/TACAN/ADS-B) is busy, same_drift_twins lists 59 on-target lines with 7 also in the OFF scan, and the seed's drift sign is opposite to the catalogue's. Neighbourhood shows 17 other hits, 13 in one scan. The expected barycentric drift of -0.0228 Hz/s does not match the measured +0.067 Hz/s, but that mismatch alone proves nothing. The verdict is rfi_probable because D1 is met on the stated thresholds, but the mechanism is not established and the OFF evidence is marginal."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "interference",
+   "open": false,
+   "text": "The seed is recovered in scans[2] with track.snr 26.8 and margin 4.1 over its controls (track_vs_controls), so the seed ON scan does exceed its controls. D4 does not apply to the seed: largest_single_sample_share is 0.19, and track_without_strongest_sample has full_snr 26.81 over 22.66, snr 22.75 over 19.66, and share_of_full_snr 0.85, which is at or above 0.70. The D1 items are met on the stated thresholds: off_scans_stacked.margin_over_control_max is 1.9 (above 1.0), and scans[3].track_vs_controls.margin_over_control_max is 1.6 (at or above 1.5). The rule for two OFF scans with track_exceeds_all_controls does not hold, since only scans[3] has that flag true. D3 is not met because lookalikes_1khz.strongest_other is empty. D2 is not tested because clock_probes is not done. The mechanism is not established: the aero band (960-1164 MHz, DME/TACAN/ADS-B) is busy, but a DME pulse train does not obviously explain a narrowband line with a 0.067 Hz/s drift, so rfi_probable is the correct verdict rather than rfi_identified. Context is suspicious: same_drift_twins has 59 on-target lines with 7 also in OFF, the seed drift sign is opposite to the catalogue, and neighbourhood.other_hits_per_scan shows 13 hits in one scan. The plot agrees with this: the seed ON scan shows vertical bursts across the band with no clear drifting track, and the OFF scans show broad horizontal bands and bursts."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 960.0,
+    "hi": 1164.0,
+    "kind": "aero",
+    "service": "Aeronautical radionavigation"
+   }
+  ],
+  "share_of_full_snr": 0.85,
+  "satellite": {
+   "name": "NAVSTAR 17 (USA 49)",
+   "separation_deg": 2.629,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.34
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 2,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_25/holding/spliced_blc0001020304050607_guppi_57650_55247_Hip66704_0005.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1106.957333,
+   "catalogue_drift": -0.066965,
+   "ra_deg": 205.0968,
+   "dec_deg": 50.519415,
+   "header_dec_deg": 50.5192,
+   "hit_snr": 15.69
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 2 scans within 30 minutes",
+ "satellites": "closest payload NAVSTAR 17 (USA 49) at 2.629 deg, -39 s from the peak; a pass this close in 34% of other times that night"
+}

@@ -1,0 +1,133 @@
+{
+ "id": "s4a303",
+ "star": "Hip42080",
+ "freq": 1499.153365,
+ "drift": -0.22,
+ "found_again": true,
+ "mjd": 57598.782222222224,
+ "band": "L",
+ "strongest": 98.5,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "Hip42080",
+   "snr": 2.9,
+   "ctrl": 4.3,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "Hip41308",
+   "snr": 2.8,
+   "ctrl": 4.3,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "Hip42080",
+   "snr": 98.5,
+   "ctrl": 4.0,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "Hip41488",
+   "snr": 6.0,
+   "ctrl": 32.1,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "Hip42080",
+   "snr": 3.1,
+   "ctrl": 4.0,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "Hip41741",
+   "snr": 3.3,
+   "ctrl": 4.7,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  12.1,
+  39.2
+ ],
+ "others_1khz": 0,
+ "others_10khz": 1,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "off-star scan(s) 3 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
+  "67% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 48.1 against 4.29)",
+  "the track keeps 49% of its S/N without its strongest time sample (S/N 98.48 on the whole scan, 48.1 without it); steady test signals kept 74% or more"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed ON scan (scans[2]) has track snr 98.5 and drift -0.22, but scans[2].track_time_profile puts 67% of the track power in one sample at 255.6 s, which meets the D4 threshold of 0.5 as written. The plot agrees that the bright part sits in a short cluster near the bottom of that scan, with a fainter trace earlier. Against the D4 reading, track_without_strongest_sample still gives snr 48.1 against a control maximum of 4.29, so the track is not gone without its strongest sample, and that argues against a pure burst. The off-target tests are negative: off_scans_stacked.margin_over_control_max is -27.1, and the OFF track margins are -1.5, -26.1 and -1.4, so D1 does not apply. The OFF2 panel shows a faint near-zero-offset line, but scans[3].track_vs_controls and its control max of 32.1 do not support a detection. No lookalikes_1khz hits exist, so D3 does not apply, and clock_probes was not run, so D2 cannot be assessed. Context is suspicious: the expected barycentric drift is -0.03 Hz/s against a measured -0.22 Hz/s with the sign reversed, same_drift_twins contains about 25 ON lines including very strong ones at 846 kHz, and neighbourhood reports other hits in the same cadence. The verdict rests on the D4 threshold alone, and I am not certain the sample-share rule should close the case given the residual track."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "medium",
+   "open": true,
+   "text": "The first verdict's D4 clause 1 is met as written: scans[2].track_time_profile.largest_single_sample_share is 0.67, above 0.5. Clause 2 is not met: track_without_strongest_sample has snr 48.1 against control_max_snr 4.29, so the track survives removal of its strongest sample. The D4 stated mechanism is 'one brief burst', and the residual contradicts that. Removing the 67% sample leaves a 48-sigma track against a control maximum of 4.3, so the signal is present across many other samples in scans[2] and is not a single burst. The same test's second clause classes a surviving track with share under 0.70 as a strongly varying signal, context only, and that reading fits this residual better. D1 does not apply: off_scans_stacked.margin_over_control_max is -27.1, and the OFF track margins (scans[1] -1.5, scans[3] -26.1, scans[5] -1.4) are all below the thresholds. OFF pointing 2's control max of 32.1 is a single control spike, not a detection of the candidate. D3 does not apply, since lookalikes_1khz.strongest_other is empty. D2 is untested: clock_probes.done is false. The seed is a strong (snr 98.5) line that exceeds its controls in scans[2] only, with drift -0.22 against an expected -0.03 and the sign reversed. same_drift_twins lists 25 ON lines, including very strong ones near 846 kHz, and neighbourhood reports other hits in the same cadence. These are context, which raises context_suspicion but does not close the case. No D1-D4 item closes the case, so the verdict is unresolved."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1435.0,
+    "hi": 1525.0,
+    "kind": "aero",
+    "service": "Aeronautical mobile telemetry"
+   }
+  ],
+  "share_of_full_snr": 0.49,
+  "satellite": {
+   "name": "MOLNIYA 1-71",
+   "separation_deg": 0.751,
+   "seconds_from_peak": 19.0,
+   "in_window": true,
+   "share_this_close": 0.07
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 2,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_248/holding/spliced_blc0001020304050607_guppi_57598_67584_Hip42080_0011.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1499.153376,
+   "catalogue_drift": 0.258295,
+   "ra_deg": 128.65075,
+   "dec_deg": 65.145113,
+   "header_dec_deg": 65.1447,
+   "hit_snr": 22.46
+  }
+ },
+ "repeat": "absent in 2 other observations (1 with on-star scans only)",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload MOLNIYA 1-71 at 0.751 deg, +19 s from the peak; a pass this close in 7% of other times that night"
+}

@@ -1,0 +1,144 @@
+{
+ "id": "q00249",
+ "star": "Gj876",
+ "freq": 2262.460068,
+ "drift": 0.0096,
+ "found_again": true,
+ "mjd": 57628.299467592595,
+ "band": "S",
+ "strongest": 136.4,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "Gj876",
+   "snr": 136.4,
+   "ctrl": 4.0,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "Hip111870",
+   "snr": 2.8,
+   "ctrl": 3.7,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "Gj876",
+   "snr": 3.1,
+   "ctrl": 3.7,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "Hip112053",
+   "snr": 3.5,
+   "ctrl": 4.1,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "Gj876",
+   "snr": 3.8,
+   "ctrl": 4.3,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "Hip112111",
+   "snr": 2.6,
+   "ctrl": 4.1,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  8.9,
+  10.4
+ ],
+ "others_1khz": 1,
+ "others_10khz": 37,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 2 scans within 30 minutes",
+ "satellites": "closest payload UFO 4 (USA 108) at 0.99 deg, +39 s from the peak; a pass this close in 46% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "the line's drift changes by +5.2e-04 +- 6e-05 Hz/s^2 within a scan, 98 times what the Earth's motion gives a source on the sky (+5.3e-06): a transmitter moving past the telescope, or one that turns fast; not enough to close a case",
+  "the line drifts +0.0096 Hz/s, within 2 search steps of zero, while a source on the sky would drift -0.224 Hz/s here (24 steps away): like a transmitter on the ground; not enough to close a case",
+  "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "ground-like drift (D12)",
+  "satellite band"
+ ],
+ "members": [
+  "q00251",
+  "q00250"
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2200.0,
+    "hi": 2290.0,
+    "kind": "sat_down",
+    "service": "Space operation / space research / Earth exploration downlink"
+   }
+  ],
+  "curvature": {
+   "flag": true,
+   "times_sky": 98.0
+  },
+  "share_of_full_snr": 0.84,
+  "satellite": {
+   "name": "UFO 4 (USA 108)",
+   "separation_deg": 0.99,
+   "seconds_from_peak": 39.0,
+   "in_window": false,
+   "share_this_close": 0.46
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 2,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_18/holding/spliced_blc0001020304050607_guppi_57628_25874_Gj876_0009.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2262.460066,
+   "catalogue_drift": -0.038266,
+   "ra_deg": 343.319719,
+   "dec_deg": -14.263696,
+   "header_dec_deg": -14.4114,
+   "hit_snr": 34.3
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The signal is recovered in the first ON scan only (scans[0].track.snr 136.4 against control max 4.0, margin 132.4) and the strong line is clearly visible in the top panel. D1 does not apply: off_scans_stacked.margin_over_control_max is -1.5, no OFF scan has a margin of 1.5 or more (the margins are -0.9, -0.6 and -1.5), and no OFF scan exceeds all controls. D2 cannot be tested because clock_probes was not done (n_matching_one_oscillator is unavailable), so that check is missing rather than negative. D3 does not apply: the only entry in lookalikes_1khz.strongest_other (HIP48306 at 2262.459898 MHz) is about 170 Hz away, but its drift of 0.0574 Hz/s differs from the candidate's by 0.048 Hz/s, which is above the 0.05 + 0.0024 = 0.0524 Hz/s tolerance only marginally. That is a close call, so I treat it as context and not as closure. D4 does not apply: scans[0].track_time_profile.largest_single_sample_share is 0.15 against an even share of 0.06, so the line is persistent across the scan and not a single burst. Context raises suspicion: the allocation is the 2200-2290 MHz space-research downlink band, the family field shows three carriers switching on together within 272.7 kHz, and same_drift_twins includes very strong lines that also appear in the OFF scan. The measured drift sign differs from the catalogue (seed.drift_sign_differs_from_catalogue) and the drift is poorly defined (seed.method). The signal appears in only one of three ON scans, which lowers the follow-up priority. None of this is direct evidence, so the case stays open with low priority."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "interference",
+   "open": false,
+   "text": "D3 qualifies on the stated numbers: the HIP48306 entry in lookalikes_1khz.strongest_other is about 170 Hz from the candidate, inside the 300 Hz limit, and its drift differs by 0.0478 Hz/s, below the 0.0524 Hz/s tolerance. The first verdict computed the same difference but called it above the tolerance, which contradicts its own numbers, and then left the case open. D1 does not apply: off_scans_stacked.margin_over_control_max is -1.5, the OFF-scan margins are -0.9, -0.6 and -1.5, and no OFF scan exceeds all its controls. D2 is untested because clock_probes.done is false, so that check is missing and not negative. D4 does not apply: scans[0].track_time_profile.largest_single_sample_share is 0.15 against an even share of 0.06. Confidence is held at 0.7 because seed.method says the candidate's drift is poorly defined, seed.drift_sign_differs_from_catalogue is true, and the drift range spans 0.0096 to 0.0383, which weakens the drift comparison that D3 rests on. Context points the same way without being evidence: the allocation is the 2200-2290 MHz space-research downlink band, family shows three lines within 272.7 kHz, and same_drift_twins lists very strong lines that also appear in the OFF scan. The mechanism is not established, so the verdict is rfi_probable and not rfi_identified."
+  }
+ ]
+}

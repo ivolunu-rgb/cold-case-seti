@@ -1,0 +1,129 @@
+{
+ "id": "q00246",
+ "star": "GJ699",
+ "freq": 2460.839768,
+ "drift": 3.5779,
+ "found_again": true,
+ "mjd": 57689.90383101852,
+ "band": "S",
+ "strongest": 79.1,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "GJ699",
+   "snr": 79.1,
+   "ctrl": 65.3,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP86772",
+   "snr": 4.1,
+   "ctrl": 5.5,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "GJ699",
+   "snr": 4.2,
+   "ctrl": 5.3,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP86821",
+   "snr": 4.1,
+   "ctrl": 6.2,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "GJ699",
+   "snr": 4.3,
+   "ctrl": 5.0,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP86993",
+   "snr": 4.9,
+   "ctrl": 5.5,
+   "above": false
+  }
+ ],
+ "off_summed": null,
+ "others_1khz": 0,
+ "others_10khz": 0,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 3 scans within 30 minutes",
+ "satellites": "closest payload LRE at 4.444 deg, -39 s from the peak; a pass this close in 50% of other times that night",
+ "probe": null,
+ "companions": "2 lead(s) measured; none rises and falls with it",
+ "flags": [
+  "the track keeps 66% of its S/N without its strongest time sample (S/N 79.05 on the whole scan, 52.03 without it); steady test signals kept 74% or more"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2400.0,
+    "hi": 2483.5,
+    "kind": "ism",
+    "service": "ISM band"
+   }
+  ],
+  "share_of_full_snr": 0.66,
+  "satellite": {
+   "name": "LRE",
+   "separation_deg": 4.444,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.5
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 3,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_55/holding/spliced_blc1011121314151617_guppi_57689_78091_GJ699_0039.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2460.839755,
+   "catalogue_drift": -3.616133,
+   "ra_deg": 269.452077,
+   "dec_deg": 4.693365,
+   "header_dec_deg": 4.7392,
+   "hit_snr": 39.21
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "D1: none of the OFF scans meets the test. scans[1], scans[3] and scans[5] have track_vs_controls.margin_over_control_max of -1.4, -2.1 and -0.6, none have track_exceeds_all_controls true, strongest_in_cutout is empty in all three, and off_scans_stacked is null. D2: no clock_probes field is present. D3: lookalikes_1khz.strongest_other is empty, so there are no catalogue hits toward other targets. D4: in scans[0] the largest_single_sample_share is 0.42, which is below 0.5. In track_without_strongest_sample, full_snr 79.05 is above full_control_max_snr 65.25, but the remaining snr 52.03 is also above control_max_snr 40.12, and share_of_full_snr is 0.66, under 0.70 but with the track still above its controls. That is a strongly varying signal and counts as context only. So no direct evidence exists. Context is suspicious. The signal is in the 2.4 GHz ISM band (allocation). It is present in only one of three ON scans (on_scans_with_a_hit 1; the later ON scans have margins of -1.1 and -0.7). The seed drift of +3.58 Hz/s has the opposite sign to the catalogue and is far from the expected barycentric drift of -0.19 Hz/s. Several other blind detections near the seed share drift 3.96 Hz/s (strongest_in_cutout in scans[0]), consistent with a structured emitter. The brightest sample is concentrated at 255.6 s and is 888 Hz from the prediction, and the plot shows a bright drifting feature that only appears in the last few time samples of the first ON panel. Since no OFF-scan evidence exists, the case stays open at low priority."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "D1 does not qualify: the OFF scans (scans[1], scans[3], scans[5]) have track_vs_controls.margin_over_control_max of -1.4, -2.1 and -0.6, none have track_exceeds_all_controls true, strongest_in_cutout is empty in all three, and off_scans_stacked is null. D2 does not apply because there is no clock_probes field. D3 does not apply because lookalikes_1khz.strongest_other is empty (0 other targets). D4 does not qualify: scans[0].track_time_profile.largest_single_sample_share is 0.42, below 0.5. In track_without_strongest_sample, full_snr 79.05 exceeds full_control_max_snr 65.25 but snr 52.03 also exceeds control_max_snr 40.12, so the second condition (snr not above control) fails. Share_of_full_snr 0.66 is under 0.70 with the track still above its controls, which is context only. The first verdict's D1-D4 application is correct. Context is quite suspicious: the 2.4 GHz ISM band (allocation), a drift sign opposite to the catalogue and far from the expected -0.19 Hz/s, the signal in only one ON scan (seed.on_scans_with_a_hit 1; later ON margins -1.1 and -0.7), and a cluster of blind detections at drift 3.96 Hz/s within about 200 Hz of the seed (strongest_in_cutout), which suggests a structured emitter. The brightest sample (142.6 noise units at 255.6 s) is 888 Hz from the prediction and the signal switches on only in the last few time samples, looking more like a transient. A strong control maximum in scans[0] (65.3, p95 61.8 vs median 3.7) shows the cutout contains other bright power. Nothing here is direct evidence, so the case stays open at low priority."
+  }
+ ]
+}

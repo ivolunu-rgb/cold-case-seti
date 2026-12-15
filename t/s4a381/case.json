@@ -1,0 +1,132 @@
+{
+ "id": "s4a381",
+ "star": "Hip42080",
+ "freq": 1784.710456,
+ "drift": -0.0191,
+ "found_again": true,
+ "mjd": 57598.782222222224,
+ "band": "L",
+ "strongest": 69.6,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "Hip42080",
+   "snr": 3.6,
+   "ctrl": 3.9,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "Hip41308",
+   "snr": 2.9,
+   "ctrl": 3.6,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "Hip42080",
+   "snr": 69.6,
+   "ctrl": 10.1,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "Hip41488",
+   "snr": 5.0,
+   "ctrl": 20.3,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "Hip42080",
+   "snr": 2.5,
+   "ctrl": 3.9,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "Hip41741",
+   "snr": 3.2,
+   "ctrl": 4.4,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  11.1,
+  26.1
+ ],
+ "others_1khz": 0,
+ "others_10khz": 1,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "off-star scan(s) 3 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
+  "the track keeps 49% of its S/N without its strongest time sample (S/N 69.6 on the whole scan, 34.31 without it); steady test signals kept 74% or more"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed is recovered in the ON scan at pos 2 (snr 69.6, drift -0.0191, offset 0.2 Hz), so the signal exceeds its controls there (track_vs_controls.margin_over_control_max 59.5). D1 fails: the OFF scans have margins of -0.7 (pos 1), -15.3 (pos 3) and -1.2 (pos 5), no OFF scan has track_exceeds_all_controls, and off_scans_stacked.margin_over_control_max is -15.0. The one OFF entry near the prediction (pos 3, offset 188.1 Hz) has drift 0.2296, far outside the drift tolerance, so it does not match. D2 is not tested because clock_probes is not done. D3 fails: lookalikes_1khz has zero hits, and lookalikes_10khz has only one other target. D4 fails: in track_without_strongest_sample, snr (34.31) is still above control_max_snr (9.64), and share_of_full_snr is 0.49, so the track survives removal of its brightest sample. The brightest sample is nonetheless very dominant (largest_single_sample_share 0.49, brightest at 255.6 s), so the signal is strongly varying and burst-like, and it appears in only one of the two ON scans with a hit. The context is unfavourable: the allocation is Federal fixed/mobile with a space-operations uplink segment, the measured drift (-0.0191) differs from the barycentric expectation (-0.0387), the cutout is crowded with strong lines in both ON and OFF scans, and a zero-drift twin at -530.77 kHz is bright in both ON and OFF scans. None of this closes the case."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "D1 fails. off_scans_stacked.margin_over_control_max is -15.0, the OFF margins are -0.7 (scans[1]), -15.3 (scans[3]) and -1.2 (scans[5]), none is 1.5 or more, and no OFF scan has track_exceeds_all_controls. The only OFF entry near the prediction is scans[3].strongest_in_cutout at +188.1 Hz with drift 0.2296. The drift tolerance is 0.05 + 0.25 x 0.0191, about 0.055 Hz/s, so that entry does not match. scans[1] and scans[5] have empty strongest_in_cutout lists. D2 cannot be applied because clock_probes.done is false. D3 fails: lookalikes_1khz.hits_other_targets is 0, and lookalikes_10khz reports only one other target, which needs two. D4 fails on both clauses. largest_single_sample_share in scans[2] is 0.49, just under the 0.5 threshold. In track_without_strongest_sample, snr (34.31) remains above control_max_snr (9.64), so the track survives removal of its brightest sample. The 0.49 share is a near miss and is context only. The first verdict's D1-D4 reading is correct, with no misread numbers. The unresolved verdict is therefore right. The context is unfavourable: a single ON hit (seed.on_scans_with_a_hit = 1), a burst-like profile, a measured drift of -0.0191 against an expected -0.0387, a sign disagreement with the catalogue drift, a Federal allocation including a space-operations uplink, and a bright zero-drift twin in both ON and OFF scans. These raise context_suspicion but do not close the case. Priority is low because the signal is intermittent and the context is not quiet, though its strength keeps it from being lower."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1780.0,
+    "hi": 1850.0,
+    "kind": "terrestrial",
+    "service": "Federal fixed/mobile; space operations uplink 1761-1842"
+   }
+  ],
+  "share_of_full_snr": 0.49,
+  "satellite": {
+   "name": "MOLNIYA 1-71",
+   "separation_deg": 0.751,
+   "seconds_from_peak": 19.0,
+   "in_window": true,
+   "share_this_close": 0.07
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 2,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_248/holding/spliced_blc0001020304050607_guppi_57598_67584_Hip42080_0011.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1784.710459,
+   "catalogue_drift": 0.028699,
+   "ra_deg": 128.65075,
+   "dec_deg": 65.145113,
+   "header_dec_deg": 65.1447,
+   "hit_snr": 16.43
+  }
+ },
+ "repeat": "absent in 2 other observations (1 with on-star scans only)",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload MOLNIYA 1-71 at 0.751 deg, +19 s from the peak; a pass this close in 7% of other times that night"
+}

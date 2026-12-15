@@ -1,0 +1,134 @@
+{
+ "id": "s4a227",
+ "star": "HIP194",
+ "freq": 1135.908783,
+ "drift": -0.0296,
+ "found_again": true,
+ "mjd": 57550.608310185184,
+ "band": "L",
+ "strongest": 41.8,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP194",
+   "snr": 41.8,
+   "ctrl": 35.0,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP184",
+   "snr": 5.4,
+   "ctrl": 7.9,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP194",
+   "snr": 2.6,
+   "ctrl": 3.9,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP185",
+   "snr": 3.0,
+   "ctrl": 4.6,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP194",
+   "snr": 3.2,
+   "ctrl": 4.0,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP190",
+   "snr": 2.5,
+   "ctrl": 4.1,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  10.9,
+  13.8
+ ],
+ "others_1khz": 0,
+ "others_10khz": 5,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "off-star scan(s) 1 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
+  "the line followed from scan to scan reaches off-star scan 1 only on a line of another drift (-0.966 Hz/s)",
+  "55% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 22.12 against 20.2)",
+  "the track keeps 53% of its S/N without its strongest time sample (S/N 41.8 on the whole scan, 22.12 without it); steady test signals kept 74% or more"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed hit in scans[0] (SNR 41.8, margin 6.8 over controls) is dominated by one time sample: largest_single_sample_share is 0.55 against an even share of 0.06, and the brightest sample in the cutout (148.5 noise units at 233.8 s) sits at the same time. That meets the D4 threshold of 0.5 in the seed scan. In the plot, the ON target panel shows a bright horizontal band at roughly 220–250 s that spans the whole cutout, which looks like a broadband burst rather than a tone. The second D4 clause does not hold: with the strongest sample removed, track snr is 22.12 against control_max_snr 20.2, so the track is still above its controls, and share_of_full_snr is 0.53. That makes it a strongly varying signal and context only. No OFF scan gives direct evidence: OFF pointing 1 has track margin -2.5 and off_scans_stacked margin -2.9, and its strongest entries sit at drifts near -0.97 Hz/s, not near the candidate's -0.0296 Hz/s. D2 cannot be tested because clock_probes was not run. D3 is not met because lookalikes_1khz has zero hits. Context points toward local activity: the drift is -0.0296 against an expected barycentric -0.0728, the catalogue drift has the opposite sign, the band is aeronautical, and neighbourhood shows 9 other hits in scan 0 with 59 same-drift twins on target. None of this closes the case, but the D4 result does."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "The D4 first clause is met on its own: scans[0].track_time_profile.largest_single_sample_share is 0.55 against the 0.5 threshold, and the brightest sample in the cutout (148.5 noise units at 233.8 s, offset -4639 Hz) falls at the same time. The second D4 clause, which needs snr not above control_max_snr, is not met (22.12 against 20.2), but that clause is separate and does not veto the first. The verdict's claim that the 0.53 share makes the case 'context only' conflates the two clauses; the 0.53 share matters only for the second clause. In the plot, the ON target panel shows a bright band at about 220-250 s spanning the whole cutout, which fits a broadband burst. The brightest-sample value of 148.5 against a track SNR of 41.8 supports that reading. No D1 item qualifies: off_scans_stacked.margin_over_control_max is -2.9, scans[1].track_vs_controls.margin_over_control_max is -2.5, and the OFF 1 strongest_in_cutout entries sit at drifts near -0.97 Hz/s, outside the window around -0.0296 Hz/s. D3 is not met (lookalikes_1khz.hits_other_targets is 0). D2 was not run (clock_probes.done is false). The D4 verdict therefore stands."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 960.0,
+    "hi": 1164.0,
+    "kind": "aero",
+    "service": "Aeronautical radionavigation"
+   }
+  ],
+  "share_of_full_snr": 0.53,
+  "satellite": {
+   "name": "COSMOS 2110 [GLONASS]",
+   "separation_deg": 4.337,
+   "seconds_from_peak": 39.0,
+   "in_window": true,
+   "share_this_close": 0.745
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 2,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_219/holding/spliced_blc0001020304050607_guppi_57550_52558_HIP194_0033.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.8355,
+   "tsamp_s": 17.986,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1135.908786,
+   "catalogue_drift": 0.039412,
+   "ra_deg": 0.623759,
+   "dec_deg": 8.485464,
+   "header_dec_deg": 8.485,
+   "hit_snr": 16.25
+  }
+ },
+ "repeat": "absent in 2 other observations (2 with on-star scans only)",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload COSMOS 2110 [GLONASS] at 4.337 deg, +39 s from the peak; a pass this close in 74% of other times that night"
+}

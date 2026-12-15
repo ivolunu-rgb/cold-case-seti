@@ -1,0 +1,133 @@
+{
+ "id": "s4a284",
+ "star": "HIP75718",
+ "freq": 2273.550151,
+ "drift": -2.9369,
+ "found_again": true,
+ "mjd": 57812.49883101852,
+ "band": "S",
+ "strongest": 6.1,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP75718",
+   "snr": 3.8,
+   "ctrl": 5.0,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP74671",
+   "snr": 3.7,
+   "ctrl": 4.8,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP75718",
+   "snr": 6.1,
+   "ctrl": 5.0,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP74679",
+   "snr": 3.7,
+   "ctrl": 6.1,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP75718",
+   "snr": 4.1,
+   "ctrl": 5.1,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP74708",
+   "snr": 4.6,
+   "ctrl": 5.3,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  12.1,
+  13.0
+ ],
+ "others_1khz": 1,
+ "others_10khz": 9,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed is the only ON scan with a hit: scans[2].track.snr 6.1 at -0.5 Hz from prediction, with drift -2.94 Hz/s. Neither other ON scan reaches its controls (scans[0].track_vs_controls.margin_over_control_max -1.2, scans[4].track_vs_controls.margin_over_control_max -1.0). None of the three OFF scans exceeds its controls by 1.5 or more (margins -1.1, -2.4, -0.7), and off_scans_stacked.margin_over_control_max is -0.9, so D1 is not met. clock_probes was not run, so D2 cannot be assessed. The only catalogue look-alike toward another target (lookalikes_1khz.strongest_other, HIP59608) sits 963 Hz away, outside the 300 Hz tolerance, so D3 is not met. D4 is borderline but not met: largest_single_sample_share is 0.45 (below 0.5), and in track_without_strongest_sample share_of_full_snr is 0.72, not under 0.70. The track's strongest sample at 255.6 s coincides with a broadband bright stripe at the end of ON scan pos 2 that the image shows across the full band, which weighs toward artefact. Context raises suspicion: the same-drift line at 473 kHz offset is far brighter in OFF pointing 1 (same_drift_twins twin snr_off 1971.2), the drift mismatch from the barycentric expectation (-0.19 Hz/s) and the sign flip are unexplained, and the band is allocated to space downlinks. Against that, the signal sits in one ON scan at barely above control levels, so there is no direct evidence to close the case."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "D1 is not met: off_scans_stacked.margin_over_control_max is -0.9, the three OFF margins are -1.1, -2.4 and -0.7 (none reaches 1.5), no OFF scan has track_exceeds_all_controls true, and every OFF strongest_in_cutout list is empty. The 473 kHz line in same_drift_twins is not within 300 Hz of the prediction, so it cannot count under D1. D2 is not met because clock_probes.done is false. D3 is not met: the only 1 kHz look-alike toward another target (lookalikes_1khz.strongest_other, HIP59608) is at 2273.551114 MHz, 963 Hz from the candidate, and only one other target appears in that list. D4 is not met: the seed scan's largest_single_sample_share is 0.45 (below 0.5), and share_of_full_snr is 0.72, not under 0.70; the track_without_strongest_sample values do meet the first three clauses, so the borderline is in the share. The seed ON scan's margin is +1.1 (scans[2].track_vs_controls), a single ON hit, so the case stays open. The brightest sample in the seed scan (19.0 noise units at 255.6 s, brightest_sample_in_cutout) lies about 4.2 kHz from the track and coincides with the broadband stripe visible at the end of the panel, which weighs toward artefact but is context, not a D1-D4 item. The 473 kHz same-drift line that is 1971 noise units bright in OFF pointing 1 (same_drift_twins) shows a crowded, strongly emitting band, which raises context suspicion, and the sign flip against the catalogue drift and the space-downlink allocation add to it."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2200.0,
+    "hi": 2290.0,
+    "kind": "sat_down",
+    "service": "Space operation / space research / Earth exploration downlink"
+   }
+  ],
+  "share_of_full_snr": 0.72,
+  "satellite": {
+   "name": "AMSC 1",
+   "separation_deg": 0.638,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.155
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 2,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_16/holding/spliced_blc0001020304050607_guppi_57812_43099_HIP75718_0052.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2273.550153,
+   "catalogue_drift": 2.946479,
+   "ra_deg": 232.040076,
+   "dec_deg": -9.347989,
+   "header_dec_deg": -9.3283,
+   "hit_snr": 19.46
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 2 scans within 30 minutes",
+ "satellites": "closest payload AMSC 1 at 0.638 deg, -39 s from the peak; a pass this close in 16% of other times that night"
+}

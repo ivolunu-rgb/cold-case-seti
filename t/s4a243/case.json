@@ -1,0 +1,132 @@
+{
+ "id": "s4a243",
+ "star": "HIP32851",
+ "freq": 1981.223577,
+ "drift": -0.0765,
+ "found_again": true,
+ "mjd": 57722.38746527778,
+ "band": "S",
+ "strongest": 31.9,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP32851",
+   "snr": 2.4,
+   "ctrl": 13.0,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP31669",
+   "snr": 16.2,
+   "ctrl": 22.7,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP32851",
+   "snr": 31.9,
+   "ctrl": 24.2,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP31677",
+   "snr": 33.3,
+   "ctrl": 33.6,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP32851",
+   "snr": 11.8,
+   "ctrl": 16.4,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP31698",
+   "snr": 7.9,
+   "ctrl": 98.3,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  57.3,
+  115.9
+ ],
+ "others_1khz": 0,
+ "others_10khz": 78,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but 4 more such lines farther away put the chance of an unrelated line at 0.23",
+  "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 1: S/N 16.2 at -31.6 Hz, where 2 of 46 control windows hold one as strong); chance of an unrelated line that close 0.123"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed is recovered (scans[2].track.snr 31.9, drift -0.0765 Hz/s), but no direct-evidence test is met. D1 by margin fails: off_scans_stacked.margin_over_control_max is -58.6, and the individual OFF margins are -6.5 (scans[1]), -0.3 (scans[3]) and -90.4 (scans[5]), so no OFF scan reaches 1.5 and none exceeds all controls. The D1 strongest_in_cutout clause is met by only one OFF scan: scans[3].strongest_in_cutout holds an entry at -9.7 Hz with drift -0.0191, within tolerance of the candidate. That entry is context only, because the same scan lists farther entries at the same drift (3457.6 Hz at -0.0191, and -2610.9 Hz at -0.0287), so the band is crowded and only one OFF scan holds a near match. D2 cannot be tested because clock_probes was not run. D3 does not apply: lookalikes_1khz.hits_other_targets is 0. D4 does not apply: track_time_profile.largest_single_sample_share is 0.16 and track_without_strongest_sample.share_of_full_snr is 1.0. Context is suspicious: the allocation is PCS downlink base stations, neighbourhood.other_hits_per_scan is about 30 per scan, and the expected barycentric drift (-0.1874) differs from the measured drift. The seed drift sign also differs from the catalogue (drift_sign_differs_from_catalogue). The signal is on target in only 2 of 3 ON scans with a hit (on_scans_with_a_hit is 3 but the track snr is only meaningful in scans[2] and scans[4]), and the ON track in scans[4] (snr 11.8) is below its controls."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I checked each D-test against the brief. D1 clause one fails: off_scans_stacked.margin_over_control_max is -58.6, and the OFF track margins are -6.5 (scans[1]), -0.3 (scans[3]) and -90.4 (scans[5]), so none reaches 1.5 and none exceeds all controls. D1 clause two: the drift tolerance is 0.05 + 0.25×0.0765 ≈ 0.069 Hz/s. Only scans[3].strongest_in_cutout has a near-prediction entry (-9.7 Hz, drift -0.0191), and the same list also holds farther entries at drift -0.0191 (3457.6 Hz) and -0.0287 (-2610.9 Hz). Scans[1] and scans[5] have no entry at this drift within 300 Hz. So the band is crowded and the near match is context only. D2 is not testable because clock_probes.done is false. D3 is not met because lookalikes_1khz.hits_other_targets is 0. D4 is not met: seed.track_time_profile largest_single_sample_share is 0.16, and in track_without_strongest_sample the snr 31.99 is above control_max_snr 25.8, so the 'snr not above control' condition fails. The seed does exceed its controls in one ON scan (scans[2].track_vs_controls.margin_over_control_max 7.7), which satisfies the unresolved rule. The context is strongly suspicious: same_drift_twins shows strong lines at the candidate's drift (offset 3.468 kHz, snr_on 910.8, snr_off 509.7, well above off_detection_threshold_snr 90.2), and neighbourhood.other_hits_per_scan is about 30 per scan in a PCS downlink allocation. The candidate itself is seen in only one ON scan above controls, so follow-up priority stays low."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1930.0,
+    "hi": 1995.0,
+    "kind": "terrestrial",
+    "service": "Mobile broadband downlink (PCS)"
+   }
+  ],
+  "share_of_full_snr": 1.0,
+  "satellite": {
+   "name": "NATO 2B",
+   "separation_deg": 1.789,
+   "seconds_from_peak": 39.0,
+   "in_window": false,
+   "share_this_close": 0.51
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 3,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_79/holding/spliced_blc0001020304050607_guppi_57722_33477_HIP32851_0053.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1981.223577,
+   "catalogue_drift": 0.066965,
+   "ra_deg": 102.707629,
+   "dec_deg": -0.54088,
+   "header_dec_deg": -0.5418,
+   "hit_snr": 16.41
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 3 scans within 30 minutes",
+ "satellites": "closest payload NATO 2B at 1.789 deg, +39 s from the peak; a pass this close in 51% of other times that night"
+}

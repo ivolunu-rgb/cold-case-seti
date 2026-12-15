@@ -1,0 +1,136 @@
+{
+ "id": "s3r102",
+ "star": "Hip31167",
+ "freq": 1548.66317,
+ "drift": -0.0096,
+ "found_again": true,
+ "mjd": 57645.600648148145,
+ "band": "L",
+ "strongest": 291.4,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "Hip31167",
+   "snr": 291.0,
+   "ctrl": 221.4,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "Hip30026",
+   "snr": 204.8,
+   "ctrl": 287.8,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "Hip31167",
+   "snr": 291.4,
+   "ctrl": 210.3,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "Hip30030",
+   "snr": 191.2,
+   "ctrl": 264.4,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "Hip31167",
+   "snr": 212.7,
+   "ctrl": 210.6,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "Hip30167",
+   "snr": 165.7,
+   "ctrl": 304.9,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  561.7,
+  611.6
+ ],
+ "others_1khz": 1722,
+ "others_10khz": 2233,
+ "set": "second",
+ "status": "open",
+ "flags": [
+  "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 165.7 at -40.1 Hz, where 3 of 46 control windows hold one as strong); chance of an unrelated line that close 0.074",
+  "the payload TELSTAR 12 (ORION 2) (catalogue number 25949) passed 0.003 deg from the line of sight -1 s from the signal's peak; a payload came that close in 0.0% of 200 other times that night. Not counted as evidence: the catalogue does not say whether it was still working",
+  "the line drifts -0.0096 Hz/s, within 2 search steps of zero, while a source on the sky would drift -0.107 Hz/s here (10 steps away): like a transmitter on the ground; not enough to close a case",
+  "in a satellite downlink band (Mobile satellite downlink, 1525 to 1559 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "ground-like drift (D12)",
+  "satellite band"
+ ],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "interference",
+   "open": false,
+   "text": "The candidate does not clearly meet the strict thresholds: none of the OFF scans exceeds its control maximum (scans[1] margin -83.0, scans[3] -73.2, scans[5] -139.2), and off_scans_stacked.margin_over_control_max is -49.9, so D1 by the margin tests fails. The closure rests on a different route, the OFF-scan blind-detection clause. In all three OFF scans, strongest_in_cutout lists a detection at the same frequency and the same drift (-0.0096 Hz/s), though the lists are crowded with other lines at +2.2 kHz, -2.7 kHz and elsewhere, so the 'no farther entries of that drift' condition is not met. Together with the OFF tracks at SNR 165-205, that is not clean D1 evidence. The strong context still points to local interference. The band 1525-1559 MHz is allocated to mobile satellite downlinks (allocation). The geostationary belt separation is 0.1 degrees (geometry.geo_belt_separation_deg). The measured drift of -0.0096 Hz/s is far from the expected barycentric drift of -0.1078 Hz/s, and the neighbourhood contains about 150 other hits within 50 kHz. The lookalikes_1khz entry HIP28696 at 1548.663173 MHz, drift -0.0096, has the same frequency and drift (one target, so context only for D3). The seed time profile is steady (largest_single_sample_share 0.09-0.12 against 0.06 for an even profile), and removing the strongest sample leaves share_of_full_snr at 0.95, so D4 does not apply. The line is clearly a real narrowband tone, present with SNR 165-290 in every scan, ON or OFF. A faint line that is present in OFF scans at similar strength to ON scans (ON 291, 291, 213 against OFF 205, 191, 166) is most consistent with sidelobe pickup of a local carrier, so I label it probable RFI rather than leaving it open, but this rests on a weak reading of D1."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I checked each D1-D4 item against the brief and none qualifies. D1 margins: off_scans_stacked.margin_over_control_max is -49.9, which is not above 1.0. OFF scans[1], [3] and [5] have track_vs_controls.margin_over_control_max of -83.0, -73.2 and -139.2, all far below 1.5. track_exceeds_all_controls is false in all three OFF scans, so the 'two or more OFF scans' clause fails too. D1 blind-detection clause: no OFF strongest_in_cutout list holds an entry within 300 Hz of the prediction. The nearest entries are at +2176 Hz, -2671 Hz, +497 Hz and -40 Hz on the track in scans[5], and the 497 Hz line fails the 300 Hz limit. Lines of the same drift sit farther away in every OFF list, so the band is crowded and the clause cannot apply. D2: clock_probes.done is false, so it cannot be tested. D3: lookalikes_1khz.strongest_other has only one target, HIP28696 (1548.663173 MHz, drift -0.0096), near enough in frequency and drift. HIP69357 is 600 Hz away at drift +0.0099, and the zero-drift entries are 240-800 Hz away, so one target is context only. D4: largest_single_sample_share is 0.09-0.12 in the ON scans, and share_of_full_snr is 0.95 with track_without_strongest_sample snr 276.9 against a control max of 211.3. So the line is steady and exceeds its controls in all three ON scans (margins 69.6, 81.1 and 2.1), and the last margin is thin. The first verdict admits it rests 'on a weak reading of D1' and states that the OFF scans do not exceed their controls. That is a miscount: OFF tracks of SNR 165-205 below control maxima of 264-305 are consistent with the crowded noise floor and do not show the candidate itself in OFF. Closing on this basis is exactly the context-only closure the process forbids. The context is strongly suspicious: the band is an Inmarsat-type mobile satellite downlink band (allocation), geo_belt_separation_deg is 0.1, the drift of -0.0096 Hz/s is nowhere near the expected -0.1078 (context only), and there are 2,866 lookalike hits. Because of that, I would keep the case open but at low priority."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1525.0,
+    "hi": 1559.0,
+    "kind": "sat_down",
+    "service": "Mobile satellite downlink"
+   }
+  ],
+  "share_of_full_snr": 0.95,
+  "satellite": {
+   "name": "TELSTAR 12 (ORION 2)",
+   "separation_deg": 0.003,
+   "seconds_from_peak": -1.0,
+   "in_window": true,
+   "share_this_close": 0.0
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 4,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_24/holding/spliced_blc0001020304050607_guppi_57645_51896_Hip31167_0023.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1548.663178,
+   "catalogue_drift": 0.009566,
+   "ra_deg": 98.096372,
+   "dec_deg": -5.868819,
+   "header_dec_deg": -5.869
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 4 scans within 30 minutes",
+ "satellites": "closest payload TELSTAR 12 (ORION 2) at 0.003 deg, -1 s from the peak; a pass this close in 0% of other times that night"
+}

@@ -1,0 +1,130 @@
+{
+ "id": "q00654",
+ "star": "HIP8051",
+ "freq": 2412.010664,
+ "drift": -3.2717,
+ "found_again": true,
+ "mjd": 57899.77725694444,
+ "band": "S",
+ "strongest": 109.2,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP8051",
+   "snr": 109.2,
+   "ctrl": 31.0,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP7278",
+   "snr": 4.3,
+   "ctrl": 5.7,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP8051",
+   "snr": 4.2,
+   "ctrl": 4.9,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP7352",
+   "snr": 4.4,
+   "ctrl": 4.6,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP8051",
+   "snr": 4.9,
+   "ctrl": 5.1,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP7368",
+   "snr": 4.8,
+   "ctrl": 4.9,
+   "above": false
+  }
+ ],
+ "off_summed": null,
+ "others_1khz": 0,
+ "others_10khz": 38,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload SBS 2 at 0.419 deg, +7 s from the peak; a pass this close in 8% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "82% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 22.44 against 9.22)",
+  "the track keeps 21% of its S/N without its strongest time sample (S/N 109.19 on the whole scan, 22.44 without it); steady test signals kept 74% or more"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2400.0,
+    "hi": 2483.5,
+    "kind": "ism",
+    "service": "ISM band"
+   }
+  ],
+  "share_of_full_snr": 0.21,
+  "satellite": {
+   "name": "SBS 2",
+   "separation_deg": 0.419,
+   "seconds_from_peak": 7.0,
+   "in_window": true,
+   "share_this_close": 0.08
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_70/holding/spliced_blc0001020304050607_guppi_57899_67155_HIP8051_0035.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2412.010655,
+   "catalogue_drift": 3.156942,
+   "ra_deg": 25.834079,
+   "dec_deg": 4.321655,
+   "header_dec_deg": 4.3181,
+   "hit_snr": 31.79
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "In the seed scan (scans[0]) 82% of the track's power is in one 18 s time sample (track_time_profile.largest_single_sample_share = 0.82 against 0.06 expected for a steady tone). The strongest sample in the cutout is 371.7 noise units at 91.3 s, which is the same time as the track peak. Taking that one sample out drops the track from SNR 109.2 to 22.4 (share_of_full_snr 0.21, far below the 0.74 that steady test signals kept). The remainder still beats its controls (22.4 vs 9.2), so I am relying on the single-sample share of 0.82 for D4, not on the exclusion test. The fitted drift of -3.27 Hz/s has the opposite sign from the catalogue value of +3.16, and the drift range is wide, so the drift is poorly defined; that is another sign the fit follows a burst, not a line. The plot agrees: the ON panel shows a bright smeared band confined to about 75-130 s and slightly more than 0.5 kHz wide, not a continuous narrow diagonal line across the scan. The other ON scans (scans[2] and scans[4]) show no signal, with margins of -0.7 and -0.2 over their controls. No OFF scan shows the candidate, so D1 does not apply. D2 cannot be tested because clock_probes was not done, and D3 does not apply because lookalikes_1khz has zero hits. The same_drift_twins list is stale, measured for an earlier seed on another track, so I ignore it. The band is the 2.4 GHz ISM band (allocation: Wi-Fi, Bluetooth), which makes bursty local transmitters likely, but that is context only. The case closes on the burst morphology alone. The off-target scans are quiet apart from a broadband horizontal stripe in OFF pointing 3 at about 200 s, which looks like a separate broadband glitch and does not bear on the verdict."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "D4 first clause: scans[0].track_time_profile.largest_single_sample_share is 0.82, well above 0.5, so this is a qualifying item on its own. The brightest sample in the cutout (371.7 noise units at 91.3 s) coincides with the track's peak time (at_time_s 91.3), so the power is one burst in time and not a steady line. The second D4 clause (track_without_strongest_sample) does not qualify: snr 22.44 is above control_max_snr 9.22, so the residual still beats its controls. The first verdict states this itself and correctly rests on the single-sample share. The other ON scans (scans[2], scans[4]) show no signal, with margins of -0.7 and -0.2 over their controls. No OFF scan exceeds its controls (the largest OFF margin is -0.1), so D1 does not apply. D2 is untestable because clock_probes was not done. D3 does not apply because lookalikes_1khz.strongest_other is empty. same_drift_twins is flagged stale (measured for an earlier seed on another track), so I give it no weight. The plot shows the ON panel with a bright smeared patch limited to about 75-130 s, not a continuous diagonal. The ISM allocation (Wi-Fi, Bluetooth) is context only and fits a bursty local emitter."
+  }
+ ]
+}

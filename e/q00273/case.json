@@ -1,0 +1,135 @@
+{
+ "id": "q00273",
+ "star": "HIP1692",
+ "freq": 2287.582348,
+ "drift": -3.6927,
+ "found_again": true,
+ "mjd": 57697.1309837963,
+ "band": "S",
+ "strongest": 7.1,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP1692",
+   "snr": 4.3,
+   "ctrl": 5.2,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP2117",
+   "snr": 4.3,
+   "ctrl": 5.3,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP1692",
+   "snr": 4.2,
+   "ctrl": 4.8,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP2119",
+   "snr": 4.3,
+   "ctrl": 4.9,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP1692",
+   "snr": 7.1,
+   "ctrl": 4.2,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP2201",
+   "snr": 4.7,
+   "ctrl": 5.0,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  13.2,
+  13.7
+ ],
+ "others_1khz": 1,
+ "others_10khz": 8,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 4 scans within 30 minutes",
+ "satellites": "closest payload ASC 1 at 1.252 deg, -39 s from the peak; a pass this close in 60% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "53% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 9.46 against 6.61)",
+  "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2200.0,
+    "hi": 2290.0,
+    "kind": "sat_down",
+    "service": "Space operation / space research / Earth exploration downlink"
+   }
+  ],
+  "share_of_full_snr": 1.33,
+  "satellite": {
+   "name": "ASC 1",
+   "separation_deg": 1.252,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.595
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 4,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_61/holding/spliced_blc0001020304050607_guppi_57697_11317_HIP1692_0037.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2287.582356,
+   "catalogue_drift": 3.778763,
+   "ra_deg": 5.305531,
+   "dec_deg": -8.281157,
+   "header_dec_deg": -8.3967,
+   "hit_snr": 397.85
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed scan (pos 4, ON) has track_time_profile.largest_single_sample_share of 0.53, above the 0.5 threshold, with the strongest sample at t=91.3 s. The plot's ON panel 3 shows a bright horizontal band at about t=75-110 s across the whole frequency range, with a step in the middle, which is a broadband impulsive event and not a narrowband line. brightest_sample_in_cutout is 185.3 noise units, far above the 4-6 units seen in every other scan. track_without_strongest_sample does not close the case under D4 by itself: snr (9.46) is above control_max_snr (6.61) and share_of_full_snr is 1.33, though the leave-one-out figures are unreliable when the burst contaminates the control windows too. The single-sample criterion is nonetheless met. D1 is not met: all OFF scans have negative margins (-1.0, -0.6, -0.3), the stacked OFF margin is -0.5, and no OFF scan lists a blind detection. D2 is not met (no clock_probes in the brief) and D3 is not met (only one other-target hit within 1 kHz, HIP76603 at drift -0.0096 versus -3.69). The other ON scans (0, 2) show no signal above controls, so there is no steady line. The seed drift (-3.69) also has the opposite sign to the catalogue drift, which fits a burst rather than a tone. The band is a space-research downlink allocation, which is context only."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed scan (pos 4) has track_time_profile.largest_single_sample_share = 0.53, above the 0.5 threshold. This qualifies under the first branch of D4 on its own. The strongest sample falls at 91.3 s. brightest_sample_in_cutout is 185.3 noise units, while every other scan's brightest sample is 5.0-6.2. In the plot the ON panel for pos 4 shows a bright horizontal band across the whole 5 kHz cutout with a step near -0.3 kHz, and no diagonal line. D1 is not met: the OFF track margins are -1.0, -0.6 and -0.3, the stacked OFF margin is -0.5, no OFF scan exceeds its controls, and no OFF scan lists blind detections. D2 does not apply because there is no clock_probes field. D3 is not met: lookalikes_1khz lists one entry from one other target (HIP76603, drift -0.0096 against -3.69). The track_without_strongest_sample numbers (snr 9.46 above control_max_snr 6.61, share 1.33) do not satisfy the second D4 branch, but that branch is separate and not needed here. The brief's own tag also shows the burst contaminating the control windows. The ON scans at pos 0 and pos 2 show no track above their controls (margins -0.9 and -0.6), so there is no persistent line either. The 2200-2290 MHz allocation (space downlink) and the sign flip of the seed drift relative to the catalogue are context only."
+  }
+ ]
+}

@@ -5,9 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Errors found and fixed · Cold Case</title>
 <meta name="description" content="An independent second look at signals a search for extraterrestrial technology detected and discarded: each rechecked in the open data, closed only by a written rule, with hidden test signals to measure the rules.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Serif:wght@400;500;600&amp;display=swap">
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-serif-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
@@ -21,12 +20,13 @@
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-<div class="wrap">
-<header class="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
 <a class="brand" href="/">Cold Case</a>
-<nav class="main" aria-label="Main"><a href="/open/">Open events</a><a href="/closed/">Closed cases</a><a href="/second/">Second set</a><a href="/third/">Third set</a><a href="/blind/">Blind search</a><a href="/sky/">Sky</a><a href="/rules/">Rules</a><a href="/atlas/">Atlas</a><a href="/errors/" aria-current="page">Errors</a><a href="/desk/">Desk</a><a href="/about/">About</a></nav>
-</header>
-<section
+<nav class="nav" aria-label="Main"><ul><li><a href="/open/">Signals</a></li><li><a href="/rules/" aria-current="true">How we decide</a></li><li><a href="/sky/">Sky</a></li><li><a href="/desk/">Help</a></li><li><a href="/about/">About</a></li></ul></nav>
+</div></header>
+<nav class="subnav" aria-label="In this section"><div class="wrap"><ul><li><a href="/rules/">Rules</a></li><li><a href="/atlas/">Atlas</a></li><li><a href="/errors/" aria-current="page">Errors</a></li></ul></div></nav><main id="main">
+<div class="wrap legacy"><section
   style="
     padding: 56px 0 40px;
     display: flex;
@@ -1031,11 +1031,8 @@
     </div>
   </div>
 </section>
-
-<footer class="bottom">
-<div>Not affiliated with Breakthrough Listen, the SETI Institute or UC Berkeley.</div>
-<div>Data: Breakthrough Listen open data (Lebofsky et al. 2019) and the hit tables of Price et al. 2020. Code under the MIT licence. <a href="/data/ledger.json">The ledger as one file</a></div>
-</footer>
 </div>
+</main>
+<footer class="foot foot-gap"><div class="wrap"><p>Cold Case is run by one person with AI coding agents. Not affiliated with Breakthrough Listen, the SETI Institute or UC Berkeley. Data: Breakthrough Listen open data (Lebofsky et al. 2019) and the hit tables of Price et al. 2020. Code under the MIT licence.</p></div></footer>
 </body>
 </html>

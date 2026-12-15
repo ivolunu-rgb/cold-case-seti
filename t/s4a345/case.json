@@ -1,0 +1,133 @@
+{
+ "id": "s4a345",
+ "star": "HIP113421",
+ "freq": 1722.043827,
+ "drift": -0.0296,
+ "found_again": true,
+ "mjd": 57530.575104166666,
+ "band": "L",
+ "strongest": 47.0,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP113421",
+   "snr": 2.8,
+   "ctrl": 3.7,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP112559",
+   "snr": 90.1,
+   "ctrl": 159.8,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP113421",
+   "snr": 47.0,
+   "ctrl": 42.8,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP112807",
+   "snr": 2.6,
+   "ctrl": 4.0,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP113421",
+   "snr": 3.4,
+   "ctrl": 3.8,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP113834",
+   "snr": 2.5,
+   "ctrl": 4.6,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  95.2,
+  166.0
+ ],
+ "others_1khz": 1,
+ "others_10khz": 3,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 1: S/N 90.1 at -13.1 Hz, where 2 of 46 control windows hold one as strong); chance of an unrelated line that close 0.087",
+  "58% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 23.83 against 21.11)",
+  "the track keeps 51% of its S/N without its strongest time sample (S/N 46.98 on the whole scan, 23.83 without it); steady test signals kept 74% or more"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed scan (scans[2]) has a largest_single_sample_share of 0.58 against an even share of 0.06, so the D4 threshold of 0.5 is met and the track is dominated by one time sample at 197.8 s. The same sample is the brightest in the cutout (brightest_sample_in_cutout, 132.5 noise units), and the plot shows a bright horizontal stripe near t≈200 s spanning the whole cutout width, which is a broadband time event rather than a narrow drifting line. The track_without_strongest_sample check is weaker: full_snr 46.98 falls to snr 23.83, which is still above control_max_snr 21.11, so that clause alone would be context only (share_of_full_snr 0.51). The verdict therefore rests on the seed-scan share, not on that second check. The D1 test fails: OFF pointing 1 has track margin_over_control_max -69.7 and off_scans_stacked margin -70.8, and its strongest_in_cutout entries lie more than 900 Hz from the prediction. D3 fails: the only lookalike (lookalikes_1khz.strongest_other) is about 973 Hz away and comes from a single target. D2 was not run (clock_probes.done false). Context is noisy: the AWS uplink allocation, the OFF 1 broadband stripe near 50 s, and 45 other hits in the 50 kHz neighbourhood all point toward a busy, interference-rich band. The seed track is also detected only in one ON scan (on_scans_with_a_hit 1)."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed scan is scans[2] (seed.seed_pos 2), and its track_time_profile.largest_single_sample_share of 0.58 exceeds the D4 threshold of 0.5 against an even share of 0.06, so D4 qualifies as written. The second D4 clause does not apply: track_without_strongest_sample.snr 23.83 is above control_max_snr 21.11, so the 0.51 share is context only, as the first verdict said. D1 fails: scans[1].track_vs_controls.margin_over_control_max is -69.7, off_scans_stacked.margin_over_control_max is -70.8, and the nearest OFF-1 entry (-982.9 Hz) is far outside 300 Hz. D3 fails: lookalikes_1khz.strongest_other has one entry, from OFF pointing 1, about 973 Hz from the candidate. D2 is not available because clock_probes.done is false. In the plot, the ON panel at position 2 shows a bright yellow band near 200 s spanning the cutout width, while the other ON panels show noise, which matches a burst rather than a steady tone. The first verdict's statement that the same sample is the cutout's brightest is only half right: brightest_sample_in_cutout shares the time 197.8 s but sits at offset -2918.1 Hz, not on the track, which strengthens the broadband reading. Context (AWS uplink allocation, the broadband stripe in OFF 1 near 50 s, 45 hits in the 50 kHz neighbourhood) supports a busy band but does not itself close the case."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1710.0,
+    "hi": 1780.0,
+    "kind": "terrestrial",
+    "service": "Mobile broadband uplink (AWS)"
+   }
+  ],
+  "share_of_full_snr": 0.51,
+  "satellite": {
+   "name": "GORIZONT 5",
+   "separation_deg": 1.179,
+   "seconds_from_peak": 39.0,
+   "in_window": true,
+   "share_this_close": 0.305
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 4,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_199/holding/spliced_blc0001020304050607_guppi_57530_49689_HIP113421_0017.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.8355,
+   "tsamp_s": 17.986,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1722.043818,
+   "catalogue_drift": -0.009853,
+   "ra_deg": 344.564754,
+   "dec_deg": -2.395384,
+   "header_dec_deg": -2.3955,
+   "hit_snr": 15.05
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 4 scans within 30 minutes",
+ "satellites": "closest payload GORIZONT 5 at 1.179 deg, +39 s from the peak; a pass this close in 30% of other times that night"
+}

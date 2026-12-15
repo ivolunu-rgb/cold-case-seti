@@ -1,0 +1,129 @@
+{
+ "id": "s4a004",
+ "star": "HIP13601",
+ "freq": 1650.372117,
+ "drift": -0.3744,
+ "found_again": true,
+ "mjd": 57476.84962962963,
+ "band": "L",
+ "strongest": 33.3,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP13601",
+   "snr": 33.3,
+   "ctrl": 26.3,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP13601_OFF",
+   "snr": 2.7,
+   "ctrl": 39.7,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP13601",
+   "snr": 3.3,
+   "ctrl": 6.9,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP13601_OFF",
+   "snr": 3.6,
+   "ctrl": 4.6,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP13601",
+   "snr": 3.7,
+   "ctrl": 4.7,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP13601_OFF",
+   "snr": 3.0,
+   "ctrl": 4.7,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  9.4,
+  46.4
+ ],
+ "others_1khz": 0,
+ "others_10khz": 0,
+ "set": "third",
+ "status": "open",
+ "flags": [],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "D1 does not apply. The OFF-scan stack is below its controls (off_scans_stacked.margin_over_control_max = -37.0), and no OFF scan exceeds its controls (scans[1] margin -37.0, scans[3] -1.0, scans[5] -1.7). The seed-frequency track is not detected in OFF scans. D2 was not run (clock_probes.done = false), so it cannot be applied. D3 does not apply because lookalikes_1khz reports zero hits toward other targets. D4 does not apply: largest_single_sample_share is 0.3 (below 0.5), and in track_without_strongest_sample snr (26.29) is still above control_max_snr (20.77), so the signal is not carried by one sample. The candidate exceeds its controls in ON scan 0 (margin 7.0) but not in ON scans 2 and 4 (margins -3.6 and -1.0), so it is recovered in one ON scan only. Context is strongly suspicious. The allocation is a mobile satellite uplink band (allocation: Inmarsat user terminals), and the neighbourhood is busy (neighbourhood.other_hits_per_scan = [11, 11, 0, 0, 0, 0]). same_drift_twins shows 49 ON twins, 20 of which also appear in OFF scans. The measured drift (-0.374 Hz/s) has the opposite sign to the catalogue (+0.374) and differs from the barycentric expectation (-0.112). None of this is direct evidence, but it means the case stays open with low priority."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "D1 does not qualify. off_scans_stacked.margin_over_control_max is -37.0, and no OFF scan has track_vs_controls.margin_over_control_max of 1.5 or more (scans[1] -37.0, scans[3] -1.0, scans[5] -1.7); track_exceeds_all_controls is false for all three. The second D1 clause also fails: the nearest OFF-scan entry to the prediction is scans[1].strongest_in_cutout at -425.1 Hz, outside 300 Hz, and its drift (+0.0493) is nowhere near -0.3744. scans[3] and scans[5] list no entries. D2 cannot be applied because clock_probes.done is false. D3 fails because lookalikes_1khz.strongest_other is empty and hits_other_targets is 0. D4 fails on the seed scan: largest_single_sample_share is 0.3 (under 0.5), and in track_without_strongest_sample, snr (26.29) is still above control_max_snr (20.77), so the second D4 clause is not met. The first verdict's reading of these numbers is correct. The candidate exceeds its controls in ON scan 0 (scans[0].track_vs_controls.margin_over_control_max = 7.0), so the case is recovered and not closed, which makes unresolved the correct default. The context is not quiet, though. scans[0].strongest_in_cutout lists several same-drift (-0.3744) lines at offsets of about -2237, +1125 and +3363 Hz in that one scan, spaced at roughly 1.12 kHz. This suggests a band-wide drifting event in that scan rather than a clean isolated tone, and neighbourhood.other_hits_per_scan = [11, 11, 0, 0, 0, 0] shows the activity is confined to the first two scans. The signal is absent from ON scans 2 and 4 (scans[2] and scans[4] margins -3.6 and -1.0). Together these support high context suspicion, while still not reaching direct evidence."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1626.5,
+    "hi": 1660.5,
+    "kind": "sat_up",
+    "service": "Mobile satellite uplink"
+   }
+  ],
+  "share_of_full_snr": 0.79,
+  "satellite": {
+   "name": "COSMOS 1161",
+   "separation_deg": 3.365,
+   "seconds_from_peak": 13.0,
+   "in_window": true,
+   "share_this_close": 0.25
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_115/holding/spliced_blc02030405_2bit_guppi_57476_73408_HIP13601_0027.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.8355,
+   "tsamp_s": 17.986,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1650.372117,
+   "catalogue_drift": 0.374415,
+   "ra_deg": 43.822524,
+   "dec_deg": 16.30919,
+   "header_dec_deg": 16.3089,
+   "hit_snr": 19.78
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload COSMOS 1161 at 3.365 deg, +13 s from the peak; a pass this close in 25% of other times that night"
+}

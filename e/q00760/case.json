@@ -1,0 +1,132 @@
+{
+ "id": "q00760",
+ "star": "HIP19990",
+ "freq": 1648.843732,
+ "drift": -3.8131,
+ "found_again": true,
+ "mjd": 57445.05335648148,
+ "band": "L",
+ "strongest": 7.0,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP19990",
+   "snr": 4.8,
+   "ctrl": 5.2,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP19990_OFF",
+   "snr": 4.0,
+   "ctrl": 5.1,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP19990",
+   "snr": 5.1,
+   "ctrl": 8.1,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP19990_OFF",
+   "snr": 5.5,
+   "ctrl": 5.1,
+   "above": true
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP19990",
+   "snr": 7.0,
+   "ctrl": 4.6,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP19990_OFF",
+   "snr": 4.6,
+   "ctrl": 5.1,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  14.1,
+  13.9
+ ],
+ "others_1khz": 0,
+ "others_10khz": 15,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload COSMOS 2125 at 0.331 deg, +3 s from the peak; a pass this close in 1% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "the payload COSMOS 2125 (catalogue number 21100) passed 0.331 deg from the line of sight +3 s from the signal's peak; a payload came that close in 1.0% of 200 other times that night. Not counted as evidence: the catalogue does not say whether it was still working"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1626.5,
+    "hi": 1660.5,
+    "kind": "sat_up",
+    "service": "Mobile satellite uplink"
+   }
+  ],
+  "share_of_full_snr": 0.76,
+  "satellite": {
+   "name": "COSMOS 2125",
+   "separation_deg": 0.331,
+   "seconds_from_peak": 3.0,
+   "in_window": true,
+   "share_this_close": 0.01
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_61/holding/spliced_blc02030405_2bit_guppi_57445_04610_HIP19990_0012.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.8355,
+   "tsamp_s": 17.986,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1648.843732,
+   "catalogue_drift": 3.803273,
+   "ra_deg": 64.315255,
+   "dec_deg": 20.578597,
+   "header_dec_deg": 20.5781,
+   "hit_snr": 25.15
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed scan (pos 4, ON) is recovered: track snr 7.0 versus control max 4.6 (track_vs_controls.margin_over_control_max 2.4), and the signal is steady, with largest_single_sample_share 0.24 and share_of_full_snr 0.76 after removing the strongest sample (snr 5.29 still above control_max_snr 4.55). This rules out D4. D1 is not met: the stacked OFF sum has margin_over_control_max 0.3, which is below the 1.0 threshold. The only OFF scan above its controls is pos 3 at margin 0.4, below the 1.5 threshold, and only one OFF scan exceeds all its controls. None of the OFF scans has a strongest_in_cutout entry near the prediction. D2 is not testable because clock_probes was not done. D3 is not met: lookalikes_1khz has no entries, and the 10 kHz hits do not fit the D3 criteria. Several context items raise suspicion: the 1626.5-1660.5 MHz allocation is Inmarsat mobile satellite uplink, the measured drift (-3.8 Hz/s) differs greatly from the expected barycentric drift (-0.12 Hz/s), and the drift sign differs from the catalogue. The seed hit is the only ON scan with a hit (on_scans_with_a_hit 1), which lowers follow-up priority. The same_drift_twins are bright but sit about 1150 kHz away and mostly do not appear in the OFF scan. They are context only. The family of other hits in scans 3 and 4 is also context only."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I applied D1-D4 number by number. D1: off_scans_stacked.margin_over_control_max is 0.3, under the 1.0 threshold. The only OFF scan above its controls is pos 3 (track_vs_controls.margin_over_control_max 0.4, under 1.5), and only one OFF scan has track_exceeds_all_controls true, so the two-scan condition fails. No OFF scan has a strongest_in_cutout entry, so the blind-detection branch of D1 cannot apply. D2: clock_probes.done is false, so it cannot be tested. D3: lookalikes_1khz.strongest_other is empty, and the 10 kHz hits are outside the 300 Hz criterion. D4: in the seed scan, track_time_profile.largest_single_sample_share is 0.24, under 0.5. In track_without_strongest_sample, snr 5.29 is above control_max_snr 4.55, and share_of_full_snr is 0.76, above 0.70. The track therefore survives removal of its strongest sample and D4 does not apply. With no D1-D4 item qualifying, 'unresolved' is correct, and the seed scan clearly exceeds its controls (snr 7.0 versus control max 4.6, margin 2.4). Context raises suspicion. The allocation is a mobile satellite uplink band. The measured drift of -3.81 Hz/s is far from the expected -0.12 Hz/s, though that proves nothing. The drift sign differs from the catalogue. The same_drift_twins are bright, but they sit 1150 kHz away and are mostly absent in the OFF scan, so they are context only. The family of 27 neighbouring hits in scans 3 and 4 also adds suspicion. Several things lower priority. The hit appears in only one of three ON scans (seed.on_scans_with_a_hit 1). The ON scans at pos 0 and pos 2 show no exceedance (margins -0.4 and -3.0). The signal's drift changes from scan to scan, with fits ranging from -2.9 to -4.7 Hz/s."
+  }
+ ]
+}

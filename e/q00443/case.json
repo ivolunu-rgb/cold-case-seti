@@ -1,0 +1,132 @@
+{
+ "id": "q00443",
+ "star": "HIP104521",
+ "freq": 1155.279488,
+ "drift": -0.1913,
+ "found_again": true,
+ "mjd": 58210.43372685185,
+ "band": "L",
+ "strongest": 671.5,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP104521",
+   "snr": 671.5,
+   "ctrl": 20.8,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP103730",
+   "snr": 4.9,
+   "ctrl": 3.9,
+   "above": true
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP104521",
+   "snr": 2.6,
+   "ctrl": 3.7,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP103778",
+   "snr": 3.2,
+   "ctrl": 4.5,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP104521",
+   "snr": 3.4,
+   "ctrl": 4.6,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP103798",
+   "snr": 3.4,
+   "ctrl": 4.1,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  11.5,
+  10.9
+ ],
+ "others_1khz": 0,
+ "others_10khz": 3,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload COSMOS 1547 at 5.075 deg, -39 s from the peak; a pass this close in 84% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "62% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 832.69 against 10.96)"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 960.0,
+    "hi": 1164.0,
+    "kind": "aero",
+    "service": "Aeronautical radionavigation"
+   }
+  ],
+  "share_of_full_snr": 1.24,
+  "satellite": {
+   "name": "COSMOS 1547",
+   "separation_deg": 5.075,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.84
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT18A_999_36/holding/spliced_blc0001020304050607_guppi_58210_37474_HIP104521_0030.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1155.279476,
+   "catalogue_drift": 0.133931,
+   "ra_deg": 317.585417,
+   "dec_deg": 10.131581,
+   "header_dec_deg": 10.1308,
+   "hit_snr": 488.68
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "In the seed scan (scans[0]), 62% of the track's power sits in one time sample at 255.6 s (track_time_profile.largest_single_sample_share = 0.62, against 0.06 for a steady tone). brightest_sample_in_cutout is 3145 noise units at that same time, 47 Hz from the prediction, so the 'hit' is a brief burst, which meets D4. The plot agrees: the first panel shows a full-width yellow band at about 255-270 s, plus a smaller bright patch near 170-200 s and a brighter streak near 210 s. These stretch across the entire 5 kHz cutout, which is a broadband event, not a narrowband line. The track_without_strongest_sample test does not rescue it: snr rises to 832 without that sample (share_of_full_snr 1.24), so the second D4 criterion fails. The first D4 criterion alone is enough. The other ON scans support this. scans[2] has no track above its controls (margin -1.1), and its brightest sample is another full-width burst at 237 s. scans[4] likewise has a wide bright band near 170 s with a track no stronger than its controls. The signal appears in only one ON scan, and the OFF tracks show nothing real: the only OFF scan with a margin above 0 is scans[1], at 1.0, below the 1.5 threshold. Stacked OFF margin is 0.6, below the 1.0 threshold. So D1 does not apply, and D2 (clock_probes not done) and D3 (lookalikes_1khz has no hits) cannot be checked. Context points the same way: the band is aeronautical radionavigation (960-1164 MHz), the seed drift sign (-0.19) disagrees with the catalogue (+0.13), and same_drift_twins lists many broadband-burst lines."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed scan's track_time_profile.largest_single_sample_share is 0.62, which is at or above the 0.5 D4 threshold, so D4 qualifies on its first criterion. That criterion does not depend on the second one. The second criterion fails: track_without_strongest_sample.snr is 832.7 against a control_max_snr of 10.96, and share_of_full_snr is 1.24. The first verdict states this correctly and is right that it does not matter. brightest_sample_in_cutout is 3145 noise units at the same time (255.6 s), against a track SNR of 671, which is consistent with the track being dominated by that one sample. The plot shows full-width yellow bands at about 255-270 s and near 210 s in the first panel, spanning the whole cutout, which fits a broadband burst. D1 does not qualify: scans[1].margin_over_control_max is 1.0 (under 1.5), only one OFF scan has track_exceeds_all_controls true, strongest_in_cutout is empty for every OFF scan, and off_scans_stacked.margin_over_control_max is 0.6 (under 1.0). D2 is not testable (clock_probes done false). D3 does not qualify (lookalikes_1khz strongest_other is empty). The verdict does not rest on context; D4 alone closes the case. Context (aeronautical radionavigation band, drift sign differing from the catalogue) only supports a high context_suspicion."
+  }
+ ]
+}

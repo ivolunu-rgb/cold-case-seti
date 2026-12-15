@@ -1,0 +1,130 @@
+{
+ "id": "q00481",
+ "star": "Hip19930",
+ "freq": 1650.80124,
+ "drift": -2.4203,
+ "found_again": true,
+ "mjd": 57606.517430555556,
+ "band": "L",
+ "strongest": 9.3,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "Hip19930",
+   "snr": 4.4,
+   "ctrl": 5.3,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "Hip18851",
+   "snr": 4.0,
+   "ctrl": 5.3,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "Hip19930",
+   "snr": 4.9,
+   "ctrl": 4.8,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "Hip18912",
+   "snr": 4.1,
+   "ctrl": 4.7,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "Hip19930",
+   "snr": 9.3,
+   "ctrl": 8.6,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "Hip18973",
+   "snr": 4.6,
+   "ctrl": 5.0,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  12.7,
+  13.1
+ ],
+ "others_1khz": 1,
+ "others_10khz": 2,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 2 scans within 30 minutes",
+ "satellites": "closest payload MOLNIYA 1-86 at 1.683 deg, +23 s from the peak; a pass this close in 12% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [],
+ "rfi_signs": [],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1626.5,
+    "hi": 1660.5,
+    "kind": "sat_up",
+    "service": "Mobile satellite uplink"
+   }
+  ],
+  "share_of_full_snr": 0.9,
+  "satellite": {
+   "name": "MOLNIYA 1-86",
+   "separation_deg": 1.683,
+   "seconds_from_peak": 23.0,
+   "in_window": true,
+   "share_this_close": 0.12
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 2,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_03/holding/spliced_blc0001020304050607_guppi_57606_44706_Hip19930_0013.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1650.801237,
+   "catalogue_drift": 2.401189,
+   "ra_deg": 64.136062,
+   "dec_deg": 36.501826,
+   "header_dec_deg": 36.5005,
+   "hit_snr": 99.03
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "D1 is not met. off_scans_stacked.margin_over_control_max is -0.4, which is below 1.0, and exceeds_all_controls is false. No OFF scan reaches a margin of 1.5: the margins are -1.3, -0.6 and -0.4 (scans[1], [3], [5].track_vs_controls). No OFF scan lists any strongest_in_cutout entry. D2 cannot be tested because clock_probes was not done. D3 is not met: lookalikes_1khz.strongest_other has one entry (HIP87579), and its drift of +1.05 differs from the candidate's -2.42, so it is context only. D4 is not met: largest_single_sample_share is 0.38, below 0.5, and in track_without_strongest_sample the share_of_full_snr is 0.90, but snr 8.29 does not exceed control_max_snr 9.77. The second D4 clause also needs full_snr to exceed its controls with the share under 0.70, and neither condition holds. The signal is weak, however. The seed SNR is 9.3 against a control maximum of 8.6, a margin of only 0.7, and it appears in only 1 of 3 ON scans (the other two ON tracks have margins of -0.9 and +0.1). The drift sign also differs from the catalogue (-2.42 versus +2.40). The band is the Inmarsat mobile-satellite uplink (allocation, sat_up), the GEO belt separation is 42.6 degrees, and the measured drift is far from the expected barycentric drift of -0.105 Hz/s. The same_drift_twins list is dominated by strong ON-only lines near -811 kHz and -1387 kHz, so the nearby band is crowded. The case stays open, with low priority because the signal is marginal and the context is suspicious."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I applied D1-D4 to the brief myself. D1 is not met: off_scans_stacked.margin_over_control_max is -0.4 (below 1.0), and the OFF-scan margins are -1.3 (scans[1]), -0.6 (scans[3]) and -0.4 (scans[5]). Every OFF track_vs_controls margin is below 1.5, no OFF scan has track_exceeds_all_controls true, and every OFF strongest_in_cutout is empty. D2 cannot be tested because clock_probes.done is false. D3 is not met: lookalikes_1khz.strongest_other has a single entry (HIP87579, +1.05 Hz/s, 1650.800488 MHz), whose drift is far from the candidate's -2.42, and lookalikes_1khz.other_targets is 1, so there are not two targets. D4 is not met: scans[4].track_time_profile.largest_single_sample_share is 0.38, below 0.5. In track_without_strongest_sample, full_snr 9.27 exceeds full_control_max_snr 8.6, but snr 8.29 is also below control_max_snr 9.77, and share_of_full_snr is 0.90, above the 0.70 threshold, so the burst clause fails too. No D1-D4 item qualifies, so closing the case would be an error and the default of unresolved stands. Context is suspicious: allocation is the Inmarsat mobile-satellite uplink, the seed drift of -2.42 Hz/s is far from the expected barycentric -0.105 Hz/s, the drift sign differs from the catalogue (seed.drift_sign_differs_from_catalogue), and the nearby band is crowded with strong ON-only twins, though same_drift_twins is flagged stale. The signal is weak and in only one ON scan (seed.on_scans_with_a_hit is 1). The seed margin over controls is only +0.7, and the other ON margins are -0.9 and +0.1. The track-without-strongest-sample check also falls below its controls. Low follow-up priority is appropriate."
+  }
+ ]
+}

@@ -1,0 +1,141 @@
+{
+ "id": "q00177",
+ "star": "HIP21421",
+ "freq": 2038.438076,
+ "drift": -0.0096,
+ "found_again": true,
+ "mjd": 57792.05390046296,
+ "band": "S",
+ "strongest": 2144.4,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP21421",
+   "snr": 2144.4,
+   "ctrl": 421.2,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP20369",
+   "snr": 3.0,
+   "ctrl": 3.8,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP21421",
+   "snr": 2.7,
+   "ctrl": 3.8,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP20482",
+   "snr": 2.8,
+   "ctrl": 4.4,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP21421",
+   "snr": 2.9,
+   "ctrl": 3.8,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP20563",
+   "snr": 2.7,
+   "ctrl": 3.8,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  8.5,
+  10.6
+ ],
+ "others_1khz": 0,
+ "others_10khz": 7,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "no other star observed within 30 minutes",
+ "satellites": "closest payload DSCS 3-1 at 6.209 deg, +39 s from the peak; a pass this close in 87% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "the line drifts -0.0096 Hz/s, within 2 search steps of zero, while a source on the sky would drift -0.185 Hz/s here (18 steps away): like a transmitter on the ground; not enough to close a case"
+ ],
+ "rfi_signs": [
+  "ground-like drift (D12)"
+ ],
+ "members": [
+  "q00178",
+  "q00179"
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2025.0,
+    "hi": 2110.0,
+    "kind": "sat_up",
+    "service": "Space operation and research uplink; broadcast auxiliary"
+   }
+  ],
+  "curvature": {
+   "flag": false,
+   "times_sky": 15.2
+  },
+  "share_of_full_snr": 0.93,
+  "satellite": {
+   "name": "DSCS 3-1",
+   "separation_deg": 6.209,
+   "seconds_from_peak": 39.0,
+   "in_window": false,
+   "share_this_close": 0.87
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "no_other_star",
+   "scans_counted": 0,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_02/holding/spliced_blc0001020304050607_guppi_57792_04657_HIP21421_0038.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2038.438076,
+   "catalogue_drift": 0.009566,
+   "ra_deg": 68.980163,
+   "dec_deg": 16.509302,
+   "header_dec_deg": 16.5083,
+   "hit_snr": 606.3
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The signal is recovered (seed.recovered true) and the track in ON scan 0 greatly exceeds its controls (track_vs_controls.margin_over_control_max 205.6, track_exceeds_all_controls true), so it is not a non-detection. D1 does not apply: off_scans_stacked.margin_over_control_max is -1.7 and every OFF scan has a negative margin (-0.9, -1.7, -0.5), with none exceeding all controls. D2 cannot be tested because clock_probes was not done (HDF5 file). D3 does not apply: lookalikes_1khz has zero hits and strongest_other is empty, and the 10 kHz hits are only context. D4 does not apply: scans[0].track_time_profile.largest_single_sample_share is 0.19, well under 0.5. The signal appears in only 1 of 3 ON scans (the later ON scans have margins of -0.3 and -1.1, i.e. nothing), which lowers priority but does not close the case. Context raises suspicion: the band is a space-operation uplink allocation (allocation), the family block shows three lines within 11 kHz switching on together in ON scan 0 and 58 twins share the drift window, and the measured track drift (0.057 Hz/s) is far from the expected sky drift (-0.186 Hz/s). The strongest blind detection (2038.438076 MHz, snr 2144) matches the catalogue entry with a different drift, so the seed measurement was not at a well-defined drift. The twins show no OFF detections (n_twins_also_in_off 0), so they do not give direct evidence either. No D1-D4 criterion is met, so the case stays open."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I checked D1-D4 against the brief and none qualifies. D1: off_scans_stacked.margin_over_control_max is -1.7 (not above 1.0), and the OFF scans' track_vs_controls.margin_over_control_max values are -0.9, -1.7 and -0.5 (all below 1.5), with track_exceeds_all_controls false in all three, so there is no off-target detection of the candidate. D2: clock_probes.done is false, so n_matching_one_oscillator is not available and the test cannot be applied. D3: lookalikes_1khz.strongest_other is empty (0 hits within 1 kHz), so nothing within 300 Hz can match; the 25 hits at 10 kHz are context only. D4: scans[0].track_time_profile.largest_single_sample_share is 0.19, far below 0.5, so it is not a single burst. The candidate is recovered (seed.recovered true) and clearly exceeds its controls in ON scan 0 (scans[0].track_vs_controls.margin_over_control_max 205.6, track_exceeds_all_controls true), so it is neither a non-detection nor a closed case. The context is quite suspicious: allocation is a space-operation uplink band, family shows three lines within 11 kHz in the same ON scan, neighbourhood.other_hits_per_scan has 11 other hits in scan 0 only, and the 10 kHz lookalikes include 6 targets with similar drift. The signal is also present in only one of three ON scans, which lowers priority. None of that is direct evidence, so the case stays open."
+  }
+ ]
+}

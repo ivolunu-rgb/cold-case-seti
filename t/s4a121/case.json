@@ -1,0 +1,135 @@
+{
+ "id": "s4a121",
+ "star": "HIP116727",
+ "freq": 2266.661039,
+ "drift": -0.1626,
+ "found_again": true,
+ "mjd": 57826.68106481482,
+ "band": "S",
+ "strongest": 7.8,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP116727",
+   "snr": 2.8,
+   "ctrl": 4.1,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP115764",
+   "snr": 2.4,
+   "ctrl": 4.1,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP116727",
+   "snr": 7.8,
+   "ctrl": 6.6,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP115773",
+   "snr": 2.6,
+   "ctrl": 3.8,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP116727",
+   "snr": 2.7,
+   "ctrl": 3.9,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP116026",
+   "snr": 3.3,
+   "ctrl": 4.6,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  8.2,
+  10.9
+ ],
+ "others_1khz": 1,
+ "others_10khz": 150,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "99% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 3.24 against 2.91)",
+  "the track keeps 42% of its S/N without its strongest time sample (S/N 7.81 on the whole scan, 3.24 without it); steady test signals kept 74% or more",
+  "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed scan (scans[2]) is the only ON scan where the track reaches its controls (snr 7.8 vs control max 6.6), but the track's power is almost all in one sample: largest_single_sample_share is 0.99 against an even share of 0.06, and that sample is at 73.0 s. The brightest sample in the cutout is 442.5 noise units at the same time (brightest_sample_in_cutout), so the event is a single time-sample spike that the drift search turned into a 'tone'. This meets D4. The plot agrees: scans[2] shows a horizontal yellow stripe at roughly 75–90 s that spans the whole 5 kHz cutout, which is broadband power rather than a narrow line. Removing that sample leaves snr 3.24 against a control max of 2.91 and a share of 0.42 (track_without_strongest_sample), which is only marginally above controls, so the residual is weak and does not support a tone. No OFF scan detects the candidate: off_scans_stacked margin is -2.7, and every OFF track is below its controls, so D1 does not apply. The lookalike at 2266.660916 MHz toward HIP116106 has drift +1.48 Hz/s, not a match, so D3 does not apply either. The 1 kHz lookalike and same-drift twins are context only. The allocation is a space-operations downlink band, which is context only. The verdict rests on the time profile of the seed scan, not on the band."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "The D4 clause in the protocol is met as written: the seed scan's largest_single_sample_share is 0.99 against the 0.5 threshold, and the seed scan is scans[2]. The second D4 clause does not qualify, because track_without_strongest_sample.snr (3.24) is above control_max_snr (2.91), so only the first clause closes the case. brightest_sample_in_cutout shows 442.5 noise units at the same 73.0 s, so the event is one enormous time sample. The plot matches this: scans[2] has a horizontal yellow stripe at about 75–90 s spanning the full 5 kHz cutout, which is broadband power and not a line. D1 does not apply: off_scans_stacked.margin_over_control_max is -2.7, and all three OFF scans have negative track_vs_controls.margin_over_control_max (-1.7, -1.2, -1.3), so no OFF scan exceeds its controls. D3 does not apply: lookalikes_1khz.strongest_other gives one hit at 2266.660916 MHz with drift +1.48 Hz/s, which does not match the candidate's drift of -0.16 Hz/s. The other-scan ON tracks (scans[0] and scans[4]) are below their controls, so the candidate is not a steady tone in any ON scan. The brief supports the first verdict; the broadband burst makes a local or instrumental origin likely, but that is context, not direct evidence."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2200.0,
+    "hi": 2290.0,
+    "kind": "sat_down",
+    "service": "Space operation / space research / Earth exploration downlink"
+   }
+  ],
+  "share_of_full_snr": 0.42,
+  "satellite": {
+   "name": "COSMOS 2502",
+   "separation_deg": 1.365,
+   "seconds_from_peak": 9.0,
+   "in_window": true,
+   "share_this_close": 0.165
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 2,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_25/holding/spliced_blc0001020304050607_guppi_57826_58844_HIP116727_0040.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2266.661045,
+   "catalogue_drift": 0.229596,
+   "ra_deg": 354.837127,
+   "dec_deg": 77.632364,
+   "header_dec_deg": 77.6328,
+   "hit_snr": 21.49
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 2 scans within 30 minutes",
+ "satellites": "closest payload COSMOS 2502 at 1.365 deg, +9 s from the peak; a pass this close in 16% of other times that night"
+}

@@ -1,0 +1,135 @@
+{
+ "id": "s3r014",
+ "star": "Hip114971",
+ "freq": 1599.656652,
+ "drift": -0.9949,
+ "found_again": true,
+ "mjd": 57601.39454861111,
+ "band": "L",
+ "strongest": 65.7,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "Hip114971",
+   "snr": 65.7,
+   "ctrl": 73.2,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "Hip113832",
+   "snr": 50.3,
+   "ctrl": 96.3,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "Hip114971",
+   "snr": 6.6,
+   "ctrl": 105.2,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "Hip113904",
+   "snr": 3.9,
+   "ctrl": 72.7,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "Hip114971",
+   "snr": 3.0,
+   "ctrl": 77.0,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "Hip113977",
+   "snr": 4.7,
+   "ctrl": 28.7,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  58.9,
+  153.4
+ ],
+ "others_1khz": 354,
+ "others_10khz": 566,
+ "set": "second",
+ "status": "open",
+ "flags": [
+  "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 1: S/N 50.3 at +63.6 Hz, where 12 of 46 control windows hold one as strong); chance of an unrelated line that close 0.839",
+  "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 65.7, 6%, scan 2: S/N 6.6, 51%, scan 4: S/N 3.0, 70%)",
+  "in a satellite downlink band (Radionavigation satellite, 1559 to 1610 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed is recovered (seed.recovered true) and the first ON scan shows the track at SNR 65.7, but track_exceeds_all_controls is false in every scan: scans[0].track_vs_controls.margin_over_control_max is -7.5, and the control windows reach 73.2 SNR, so the signal is not distinguishable from the noise floor in this crowded cutout, which the plot shows as many steep bright drifting stripes in every panel. Testing D1: off_scans_stacked.margin_over_control_max is -94.4 and each OFF scan's margin is negative, so the OFF-track criteria are not met, and I could not apply the nearby-line criterion because OFF-scan lists contain many drifting lines at various offsets; this isn't clean evidence. D2 is not testable (clock_probes done false). D3: the lookalikes_1khz strongest_other entries from HIP60994, HIP71075, HIP86340 etc. have drifts of -0.2 to -0.49 versus the candidate's -0.99/-1.04, so they do not satisfy the drift-match criterion, and none can be counted. D4: track_time_profile.largest_single_sample_share is 0.15, not 0.5, and share_of_full_snr is 0.94, so it is not a burst. The signal is also absent in later ON scans (scans[2] snr 6.6, scans[4] snr 3.0), and the drift sign differs from the catalogue (seed.drift_sign_differs_from_catalogue true). Context is strongly suspicious: the band is the GLONASS L1 satellite downlink (allocation), the neighbourhood holds 181 other hits, 29 of 60 same-drift twins appear in the OFF scan, and 127 other targets have similar-drift lookalikes. These raise suspicion but do not close the case under the rules; with no direct evidence it remains open at low priority because the controls are as bright as the track."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "interference",
+   "open": false,
+   "text": "I applied D1-D4 number by number and no item qualifies, so under the rules the verdict should be unresolved. The first verdict's conclusion stands. D1: margins are all negative (scans[0] -7.5, scans[1] -46.0, scans[3] -68.8, scans[5] -24.0; off_scans_stacked -94.4); no OFF strongest_in_cutout entry lies within 300 Hz of the prediction. D2: clock_probes.done is false. D3: strongest_other drifts (-0.21 to -0.49) fall outside the allowed window of about 0.30 Hz/s around -0.9949, so none counts. D4: scans[0].track_time_profile.largest_single_sample_share is 0.15 and track_without_strongest_sample.share_of_full_snr is 0.94, so not a burst. Therefore, strictly, no direct evidence exists. I nonetheless flag that the first verdict's low follow-up priority is justified: scans[0] track SNR 65.7 sits inside control range (control p95 62.7, max 73.2), and the later ON scans give SNR 6.6 and 3.0 against control maxima of 105.2 and 77.0, so the signal is not distinguishable from the crowded-band noise floor. The plot shows dense parallel drifting stripes in every ON and OFF panel at similar drift, and same_drift_twins shows 29 of 60 twins also in OFF, consistent with local broadband interference in the GLONASS L1 band (allocation). That is strong context but not direct evidence. I cannot honestly assert rfi_probable, so my stated verdict above should be read as overridden by the rules: the correct verdict is unresolved."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1559.0,
+    "hi": 1610.0,
+    "kind": "sat_down",
+    "service": "Radionavigation satellite"
+   }
+  ],
+  "share_of_full_snr": 0.94,
+  "satellite": {
+   "name": "OPS 9431 (DSCS 2-1)",
+   "separation_deg": 2.125,
+   "seconds_from_peak": -3.0,
+   "in_window": true,
+   "share_this_close": 0.37
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 4,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_250/holding/spliced_blc0001020304050607_guppi_57601_34089_Hip114971_0045.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1599.656607,
+   "catalogue_drift": 0.73662,
+   "ra_deg": 349.291405,
+   "dec_deg": 3.28229,
+   "header_dec_deg": 3.2822,
+   "hit_snr": 68.03
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 4 scans within 30 minutes",
+ "satellites": "closest payload OPS 9431 (DSCS 2-1) at 2.125 deg, -3 s from the peak; a pass this close in 37% of other times that night"
+}

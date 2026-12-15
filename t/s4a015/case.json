@@ -1,0 +1,132 @@
+{
+ "id": "s4a015",
+ "star": "HIP111170",
+ "freq": 1452.785777,
+ "drift": 0.0,
+ "found_again": true,
+ "mjd": 57515.58540509259,
+ "band": "L",
+ "strongest": 44.2,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP111170",
+   "snr": 3.0,
+   "ctrl": 4.5,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP110240",
+   "snr": 3.1,
+   "ctrl": 4.3,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP111170",
+   "snr": 44.2,
+   "ctrl": 15.4,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP110273",
+   "snr": 2.3,
+   "ctrl": 3.9,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP111170",
+   "snr": 5.0,
+   "ctrl": 14.8,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP110359",
+   "snr": 3.0,
+   "ctrl": 4.1,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  8.3,
+  9.9
+ ],
+ "others_1khz": 2,
+ "others_10khz": 3,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "51% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 24.53 against 9.11)",
+  "the track keeps 55% of its S/N without its strongest time sample (S/N 44.23 on the whole scan, 24.53 without it); steady test signals kept 74% or more"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "D1 does not apply: all three OFF scans have track margins below 1.5 (scans[1] -1.2, scans[3] -1.6, scans[5] -1.1), off_scans_stacked margin is -1.5, and no OFF scan lists a strongest_in_cutout entry near the prediction. D2 cannot be tested because clock_probes was not run. D3 does not apply: HIP60910 is 819 Hz away with drift -0.0985 Hz/s, and HIP6654 is 345 Hz away, outside the 300 Hz window. D4's first clause is met on the seed scan (track_time_profile.largest_single_sample_share 0.51 is at or above 0.5), but the second measurement does not show a single burst. With the strongest sample removed, track_without_strongest_sample keeps snr 24.53 against control_max_snr 9.11, and share_of_full_snr is 0.55. Under the rules, a share under 0.70 with the track still above controls is a strongly varying signal and context only, so I did not close the case on D4. The track is above its controls only in the seed scan (scans[2] margin 28.8); the other ON scans are below controls (scans[0] -1.5, scans[4] -9.8). Context is suspicious. The seed-scan cutout has a broadband block at about 230-290 s, the brightest sample (121 noise units at 269.8 s) sits inside it, and the band is crowded (neighbourhood other_hits_per_scan 11-12 in ON scans; 45 of 60 same-drift twins also appear in OFF pointing 2, one at SNR 64501). The signal appears in only one ON scan, which lowers follow-up priority."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "D1 does not qualify: off_scans_stacked.margin_over_control_max is -1.5, the three OFF track_vs_controls margins are -1.2, -1.6 and -1.1 (none at 1.5 or more), no OFF track_exceeds_all_controls is true, and the OFF strongest_in_cutout lists are empty. D2 cannot be tested because clock_probes.done is false. D3 does not qualify: the lookalikes_1khz.strongest_other entries are 819 Hz away with drift -0.0985 (outside the 0.05 Hz/s window) and 345 Hz away (outside 300 Hz), so there is no pair of matching targets. D4's first clause is met as written: scans[2].track_time_profile.largest_single_sample_share is 0.51, which is at or above 0.5. The first verdict treated that clause as overridden by the second measurement, but the rules attach the 'strongly varying, context only' caveat only to the track_without_strongest_sample clause, and the first clause has no such exception. The second clause does not qualify on its own, since snr 24.53 is above control_max_snr 9.11, but that does not cancel the first clause. The burst reading is supported by the plot: a saturated broadband block sits across the whole cutout at roughly 230-290 s, and the brightest sample (121.3 noise units) is at 269.8 s. The track is above controls only in the seed scan (scans[2].track_vs_controls.margin_over_control_max 28.8), while scans[0] (-1.5) and scans[4] (-9.8) are below their controls. Because the 0.51 share is close to the threshold and the track keeps some power without its strongest sample, I put my confidence in this application at about 0.6. The rule's wording still closes the case as not_a_tone, so unresolved is wrong."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1435.0,
+    "hi": 1525.0,
+    "kind": "aero",
+    "service": "Aeronautical mobile telemetry"
+   }
+  ],
+  "share_of_full_snr": 0.55,
+  "satellite": {
+   "name": "GALAXY 19 (G-19)",
+   "separation_deg": 0.539,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.445
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 2,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_179/holding/spliced_blc0001020304050607_guppi_57515_50579_HIP111170_0005.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.8355,
+   "tsamp_s": 17.986,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1452.78578,
+   "catalogue_drift": 0.009853,
+   "ra_deg": 337.826368,
+   "dec_deg": -6.555297,
+   "header_dec_deg": -6.5556,
+   "hit_snr": 19.36
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 2 scans within 30 minutes",
+ "satellites": "closest payload GALAXY 19 (G-19) at 0.539 deg, -39 s from the peak; a pass this close in 44% of other times that night"
+}

@@ -1,0 +1,134 @@
+{
+ "id": "s3r050",
+ "star": "HIP114570",
+ "freq": 1575.183124,
+ "drift": -0.4828,
+ "found_again": true,
+ "mjd": 57540.599965277775,
+ "band": "L",
+ "strongest": 129.4,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP114570",
+   "snr": 79.1,
+   "ctrl": 36.8,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP113469",
+   "snr": 20.2,
+   "ctrl": 120.5,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP114570",
+   "snr": 119.4,
+   "ctrl": 40.5,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP113485",
+   "snr": 34.8,
+   "ctrl": 148.9,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP114570",
+   "snr": 129.4,
+   "ctrl": 188.0,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP113613",
+   "snr": 51.9,
+   "ctrl": 381.8,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  106.8,
+  388.1
+ ],
+ "others_1khz": 2331,
+ "others_10khz": 3019,
+ "set": "second",
+ "status": "open",
+ "flags": [
+  "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but 13 more such lines farther away put the chance of an unrelated line at 0.19",
+  "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 3: S/N 34.8 at +48.2 Hz, where 9 of 46 control windows hold one as strong); chance of an unrelated line that close 0.217",
+  "in a satellite downlink band (Radionavigation satellite, 1559 to 1610 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "interference",
+   "open": false,
+   "text": "The candidate frequency 1575.183 MHz lies in the radionavigation-satellite band (allocation: GPS L1/Galileo E1 at 1575.42), which is context only. The decisive evidence is D3: four different other targets (HIP100701, HIP52893, HIP53486, HIP117044) have catalogue hits within roughly 300 Hz of this frequency with drifts within 0.17 Hz/s of -0.48, with 1284 similar-drift hits in the 1 kHz window, so the same frequency and drift appears toward many stars. Corroborating (D1): all three OFF scans have a line at the predicted position with compatible drift (offsets +26, +48, -15 Hz; SNR 20, 35, 52; followed_line off_scans_reached 3), though none exceeds its crowded control maximum, so this is supportive rather than conclusive. same_drift_twins shows 59 lines of similar drift also in the OFF scan, i.e. the whole band is full of drifting lines in the OFF pointings, consistent with a broadband local emitter. The signal is steady (largest_single_sample_share 0.19, share_of_full_snr 0.85 with the strongest sample removed), so it is a real tone, not a burst (D4 does not apply). The measured drift (-0.48) has the opposite sign of the catalogue drift (+0.59) and is far from the expected barycentric drift of -0.06 Hz/s, which is context only."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "interference",
+   "open": false,
+   "text": "D3 is met by lookalikes_1khz.strongest_other: HIP52893, HIP53486 and HIP117044 are all within 231 Hz and about 0.06 Hz/s of the candidate drift, and HIP100701 is at 286 Hz with a drift difference of 0.138, still inside the 0.17 limit. Three or four different targets exceed the two-target requirement, so the case closes. D1 is not met: scans[1], scans[3] and scans[5] all have track_exceeds_all_controls false, margins of -100.3, -114.1 and -329.9, and off_scans_stacked.margin_over_control_max is -281.3. The only OFF scan with margin_over_control_max near the 1.5 level would need a positive value, and none has one. The OFF cutouts are full of much stronger drifting lines, with control maxima 120-382, so an OFF track of SNR 20-52 is not distinguishable from the crowded band; scans[1] holds an entry at +170.8 Hz (SNR 44) but entries of similar drift lie farther away (-1825 Hz, drift -0.6207), so it is context only. D2 is unavailable because clock_probes.done is false. D4 does not apply: largest_single_sample_share is 0.19 and share_of_full_snr is 0.85 with snr 101.9 above control_max_snr 35.25. Context: the 1559-1610 MHz radionavigation satellite allocation, 59 twin lines also present in OFF, and the sign-mismatched drift add suspicion but are not what closes the case. The mechanism is not established, so rfi_probable rather than rfi_identified."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1559.0,
+    "hi": 1610.0,
+    "kind": "sat_down",
+    "service": "Radionavigation satellite"
+   }
+  ],
+  "share_of_full_snr": 0.85,
+  "satellite": {
+   "name": "COSMOS 1974",
+   "separation_deg": 3.1,
+   "seconds_from_peak": 39.0,
+   "in_window": true,
+   "share_this_close": 0.58
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 2,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_210/holding/spliced_blc0001020304050607_guppi_57540_51837_HIP114570_0023.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.8355,
+   "tsamp_s": 17.986,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1575.183521,
+   "catalogue_drift": 0.591182,
+   "ra_deg": 348.137515,
+   "dec_deg": 49.406207,
+   "header_dec_deg": 49.4064
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 2 scans within 30 minutes",
+ "satellites": "closest payload COSMOS 1974 at 3.1 deg, +39 s from the peak; a pass this close in 58% of other times that night"
+}

@@ -1,0 +1,135 @@
+{
+ "id": "s3r080",
+ "star": "HIP75718",
+ "freq": 2181.173254,
+ "drift": 0.0191,
+ "found_again": true,
+ "mjd": 57812.4909375,
+ "band": "S",
+ "strongest": 313.9,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP75718",
+   "snr": 313.9,
+   "ctrl": 294.3,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP74671",
+   "snr": 218.4,
+   "ctrl": 375.6,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP75718",
+   "snr": 203.5,
+   "ctrl": 223.8,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP74679",
+   "snr": 97.1,
+   "ctrl": 199.7,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP75718",
+   "snr": 203.2,
+   "ctrl": 218.5,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP74708",
+   "snr": 60.6,
+   "ctrl": 138.7,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  376.1,
+  456.5
+ ],
+ "others_1khz": 693,
+ "others_10khz": 714,
+ "set": "second",
+ "status": "open",
+ "flags": [
+  "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but 17 more such lines farther away put the chance of an unrelated line at 0.74",
+  "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 3: S/N 97.1 at -33.2 Hz, where 6 of 46 control windows hold one as strong); chance of an unrelated line that close 0.108",
+  "in a satellite downlink band (Mobile satellite downlink, 2180 to 2200 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "interference",
+   "open": false,
+   "text": "The seed was recovered (seed.recovered true, snr 313.9) and beats all 46 controls in ON scan 0 (margin_over_control_max +19.6). It does not beat its controls in ON scans 2 and 4 (margins -20.3 and -15.3). The picture is of a crowded band, not an isolated line. In every OFF scan, strongest_in_cutout lists many entries of comparable or larger snr (375.6, 199.7, 138.7) at other offsets, and the OFF-scan control windows reach snr 375.6. The explicit D1 criteria are not cleanly met. off_scans_stacked.margin_over_control_max is -80.4, no OFF scan has margin of 1.5 or more, and no two OFF scans have track_exceeds_all_controls true. The only D1 route left is the near-prediction entry in the OFF scans, and that is context only because OFF scans also list same-drift entries farther away (e.g. at -785 Hz and +2140 Hz), which is a crowded band. Under strict reading no direct evidence is established, which would formally leave the case unresolved. Same_drift_twins show 59 of 60 lines also present in the OFF scan, and the band is allocated to terrestrial mobile downlink. Taken together the context is strongly RFI-like, but the closing criteria are not met by the numbers. I record rfi_probable with low confidence, and the case should be treated as low priority."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I checked D1-D4 number by number and none qualifies. D1: off_scans_stacked.margin_over_control_max is -80.4, below the 1.0 threshold. The OFF scans' track_vs_controls margins are -157.2, -102.6 and -78.1, none reaching 1.5, and track_exceeds_all_controls is false in all three, so the 'two or more OFF scans' route fails. The near-prediction route also fails. scans[1].strongest_in_cutout holds an entry at -0.6 Hz with drift 0.0287. That drift differs from the seed's 0.0191 by 0.0096 Hz/s, within the 0.05 + 0.25*0.0191 = 0.0548 allowance. But the same list has entries at -785.7, 301.2, 2139.6 and -1948.0 Hz with drift 0.0191, and these are strictly closer in drift. The criterion says one near the prediction is context only when same-drift entries sit farther away, unless two or more OFF scans each hold one. scans[3] and scans[5] do not list an entry near the prediction in strongest_in_cutout. Their near-prediction tracks (snr 97.1 and 60.6) sit well below their control maxima (199.7 and 138.7), and followed_line.off_scans_reached is a chance-level result (chance 0.31). D2: clock_probes was not done, so there is no count. D3: every lookalikes_1khz.strongest_other entry is at 2181.17305-2181.17369 MHz, which is 0.4-0.7 kHz from 2181.173254, so none is within 300 Hz, and the drifts are about 0 rather than within 0.0548 of 0.0191. D4: the seed scan's largest_single_sample_share is 0.09 (below 0.5) and track_without_strongest_sample keeps share_of_full_snr 0.99, so the line is steady, not a burst. The seed is recovered and beats all 46 controls in ON scan 0 (margin +19.6). Without D1-D4 the correct verdict is unresolved, however RFI-like the context is. That context (a 2110-2200 MHz terrestrial downlink allocation, 59 of 60 same_drift_twins also in the OFF scan, 190 other hits in the neighbourhood, a very crowded band) belongs in context_suspicion, not in a closure."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2110.0,
+    "hi": 2200.0,
+    "kind": "terrestrial",
+    "service": "Mobile broadband downlink (AWS)"
+   }
+  ],
+  "share_of_full_snr": 0.99,
+  "satellite": {
+   "name": "TURKSAT 1B",
+   "separation_deg": 0.687,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.14
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 4,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_16/holding/spliced_blc0001020304050607_guppi_57812_42417_HIP75718_0050.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2181.173254,
+   "catalogue_drift": -0.019133,
+   "ra_deg": 232.040076,
+   "dec_deg": -9.347989,
+   "header_dec_deg": -9.3284,
+   "hit_snr": 274.45
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 4 scans within 30 minutes",
+ "satellites": "closest payload TURKSAT 1B at 0.687 deg, -39 s from the peak; a pass this close in 14% of other times that night"
+}

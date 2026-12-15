@@ -1,0 +1,136 @@
+{
+ "id": "q00720",
+ "star": "HIP69414",
+ "freq": 1485.001684,
+ "drift": 0.2266,
+ "found_again": true,
+ "mjd": 57508.19847222222,
+ "band": "L",
+ "strongest": 83.2,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP69414",
+   "snr": 83.2,
+   "ctrl": 5.3,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP68794",
+   "snr": 2.9,
+   "ctrl": 9.5,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP69414",
+   "snr": 3.6,
+   "ctrl": 5.4,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP68936",
+   "snr": 3.7,
+   "ctrl": 4.3,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP69414",
+   "snr": 4.4,
+   "ctrl": 4.1,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP69866",
+   "snr": 3.1,
+   "ctrl": 6.4,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  9.7,
+  15.8
+ ],
+ "others_1khz": 0,
+ "others_10khz": 184,
+ "status": "open",
+ "repeat": "absent in 1 other observation",
+ "session": "the same line toward other stars in 1 of 5 scans within 30 minutes (D7)",
+ "satellites": "closest payload KAZSAT-1 at 0.192 deg, -39 s from the peak; a pass this close in 6% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "a line near the event's frequency toward another star in 1 of 5 scans within half an hour; one scan is not enough to close a case"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1435.0,
+    "hi": 1525.0,
+    "kind": "aero",
+    "service": "Aeronautical mobile telemetry"
+   }
+  ],
+  "curvature": {
+   "flag": false,
+   "times_sky": 1453.8
+  },
+  "share_of_full_snr": 0.91,
+  "satellite": {
+   "name": "KAZSAT-1",
+   "separation_deg": 0.192,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.06
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 1,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "seen_toward_other_stars",
+   "scans_counted": 5,
+   "scans_matched": 1
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_166/holding/spliced_blc0001020304050607_guppi_57508_17148_HIP69414_0009.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.8355,
+   "tsamp_s": 17.986,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1485.001684,
+   "catalogue_drift": -0.22662,
+   "ra_deg": 213.188493,
+   "dec_deg": -3.320084,
+   "header_dec_deg": -3.3192,
+   "hit_snr": 26.77
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "D1 does not apply. off_scans_stacked.margin_over_control_max is -8.3, and the three OFF scans have track margins of -8.4, -0.4 and -1.4, so none reaches 1.5 and none has track_exceeds_all_controls true. The blind detections in OFF 1 (offset -251.6 Hz, drift -1.0444) and OFF 3 (offset -100.9 Hz, drift +0.9656) have drifts far from the candidate's -0.1872 Hz/s, so they are not the same signal. D2 cannot be tested because clock_probes.done is false. D3 does not apply because lookalikes_1khz has no hits toward other targets (strongest_other is empty). D4 does not apply because scans[0].track_time_profile.largest_single_sample_share is 0.31, against 0.5 required. In the plot the first ON panel shows a clear, continuous drifting line, so this is a sustained tone, not a burst. The track exceeds its controls only in ON scan 0 (SNR 32.9, margin +28.5). ON scans 2 and 4 are at noise level (margins -2.9 and -0.5), so the signal appears in only one of three ON scans. That lowers follow-up priority but does not close the case. The context is fairly suspicious. The band 1435-1525 MHz is aeronautical mobile telemetry (allocation). The frequency is a multiple of both 1 MHz and 5 MHz (harmonics_within_5khz, residual 1.732 kHz). The seed scan holds four compatible signals (other_compatible), suggesting a structured emitter. Same_drift_twins shows extremely strong lines 350 kHz away (SNR about 2900) that also appear in the OFF scan, so the band is busy with local interference. None of this is direct evidence, so the case stays open. Measured drift -0.1872 against the expected -0.1597 is not a strong mismatch, and it proves nothing for a transmitter with its own acceleration. Because the signal is strong but intermittent and the context is noisy, follow-up priority is low."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "D1 fails on every count. off_scans_stacked.margin_over_control_max is -8.3, against a threshold above 1.0. The OFF track margins are -8.4 (scans[1]), -0.4 (scans[3]) and -1.4 (scans[5]), all under 1.5, and none has track_exceeds_all_controls true. The strongest_in_cutout entries in OFF 1 (offset -251.6 Hz, drift -1.0444) and OFF 3 (offset -100.9 Hz, drift +0.9656) are within 300 Hz. But the allowed drift tolerance is 0.05 + 0.25*0.1872, about 0.097 Hz/s around -0.1872, and their drifts are about 0.86 and 1.15 Hz/s away. They are unrelated lines. D2 cannot be tested because clock_probes.done is false. D3 fails because lookalikes_1khz has zero hits toward other targets. The 10 kHz table (266 hits, 3 at similar drift) is context only. D4 fails because scans[0].track_time_profile.largest_single_sample_share is 0.31, under 0.5. The seed track is 32.9 SNR with a margin of +28.5 over the controls, and the first ON panel shows a continuous line, so this is a tone and not a burst. No D1-D4 item qualifies, so closing the case would rest on context alone, which is not allowed. The first verdict is correct on the rule. I rate the context somewhat more suspicious than it did. allocation is aeronautical telemetry, and the frequency sits 1.732 kHz from multiples of both 1 MHz and 5 MHz (p_chance 0.0035 and 0.0007). The seed scan holds four compatible lines (seed.compatible_signals_in_seed_scan). The same_drift_twins show lines of about 2900 SNR that also appear in the OFF scan. The track exceeds its controls only in ON scan 0 (margins -2.9 and -0.5 in ON scans 2 and 4). A single detection in a busy, suspicious context justifies low follow-up priority."
+  }
+ ]
+}

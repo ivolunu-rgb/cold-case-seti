@@ -1,0 +1,135 @@
+{
+ "id": "q00523",
+ "star": "HIP50341",
+ "freq": 2289.087763,
+ "drift": -1.1767,
+ "found_again": true,
+ "mjd": 57726.468252314815,
+ "band": "S",
+ "strongest": 10.2,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP50341",
+   "snr": 3.6,
+   "ctrl": 4.7,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP49242",
+   "snr": 3.7,
+   "ctrl": 5.4,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP50341",
+   "snr": 10.2,
+   "ctrl": 4.6,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP49304",
+   "snr": 3.3,
+   "ctrl": 4.5,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP50341",
+   "snr": 3.5,
+   "ctrl": 5.2,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP49305",
+   "snr": 3.9,
+   "ctrl": 5.0,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  10.8,
+  12.9
+ ],
+ "others_1khz": 1,
+ "others_10khz": 6,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 1 scans within 30 minutes",
+ "satellites": "closest payload SYMPHONIE 2 at 2.966 deg, +39 s from the peak; a pass this close in 74% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "50% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 15.88 against 8.95)",
+  "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2200.0,
+    "hi": 2290.0,
+    "kind": "sat_down",
+    "service": "Space operation / space research / Earth exploration downlink"
+   }
+  ],
+  "share_of_full_snr": 1.56,
+  "satellite": {
+   "name": "SYMPHONIE 2",
+   "separation_deg": 2.966,
+   "seconds_from_peak": 39.0,
+   "in_window": false,
+   "share_this_close": 0.74
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 1,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_84/holding/spliced_blc0001020304050607_guppi_57726_40457_HIP50341_0005.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2289.087763,
+   "catalogue_drift": 1.176678,
+   "ra_deg": 154.191453,
+   "dec_deg": -11.961779,
+   "header_dec_deg": -10.7133,
+   "hit_snr": 60.39
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "The only ON scan with a hit (scans[2]) has track_time_profile.largest_single_sample_share of 0.5, which meets the D4 threshold: half of the track's power sits in a single time sample (at 36.5 s) when a steady tone would give about 0.06. The plot supports this: the third panel shows two bright yellow horizontal bands, a very strong event in a few time samples that spans the whole 5 kHz cutout, which is a broadband burst and not a narrow tone. scans[2].brightest_sample_in_cutout is 263 noise units, far beyond anything in the other scans (about 5). The alternative D4 test is inconclusive: track_without_strongest_sample shows snr 15.88 above its control_max_snr 8.95 and a share_of_full_snr of 1.56, so the track is not empty once the strongest sample is removed. However, the neighbouring burst samples are probably still within the track path, and the controls also rise to 8.95 once the burst is partly removed, so this test is noisy. D1 does not apply: every OFF scan has a negative margin_over_control_max, off_scans_stacked margin is -2.1, and no OFF scan lists a blind detection. D2 has no clock_probes data. D3 does not apply: lookalikes_1khz.strongest_other has only one target (HIP79672, 2289.088453 MHz, about 690 Hz away with opposite drift sign), so at most context. Context is also suspicious: the 2200-2290 MHz band is a spacecraft downlink allocation, the measured drift (-1.18 Hz/s) differs from the expected barycentric value (-0.20 Hz/s) and from the catalogue sign, and the other 4 blind hits in the neighbourhood all appear in the same scan as this burst. The other ON scans show nothing above controls (scans[0] and scans[4] have negative margins). The closure rests on the single D4 criterion at exactly its threshold, so confidence is moderate."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "D4 first clause: scans[2].track_time_profile.largest_single_sample_share is 0.5, and the rule is 'is 0.5 or more', so the threshold is met. The first verdict says 'threshold 0.5' and calls the closure 'at exactly its threshold', but the rule is inclusive, so this is not a borderline misapplication. Half of the track's power sits in one of 16 samples, against an even share of 0.06. The plot agrees: panel 3 has two bright full-width horizontal bands at roughly 40-70 s, with no narrow drifting line visible. scans[2].brightest_sample_in_cutout is 263 noise units, where all other scans stay near 5, and the blind cutout detection at snr 10.2 is the seed itself. The second D4 clause is not met, since track_without_strongest_sample has snr 15.88 above control_max_snr 8.95 and share_of_full_snr 1.56. That test is unreliable here, because the burst spills into neighbouring samples that stay in the track path and the controls rise too. So the closure rests only on the first clause. D1 does not apply: every OFF scan margin is negative, off_scans_stacked.margin_over_control_max is -2.1, and no OFF scan lists a blind detection. D2 cannot be tested because the brief has no clock_probes. D3 does not apply: lookalikes_1khz.strongest_other has one target, HIP79672. Context is also suspicious. The band is a spacecraft downlink allocation, the measured drift of -1.18 Hz/s differs from the catalogue sign and from the expected -0.20 Hz/s, and the four neighbourhood hits all fall in this same scan. None of that closes the case."
+  }
+ ]
+}

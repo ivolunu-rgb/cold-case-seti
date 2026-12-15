@@ -1,0 +1,124 @@
+{
+ "id": "s4a340",
+ "star": "HIP19255",
+ "freq": 1926.895596,
+ "drift": -0.0383,
+ "found_again": true,
+ "mjd": 58010.3906712963,
+ "band": "S",
+ "strongest": 42.0,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP19255",
+   "snr": 28.2,
+   "ctrl": 30.8,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP18552",
+   "snr": 25.6,
+   "ctrl": 26.3,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP19255",
+   "snr": 32.5,
+   "ctrl": 31.8,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP18688",
+   "snr": 5.7,
+   "ctrl": 7.8,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP19255",
+   "snr": 42.0,
+   "ctrl": 42.1,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP18770",
+   "snr": 20.0,
+   "ctrl": 23.1,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  51.3,
+  54.6
+ ],
+ "others_1khz": 0,
+ "others_10khz": 41,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "off-star scan(s) 1 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
+  "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 5: S/N 20.0 at +11.5 Hz, where 17 of 46 control windows hold one as strong); chance of an unrelated line that close 0.434"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "D1 is not met. The OFF scans show no track excess: track_vs_controls.margin_over_control_max is -2.1, -0.7 and -3.1, off_scans_stacked.margin_over_control_max is -3.3, and no OFF scan has track_exceeds_all_controls true. The OFF strongest_in_cutout entries do not qualify: pos 1 has an entry at -58.5 Hz but drift 0.0478 lies outside the 0.0596 Hz/s window around -0.0383, pos 3 has an empty list, and pos 5 has entries 687 Hz or more away. D2 cannot be tested because clock_probes was not run. D3 is not met because lookalikes_1khz.hits_other_targets is 0. D4 is not met: in track_without_strongest_sample, full_snr (42.0) is not above full_control_max_snr (42.13). The seed detection is itself at the noise floor: track.snr 42.0 against control max 42.1 (margin -0.1) in the seed scan. Pos 2 exceeds its controls only by 0.7, which satisfies the open-case condition but is weak. The context is suspicious. same_drift_twins lists 60 lines in the band with on-target SNR in the hundreds, and the strongest of them (offset 1424.7 kHz) is also present off-target at SNR 54830. Many others are also seen off-target. The measured drift (-0.038 Hz/s) differs from the barycentric expectation (-0.142 Hz/s) and the catalogue drift sign differs. These are context only. In the plot, vertical broadband-looking streaks at fixed frequencies appear in ON and OFF panels alike, and no track is visible at the predicted path in any panel. The candidate is therefore indistinguishable from noise on its own evidence, and the case stays open with low follow-up priority."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "D1 does not qualify. off_scans_stacked.margin_over_control_max is -3.3 (not above 1.0), and no OFF scan has track_vs_controls.margin_over_control_max of 1.5 or more (values -2.1, -0.7, -3.1) or track_exceeds_all_controls true. The second D1 clause also fails: the only OFF entry near the prediction within 300 Hz is pos 1 at -58.5 Hz, but its drift 0.0478 lies about 0.086 Hz/s from the candidate's -0.0383, outside the 0.0596 window. Pos 3 has an empty strongest_in_cutout list, and pos 5 has no entry within 300 Hz. D2 cannot be tested because clock_probes.done is false. D3 does not qualify because lookalikes_1khz.strongest_other is empty and hits_other_targets is 0. D4 does not qualify: scans[4].track_time_profile.largest_single_sample_share is 0.09, far under 0.5, and in track_without_strongest_sample full_snr (42.0) is not above full_control_max_snr (42.13). The case is therefore not closed by direct evidence. It qualifies as unresolved because scans[2].track_vs_controls.margin_over_control_max is +0.7 and track_exceeds_all_controls is true for that ON scan. The seed scan itself sits at its controls (scans[4].track_vs_controls.margin_over_control_max -0.1), so the detection is weak. Context is suspicious: same_drift_twins lists 60 lines with on-target SNR in the hundreds, all also present off-target (n_twins_also_in_off 60), and the measured drift differs from the barycentric expectation. These raise context_suspicion but are not direct evidence. Priority is low because the seed is at the noise floor and the only controls exceedance is marginal."
+  }
+ ],
+ "detail": {
+  "share_of_full_snr": 0.95,
+  "satellite": {
+   "name": "MOLNIYA 1-62",
+   "separation_deg": 2.622,
+   "seconds_from_peak": 39.0,
+   "in_window": false,
+   "share_this_close": 0.255
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 1,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 3,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17B_999_31/holding/spliced_blc0001020304050607_guppi_58010_33754_HIP19255_0006.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1926.895594,
+   "catalogue_drift": 0.038266,
+   "ra_deg": 61.893142,
+   "dec_deg": 38.074543,
+   "header_dec_deg": 38.0733,
+   "hit_snr": 15.54
+  }
+ },
+ "repeat": "absent in 1 other observation (1 with on-star scans only)",
+ "session": "absent toward other stars in 3 scans within 30 minutes",
+ "satellites": "closest payload MOLNIYA 1-62 at 2.622 deg, +39 s from the peak; a pass this close in 26% of other times that night"
+}

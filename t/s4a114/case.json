@@ -1,0 +1,133 @@
+{
+ "id": "s4a114",
+ "star": "HIP18280",
+ "freq": 2491.613146,
+ "drift": 1.2436,
+ "found_again": true,
+ "mjd": 57699.35731481481,
+ "band": "S",
+ "strongest": 10.6,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP18280",
+   "snr": 4.6,
+   "ctrl": 5.1,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP17167",
+   "snr": 3.7,
+   "ctrl": 4.8,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP18280",
+   "snr": 3.3,
+   "ctrl": 5.1,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP17180",
+   "snr": 4.1,
+   "ctrl": 4.7,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP18280",
+   "snr": 10.6,
+   "ctrl": 4.5,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP17205",
+   "snr": 3.7,
+   "ctrl": 4.3,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  11.5,
+  12.4
+ ],
+ "others_1khz": 0,
+ "others_10khz": 2,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "in a satellite downlink band (Mobile satellite downlink, 2483.5 to 2500 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed is an ON-scan hit at 2491.613146 MHz (scans[4].track.snr 10.6, margin_over_control_max 6.1), and it is the only compatible hit in the seed scan (seed.compatible_signals_in_seed_scan 1). D1 is not met: all three OFF scans sit below their controls (off_scans_stacked.margin_over_control_max -0.8; scans[1], [3] and [5] margins -1.1, -0.6, -0.6), and the stacked OFF test does not exceed the control maximum. Neither D2 nor D3 applies: the clock probes were not run (clock_probes.done false), and lookalikes_1khz has no hits from other targets. D4 is borderline but not met. The seed's largest_single_sample_share is 0.49, just under the 0.50 threshold. Removing that strongest sample leaves snr 10.52 against control_max_snr 6.64 (track_without_strongest_sample), so the track stays above its controls and share_of_full_snr is 1.0. The brief flags a strong context concern. The band is Globalstar mobile satellite downlink (allocation), and the brightest sample in the cutout is 367 noise units at 146 s, far above the track (brightest_sample_in_cutout). The plot shows that the seed scan contains a broadband, time-localised bright bar across the whole 5 kHz span near 115–140 s, not a narrowband line. Its drift (+1.2436 Hz/s) is opposite in sign to the catalogue (-1.2436) and far from the barycentric expectation (-0.2193), and the same-drift twins are ON-only (same_drift_twins.n_twins_also_in_off 0). These points raise context suspicion, but none is direct evidence, so the case stays open."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I checked each D1-D4 item against its threshold. D1 fails: off_scans_stacked.margin_over_control_max is -0.8, the three OFF scans have track_vs_controls margins of -1.1, -0.6 and -0.6 (none at 1.5 or more), no OFF scan has track_exceeds_all_controls true, and all OFF strongest_in_cutout lists are empty. D2 fails because clock_probes.done is false. D3 fails because lookalikes_1khz.strongest_other is empty and hits_other_targets is 0; the 4 hits from 2 other targets in lookalikes_10khz lack frequency and drift detail, so they cannot be tested against the 300 Hz and drift criteria. D4 fails on both clauses: largest_single_sample_share is 0.49, under 0.50, and in track_without_strongest_sample the snr 10.52 is still above control_max_snr 6.64, with share_of_full_snr 1.0. The 0.49 is a near miss, and the plot shows a broadband bar in the seed scan, but the numerical D4 rule is not met. The context is strong. neighbourhood.other_hits_per_scan gives 9 other hits in ON scan 4 across a 50 kHz span, and same_drift_twins lists 59 same-drift lines, all ON-only, with SNRs up to 856 at offsets from 4 kHz to 793 kHz. Together these point to a broadband transient in the ON scan rather than a sky tone. The drift sign also contradicts the catalogue and the barycentric expectation. None of this is direct evidence under D1-D4, so the case stays open."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2483.5,
+    "hi": 2500.0,
+    "kind": "sat_down",
+    "service": "Mobile satellite downlink"
+   }
+  ],
+  "share_of_full_snr": 1.0,
+  "satellite": {
+   "name": "EUTELSAT 113 WEST A",
+   "separation_deg": 0.865,
+   "seconds_from_peak": -25.0,
+   "in_window": true,
+   "share_this_close": 0.64
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_64/holding/spliced_blc0001020304050607_guppi_57699_30872_HIP18280_0031.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2491.613146,
+   "catalogue_drift": -1.243644,
+   "ra_deg": 58.647775,
+   "dec_deg": -6.826015,
+   "header_dec_deg": -6.8235,
+   "hit_snr": 23.05
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload EUTELSAT 113 WEST A at 0.865 deg, -25 s from the peak; a pass this close in 64% of other times that night"
+}

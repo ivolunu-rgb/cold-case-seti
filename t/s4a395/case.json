@@ -1,0 +1,132 @@
+{
+ "id": "s4a395",
+ "star": "HIP25623",
+ "freq": 1450.423752,
+ "drift": 0.0,
+ "found_again": true,
+ "mjd": 57477.97851851852,
+ "band": "L",
+ "strongest": 46.8,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP25623",
+   "snr": 3.5,
+   "ctrl": 3.5,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP25623_OFF",
+   "snr": 6.0,
+   "ctrl": 10.6,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP25623",
+   "snr": 46.8,
+   "ctrl": 31.9,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP25623_OFF",
+   "snr": 6.7,
+   "ctrl": 10.9,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP25623",
+   "snr": 7.4,
+   "ctrl": 10.4,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP25623_OFF",
+   "snr": 3.3,
+   "ctrl": 4.2,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  16.1,
+  22.0
+ ],
+ "others_1khz": 0,
+ "others_10khz": 5,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but 8 more such lines farther away put the chance of an unrelated line at 0.08",
+  "the track keeps 67% of its S/N without its strongest time sample (S/N 46.8 on the whole scan, 31.35 without it); steady test signals kept 74% or more"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "interference",
+   "open": false,
+   "text": "The seed is recovered at 46.8 in ON scan 2 with drift 0.0 and sits 51.0 Hz from the control maximum of 31.9, so the ON-scan detection itself is clear. The direct-evidence test is borderline. The track itself is not detected off-target: off_scans_stacked margin is -6.0, and the per-scan track_vs_controls margins are -4.6 (scans[1]), -4.2 (scans[3]) and -0.9 (scans[5]), so the main D1 margin clause fails. The D1 near-prediction clause is met only through the crowded-band exception. scans[1] holds an entry at 96.4 Hz (drift 0.0099, snr 13.4) and scans[3] holds one at 102.1 Hz (drift 0.0, snr 8.5). Both are within 300 Hz and within the drift tolerance. Farther same-drift entries also exist (for example 1596 Hz and 3609 Hz in scans[1]), so the band is crowded, but two OFF scans each hold a near entry, so I count D1 as met. This is a marginal call, and these off-target entries sit about 100 Hz from the seed rather than on it. D2 does not apply because clock_probes was not run. D3 does not apply because lookalikes_1khz.strongest_other is empty; the 10 kHz hits are outside the D3 window. D4 does not apply: track_without_strongest_sample has snr 31.35 above control_max_snr 29.03, so this is context only. Context is strongly suspicious. The seed scan has 15 other hits (neighbourhood.other_hits_per_scan), and the plot shows many broadband vertical streaks in ON scan 2 between roughly 150 and 290 s across the whole cutout, not a steady tone at 0 Hz. The seed scan's control maximum is high (31.9), so the scan is noisy. The band is aeronautical telemetry (allocation), and the measured drift of 0.0 differs from the barycentric expectation of -0.113 Hz/s (expected_drift_barycentric_rest), though that mismatch proves nothing. Same-drift twins are numerous and many also appear off-target (same_drift_twins.n_twins_also_in_off = 60), which points to a crowded, persistently occupied band."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "interference",
+   "open": false,
+   "text": "D1's margin clause fails: off_scans_stacked.margin_over_control_max is -6.0, the OFF-scan track_vs_controls margins are -4.6, -4.2 and -0.9 (none at 1.5 or more), and no OFF scan has track_exceeds_all_controls true. The near-prediction clause is met as written: the two OFF entries at about 100 Hz offset have drifts inside the 0.05 Hz/s tolerance, and the crowded-band exception applies because scans[1] and scans[3] each hold one. D2 does not apply because clock_probes was not run. D3 does not apply because lookalikes_1khz.strongest_other is empty. D4 does not apply: track_without_strongest_sample has snr 31.35, which is above control_max_snr 29.03, so the second D4 clause fails; largest_single_sample_share is 0.35, below 0.5. The seed is a real ON-scan excess (scans[2].track_vs_controls margin 14.9, snr 46.8 against control max 31.9), so the case is not unresolved by default. The plot shows broadband vertical streaks in ON scan 2 between about 150 and 290 s, which points to time-clustered impulsive contamination of the zero-drift track. The strength of that clustering is context only. The first verdict's D1 reading is correct, but the scans[3] entry (8.5) sits below that scan's own control maximum (10.9), so the exception is met in letter more than in spirit. The 'sits 51.0 Hz from the control maximum' phrasing is a misreading: 51.0 is scans[2].track.search_window_hz, not a distance. Same_drift_twins shows many strong drift-0 lines present in both ON and OFF (n_twins_also_in_off = 60), which supports a locally occupied band."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1435.0,
+    "hi": 1525.0,
+    "kind": "aero",
+    "service": "Aeronautical mobile telemetry"
+   }
+  ],
+  "share_of_full_snr": 0.67,
+  "satellite": {
+   "name": "INMARSAT 4-F3",
+   "separation_deg": 1.104,
+   "seconds_from_peak": 39.0,
+   "in_window": true,
+   "share_this_close": 0.395
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 3,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_117/holding/spliced_blc02030405_2bit_guppi_57477_84544_HIP25623_0029.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.8355,
+   "tsamp_s": 17.986,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1450.423755,
+   "catalogue_drift": 0.009853,
+   "ra_deg": 82.108731,
+   "dec_deg": -3.499555,
+   "header_dec_deg": -3.5032,
+   "hit_snr": 16.37
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 3 scans within 30 minutes",
+ "satellites": "closest payload INMARSAT 4-F3 at 1.104 deg, +39 s from the peak; a pass this close in 40% of other times that night"
+}

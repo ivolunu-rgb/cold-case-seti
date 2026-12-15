@@ -1,0 +1,134 @@
+{
+ "id": "q00511",
+ "star": "HIP15919",
+ "freq": 2261.48919,
+ "drift": 0.7271,
+ "found_again": true,
+ "mjd": 57661.46275462963,
+ "band": "S",
+ "strongest": 6.5,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP15919",
+   "snr": 3.4,
+   "ctrl": 4.0,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP14878",
+   "snr": 3.3,
+   "ctrl": 4.3,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP15919",
+   "snr": 6.5,
+   "ctrl": 6.3,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP14921",
+   "snr": 2.8,
+   "ctrl": 4.8,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP15919",
+   "snr": 4.4,
+   "ctrl": 4.8,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP15247",
+   "snr": 3.8,
+   "ctrl": 4.3,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  9.9,
+  11.8
+ ],
+ "others_1khz": 0,
+ "others_10khz": 5,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload GALAXY 23 (G-23) at 0.888 deg, +39 s from the peak; a pass this close in 82% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2200.0,
+    "hi": 2290.0,
+    "kind": "sat_down",
+    "service": "Space operation / space research / Earth exploration downlink"
+   }
+  ],
+  "share_of_full_snr": 0.73,
+  "satellite": {
+   "name": "GALAXY 23 (G-23)",
+   "separation_deg": 0.888,
+   "seconds_from_peak": 39.0,
+   "in_window": false,
+   "share_this_close": 0.825
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_33/holding/spliced_blc0001020304050607_guppi_57661_39982_HIP15919_0031.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2261.48919,
+   "catalogue_drift": -0.70792,
+   "ra_deg": 51.248878,
+   "dec_deg": -5.363755,
+   "header_dec_deg": -5.3111,
+   "hit_snr": 68.22
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "No D1-D4 criterion is met, so the case stays open. D1: all three OFF scans have track margins below zero (scans[1] -1.0, scans[3] -2.0, scans[5] -0.5), none exceeds its controls, no OFF scan lists any strongest_in_cutout entries, and off_scans_stacked.margin_over_control_max is -1.9. D2: no clock_probes are present. D3: lookalikes_1khz.strongest_other is empty, with 0 other targets within 1 kHz. D4: the seed scan's largest_single_sample_share is 0.38, below the 0.5 threshold, and track_without_strongest_sample has share_of_full_snr 0.73. The residual track (snr 4.75) is below the control max (5.17), though the share is above 0.70 so D4 does not apply. However, the candidate is weak. In the seed ON scan (scans[2]) the track margin over controls is only +0.2 (snr 6.5 vs control max 6.3, empirical p floor about 0.021). The other two ON scans (scans[0] -0.6, scans[4] -0.4) do not exceed their controls, and on_scans_with_a_hit is 1. The plot shows a broadband bright band near t≈55-70 s across the whole ON scan 3 panel, consistent with a broadband burst (brightest_sample 7.7 at 54.8 s, offset 421 Hz from the prediction), not a narrow tone. The measured drift (+0.727) has the opposite sign of the catalogue drift and is far from the expected barycentric drift (-0.17), and the signal sits in a 2200-2290 MHz spacecraft downlink allocation. This is suspicious context but not direct evidence. Priority is low given the marginal significance and single-scan appearance."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I re-applied D1-D4 to the brief. D1: off_scans_stacked.margin_over_control_max is -1.9 (not above 1.0). The OFF scan track margins are -1.0, -2.0 and -0.5 (none reaches 1.5), and track_exceeds_all_controls is false for all three OFF scans, so fewer than two do. No OFF scan has any strongest_in_cutout entry, so there is no near-prediction blind detection either. D2: clock_probes is absent. D3: lookalikes_1khz.strongest_other is empty and other_targets is 0, so there are not two targets. D4: scans[2].track_time_profile.largest_single_sample_share is 0.38, below 0.5. In track_without_strongest_sample, full_snr 6.48 is above full_control_max_snr 6.34 (by a hair), but snr 4.75 is below control_max_snr 5.17, and share_of_full_snr is 0.73, which is not under 0.70. The D4 second clause therefore fails on the share condition, so D4 does not apply. Unresolved is the correct verdict, since no direct-evidence item qualifies. The first verdict's own reasoning is somewhat muddled: it says the case is a 'broadband burst' not a tone, but that is a plot impression and not a D4 criterion. The context is suspicious: scans[2].track_vs_controls.margin_over_control_max is only +0.2 with p near the floor, on_scans_with_a_hit is 1, the drift sign is opposite to the catalogue and far from expected_drift_barycentric_rest (-0.17), and the allocation is a 2200-2290 MHz spacecraft downlink band. The signal is marginal and appears in one ON scan only, so follow-up priority is low. The suspicion is somewhat above the first verdict's 0.45, because the track is barely above its controls, the signal is largely carried by one sample, and the band is a spacecraft downlink."
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+{
+ "id": "s4a334",
+ "star": "GJ699",
+ "freq": 2460.121313,
+ "drift": 2.1333,
+ "found_again": true,
+ "mjd": 57689.90383101852,
+ "band": "S",
+ "strongest": 51.4,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "GJ699",
+   "snr": 51.4,
+   "ctrl": 47.9,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP86772",
+   "snr": 7.8,
+   "ctrl": 7.6,
+   "above": true
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "GJ699",
+   "snr": 3.7,
+   "ctrl": 14.2,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP86821",
+   "snr": 3.8,
+   "ctrl": 7.7,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "GJ699",
+   "snr": 4.3,
+   "ctrl": 5.2,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP86993",
+   "snr": 4.3,
+   "ctrl": 4.9,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  16.0,
+  19.5
+ ],
+ "others_1khz": 0,
+ "others_10khz": 0,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "the line followed from scan to scan reaches off-star scan 1 only on a line of another drift (-3.578 Hz/s)",
+  "a line near the event's frequency toward another star in 1 of 3 scans within half an hour; one scan is not enough to close a case"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "D1 is not met. Only OFF pointing 1 has track_exceeds_all_controls true, and its track_vs_controls.margin_over_control_max is 0.2, well under 1.5. off_scans_stacked.margin_over_control_max is -3.5. The OFF strongest_in_cutout entries have drifts of about -3.6 Hz/s and sit tens of Hz from the prediction, so none matches the candidate's drift within the 0.58 Hz/s tolerance. D2 is not met because clock_probes.done is false. D3 is not met because lookalikes_1khz.hits_other_targets is 0 and the same-drift twins lie 28 kHz or more from the candidate. D4 is not met: largest_single_sample_share is 0.48, just under 0.5, and in track_without_strongest_sample the snr of 42.27 is still above control_max_snr of 37.12, with share_of_full_snr of 0.82. The seed ON scan is a real excess (margin 3.5, p floor 0.021), but ON scans 2 and 4 show no track above controls. Context is not quiet. The band is ISM, where Wi-Fi and microwave ovens live. The measured drift of +2.13 Hz/s does not match the expected barycentric drift of -0.19 Hz/s, though acceleration of the source could explain part of that. The plot shows bright broadband-looking rows at about 200 s and 255 s in the ON target, with the strongest seed sample at the final time step. The band is also crowded with same-drift twins at many offsets. None of this closes the case, but it lowers follow-up priority."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "D1 does not qualify. off_scans_stacked.margin_over_control_max is -3.5, not above 1.0. Only OFF pointing 1 has track_exceeds_all_controls true (scans[1]), and its track_vs_controls.margin_over_control_max is 0.2, well under 1.5. The OFF strongest_in_cutout entries near the prediction (scans[1], offsets -21 and -60 Hz) have drift about -3.6 Hz/s, against the candidate's +2.13 Hz/s with a tolerance of 0.05 + 0.53 Hz/s, so they do not match. The OFF track at scans[1] has drift 1.98 and offset -102 Hz, but its margin is 0.2, so it is not a detection. D2 cannot be applied: clock_probes.done is false. D3 needs lookalikes_1khz.strongest_other entries from two targets, and that list is empty. D4 does not qualify: scans[0].track_time_profile.largest_single_sample_share is 0.48, under 0.5. In scans[0].track_without_strongest_sample, snr 42.27 is still above control_max_snr 37.12, and share_of_full_snr is 0.82, so the second D4 clause fails. The first verdict's D1-D4 applications are correct. Its one factual slip is calling the 255.6 s sample the 'final time step'; with 16 samples at 18.25 s, that sample is index 14 and the final sample is about 292 s. The plot shows a broad horizontal bar in the ON target at about 290 s spanning roughly 0.7 to 2.1 kHz, plus a bright patch at about 255 s, so the ON-scan excess is partly time-localised and broadband-looking. The 0.48 share sits just under the D4 line, so this is a near miss, not a qualifying item. The ISM allocation, the drift sign flip against the catalogue value, and the mismatch with expected_drift_barycentric_rest (-0.19 Hz/s) raise context suspicion. The signal appears in only one ON scan above controls (scans[0]), which lowers priority. Unresolved is the right verdict."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2400.0,
+    "hi": 2483.5,
+    "kind": "ism",
+    "service": "ISM band"
+   }
+  ],
+  "share_of_full_snr": 0.82,
+  "satellite": {
+   "name": "LRE",
+   "separation_deg": 4.444,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.5
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "match_not_counted",
+   "scans_counted": 3,
+   "scans_matched": 1
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_55/holding/spliced_blc1011121314151617_guppi_57689_78091_GJ699_0039.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2460.121311,
+   "catalogue_drift": -2.123761,
+   "ra_deg": 269.452077,
+   "dec_deg": 4.693365,
+   "header_dec_deg": 4.7392,
+   "hit_snr": 20.25
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "a line at the same frequency toward another star in 1 of 3 scans, not counted: chance of unrelated lines 0.0297",
+ "satellites": "closest payload LRE at 4.444 deg, -39 s from the peak; a pass this close in 50% of other times that night"
+}

@@ -1,0 +1,136 @@
+{
+ "id": "q00060",
+ "star": "HIP49973",
+ "freq": 1637.591408,
+ "drift": -0.3444,
+ "found_again": true,
+ "mjd": 57927.820972222224,
+ "band": "L",
+ "strongest": 13.7,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP49973",
+   "snr": 3.2,
+   "ctrl": 4.4,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP49258",
+   "snr": 4.8,
+   "ctrl": 5.5,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP49973",
+   "snr": 3.2,
+   "ctrl": 6.0,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP49444",
+   "snr": 4.7,
+   "ctrl": 5.7,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP49973",
+   "snr": 13.7,
+   "ctrl": 9.0,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP49512",
+   "snr": 2.3,
+   "ctrl": 6.1,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  11.8,
+  13.5
+ ],
+ "others_1khz": 0,
+ "others_10khz": 0,
+ "status": "open",
+ "repeat": "absent in 1 other observation (1 with on-star scans only)",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload COSMOS 2481 at 1.08 deg, +15 s from the peak; a pass this close in 12% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "off-star scan(s) 5 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
+  "72% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 9.47 against 6.81)",
+  "the track keeps 69% of its S/N without its strongest time sample (S/N 13.74 on the whole scan, 9.47 without it); steady test signals kept 74% or more"
+ ],
+ "rfi_signs": [],
+ "members": [
+  "q00063"
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1626.5,
+    "hi": 1660.5,
+    "kind": "sat_up",
+    "service": "Mobile satellite uplink"
+   }
+  ],
+  "share_of_full_snr": 0.69,
+  "satellite": {
+   "name": "COSMOS 2481",
+   "separation_deg": 1.08,
+   "seconds_from_peak": 15.0,
+   "in_window": true,
+   "share_this_close": 0.125
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 1,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_85/holding/spliced_blc1011121314151617_guppi_57927_70932_HIP49973_0030.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1637.591448,
+   "catalogue_drift": 0.573989,
+   "ra_deg": 153.033966,
+   "dec_deg": -18.617795,
+   "header_dec_deg": -18.6178,
+   "hit_snr": 38.61
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed was recovered in only one scan (scans[4], ON, snr 13.7 vs control max 9.0, margin +4.7), but the other two ON scans show nothing (scans[0] margin -1.2, scans[2] margin -2.8). D1 does not apply: no OFF scan exceeds its controls (margins -0.7, -1.0, -3.8), off_scans_stacked.margin_over_control_max is -1.7, and no OFF strongest_in_cutout entry matches the candidate's frequency and drift (scans[5] has a line at -200 Hz with drift +0.23, too far from -0.34). D2 is not testable because clock_probes was not done. D3 does not apply because lookalikes_1khz lists no other-target hits. D4 is borderline: largest_single_sample_share is 0.72, which is above the 0.5 threshold, and the brightest sample in the cutout (73 noise units) lies at the same time as the track's strongest sample (182.5 s). However, the D4 test requires that the track fall to or below its controls without that sample. Here track_without_strongest_sample.snr is 9.47, above control_max_snr 6.81, so the signal survives and the share_of_full_snr of 0.69 falls under the 0.70 context-only band. Several context factors raise suspicion. The band is the Inmarsat mobile satellite uplink. Only one scan out of three ON scans shows a signal. The catalogue drift (+0.57) has the opposite sign to the measured drift (-0.34), so the drift is poorly defined. The measured drift also differs from the expected -0.12. The seed scan has 7 other hits (neighbourhood) and a very large number of same-drift twins, many also seen in OFF, so this is a crowded, bursty band. The ON scan at pos 4 shows heavy broadband interference at 190 s. None of this is direct evidence, so the case stays open with low follow-up priority."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "The first verdict read the track_without_strongest_sample criterion as the only D4 route. D4 has two: (a) largest_single_sample_share >= 0.5 in the seed scan, or (b) the leave-one-out condition. Route (a) is met on its own: scans[4].track_time_profile.largest_single_sample_share is 0.72 against a threshold of 0.5, where an even share would be 0.06. Route (b) is not met, since without the sample snr is 9.47, above control_max_snr 6.81, and share_of_full_snr is 0.69, which falls in the context-only band. That finding does not cancel route (a). The remaining claim is mine alone to make and weaker: the strongest sample sits at the same time (182.5 s) as the brightest sample in the cutout, which is 73.3 noise units at -64.6 Hz offset, essentially on the track, and the waterfall shows a bright full-width horizontal stripe near 190 s in the seed panel. That is how a broadband burst looks, not a narrow tone. The leave-one-out snr of 9.47 still exceeds its controls, so some residual power remains; I treat that as the reason confidence is only 0.6, not as grounds to ignore the D4 threshold. The neighbourhood field lists 7 other hits only in this scan, and several strongest_in_cutout entries have large drifts (+3.46, -3.92, -3.50, -2.17), which is consistent with a burst smeared across drift rates. The other two ON scans show no track (margins -1.2 and -2.8), and no D1-D3 evidence applies: off_scans_stacked margin is -1.7, no OFF scan exceeds its controls, lookalikes_1khz is empty, and clock_probes was not done. The allocation (Inmarsat mobile uplink, 1626.5-1660.5 MHz) and the drift sign mismatch with the catalogue are context only."
+  }
+ ]
+}

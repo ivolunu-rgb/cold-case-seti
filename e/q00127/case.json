@@ -1,0 +1,133 @@
+{
+ "id": "q00127",
+ "star": "HIP117779",
+ "freq": 1646.699287,
+ "drift": 1.9611,
+ "found_again": true,
+ "mjd": 58452.82854166667,
+ "band": "L",
+ "strongest": 938.1,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP117779",
+   "snr": 4.2,
+   "ctrl": 4.5,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP117059",
+   "snr": 3.9,
+   "ctrl": 5.3,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP117779",
+   "snr": 3.2,
+   "ctrl": 112.2,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP117150",
+   "snr": 3.6,
+   "ctrl": 107.3,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP117779",
+   "snr": 938.1,
+   "ctrl": 941.4,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP117175",
+   "snr": 3.4,
+   "ctrl": 26.7,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  10.9,
+  98.7
+ ],
+ "others_1khz": 0,
+ "others_10khz": 423,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 2 scans within 30 minutes",
+ "satellites": "closest payload NAVSTAR 59 (USA 192) at 8.449 deg, -39 s from the peak; a pass this close in 91% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "100% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 4.04 against 3.92)",
+  "the track keeps 0% of its S/N without its strongest time sample (S/N 938.09 on the whole scan, 4.04 without it); steady test signals kept 74% or more"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1626.5,
+    "hi": 1660.5,
+    "kind": "sat_up",
+    "service": "Mobile satellite uplink"
+   }
+  ],
+  "share_of_full_snr": 0.0,
+  "satellite": {
+   "name": "NAVSTAR 59 (USA 192)",
+   "separation_deg": 8.449,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.91
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 2,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT18B_999_71/holding/spliced_blc1011121314151617_guppi_58452_71586_HIP117779_0058.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1646.699274,
+   "catalogue_drift": -1.999396,
+   "ra_deg": 358.285798,
+   "dec_deg": 29.018066,
+   "header_dec_deg": 29.018,
+   "hit_snr": 804.98
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed scan (scans[4], ON) has a track SNR of 938 with a catalogue drift of -2.0 Hz/s, but the measured drift has the opposite sign (+1.96) and the blind search found no matching-drift hit (seed.method), so the drift is poorly defined. The track's power sits entirely in one time sample (track_time_profile.largest_single_sample_share = 1.0 at 273.8 s, versus an even share of 0.06). Removing that single sample drops the track to 4.04 SNR, which is the noise floor (control_max_snr 3.92; share_of_full_snr 0.0), so nothing survives. The strongest in-cutout detections (1011 SNR at drift 0.26, plus brightest_sample_in_cutout of 3890 noise units at the same 273.8 s) are the same burst, and the waterfall shows a saturated bright band across the whole last rows of the ON panel 3 and a dark gap, a typical broadband transient/dropout. Other ON scans show nothing: scans[0] and scans[2] track SNR (4.2, 3.2) do not exceed their controls, so there is no repeating narrowband signal at the predicted track. The band is a mobile satellite uplink (allocation), which fits an impulsive local transmission, but that is context only. This closes the case under D4 as a burst rather than a tone, not as a claim about its origin."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed scan (scans[4]) has track_time_profile.largest_single_sample_share of 1.0, far above the 0.5 threshold, so the first D4 clause holds on its own. The brightest sample in the cutout (3889.9 noise units at 273.8 s, brightest_sample_in_cutout) is at the same time as the track's peak, which supports a single burst. Without that sample the track falls to snr 4.04, against control_max_snr 3.92 and share_of_full_snr 0.0 (track_without_strongest_sample), so nothing narrowband is left. The track also exceeds none of its controls (control max_snr 941.4 against track snr 938.1, track_exceeds_all_controls false), which is what a time-localised burst leaking into many frequency/drift trials looks like. The measured drift (+1.96) has the opposite sign from the catalogue drift (-2.0), and seed.method says no matching-drift hit exists, so the drift is not defined by a tone. No other ON scan carries a signal: scans[0] and scans[2] have margins of -0.3 and -109.0. The Mobile satellite uplink allocation is context only and does not drive this verdict."
+  }
+ ]
+}

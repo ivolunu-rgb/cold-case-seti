@@ -1,0 +1,133 @@
+{
+ "id": "q00445",
+ "star": "HIP91608",
+ "freq": 2446.346705,
+ "drift": -0.7845,
+ "found_again": true,
+ "mjd": 57825.643796296295,
+ "band": "S",
+ "strongest": 1199.8,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP91608",
+   "snr": 1199.8,
+   "ctrl": 30.7,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP90565",
+   "snr": 2.9,
+   "ctrl": 293.2,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP91608",
+   "snr": 3.4,
+   "ctrl": 4.8,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP90717",
+   "snr": 3.5,
+   "ctrl": 4.2,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP91608",
+   "snr": 3.8,
+   "ctrl": 5.1,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP90774",
+   "snr": 4.0,
+   "ctrl": 4.4,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  10.4,
+  300.8
+ ],
+ "others_1khz": 1,
+ "others_10khz": 4,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload SIRIUS-2 at 2.924 deg, +39 s from the peak; a pass this close in 93% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "99% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 18.45 against 11.1)",
+  "the track keeps 2% of its S/N without its strongest time sample (S/N 1199.77 on the whole scan, 18.45 without it); steady test signals kept 74% or more"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2400.0,
+    "hi": 2483.5,
+    "kind": "ism",
+    "service": "ISM band"
+   }
+  ],
+  "share_of_full_snr": 0.02,
+  "satellite": {
+   "name": "SIRIUS-2",
+   "separation_deg": 2.924,
+   "seconds_from_peak": 39.0,
+   "in_window": false,
+   "share_this_close": 0.93
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_24/holding/spliced_blc0001020304050607_guppi_57825_55624_HIP91608_0033.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2446.346722,
+   "catalogue_drift": 0.89925,
+   "ra_deg": 280.238782,
+   "dec_deg": -13.37961,
+   "header_dec_deg": -13.2953,
+   "hit_snr": 387.59
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed's SNR of 1199.8 sits almost entirely in one 18 s time sample: scans[0].track_time_profile.largest_single_sample_share is 0.99, and brightest_sample_in_cutout (4754 noise units at 146 s) is at the same time as the track maximum. Once that sample is removed, track_without_strongest_sample shows the SNR falling to 18.45 (share_of_full_snr 0.02), which is a fraction of the steady-test-signal level of 0.74 or more. The residual 18.45 is above control_max 11.1, so the second half of the D4 criterion (nothing left of the track) is not satisfied, but the first half is, and the share of 0.99 is far over the 0.5 threshold. The seed's drift (-0.78 Hz/s) also has the opposite sign from the catalogue drift (+0.90 Hz/s), consistent with the burst being mistaken for a drifting line. The plot agrees: the ON panel (first) shows a bright horizontal bar at about 146 s spanning roughly -1 to +1.5 kHz, i.e. a wideband burst in one time row, not a diagonal narrow track, plus a second smaller burst near 270 s. The OFF 1 panel shows a similar wideband burst near 1 to 2 kHz at 30-80 s, so the band is bursty (consistent with the ISM allocation at 2446 MHz), but that is context. The other two ON scans show no signal (margins -1.4 and -1.3 over controls)."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "scans[0].track_time_profile.largest_single_sample_share is 0.99 against a threshold of 0.5, and brightest_sample_in_cutout (4754 noise units at 146 s) falls at the same time as the track maximum (at_time_s 146.0). That meets the first D4 clause on its own. The first verdict also cited the second D4 clause, which does not hold. D4's second clause requires `snr` NOT above `control_max_snr`. Here track_without_strongest_sample has snr 18.45 against control_max_snr 11.1, so the residual is above its controls. With share_of_full_snr 0.02, a share under 0.70 with snr still above controls is explicitly context only. That error does not change the outcome, because the first clause qualifies independently. Other readings are consistent with a burst: the seed's drift is -0.78 Hz/s while the catalogue drift is +0.90 Hz/s (seed.drift_sign_differs_from_catalogue), and the plot shows a horizontal bar rather than a diagonal line. Nothing in the brief contradicts that. Scans[2] and scans[4] (ON) have margins of -1.4 and -1.3 against their controls, and OFF 1 shows similar bursts in the 2.4 GHz ISM band (allocation), which is context. The suspicion rating stays high for these reasons."
+  }
+ ]
+}

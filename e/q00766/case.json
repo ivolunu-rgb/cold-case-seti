@@ -1,0 +1,140 @@
+{
+ "id": "q00766",
+ "star": "HIP93805",
+ "freq": 1974.317163,
+ "drift": 0.0887,
+ "found_again": true,
+ "mjd": 57504.4359375,
+ "band": "S",
+ "strongest": 355.1,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP93805",
+   "snr": 355.1,
+   "ctrl": 123.9,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP93805_OFF",
+   "snr": 13.5,
+   "ctrl": 31.8,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP93805",
+   "snr": 83.7,
+   "ctrl": 701.2,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP93805_OFF",
+   "snr": 3.0,
+   "ctrl": 284.4,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP93805",
+   "snr": 29.7,
+   "ctrl": 719.1,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP93805_OFF",
+   "snr": 33.6,
+   "ctrl": 224.5,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  50.0,
+  397.8
+ ],
+ "others_1khz": 0,
+ "others_10khz": 1,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "no other star observed within 30 minutes",
+ "satellites": "closest payload AMC-16 at 1.208 deg, +39 s from the peak; a pass this close in 63% of other times that night",
+ "probe": null,
+ "companions": "5 lead(s) measured; none rises and falls with it",
+ "flags": [
+  "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but 13 more such lines farther away put the chance of an unrelated line at 0.62",
+  "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 5: S/N 33.6 at -69.1 Hz, where 9 of 46 control windows hold one as strong); chance of an unrelated line that close 0.424",
+  "11 lines toward 1 other stars within 30 kHz and 30 min share the line's drift (+0.0887 Hz/s, to 0.02 Hz/s): it may be one tooth of a comb of interference; 1.4% of drifts match as many; not enough to close a case"
+ ],
+ "rfi_signs": [
+  "comb toward other stars (D13)"
+ ],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1930.0,
+    "hi": 1995.0,
+    "kind": "terrestrial",
+    "service": "Mobile broadband downlink (PCS)"
+   }
+  ],
+  "curvature": {
+   "flag": false,
+   "times_sky": 21.4
+  },
+  "share_of_full_snr": 0.92,
+  "satellite": {
+   "name": "AMC-16",
+   "separation_deg": 1.208,
+   "seconds_from_peak": 39.0,
+   "in_window": true,
+   "share_this_close": 0.63
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "no_other_star",
+   "scans_counted": 0,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_160/holding/spliced_blc0001020304050607_guppi_57504_37665_HIP93805_0003.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.8355,
+   "tsamp_s": 17.986,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1974.317163,
+   "catalogue_drift": -0.078824,
+   "ra_deg": 286.562244,
+   "dec_deg": -4.882563,
+   "header_dec_deg": -4.8828,
+   "hit_snr": 99.52
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "None of D1-D4 is met. D1: off_scans_stacked.margin_over_control_max is -347.8, and the OFF scans' track margins are -18.3, -281.4 and -190.9, so no OFF scan has the candidate above its controls. The strongest_in_cutout entries in the OFF scans are the same strong lines seen in the ON scans at about 1.5, 2.0 and 3.5 kHz offset, but they sit far from the prediction and the band is crowded, so they are context only. D2: clock_probes was not done. D3: lookalikes_1khz.strongest_other is empty. D4: track_time_profile.largest_single_sample_share is 0.1 against an even share of 0.06, and track_without_strongest_sample keeps a share of 0.92, so the signal is steady and not a burst. The seed is strong in the first ON scan (snr 355.1, margin 231.2 over its controls), but in the later ON scans (pos 2 and 4) the track is below the control maximum, with margins of -617.5 and -689.4. The signal is therefore clearly above controls in only one ON scan. Context is very suspicious: allocation is PCS mobile downlink (1930-1995 MHz), neighbourhood has 61 other hits in the cadence, same_drift_twins shows 51 of 59 twins also present in OFF, and the seed's drift sign differs from the catalogue. This all points to a crowded terrestrial band, but none of it is direct evidence, so the case stays open at low follow-up priority."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I re-applied D1-D4 number by number. D1: off_scans_stacked.margin_over_control_max is -347.8 (not above 1.0). OFF-scan track margins are scans[1] -18.3, scans[3] -281.4 and scans[5] -190.9, none at 1.5 or above, and track_exceeds_all_controls is false in all three OFF scans, so neither the margin tests nor the two-scan test is met. The strongest_in_cutout test: the OFF-scan entries near the prediction are scans[3] 1974.317713 MHz at +462.6 Hz and scans[5] 1974.317736 MHz at +427.1 Hz. Both are beyond 300 Hz, and the same scans list many other entries at similar drifts farther away (e.g. at +1.4 kHz, +1.9 kHz, +3.4 kHz), so the band is crowded and these are context only. scans[1] has an entry at -9.5 Hz with drift 0.0591, but its drift differs from the candidate's by 0.0296, which is just over the allowed 0.05 + 0.022 = 0.072? No: the allowed tolerance is 0.05 + 0.25*0.0887 = 0.0722, so 0.0591 is within tolerance. However that entry is the OFF track itself at snr 13.5 against a control max of 31.8 (margin -18.3, and 1 control is at or above it), and the same scan lists farther-away entries with drifts 0.0591-0.069 (+1490 Hz, +1989 Hz, +2491 Hz, +3489 Hz), so the crowded-band exception applies and no second OFF scan has a near-prediction match with qualifying drift. D1 not met. D2: clock_probes.done is false, so no evidence. D3: lookalikes_1khz.strongest_other is empty and other_targets is 0; the 10 kHz window has one other target, which is not enough. D4: scans[0].track_time_profile.largest_single_sample_share is 0.1, well under 0.5, and track_without_strongest_sample has snr 325.17 above control_max_snr 122.42 with share_of_full_snr 0.92, so the track is steady and survives removal of its strongest sample. The first verdict's application of D1-D4 is correct and no direct evidence exists, so the case stays open. Context is strongly suspicious (PCS mobile downlink allocation, 61 other hits in the cadence, 51 of 59 same-drift twins also in OFF, drift sign differs from the catalogue, drift 0.0887 vs expected -0.1856), but this is not direct evidence. The signal exceeds its controls in only the first ON scan (margin 231.2), while the later ON scans (scans[2] -617.5, scans[4] -689.4) are below the control maximum, which lowers follow-up priority."
+  }
+ ]
+}

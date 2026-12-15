@@ -1,0 +1,134 @@
+{
+ "id": "q00548",
+ "star": "HIP53767",
+ "freq": 1699.693192,
+ "drift": -2.5224,
+ "found_again": true,
+ "mjd": 57458.198645833334,
+ "band": "L",
+ "strongest": 8.7,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP53767",
+   "snr": 5.0,
+   "ctrl": 4.9,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP53767_OFF",
+   "snr": 4.1,
+   "ctrl": 4.6,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP53767",
+   "snr": 4.2,
+   "ctrl": 5.1,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP53767_OFF",
+   "snr": 3.3,
+   "ctrl": 5.5,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP53767",
+   "snr": 8.7,
+   "ctrl": 7.7,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP53767_OFF",
+   "snr": 3.1,
+   "ctrl": 6.7,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  10.4,
+  14.6
+ ],
+ "others_1khz": 0,
+ "others_10khz": 10,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 2 scans within 30 minutes",
+ "satellites": "closest payload INTELSAT 2-F1 at 13.832 deg, -39 s from the peak; a pass this close in 95% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "in a satellite downlink band (Meteorological satellite downlink; mobile uplink, 1695 to 1710 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1695.0,
+    "hi": 1710.0,
+    "kind": "sat_down",
+    "service": "Meteorological satellite downlink; mobile uplink"
+   }
+  ],
+  "share_of_full_snr": 0.78,
+  "satellite": {
+   "name": "INTELSAT 2-F1",
+   "separation_deg": 13.832,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.95
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 2,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_82/holding/spliced_blc02030405_2bit_guppi_57458_17163_HIP53767_0007.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.8355,
+   "tsamp_s": 17.986,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1699.693192,
+   "catalogue_drift": 2.512525,
+   "ra_deg": 165.017738,
+   "dec_deg": 22.832957,
+   "header_dec_deg": 22.8317,
+   "hit_snr": 47.9
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed is recovered (seed.recovered true) in ON scan pos 4 with snr 8.7 and margin_over_control_max 1.0, but it is weak and the margin is small. D1 does not apply: off_scans_stacked.margin_over_control_max is -4.2, all three OFF scans have negative track margins (-0.5, -2.2, -3.6), none of them has track_exceeds_all_controls true, and their strongest_in_cutout lists are empty. D2 cannot be tested because clock_probes was not done, and its entry is also stale. D3 does not apply: lookalikes_1khz.strongest_other is empty, and the 10 kHz hits come from other targets with no frequency and drift listed. D4 does not apply: largest_single_sample_share is 0.23, and the track without its strongest sample keeps share_of_full_snr 0.78 (above the 0.70 threshold), with snr 6.79 against a control max of 7.34. Context raises suspicion without closing the case. The 1695-1710 MHz band is a meteorological satellite downlink. The seed drift is -2.52 Hz/s against an expected -0.17 Hz/s, and the catalogue drift has the opposite sign. The signal shows in only 1 of 3 ON scans (on_scans_with_a_hit 1). Same-drift twins at +305 kHz are very strong and several also appear in the OFF scan, but they are far from this candidate and are context only. The other two ON scans (pos 0 and 2) are barely above or below their controls, so the signal is weak and sporadic and follow-up priority is low."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I applied D1-D4 number by number. D1: off_scans_stacked.margin_over_control_max is -4.2 (not above 1.0). The OFF scans are pos 1, 3 and 5, with track_vs_controls.margin_over_control_max of -0.5, -2.2 and -3.6, all under 1.5, and none has track_exceeds_all_controls true. Their strongest_in_cutout lists are empty, so the near-prediction blind-detection clause cannot apply. D2: clock_probes.done is false, and the entry is also stale, so it cannot be tested. D3: lookalikes_1khz.strongest_other is empty and other_targets is 0 at 1 kHz, so there are not two targets within 300 Hz; the 10 kHz hits do not meet the test. D4: scans[4].track_time_profile.largest_single_sample_share is 0.23 (under 0.5). In track_without_strongest_sample, snr 6.79 is under control_max_snr 7.34 and full_snr 8.65 is above full_control_max_snr 7.67, but share_of_full_snr is 0.78, above the 0.70 threshold. That is not D4. Nothing qualifies, so the case stays open. The recovery is real but marginal: seed snr 8.7 against a control max of 7.7 (margin 1.0), in only 1 of 3 ON scans (seed.on_scans_with_a_hit 1; pos 0 margin 0.1, pos 2 margin -0.9). One further point on the context: the first verdict called the sign flip against the catalogue (drift_sign_differs_from_catalogue true) context. It is, and the measured drift of -2.52 Hz/s against expected -0.17 Hz/s mismatches too. The allocation (1695-1710 MHz, meteorological satellite downlink, HRPT 1698-1707) is a direct fit for the band. I raise context_suspicion for this. Priority stays low because the signal is weak and present in one ON scan only."
+  }
+ ]
+}

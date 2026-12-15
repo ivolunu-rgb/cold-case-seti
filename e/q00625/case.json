@@ -1,0 +1,132 @@
+{
+ "id": "q00625",
+ "star": "HIP40671",
+ "freq": 1700.264116,
+ "drift": -2.5638,
+ "found_again": true,
+ "mjd": 57677.52459490741,
+ "band": "L",
+ "strongest": 8.0,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP40671",
+   "snr": 8.0,
+   "ctrl": 7.9,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP39480",
+   "snr": 3.6,
+   "ctrl": 4.6,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP40671",
+   "snr": 3.8,
+   "ctrl": 4.6,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP39612",
+   "snr": 4.9,
+   "ctrl": 5.0,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP40671",
+   "snr": 4.4,
+   "ctrl": 4.8,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP39630",
+   "snr": 4.3,
+   "ctrl": 4.9,
+   "above": false
+  }
+ ],
+ "off_summed": null,
+ "others_1khz": 0,
+ "others_10khz": 11,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 4 scans within 30 minutes",
+ "satellites": "closest payload COSMOS 2180 at 7.356 deg, -35 s from the peak; a pass this close in 77% of other times that night",
+ "probe": null,
+ "companions": "1 of 5 lead(s) rise and fall with it: 1676.085295 MHz (r = 0.54, itself open)",
+ "flags": [
+  "1 line(s) elsewhere in the band rise and fall with it: 1676.085295 MHz (r = 0.54)",
+  "in a satellite downlink band (Meteorological satellite downlink; mobile uplink, 1695 to 1710 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1695.0,
+    "hi": 1710.0,
+    "kind": "sat_down",
+    "service": "Meteorological satellite downlink; mobile uplink"
+   }
+  ],
+  "share_of_full_snr": 0.92,
+  "satellite": {
+   "name": "COSMOS 2180",
+   "separation_deg": 7.356,
+   "seconds_from_peak": -35.0,
+   "in_window": true,
+   "share_this_close": 0.77
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 4,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_46/holding/spliced_blc0001020304050607_guppi_57677_45325_HIP40671_0027.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1700.264116,
+   "catalogue_drift": 2.554253,
+   "ra_deg": 124.544912,
+   "dec_deg": 30.600818,
+   "header_dec_deg": 30.5969,
+   "hit_snr": 35.03
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "None of D1-D4 is met. D1: the OFF scans show nothing at the prediction. OFF pointing 1 has track margin_over_control_max -1.0, OFF pointing 2 has -0.1 and OFF pointing 3 has -0.6, so no OFF scan has track_exceeds_all_controls true. The OFF strongest_in_cutout entries are at about -7 kHz with positive drift 3.3, nowhere near the prediction. off_scans_stacked is null. D2: clock_probes was not done, so it cannot be tested. D3: lookalikes_1khz has no hits toward other targets. D4: seed-scan largest_single_sample_share is 0.26, below 0.5. track_without_strongest_sample has share_of_full_snr 0.92, but snr 7.4 is below control_max_snr 8.34. The shares do not meet D4, whose condition needs share under 0.70. The case stays open, but the evidence for a real signal is marginal. Seed SNR 8.0 exceeds the control maximum (7.9) by only 0.1, the signal appears in 1 of 3 ON scans (the other two are below controls), and 3 compatible signals exist in the seed scan. The measured drift is -2.56 Hz/s against an expected -0.12, with sign opposite to the catalogue (drift_sign_differs_from_catalogue). The band 1695-1710 MHz is a meteorological satellite downlink allocation. The plot shows a very strong, broad, time-varying emission in the ON panel at roughly -2 to +1 kHz, offset from the prediction. The predicted track itself is not visible as a separate narrow line. The OFF and later ON panels show only noise. same_drift_twins is flagged stale, so I give it no weight. Context is suspicious but not direct evidence."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I re-applied D1-D4 against the brief and none qualifies. D1: scans[1], scans[3] and scans[5] have track_vs_controls.margin_over_control_max of -1.0, -0.1 and -0.6, so no OFF scan reaches 1.5 and none has track_exceeds_all_controls true. off_scans_stacked is null, so the stacked criterion cannot be checked. The OFF strongest_in_cutout entries in scans[1] are at -6990 and -7278 Hz with drift +3.4 and +3.3, far from the prediction and with the opposite sign, so they do not count. D2: clock_probes.done is false, so it cannot be tested. D3: lookalikes_1khz.strongest_other is empty, and the 10 kHz table gives no drifts, so there is nothing to count. D4: scans[0].track_time_profile.largest_single_sample_share is 0.26, below 0.5. track_without_strongest_sample has snr 7.4 below control_max_snr 8.34, but share_of_full_snr is 0.92, not under 0.70, so the condition fails. The first verdict applied the tests correctly, and its D4 wording ('shares do not meet D4') is slightly muddled but the outcome is right. The case stays open. The context is very suspicious: seed.recovered is true but the track exceeds its controls by only 0.1 (margin_over_control_max), in 1 of 3 ON scans (on_scans_with_a_hit = 1). The measured drift of -2.56 Hz/s is far from the expected -0.12, and its sign differs from the catalogue (drift_sign_differs_from_catalogue). The band is a weather-satellite downlink (allocation). The seed scan holds three compatible signals at nearly the same drift (compatible_signals_in_seed_scan, other_compatible), which looks like a broad structured emission rather than a single tone. same_drift_twins is flagged stale and was not used. Follow-up priority is low because the margin is marginal and the signal is in only one ON scan."
+  }
+ ]
+}

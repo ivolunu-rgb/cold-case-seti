@@ -1,0 +1,132 @@
+{
+ "id": "q00160",
+ "star": "HIP49127",
+ "freq": 1658.486871,
+ "drift": -0.5518,
+ "found_again": true,
+ "mjd": 57464.18241898148,
+ "band": "L",
+ "strongest": 35.4,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP49127",
+   "snr": 35.4,
+   "ctrl": 5.0,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP49127_OFF",
+   "snr": 3.3,
+   "ctrl": 4.3,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP49127",
+   "snr": 3.4,
+   "ctrl": 4.4,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP49127_OFF",
+   "snr": 3.5,
+   "ctrl": 4.3,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP49127",
+   "snr": 4.0,
+   "ctrl": 4.6,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP49127_OFF",
+   "snr": 4.4,
+   "ctrl": 4.2,
+   "above": true
+  }
+ ],
+ "off_summed": [
+  11.2,
+  11.8
+ ],
+ "others_1khz": 0,
+ "others_10khz": 8,
+ "status": "open",
+ "repeat": "absent in 1 other observation (1 with on-star scans only)",
+ "session": "no other star observed within 30 minutes",
+ "satellites": "closest payload COSMOS 1011 at 4.618 deg, -39 s from the peak; a pass this close in 63% of other times that night",
+ "probe": null,
+ "companions": "5 lead(s) measured; none rises and falls with it",
+ "flags": [],
+ "rfi_signs": [],
+ "members": [
+  "q00162"
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1626.5,
+    "hi": 1660.5,
+    "kind": "sat_up",
+    "service": "Mobile satellite uplink"
+   }
+  ],
+  "share_of_full_snr": 0.91,
+  "satellite": {
+   "name": "COSMOS 1011",
+   "separation_deg": 4.618,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.63
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 1,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "no_other_star",
+   "scans_counted": 0,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_95/holding/spliced_blc02030405_2bit_guppi_57464_15761_HIP49127_0002.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.8355,
+   "tsamp_s": 17.986,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1658.486871,
+   "catalogue_drift": 0.522211,
+   "ra_deg": 150.405395,
+   "dec_deg": -15.424785,
+   "header_dec_deg": -15.2533,
+   "hit_snr": 44.13
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed is recovered in the first ON scan: scans[0].track.snr is 35.4 against a control maximum of 5.0, margin 30.4. D1 does not apply. The OFF scans stay at noise: scans[1] has margin -1.0, scans[3] has -0.8, and scans[5] has +0.2, well under the 1.5 threshold. off_scans_stacked.margin_over_control_max is -0.6, and only one OFF scan exceeds its controls, so two or more is not met. No OFF scan lists a strongest_in_cutout entry. D2 cannot be tested because clock_probes was not done. D3 does not apply because lookalikes_1khz.strongest_other is empty. D4 does not apply: largest_single_sample_share is 0.35 (under 0.5), and with the strongest sample removed the track keeps snr 32.21 against control_max_snr 4.77 (share_of_full_snr 0.91). So no direct evidence closes the case. The context is suspicious. The band is a mobile satellite uplink (allocation, 1626.5-1660.5 MHz). The signal appears in only 1 of 3 ON scans (seed.on_scans_with_a_hit = 1), and the later ON scans are at noise. The drift sign differs from the catalogue (+0.52 vs -0.55) and does not match the expected barycentric drift of -0.17. The seed scan also holds other compatible signals at nearby offsets, and the 10 kHz lookalikes include 8 other targets. The same_drift_twins list is stale and not usable. The signal looks like a transient line seen only at the start, which lowers follow-up priority."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "D1: scans[1] margin is -1.0, scans[3] is -0.8 and scans[5] is +0.2, all under 1.5; only scans[5] has track_exceeds_all_controls true, so the two-scan condition is not met; off_scans_stacked.margin_over_control_max is -0.6; no OFF scan lists a strongest_in_cutout entry. D2: clock_probes.done is false, so it is untested, not met. D3: lookalikes_1khz.strongest_other is empty. D4: scans[0].track_time_profile.largest_single_sample_share is 0.35, under 0.5, and track_without_strongest_sample keeps snr 32.21 against control_max_snr 4.77 with share_of_full_snr 0.91, so none of its conditions hold. No qualifying direct evidence exists, and closing the case on context would be an error. The context is suspicious: allocation puts the line in the Inmarsat mobile satellite uplink band; seed.drift_sign_differs_from_catalogue is true and the measured drift of -0.5518 Hz/s is far from expected_drift_barycentric_rest of -0.1677; seed.on_scans_with_a_hit is 1, with the later ON scans at noise; scans[0].brightest_sample_in_cutout is 63.3 noise units and a blind detection of SNR 35.6 with drift +0.2463 sits beside the track. The plot's first ON panel shows a very bright wide feature in the first ~50 s that looks more like a burst or saturated region than a thin drifting line. That raises suspicion and lowers follow-up priority but is not a D1-D4 item."
+  }
+ ]
+}

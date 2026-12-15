@@ -1,0 +1,130 @@
+{
+ "id": "q00680",
+ "star": "HIP13258",
+ "freq": 1648.343408,
+ "drift": -3.2121,
+ "found_again": true,
+ "mjd": 57476.82678240741,
+ "band": "L",
+ "strongest": 6.1,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP13258",
+   "snr": 6.1,
+   "ctrl": 4.8,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP13258_OFF",
+   "snr": 4.3,
+   "ctrl": 5.0,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP13258",
+   "snr": 3.9,
+   "ctrl": 5.1,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP13258_OFF",
+   "snr": 4.8,
+   "ctrl": 4.8,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP13258",
+   "snr": 4.3,
+   "ctrl": 4.9,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP13258_OFF",
+   "snr": 5.3,
+   "ctrl": 4.6,
+   "above": true
+  }
+ ],
+ "off_summed": [
+  14.4,
+  13.9
+ ],
+ "others_1khz": 0,
+ "others_10khz": 17,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload GEOS-1 at 6.255 deg, -39 s from the peak; a pass this close in 68% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [],
+ "rfi_signs": [],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1626.5,
+    "hi": 1660.5,
+    "kind": "sat_up",
+    "service": "Mobile satellite uplink"
+   }
+  ],
+  "share_of_full_snr": 0.93,
+  "satellite": {
+   "name": "GEOS-1",
+   "separation_deg": 6.255,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.68
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_115/holding/spliced_blc02030405_2bit_guppi_57476_71434_HIP13258_0021.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.8355,
+   "tsamp_s": 17.986,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1648.343405,
+   "catalogue_drift": 3.182532,
+   "ra_deg": 42.653725,
+   "dec_deg": 15.709915,
+   "header_dec_deg": 15.7081,
+   "hit_snr": 29.41
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "No direct-evidence criterion is met. D1: off_scans_stacked.margin_over_control_max is 0.5 (not above 1.0). The OFF scans have track_vs_controls margins of -0.7, 0.0 and 0.7 (all under 1.5), and only scans[5] has track_exceeds_all_controls true, so fewer than two OFF scans do. strongest_in_cutout is empty in every scan, so there is no blind OFF detection near the prediction. D2: clock_probes was not done. D3: lookalikes_1khz.strongest_other is empty, so there are no matches at the candidate frequency toward other targets. D4: the largest single-sample share is 0.36 (under 0.5), and track_without_strongest_sample keeps share_of_full_snr 0.93 with snr 5.69 vs control max 5.33, so the signal does not vanish without its strongest sample. The case therefore stays open. The weak evidence for a signal is thin: the ON seed scan has snr 6.1 against control max 4.8 (margin 1.3), and the later ON scans (scans[2], scans[4]) have margins of -1.2 and -0.6, i.e. no signal. The measured drift (-3.21 Hz/s) has the opposite sign to the catalogue drift (+3.18) and the seed is poorly defined. The context is very suspicious: the band is the Inmarsat mobile satellite uplink (allocation), there are 13 other hits in the same ON scan (neighbourhood), and 58 same-drift twins at +3 Hz/s (same_drift_twins), mostly at snr_on 150-310 about 1.65 MHz away. Those twins mean a very bright wide-band event shares the drift, and the plot shows a huge broadband burst at about 70-130 s in the first ON scan. This suggests the candidate is a low-level artefact of that burst, but that is context, not direct evidence. The seed's 0.36 time-share at 89.9 s coincides with the burst time. Because the candidate is weak, appears in one ON scan only, and the context is very suspicious, the follow-up priority is low."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I re-applied D1-D4 number by number and no item qualifies, so unresolved is correct. D1: off_scans_stacked.margin_over_control_max is 0.5, not above 1.0. The OFF scans' track_vs_controls margins are -0.7, 0.0 and 0.7, all under 1.5, and only scans[5] has track_exceeds_all_controls true, so fewer than two do. strongest_in_cutout is empty in every scan, so the blind-detection branch of D1 is not met. D2: clock_probes.done is false, so there is no count. D3: lookalikes_1khz.strongest_other is empty (other_targets 0), so no target matches at the candidate frequency. D4: scans[0].track_time_profile.largest_single_sample_share is 0.36, under 0.5. In track_without_strongest_sample, snr 5.69 is above control_max_snr 5.33 and share_of_full_snr is 0.93, over 0.70, so the track survives removal of its strongest sample. The seed scan does exceed its controls (6.1 vs 4.8, margin 1.3), which satisfies the recovery condition for unresolved. Context is strongly suspicious: the allocation is the Inmarsat mobile satellite uplink, and the first ON scan has a saturated broadband burst at about 70-130 s (brightest_sample_in_cutout 171 noise units at 89.9 s). The 58 same_drift_twins at about +3 Hz/s with snr_on 150-310 are over 1.65 MHz away and are marked stale, so they are context only. The seed drift sign is opposite to the catalogue (seed.drift_sign_differs_from_catalogue) and its drift is poorly defined. The signal is absent in the other ON scans (scans[2] margin -1.2, scans[4] margin -0.6), so it is a single-scan weak hit and follow-up priority is low."
+  }
+ ]
+}

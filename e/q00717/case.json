@@ -1,0 +1,130 @@
+{
+ "id": "q00717",
+ "star": "Hip42220",
+ "freq": 1633.197548,
+ "drift": -3.1761,
+ "found_again": true,
+ "mjd": 57598.805347222224,
+ "band": "L",
+ "strongest": 6.2,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "Hip42220",
+   "snr": 3.9,
+   "ctrl": 5.1,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "Hip41170",
+   "snr": 3.8,
+   "ctrl": 7.6,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "Hip42220",
+   "snr": 6.2,
+   "ctrl": 4.8,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "Hip41741",
+   "snr": 4.3,
+   "ctrl": 6.2,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "Hip42220",
+   "snr": 4.4,
+   "ctrl": 4.7,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "Hip42086",
+   "snr": 4.2,
+   "ctrl": 4.8,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  12.3,
+  17.0
+ ],
+ "others_1khz": 1,
+ "others_10khz": 5,
+ "status": "open",
+ "repeat": "absent in 2 other observations",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload YAOGAN-22 at 1.025 deg, +11 s from the peak; a pass this close in 28% of other times that night",
+ "probe": null,
+ "companions": "5 lead(s) measured; none rises and falls with it",
+ "flags": [],
+ "rfi_signs": [],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1626.5,
+    "hi": 1660.5,
+    "kind": "sat_up",
+    "service": "Mobile satellite uplink"
+   }
+  ],
+  "share_of_full_snr": 0.92,
+  "satellite": {
+   "name": "YAOGAN-22",
+   "separation_deg": 1.025,
+   "seconds_from_peak": 11.0,
+   "in_window": true,
+   "share_this_close": 0.285
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 2,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_248/holding/spliced_blc0001020304050607_guppi_57598_69582_Hip42220_0017.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1633.197548,
+   "catalogue_drift": 3.166508,
+   "ra_deg": 129.106108,
+   "dec_deg": 67.29494,
+   "header_dec_deg": 67.2953,
+   "hit_snr": 26.94
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed was recovered in ON scan pos 2 (seed.recovered true), where the track SNR of 6.2 exceeds all 46 controls (control max 4.8, margin 1.4; scans[2].track_vs_controls). D1 is not met: the stacked OFF track sum has margin -4.7 over its controls (off_scans_stacked.margin_over_control_max), no OFF scan has a margin of 1.5 or more (OFF margins -3.8, -1.9, -0.6), and no OFF scan has track_exceeds_all_controls true. The strongest_in_cutout lists for the OFF scans are empty, so there is no near-prediction OFF entry. D2 is not met: there is no clock_probes field. D3 is not met: lookalikes_1khz has only one other target (HIP55242), and its drift of +1.43 Hz/s is well off the candidate's -3.18 Hz/s. D4 is not met: the seed scan's largest_single_sample_share is 0.19 and the track keeps 0.92 of its SNR without the strongest sample, well above the 0.70 threshold. Context raises suspicion: the band is a mobile-satellite uplink (allocation, Inmarsat terminals), the drift of -3.2 Hz/s is far from the expected -0.03 Hz/s, and the neighbourhood is busy (47 other hits, mostly in OFF scans). It is also a margin of only 1.4 over the controls, detected in only one of three ON scans (on_scans_with_a_hit is 1), with the catalogue drift sign opposite to the measured one. Together these make this a weak, intermittent candidate in a crowded band, so the case stays open at low priority. The two bright blind detections 2.9 kHz off prediction in the seed scan are different lines at SNR 9.6-11.6 and are context only."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I applied D1-D4 to the numbers myself. D1: the OFF margins are -3.8, -1.9 and -0.6 (scans[1,3,5].track_vs_controls.margin_over_control_max), all under the 1.5 threshold. No OFF scan has track_exceeds_all_controls true. off_scans_stacked.margin_over_control_max is -4.7, well under 1.0. The strongest_in_cutout lists for all three OFF scans are empty, so no near-prediction OFF entry exists. D2: there is no clock_probes field, so it cannot apply. D3: lookalikes_1khz.strongest_other holds one target (HIP55242, 1633.198212 MHz, drift +1.4254). That is about 664 Hz from the candidate's frequency, outside the 300 Hz tolerance, and its drift is far outside the allowed 0.05 + 0.25*3.18 = about 0.85 Hz/s. The 'other_targets' count of 1 means D3 would fail on count alone anyway. D4: in the seed scan (scans[2]), largest_single_sample_share is 0.19 (under 0.5). track_without_strongest_sample shows snr 5.76 against control_max 4.26, so the track still exceeds its controls, and share_of_full_snr is 0.92 (over 0.70). So no D1-D4 item qualifies and the seed is recovered, with the ON track at 6.2 against a control max of 4.8, so unresolved is correct. The first verdict is right on the tests. The context is mildly suspicious: the band is a mobile satellite uplink (allocation), the measured drift of -3.18 Hz/s is far from the expected -0.03 Hz/s, and the neighbourhood is busy with 47 other hits (concentrated in the OFF scans and the seed scan). Against that, the candidate is a weak signal (margin 1.4) seen in only one of three ON scans (seed.on_scans_with_a_hit = 1). The adjacent ON scans (margins -1.2 and -0.3) do not support it, and the 1.4 margin over 46 controls is about 1/47 (empirical_p_floor 0.021), so a chance fluctuation is plausible. I rate low priority, with context suspicion a little higher than the first reader's."
+  }
+ ]
+}

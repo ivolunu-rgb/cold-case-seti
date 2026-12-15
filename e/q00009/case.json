@@ -1,0 +1,135 @@
+{
+ "id": "q00009",
+ "star": "HIP60910",
+ "freq": 2203.72013,
+ "drift": -2.5543,
+ "found_again": true,
+ "mjd": 57701.64221064815,
+ "band": "S",
+ "strongest": 6.1,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP60910",
+   "snr": 6.1,
+   "ctrl": 4.2,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP59737",
+   "snr": 3.9,
+   "ctrl": 4.6,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP60910",
+   "snr": 3.7,
+   "ctrl": 1910.0,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP59739",
+   "snr": 3.8,
+   "ctrl": 1941.5,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP60910",
+   "snr": 4.3,
+   "ctrl": 5.5,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP59992",
+   "snr": 4.4,
+   "ctrl": 4.7,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  12.1,
+  13.5
+ ],
+ "others_1khz": 0,
+ "others_10khz": 874,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload GOKTURK 2 at 4.644 deg, -39 s from the peak; a pass this close in 59% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "63% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 4.34 against 4.24)",
+  "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2200.0,
+    "hi": 2290.0,
+    "kind": "sat_down",
+    "service": "Space operation / space research / Earth exploration downlink"
+   }
+  ],
+  "share_of_full_snr": 0.71,
+  "satellite": {
+   "name": "GOKTURK 2",
+   "separation_deg": 4.644,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.59
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_66/holding/spliced_blc0001020304050607_guppi_57701_55487_HIP60910_0045.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2203.720135,
+   "catalogue_drift": 2.649918,
+   "ra_deg": 187.23997,
+   "dec_deg": 8.425319,
+   "header_dec_deg": 8.4242,
+   "hit_snr": 26.09
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed hit (scans[0].track.snr 6.1) puts 63% of its track power into one time sample at 73.0 s (scans[0].track_time_profile.largest_single_sample_share), where a steady tone would put about 6%. The same time, 73.0 s, is where scans[0].brightest_sample_in_cutout reaches 1818.8 noise units. This is a broadband burst, not a narrowband line. In the plot the ON panel shows a saturated horizontal band from roughly 20 to 110 s across the whole cutout, with no drifting line near the predicted track. With that one sample removed, the track keeps only 0.71 of its SNR and drops to 4.34, barely above the control maximum of 4.24 (track_without_strongest_sample). That is not enough to count as a standing signal. The catalogue drift (+2.65 Hz/s) has the opposite sign to the measured drift (-2.55 Hz/s) (seed.drift_sign_differs_from_catalogue), so the drift is not well defined. D4 therefore applies. The context is also unfavourable: the band is a spacecraft downlink allocation (allocation), and the OFF scans also show strong broadband bursts in the cutout (scans[1..5].brightest_sample_in_cutout, about 7000 noise units), which points to an impulsive local source. No tone appears in any later ON scan; scans[2] and scans[4] have track SNR of 3.7 and 4.3, below their controls."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "D4 first test: scans[0].track_time_profile.largest_single_sample_share is 0.63, above the 0.5 threshold, so the seed hit is mostly one brief burst. That sample is at 73.0 s, the same time as scans[0].brightest_sample_in_cutout (1818.8 noise units, offset -9192.5 Hz from prediction), which fits a burst rather than a tone. The second D4 clause is not met: in track_without_strongest_sample, full_snr is 6.08 against full_control_max_snr 4.22, but the remaining snr is 4.34 against control_max_snr 4.24, so it is still above its controls by 0.1. Share_of_full_snr is 0.71, under 0.70 is not true either (0.71 > 0.70). The second clause therefore does not apply, and the first verdict's 'supporting' D4 item is not valid. The 0.74 figure it cites is a description of steady test signals, not a threshold. Nothing else is needed: the first D4 clause alone qualifies. Other evidence is context: the 2200-2290 MHz band is a spacecraft downlink (allocation), the OFF scans show much stronger bursts (scans[1..5].brightest_sample_in_cutout) that are not on the prediction, and the signal exceeds its controls in no other ON scan (scans[2] margin -1906.3 because a control window contains a burst, scans[4] margin -1.2). The first verdict is also wrong to count the OFF-scan bursts as evidence of anything about the candidate, since they are offsets of thousands of Hz and not D1. D1-D3 do not apply: off_scans_stacked margin is -1.5, and lookalikes_1khz has no entries. In the plot, the first ON panel shows a saturated band from about 20 to 110 s across the cutout and no line near the track."
+  }
+ ]
+}

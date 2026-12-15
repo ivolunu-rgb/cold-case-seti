@@ -1,0 +1,135 @@
+{
+ "id": "s4a094",
+ "star": "Gj412a",
+ "freq": 2248.569377,
+ "drift": -0.2392,
+ "found_again": true,
+ "mjd": 57656.67152777778,
+ "band": "S",
+ "strongest": 23.5,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "Gj412a",
+   "snr": 3.2,
+   "ctrl": 4.4,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "Hip53051",
+   "snr": 3.8,
+   "ctrl": 4.2,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "Gj412a",
+   "snr": 23.5,
+   "ctrl": 16.6,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "Hip53160",
+   "snr": 3.2,
+   "ctrl": 4.5,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "Gj412a",
+   "snr": 3.1,
+   "ctrl": 4.5,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "Hip53283",
+   "snr": 2.7,
+   "ctrl": 4.7,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  9.7,
+  11.3
+ ],
+ "others_1khz": 0,
+ "others_10khz": 10,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "100% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 4.15 against 3.79)",
+  "the track keeps 18% of its S/N without its strongest time sample (S/N 23.49 on the whole scan, 4.15 without it); steady test signals kept 74% or more",
+  "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed detection (scans[2], SNR 23.5, drift -0.2392 Hz/s) is almost entirely one time sample. scans[2].track_time_profile gives a largest-sample share of 1.0 at 273.8 s, far above the 0.5 threshold for D4, and scans[2].brightest_sample_in_cutout is 140.4 noise units at that same time and within 64 Hz of the predicted track. The plot agrees: the bottom row of the seed panel is saturated yellow across the whole cutout from about -0.6 kHz to +2.5 kHz, and the scan darkens above that row, which looks like a broadband burst or a normalisation artefact rather than a narrowband tone. The second D4 clause is not met cleanly, since scans[2].track_without_strongest_sample gives snr 4.15 against control_max_snr 3.79 and share_of_full_snr 0.18, so the track is still marginally above its controls. That does not change the verdict, because the first D4 clause already holds and the track has no steady power apart from that sample. Direct D1 does not apply: scans[1] and scans[3] are at margins of -0.4 and -1.3, and off_scans_stacked.margin_over_control_max is -1.6. The other ON scans (0, 4) show no track above controls (margins -1.2 and -1.4). D2 and D3 do not apply: clock_probes was not run, and lookalikes_1khz.strongest_other is empty. The remaining context is weak. The drift differs in sign from the catalogue value, but the barycentric expectation is -0.1145 Hz/s, so that is not decisive, and the many same-drift twins in the band are not off-target."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "The first verdict's D4 claim holds on the first clause alone. scans[2].track_time_profile.largest_single_sample_share is 1.0, well above the 0.5 threshold, with the peak at 273.8 s (last of 16 samples). The second D4 clause does not hold: scans[2].track_without_strongest_sample has snr 4.15 against control_max_snr 3.79, so snr is above its control maximum, and share_of_full_snr is 0.18 (under 0.70, which is compatible with the clause but the 'snr not above control' condition fails). The first verdict correctly does not lean on that clause. The brightest_sample_in_cutout is 140.4 noise units at the same time, 63.9 Hz from the prediction, and the plot shows the bottom row of the seed panel saturated across the whole cutout, which is a wideband event rather than a drifting tone. Direct D1 does not apply: off_scans_stacked.margin_over_control_max is -1.6, and scans[1] and scans[3] have margins -0.4 and -1.3. The ON scans 0 and 4 also sit below their controls (margins -1.2 and -1.4), so the signal appears in only one ON scan. D2 does not apply because clock_probes was not run. D3 does not apply because lookalikes_1khz.strongest_other is empty. The drift sign mismatch (seed_drift -0.2392 against catalogue +0.22) and the 57 same-drift twins are context only; expected_drift_barycentric_rest of -0.1145 does not settle the sign question."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2200.0,
+    "hi": 2290.0,
+    "kind": "sat_down",
+    "service": "Space operation / space research / Earth exploration downlink"
+   }
+  ],
+  "share_of_full_snr": 0.18,
+  "satellite": {
+   "name": "COSMOS 337",
+   "separation_deg": 3.146,
+   "seconds_from_peak": -9.0,
+   "in_window": true,
+   "share_this_close": 0.195
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 3,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_28/holding/spliced_blc00010203040506071011121314151617_guppi_57656_58020_Gj412a_0011.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2248.569375,
+   "catalogue_drift": 0.220029,
+   "ra_deg": 166.369071,
+   "dec_deg": 43.526774,
+   "header_dec_deg": 43.5308,
+   "hit_snr": 16.7
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 3 scans within 30 minutes",
+ "satellites": "closest payload COSMOS 337 at 3.146 deg, -9 s from the peak; a pass this close in 20% of other times that night"
+}

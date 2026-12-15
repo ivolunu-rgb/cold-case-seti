@@ -1,0 +1,136 @@
+{
+ "id": "s3r098",
+ "star": "HIP112915",
+ "freq": 1538.687512,
+ "drift": -0.0099,
+ "found_again": true,
+ "mjd": 57540.54143518519,
+ "band": "L",
+ "strongest": 149.9,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP112915",
+   "snr": 149.9,
+   "ctrl": 8.0,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP111868",
+   "snr": 34.0,
+   "ctrl": 97.9,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP112915",
+   "snr": 72.7,
+   "ctrl": 66.1,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP111924",
+   "snr": 3.1,
+   "ctrl": 3.9,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP112915",
+   "snr": 70.2,
+   "ctrl": 52.2,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP111949",
+   "snr": 3.9,
+   "ctrl": 3.7,
+   "above": true
+  }
+ ],
+ "off_summed": [
+  41.0,
+  104.0
+ ],
+ "others_1khz": 143,
+ "others_10khz": 174,
+ "set": "second",
+ "status": "open",
+ "flags": [
+  "off-star scan(s) 1 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
+  "the line drifts -0.0099 Hz/s, within 2 search steps of zero, while a source on the sky would drift -0.057 Hz/s here (5 steps away): like a transmitter on the ground; not enough to close a case",
+  "in a satellite downlink band (Mobile satellite downlink, 1525 to 1559 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "ground-like drift (D12)",
+  "satellite band"
+ ],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "medium",
+   "open": true,
+   "text": "The seed is recovered and strong in the ON scans: scans[0] has snr 149.9 against a control max of 8.0, and the ON scans at pos 2 and 4 also beat their controls (margins 6.6 and 18.0). D1 is not met: off_scans_stacked.margin_over_control_max is -63.0, and the OFF scans at pos 3 and 5 sit at the control floor (margins -0.8 and +0.2). The OFF scan at pos 1 has a track margin of -63.9, and its strongest_in_cutout entries are 277 Hz below the prediction with drift -0.128 and 786 Hz above with drift -2.9. Neither matches the candidate's drift of -0.0099 plus 0.05 Hz/s tolerance, so they are context only. D2 cannot be tested because clock_probes was not done. D3 is not met: lookalikes_1khz.strongest_other contains only HIP114570 at 1538.687504 MHz with drift 0.0099, within 300 Hz and within drift tolerance. A single matching target is context only. D4 is not met: scans[0].track_time_profile.largest_single_sample_share is 0.26, and track_without_strongest_sample keeps share_of_full_snr at 0.82, so the signal is not a single burst. Context raises suspicion: the band is a mobile satellite downlink allocation, there are many lookalike hits at this frequency toward other targets (143 targets within 1 kHz), and the same_drift_twins list shows many lines also present in OFF. These are context only. The ON-scan snr of 70 and 73 in scans 2 and 4 is sharing its panels with a neighbouring line about 300 Hz away that is also strong and appears in the OFF scan at pos 1, so that neighbour looks like interference but the candidate line itself does not."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "interference",
+   "open": false,
+   "text": "D3 requires two or more different targets within 300 Hz of 1538.687512 MHz and within 0.05 + 0.25*0.0099 = 0.0525 Hz/s of the candidate's drift of -0.0099. In lookalikes_1khz.strongest_other, HIP92283 (freq offset 47 Hz, drift 0.0383) and HIP114570 (offset 8 Hz, drift 0.0099) both pass, so the same frequency and drift appear toward two other stars. HIP91233 (drift 0.0574, difference 0.0673) and HIP75718 (drift -2.55) fail on drift, and the rest are more than 300 Hz away. D1 is not met: off_scans_stacked.margin_over_control_max is -63.0, only scans[5] has track_exceeds_all_controls true with margin 0.2, and the entry at -277 Hz in scans[1].strongest_in_cutout has drift -0.128, outside tolerance. D4 is not met: largest_single_sample_share is 0.26 and track_without_strongest_sample keeps snr 122.7 against a control max of 7.9 (share 0.82). D2 cannot be tested because clock_probes was not run. The context agrees with D3: allocation is a mobile satellite downlink band, lookalikes_1khz reports 143 other targets, and same_drift_twins shows 60 of 60 lines also present in OFF. The mechanism is not established, so the verdict is rfi_probable."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1525.0,
+    "hi": 1559.0,
+    "kind": "sat_down",
+    "service": "Mobile satellite downlink"
+   }
+  ],
+  "share_of_full_snr": 0.82,
+  "satellite": {
+   "name": "MERIDIAN 7",
+   "separation_deg": 4.358,
+   "seconds_from_peak": 39.0,
+   "in_window": true,
+   "share_this_close": 0.855
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "match_not_counted",
+   "scans_counted": 5,
+   "scans_matched": 1
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_210/holding/spliced_blc0001020304050607_guppi_57540_46780_HIP112915_0009.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.8355,
+   "tsamp_s": 17.986,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1538.687512,
+   "catalogue_drift": 0.009853,
+   "ra_deg": 343.0023,
+   "dec_deg": 57.716913,
+   "header_dec_deg": 57.7158,
+   "hit_snr": 63.94
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "a line at the same frequency toward another star in 1 of 5 scans, not counted: chance of unrelated lines 0.1041",
+ "satellites": "closest payload MERIDIAN 7 at 4.358 deg, +39 s from the peak; a pass this close in 86% of other times that night"
+}

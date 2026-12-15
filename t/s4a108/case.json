@@ -1,0 +1,133 @@
+{
+ "id": "s4a108",
+ "star": "HIP38325",
+ "freq": 1591.124855,
+ "drift": 0.7653,
+ "found_again": true,
+ "mjd": 57556.861296296294,
+ "band": "L",
+ "strongest": 141.3,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP38325",
+   "snr": 3.1,
+   "ctrl": 4.7,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP37061",
+   "snr": 3.5,
+   "ctrl": 4.4,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP38325",
+   "snr": 141.3,
+   "ctrl": 6.2,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP37362",
+   "snr": 3.4,
+   "ctrl": 4.2,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP38325",
+   "snr": 54.7,
+   "ctrl": 4.9,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP37431",
+   "snr": 4.2,
+   "ctrl": 4.5,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  11.0,
+  12.0
+ ],
+ "others_1khz": 1,
+ "others_10khz": 11,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "in a satellite downlink band (Radionavigation satellite, 1559 to 1610 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "medium",
+   "open": true,
+   "text": "The seed ON scan (pos 2) has a strong track, snr 141.3 with margin 135.1 over controls, and the track is a steady drift in the image. D1 fails: the three OFF scans have margins of -0.9, -0.8 and -0.3 (track_vs_controls), off_scans_stacked margin is -0.9, and no OFF scan lists a strongest_in_cutout entry near the prediction. D2 cannot be tested because clock_probes was not run. D3 fails: the only other-target hit (HIP40875, 1591.125404 MHz, drift 0.6601, snr 14.0) is about 549 Hz from the candidate, outside the 300 Hz window, and it is a single target. D4 fails: the seed scan's largest_single_sample_share is 0.35, and track_without_strongest_sample keeps share_of_full_snr 0.77 with snr 109.07 above control_max_snr 4.32. Context raises suspicion without closing the case. The measured drift (+0.765 Hz/s) has the opposite sign to the catalogue drift and is far from the barycentric expectation (-0.055 Hz/s), though a rotating transmitter's own acceleration could account for some of that. The band is radionavigation-allocated (1559-1610 MHz). The same-drift twins list is large (58 ON lines), with several strong ON-only lines at -304.6 and -1382.8 kHz, so the band is busy. In ON scan 4 (snr 54.7, drift 0.7175), largest_single_sample_share is 0.65 and the plot shows broadband bright horizontal bands near t of about 20-30 s and 80 s, so that detection looks partly burst-like; this is context only, because D4 applies only to the seed scan."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "medium",
+   "open": true,
+   "text": "I checked D1-D4 against the numbers. D1 fails: off_scans_stacked.margin_over_control_max is -0.9 and exceeds_all_controls is false; the three OFF scans have track_vs_controls.margin_over_control_max of -0.9, -0.8 and -0.3, none at 1.5 or more, and their strongest_in_cutout lists are all empty, so no off-target entry near the prediction. D2 cannot be applied because clock_probes.done is false. D3 fails: lookalikes_1khz.strongest_other has one hit (HIP40875, 1591.125404 MHz, drift 0.6601), which is 549 Hz from the candidate (1591.124855 MHz), outside the 300 Hz window, and it is from a single target. D4 fails on both clauses: the seed scan's largest_single_sample_share is 0.35 (needs 0.5), and in track_without_strongest_sample, snr 109.07 is above control_max_snr 4.32, so the 'snr not above control max' condition is not met, and share_of_full_snr is 0.77 (not under 0.70). The scan 4 share of 0.65 is not in the seed scan, so it cannot count under D4. Recovered is true and the track exceeds controls in ON scans 2 and 4, so unresolved is the correct default. The plot adds a context point the first verdict missed: the seed ON panel has a full-width bright row at the bottom edge (around t of 265-275 s), and the track's strongest sample (273.8 s, track_time_profile) sits on that row, which looks like a broadband event rather than a drifting tone. That supports raising context_suspicion but is not a D-item. The same-drift twins (58 ON lines, nearly all with off-target snr below 7 in scan 3) and the sign flip of the drift relative to the catalogue are also context only."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1559.0,
+    "hi": 1610.0,
+    "kind": "sat_down",
+    "service": "Radionavigation satellite"
+   }
+  ],
+  "share_of_full_snr": 0.77,
+  "satellite": {
+   "name": "BEIDOU-3S M1S",
+   "separation_deg": 0.888,
+   "seconds_from_peak": 39.0,
+   "in_window": false,
+   "share_this_close": 0.105
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 2,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 1,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_223/holding/spliced_blc0001020304050607_guppi_57556_74416_HIP38325_0009.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1591.124855,
+   "catalogue_drift": -0.765319,
+   "ra_deg": 117.773796,
+   "dec_deg": 54.129241,
+   "header_dec_deg": 54.1294,
+   "hit_snr": 17.76
+  }
+ },
+ "repeat": "absent in 2 other observations",
+ "session": "absent toward other stars in 1 scans within 30 minutes",
+ "satellites": "closest payload BEIDOU-3S M1S at 0.888 deg, +39 s from the peak; a pass this close in 10% of other times that night"
+}

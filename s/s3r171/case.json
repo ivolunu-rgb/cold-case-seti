@@ -1,0 +1,135 @@
+{
+ "id": "s3r171",
+ "star": "HIP9153",
+ "freq": 1180.076561,
+ "drift": -0.3157,
+ "found_again": true,
+ "mjd": 57753.006273148145,
+ "band": "L",
+ "strongest": 26.2,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP9153",
+   "snr": 25.6,
+   "ctrl": 34.6,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP10053",
+   "snr": 24.0,
+   "ctrl": 39.3,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP9153",
+   "snr": 25.7,
+   "ctrl": 39.0,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP10098",
+   "snr": 26.8,
+   "ctrl": 41.9,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP9153",
+   "snr": 26.2,
+   "ctrl": 25.7,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP10221",
+   "snr": 7.5,
+   "ctrl": 8.0,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  58.4,
+  69.9
+ ],
+ "others_1khz": 1116,
+ "others_10khz": 1868,
+ "set": "second",
+ "status": "open",
+ "flags": [
+  "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but 10 more such lines farther away put the chance of an unrelated line at 0.12",
+  "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 1: S/N 24.0 at +43.5 Hz, where 3 of 46 control windows hold one as strong); chance of an unrelated line that close 0.095",
+  "the payload COSMOS 2012 (catalogue number 19906) passed 0.66 deg from the line of sight +3 s from the signal's peak; a payload came that close in 4.5% of 200 other times that night. Not counted as evidence: the catalogue does not say whether it was still working",
+  "in a satellite downlink band (Radionavigation satellite, 1164 to 1215 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "interference",
+   "open": false,
+   "text": "The seed was recovered in scan 4 (seed.recovered true, snr 26.2) and exceeds its controls only marginally there (track_vs_controls.margin_over_control_max = +0.5, empirical p floor ~0.021), and in the other two ON scans it does not exceed controls (scans[0] margin -9.0, scans[2] margin -13.3). The decisive evidence is D3: lookalikes_1khz.strongest_other lists at least a dozen different targets with lines at 1180.07643-1180.07657 MHz, all within ~300 Hz of 1180.076561 MHz and with drifts of about 0 to 0.01 Hz/s, within 0.05 Hz/s plus a quarter of the candidate's 0.3157 Hz/s drift. The same frequency toward many different stars on different days marks a local emitter, not a sky signal. This is supported by lookalikes_1khz.hits_other_targets = 1766 and other_targets = 1116. Context agrees: allocation is the 1164-1215 MHz radionavigation satellite band, same_drift_twins shows 55 of 60 same-drift lines also present in the OFF scan (very crowded band), and the 'followed_line' chain has chance 0.14 so it is weak. The measured drift of -0.3157 Hz/s differs in sign from the catalogue drift (+0.373) and from the expected barycentric drift (-0.1056), but that proves nothing alone. In the plot the ON panels show many parallel slanted streaks across the whole cutout, i.e. the drift search is picking out a broadband, comb-like pattern rather than one isolated line. The last OFF panel is nearly featureless."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "The first verdict's D3 claim fails the drift condition. D3 requires entries from at least two targets within 300 Hz of 1180.076561 MHz AND with drift within 0.05 + 0.25*0.3157 = 0.129 Hz/s of the candidate's drift, which is -0.3157 Hz/s. That means drifts between about -0.445 and -0.237 Hz/s. Every entry in lookalikes_1khz.strongest_other has drift 0.0 or 0.0099 Hz/s, which is 0.31-0.33 Hz/s away from the candidate. The first verdict compared the lookalike drift to zero, or to the allowed band around zero, instead of to the candidate's drift. None of the listed entries qualifies, so D3 is not met. D1: off_scans_stacked.margin_over_control_max = -11.5, and the OFF scans have margins of -15.3, -15.1 and -0.5, none at 1.5 or above. No OFF scan has track_exceeds_all_controls true. The near-prediction entries in OFF strongest_in_cutout are context only, since the same-drift lines farther away (e.g. scans[1] at +2043.9 Hz with higher SNR) show the band is crowded. D2 is not available: clock_probes was not done. D4: scans[4].track_time_profile.largest_single_sample_share = 0.10, and track_without_strongest_sample shows share_of_full_snr = 0.96 with snr 25.17 against control_max 25.28. Full SNR (26.2) exceeds the full control max (25.66), but the share is far above 0.70, so D4 is not met. The candidate exceeds its controls in only one ON scan, by 0.5 (scans[4]), and does not in scans[0] or scans[2]. It is therefore a weak, marginal hit that stays open by default. Context is very suspicious: the allocation is the GNSS band 1164-1215 MHz, 55 of 60 same_drift_twins are also in OFF, and the drift sign differs from the catalogue. These raise context_suspicion but cannot close the case. Priority is low because the signal is weak, appears in only one ON scan above its controls, and the context is busy."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1164.0,
+    "hi": 1215.0,
+    "kind": "sat_down",
+    "service": "Radionavigation satellite"
+   }
+  ],
+  "share_of_full_snr": 0.96,
+  "satellite": {
+   "name": "COSMOS 2012",
+   "separation_deg": 0.66,
+   "seconds_from_peak": 3.0,
+   "in_window": true,
+   "share_this_close": 0.045
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 3,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_105/holding/spliced_blc0001020304050607_guppi_57753_00542_HIP9153_0043.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1180.077097,
+   "catalogue_drift": 0.373093,
+   "ra_deg": 29.482153,
+   "dec_deg": 23.596063,
+   "header_dec_deg": 23.5958
+  }
+ },
+ "repeat": "absent in 1 other observation (1 with on-star scans only)",
+ "session": "absent toward other stars in 3 scans within 30 minutes",
+ "satellites": "closest payload COSMOS 2012 at 0.66 deg, +3 s from the peak; a pass this close in 4% of other times that night"
+}

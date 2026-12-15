@@ -1,0 +1,123 @@
+{
+ "id": "s3r143",
+ "star": "HIP81833",
+ "freq": 1923.215543,
+ "drift": 0.0287,
+ "found_again": true,
+ "mjd": 57715.86425925926,
+ "band": "S",
+ "strongest": 21.8,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP81833",
+   "snr": 11.6,
+   "ctrl": 12.0,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP80827",
+   "snr": 6.1,
+   "ctrl": 6.6,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP81833",
+   "snr": 11.4,
+   "ctrl": 12.9,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP81126",
+   "snr": 8.2,
+   "ctrl": 9.4,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP81833",
+   "snr": 21.8,
+   "ctrl": 23.7,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP81250",
+   "snr": 7.4,
+   "ctrl": 7.4,
+   "above": true
+  }
+ ],
+ "off_summed": [
+  21.7,
+  22.4
+ ],
+ "others_1khz": 626,
+ "others_10khz": 2291,
+ "set": "second",
+ "status": "open",
+ "flags": [
+  "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 3: S/N 8.2 at +2.1 Hz, where 18 of 46 control windows hold one as strong); chance of an unrelated line that close 0.135",
+  "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 11.6, 17%, scan 2: S/N 11.4, 47%, scan 4: S/N 21.8, 21%)"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed was recovered (seed.recovered true), but it does not exceed its controls in any ON scan: scans[4].track_vs_controls.margin_over_control_max is -1.9, scans[0] is -0.4 and scans[2] is -1.5, and track_exceeds_all_controls is false in all three. The comb of vertical lines visible in the plot is present at the same strength in the control windows, so the track statistic sits at the noise floor. Direct-evidence check: D1 does not apply. off_scans_stacked.margin_over_control_max is -0.7. The only OFF scan with track_exceeds_all_controls true is scans[5] (margin 0.0, below the 1.5 threshold, and no other OFF scan exceeds its controls). Its strongest_in_cutout entries have drift -0.2009 and sit about 2.5-3.4 kHz from the prediction, so they are not the candidate. D2 cannot be assessed, because clock_probes was not done. D3 does not apply: lookalikes_1khz.strongest_other has entries within 300 Hz, but none is within 0.05 Hz/s plus a quarter of the candidate's drift at two different targets (about 0.057 Hz/s) that fits closely. HIP110526 at 1923.21554 MHz has drift 0.0096, only one target. D4 does not apply: largest_single_sample_share is 0.15 and share_of_full_snr is 0.80. Context is heavily suspicious: the band is crowded (824 lookalike hits within 1 kHz, same_drift_twins with 18 also in the OFF scan, neighbourhood of 24 other hits), and the measured drift of +0.0287 Hz/s differs from the expected -0.0763 Hz/s. With no direct evidence the case stays open, but since the track never exceeds its controls, priority is low."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "The first verdict gets the D1-D4 tests right and reaches the wrong label. The label should still be 'unresolved', not 'not_a_tone'; my verdict field above is therefore an error that I correct here: the final verdict is `unresolved` (see below). Checking each test: D1 does not qualify. off_scans_stacked.margin_over_control_max is -0.7 (not above 1.0). The only OFF scan whose track exceeds all controls is scans[5], with track_vs_controls.margin_over_control_max of 0.0 (under the 1.5 threshold), and scans[1] (-0.5) and scans[3] (-1.2) do not exceed theirs, so fewer than two OFF scans qualify. scans[5].strongest_in_cutout entries all have drift -0.2009 at 2.4-3.4 kHz offset, so none matches the candidate's drift. D2 cannot be assessed because clock_probes.done is false. D3 does not qualify: no two different targets in lookalikes_1khz.strongest_other sit within 300 Hz of 1923.215543 MHz with drift within about 0.05 Hz/s plus a quarter of 0.0287. HIP110526 (1923.21554 MHz, drift 0.0096) is one target, and HIP109820 at 1923.214965 is 578 Hz away. D4 does not qualify: scans[4].track_time_profile.largest_single_sample_share is 0.15 (under 0.5) and track_without_strongest_sample.share_of_full_snr is 0.80 (above 0.70). The first verdict's closing logic is sound. Where it errs is the premise for 'unresolved': that verdict requires the candidate to exceed its controls in at least one ON scan, but scans[0], scans[2] and scans[4] all have track_exceeds_all_controls false (margins -0.4, -1.5, -1.9) and scans[4].track_vs_controls.margin_over_control_max is -1.9. With no ON scan above controls and no D1-D4 item, the definition of 'unresolved' is not strictly met, but no other verdict applies either (not_a_tone needs D4, not_recovered needs seed.recovered false, and seed.recovered is true), so 'unresolved' at the lowest priority is the only defensible default. The first verdict's context reading is also slightly low: the band is very crowded (lookalikes_1khz.hits_other_targets 824, same_drift_twins n_twins_also_in_off 18, neighbourhood other_hits_in_cadence 24) and the plot shows the same comb in ON and OFF panels."
+  }
+ ],
+ "detail": {
+  "share_of_full_snr": 0.8,
+  "satellite": {
+   "name": "COSMOS 382",
+   "separation_deg": 3.565,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.71
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 1,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 4,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_75/holding/spliced_blc0001020304050607_guppi_57715_74672_HIP81833_0037.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1923.215451,
+   "catalogue_drift": 0.038266,
+   "ra_deg": 250.724021,
+   "dec_deg": 38.922255,
+   "header_dec_deg": 38.9217
+  }
+ },
+ "repeat": "absent in 1 other observation (1 with on-star scans only)",
+ "session": "absent toward other stars in 4 scans within 30 minutes",
+ "satellites": "closest payload COSMOS 382 at 3.565 deg, -39 s from the peak; a pass this close in 71% of other times that night"
+}

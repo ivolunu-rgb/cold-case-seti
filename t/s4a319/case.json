@@ -1,0 +1,135 @@
+{
+ "id": "s4a319",
+ "star": "HIP21029",
+ "freq": 2491.330966,
+ "drift": 0.4018,
+ "found_again": true,
+ "mjd": 57740.25513888889,
+ "band": "S",
+ "strongest": 81.8,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP21029",
+   "snr": 3.0,
+   "ctrl": 4.7,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP19975",
+   "snr": 3.1,
+   "ctrl": 4.1,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP21029",
+   "snr": 81.8,
+   "ctrl": 4.9,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP20041",
+   "snr": 3.2,
+   "ctrl": 4.4,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP21029",
+   "snr": 3.7,
+   "ctrl": 4.3,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP20056",
+   "snr": 3.3,
+   "ctrl": 4.2,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  9.6,
+  12.5
+ ],
+ "others_1khz": 0,
+ "others_10khz": 3,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "82% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 14.02 against 5.1)",
+  "the track keeps 17% of its S/N without its strongest time sample (S/N 81.79 on the whole scan, 14.02 without it); steady test signals kept 74% or more",
+  "in a satellite downlink band (Mobile satellite downlink, 2483.5 to 2500 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed ON scan (scans[2]) has a very strong hit (snr 81.8, margin 76.9 over controls), but its power is concentrated in one sample: largest_single_sample_share is 0.82 and the brightest sample in the cutout is at the same time (91.3 s, 236.8 noise units). With that sample removed, snr falls to 14.02, still above control_max_snr 5.1, with share_of_full_snr 0.17. D4 requires snr not to exceed its controls, so the strict D4 test fails; this is a strongly varying signal, which is context only. No OFF scan shows the track: each has margin_over_control_max between -1.2 and -1.0, and off_scans_stacked margin is -2.9, so D1 does not apply. lookalikes_1khz has zero hits, so D3 does not apply, and there are no clock probes, so D2 does not apply. The allocation is a mobile satellite downlink (Globalstar), and the drift sign is opposite to the catalogue value and far from the barycentric expectation (-0.2288 Hz/s), which is context only. same_drift_twins shows strong on-target lines at -510 kHz, and one of them (snr_off 859.8) is also bright in OFF pointing 2, which shows a busy, locally contaminated band but says nothing about this line's frequency. Only one ON scan holds a hit, so the case stays open."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "The first verdict tested only the second clause of D4 and never checked the first clause, which closes the case on its own. scans[2].track_time_profile.largest_single_sample_share is 0.82, against the threshold of 0.5 for the seed scan, so the hit is dominated by one time sample at 91.3 s. The brightest_sample_in_cutout in the same scan is at that same time, so the bright sample is the track's power and not a separate event. The track_without_strongest_sample values (snr 14.02 against control_max_snr 5.1) do show something left, but they do not undo the first clause. The first verdict's claim that D4 fails is therefore a misreading of the test, and the case should not be left as unresolved. No other D1-D4 item qualifies: off_scans_stacked.margin_over_control_max is -2.9, each OFF scan's margin_over_control_max is between -1.2 and -1.0 (scans[1], scans[3], scans[5]), lookalikes_1khz.hits_other_targets is 0 (D3 not met), and clock_probes was not run (D2 not assessable). The same-drift twins at about -510 kHz are far outside the 300 Hz window and are context only. Several context points remain for follow-up: the one-scan hit, the drift sign reversal against the catalogue, and the Globalstar downlink allocation, but none of them is direct evidence. My own reading of the plot agrees: the bright yellow blob at roughly 75-110 s is compact in time and is the dominant feature in the ON panel of scan 2."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2483.5,
+    "hi": 2500.0,
+    "kind": "sat_down",
+    "service": "Mobile satellite downlink"
+   }
+  ],
+  "share_of_full_snr": 0.17,
+  "satellite": {
+   "name": "GSAT0202 (GALILEO 6)",
+   "separation_deg": 3.496,
+   "seconds_from_peak": 39.0,
+   "in_window": false,
+   "share_this_close": 0.385
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 4,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_93/holding/spliced_blc0001020304050607_guppi_57740_22044_HIP21029_0035.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2491.330963,
+   "catalogue_drift": -0.401793,
+   "ra_deg": 67.640136,
+   "dec_deg": 16.194014,
+   "header_dec_deg": 16.1939,
+   "hit_snr": 20.52
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 4 scans within 30 minutes",
+ "satellites": "closest payload GSAT0202 (GALILEO 6) at 3.496 deg, +39 s from the peak; a pass this close in 38% of other times that night"
+}

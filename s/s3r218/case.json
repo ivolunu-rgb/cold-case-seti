@@ -1,0 +1,135 @@
+{
+ "id": "s3r218",
+ "star": "HIP51007",
+ "freq": 1691.038878,
+ "drift": 0.0099,
+ "found_again": true,
+ "mjd": 57482.180451388886,
+ "band": "L",
+ "strongest": 117.2,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP51007",
+   "snr": 117.2,
+   "ctrl": 59.6,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP51007_OFF",
+   "snr": 2.7,
+   "ctrl": 54.6,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP51007",
+   "snr": 56.9,
+   "ctrl": 39.0,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP51007_OFF",
+   "snr": 26.4,
+   "ctrl": 51.4,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP51007",
+   "snr": 49.7,
+   "ctrl": 58.5,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP51007_OFF",
+   "snr": 22.1,
+   "ctrl": 50.0,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  51.2,
+  63.9
+ ],
+ "others_1khz": 973,
+ "others_10khz": 1321,
+ "set": "second",
+ "status": "open",
+ "flags": [
+  "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but 15 more such lines farther away put the chance of an unrelated line at 0.24",
+  "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 3: S/N 26.4 at +10.5 Hz, where 4 of 46 control windows hold one as strong); chance of an unrelated line that close 0.055",
+  "in a satellite downlink band (Meteorological satellite downlink, 1675 to 1695 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "interference",
+   "open": false,
+   "text": "D3 is met: lookalikes_1khz.strongest_other holds many entries from different targets (HIP10416, HIP105483, HIP103164, HIP33955, HIP65420, HIP23903, HIP110395, HIP62687) at 1691.0389-1691.0389 MHz, within a few tens of Hz of the candidate and with drift 0.0 versus the candidate's 0.0099, which is inside the allowed tolerance. The same frequency and drift toward many unrelated stars marks a local emitter, not a sky source. Supporting this, scans[3] and scans[5] (both OFF) each contain a drift-0.0 line within about 10 Hz of the prediction (snr 26.4 and 22.1), and scans[2] and scans[4] (ON) also show the line at drift 0.0 rather than the seed's 0.0099, so the signal is stationary in frequency as a local source would be. The OFF-scan margins are negative against their controls and off_scans_stacked.margin_over_control_max is -12.7, so D1 itself is not met on those measurements; the closing evidence is D3. The seed scan's track_time_profile.largest_single_sample_share is 0.3 and track_without_strongest_sample.share_of_full_snr is 0.73 with snr still above control_max_snr, so D4 does not apply. allocation puts the frequency in the 1675-1695 MHz meteorological satellite downlink band, and the plot shows a dense forest of lines at +/-0.3, 0.6, 1.7, 2.3 kHz in every scan, ON and OFF."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "interference",
+   "open": false,
+   "text": "D3 is clearly met: lookalikes_1khz.strongest_other lists at least eight different targets within about 50 Hz of 1691.038878 MHz with drift -0.0, inside the 0.05 + 0.0025 Hz/s tolerance of the seed drift 0.0099, and lookalikes_1khz.other_targets is 973 across 136 days. The same frequency toward unrelated stars on many days marks a local emitter. This alone closes the case. The first verdict's reading of D3 is correct. Its D1 item is muddled: it first says the margin is -25.0 and then calls the OFF lines 'partial'. The better statement is that scans[3].track.snr 26.4 and scans[5].track.snr 22.1 are real detections at the candidate frequency (offsets 10.5 and 6.9 Hz), though their margins over controls are negative (-25.0, -27.9), and the OFF controls are polluted by strong neighbouring lines. So I treat them as context supporting D3, not as independent D1, because the D1 numeric thresholds (stacked margin -12.7, OFF margins under 1.5, no two OFF scans with track_exceeds_all_controls true) are not met. D4 does not apply: largest_single_sample_share 0.3 is below 0.5, and share_of_full_snr 0.73 with snr 85.79 above control_max_snr 45.85. D2 could not be tested because clock_probes is not done. Allocation (1675-1695 MHz, meteorological satellite downlinks) is context consistent with the verdict."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1675.0,
+    "hi": 1695.0,
+    "kind": "sat_down",
+    "service": "Meteorological satellite downlink"
+   }
+  ],
+  "share_of_full_snr": 0.73,
+  "satellite": {
+   "name": "OPS 9431 (DSCS 2-1)",
+   "separation_deg": 0.606,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.13
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 3,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_125/holding/spliced_blc02030405_2bit_guppi_57482_15591_HIP51007_0015.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.8355,
+   "tsamp_s": 17.986,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1691.038878,
+   "catalogue_drift": 0.009853,
+   "ra_deg": 156.295155,
+   "dec_deg": -10.228692,
+   "header_dec_deg": -10.2281,
+   "hit_snr": 48.09
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 3 scans within 30 minutes",
+ "satellites": "closest payload OPS 9431 (DSCS 2-1) at 0.606 deg, -39 s from the peak; a pass this close in 13% of other times that night"
+}

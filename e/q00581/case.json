@@ -1,0 +1,136 @@
+{
+ "id": "q00581",
+ "star": "HIP7918",
+ "freq": 2229.392122,
+ "drift": 3.8744,
+ "found_again": true,
+ "mjd": 57884.679710648146,
+ "band": "S",
+ "strongest": 134.3,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP7918",
+   "snr": 4.0,
+   "ctrl": 5.7,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP6813",
+   "snr": 3.8,
+   "ctrl": 5.0,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP7918",
+   "snr": 134.3,
+   "ctrl": 130.7,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP6848",
+   "snr": 3.8,
+   "ctrl": 4.7,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP7918",
+   "snr": 4.1,
+   "ctrl": 5.4,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP6858",
+   "snr": 4.6,
+   "ctrl": 5.6,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  12.1,
+  13.9
+ ],
+ "others_1khz": 0,
+ "others_10khz": 12,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload JILIN-1 at 0.872 deg, +5 s from the peak; a pass this close in 8% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "98% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 5.21 against 4.52)",
+  "the track keeps 4% of its S/N without its strongest time sample (S/N 134.28 on the whole scan, 5.21 without it); steady test signals kept 74% or more",
+  "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2200.0,
+    "hi": 2290.0,
+    "kind": "sat_down",
+    "service": "Space operation / space research / Earth exploration downlink"
+   }
+  ],
+  "share_of_full_snr": 0.04,
+  "satellite": {
+   "name": "JILIN-1",
+   "separation_deg": 0.872,
+   "seconds_from_peak": 5.0,
+   "in_window": true,
+   "share_this_close": 0.075
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_63/holding/spliced_blc3031323334353637_guppi_57884_58727_HIP7918_0022.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2229.392124,
+   "catalogue_drift": -3.855295,
+   "ra_deg": 25.446362,
+   "dec_deg": 42.613395,
+   "header_dec_deg": 42.6125,
+   "hit_snr": 40.94
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed scan (pos 2) track has 98% of its power in one time sample at 164.3 s (scans[2].track_time_profile.largest_single_sample_share = 0.98 against an even share of 0.06). With that sample removed the track falls from SNR 134.3 to 5.2, only 4% of the original (track_without_strongest_sample.share_of_full_snr = 0.04). The control windows reach 130.7 SNR (control_windows.max_snr) and 46 of 46 controls are at or below the track only because they also contain the same burst. The 'strongest_in_cutout' list is full of detections up to 2 kHz away, all of which carry the same burst power, and the brightest sample in the cutout is 539 noise units at the same 164.3 s. The plot confirms this: panel 3 (ON target) shows one bright horizontal stripe across the whole band at about 165-180 s and no diagonal drifting line. The other ON scans (pos 0 and 4) show nothing above controls (margins -1.7 and -1.3), and the OFF scans show nothing either. The 'same_drift_twins' list is huge, again consistent with a wideband burst picked up at many frequencies and drifts. This is a transient burst (D4), not a narrowband signal."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed scan (pos 2) has 98% of its track power in one time sample at 164.3 s (scans[2].track_time_profile.largest_single_sample_share = 0.98), well past the 0.5 D4 threshold, so the first D4 item qualifies on its own. The cutout's brightest sample is 539.4 noise units at the same 164.3 s (brightest_sample_in_cutout), and the strongest_in_cutout entries up to 2 kHz away at different drifts are consistent with that one burst. The control windows reach 130.7 SNR (control_windows.max_snr) while the track is 134.3, so the track exceeds them only by a small margin; the controls are lit by the same burst. The plot shows a bright horizontal stripe across the whole band at about 165-180 s in the third panel, and no diagonal line. The other ON scans (pos 0, pos 4) are below their controls (margins -1.7 and -1.3), the OFF scans show nothing, and off_scans_stacked has margin -1.8, so there is no D1 evidence either way. The huge same_drift_twins list (SNRs of 1000+ in the ON scan, 3.4-4.9 in the OFF scan) agrees with a broadband burst. The verdict is not_a_tone, closed on D4 alone."
+  }
+ ]
+}

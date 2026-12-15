@@ -1,0 +1,129 @@
+{
+ "id": "s4a235",
+ "star": "Hip14954",
+ "freq": 2737.08875,
+ "drift": -0.0383,
+ "found_again": true,
+ "mjd": 57635.492939814816,
+ "band": "S",
+ "strongest": 57.0,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "Hip14954",
+   "snr": 3.0,
+   "ctrl": 4.2,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "Hip13957",
+   "snr": 5.3,
+   "ctrl": 17.1,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "Hip14954",
+   "snr": 2.3,
+   "ctrl": 3.9,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "Hip14077",
+   "snr": 2.9,
+   "ctrl": 6.1,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "Hip14954",
+   "snr": 57.0,
+   "ctrl": 57.5,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "Hip14087",
+   "snr": 2.8,
+   "ctrl": 3.8,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  11.0,
+  23.4
+ ],
+ "others_1khz": 0,
+ "others_10khz": 5,
+ "set": "third",
+ "status": "open",
+ "flags": [],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "No D1-D4 test is met. D1: off_scans_stacked.margin_over_control_max is -12.4, no OFF scan has margin of 1.5 or more (OFF1 is -11.8, OFF2 -3.2, OFF3 -1.0), and no OFF scan has track_exceeds_all_controls true. OFF1's strongest_in_cutout entries all lie more than 1.9 kHz from the prediction, and OFF2 and OFF3 list none, so the near-prediction clause is not met. D2: clock_probes was not run. D3: lookalikes_1khz.hits_other_targets is 0, so no same-frequency, same-drift hit toward other targets. The 10 kHz hits (lookalikes_10khz, 12 hits) do not meet the 300 Hz criterion. D4: the seed scan's largest_single_sample_share is 0.21, and share_of_full_snr is 0.80, above the 0.70 threshold. The unresolved default also requires exceeding controls in an ON scan, and that fails: scans[4].track_vs_controls.margin_over_control_max is -0.5 (track snr 57.0 against control max 57.5), and the other ON scans are also below their controls. So this is a weak case that does not cleanly fit the default. Context is unfavourable: the expected barycentric drift is -0.2255 Hz/s against a measured -0.0383 Hz/s, and the seed drift sign is opposite to the catalogue. The seed scan's cutout is crowded with strong same-drift lines in the ON scan (same_drift_twins.n_twins_on = 60, mostly off-target quiet), and the band is an allocated radar band (allocation). Context weighs toward interference, but it cannot close the case."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I checked D1-D4 against the numbers. D1 is not met: off_scans_stacked.margin_over_control_max is -12.4, and scans[1].track_vs_controls.margin_over_control_max is -11.8. No OFF scan has track_exceeds_all_controls true. The near-prediction clause fails because the nearest entry in scans[1].strongest_in_cutout is 1930 Hz away, and scans[3] and scans[5] list nothing. D2 cannot be applied because clock_probes.done is false. D3 is not met because lookalikes_1khz.hits_other_targets is 0 and strongest_other is empty. D4 is not met: scans[4].track_time_profile.largest_single_sample_share is 0.21 (threshold 0.5), and track_without_strongest_sample has full_snr 57.0 below full_control_max_snr 57.49, so the second D4 clause fails. The first verdict is right that no direct evidence exists. Its stated precondition for unresolved is not met, though. scans[4].track_vs_controls.margin_over_control_max is -0.5, and every ON scan is below its control maximum, so the seed is not a detection above the noise floor. The brief has no verdict for a recovered candidate that never clears its controls, so unresolved with low priority is the least-wrong label. The context is strongly against the signal: scans[4].track_time_profile.at_time_s (54.8) matches cutout brightest_sample_in_cutout.at_time_s (54.8), and scans[1].strongest_in_cutout contains lines near 2737.0922-2737.0924 GHz that also appear in the seed scan's strongest_in_cutout. That is a bright line cluster present in ON and OFF data, though it is not the candidate and so is context only. The band is an allocated radar band."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2700.0,
+    "hi": 2900.0,
+    "kind": "radar",
+    "service": "Aeronautical radionavigation and weather radar"
+   }
+  ],
+  "share_of_full_snr": 0.8,
+  "satellite": {
+   "name": "TERRESTAR-1",
+   "separation_deg": 2.129,
+   "seconds_from_peak": 39.0,
+   "in_window": false,
+   "share_this_close": 0.73
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_20/holding/spliced_blc0001020304050607_guppi_57635_42590_Hip14954_0025.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2737.08875,
+   "catalogue_drift": 0.038266,
+   "ra_deg": 48.193486,
+   "dec_deg": -1.196099,
+   "header_dec_deg": -1.1964,
+   "hit_snr": 21.71
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload TERRESTAR-1 at 2.129 deg, +39 s from the peak; a pass this close in 73% of other times that night"
+}

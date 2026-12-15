@@ -1,0 +1,136 @@
+{
+ "id": "q00706",
+ "star": "HIP103800",
+ "freq": 2612.090442,
+ "drift": 0.0478,
+ "found_again": true,
+ "mjd": 57691.02581018519,
+ "band": "S",
+ "strongest": 83.9,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP103800",
+   "snr": 83.9,
+   "ctrl": 66.7,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP102679",
+   "snr": 2.3,
+   "ctrl": 4.1,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP103800",
+   "snr": 2.6,
+   "ctrl": 3.7,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP102894",
+   "snr": 2.7,
+   "ctrl": 4.0,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP103800",
+   "snr": 3.4,
+   "ctrl": 4.4,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP102936",
+   "snr": 3.7,
+   "ctrl": 4.0,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  8.7,
+  10.6
+ ],
+ "others_1khz": 1,
+ "others_10khz": 6,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload NIMIQ 6 at 0.302 deg, -39 s from the peak; a pass this close in 30% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "the track keeps 69% of its S/N without its strongest time sample (S/N 83.94 on the whole scan, 57.54 without it); steady test signals kept 74% or more"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2496.0,
+    "hi": 2690.0,
+    "kind": "terrestrial",
+    "service": "Broadband radio / educational broadband"
+   }
+  ],
+  "curvature": {
+   "flag": false,
+   "times_sky": 7.0
+  },
+  "share_of_full_snr": 0.69,
+  "satellite": {
+   "name": "NIMIQ 6",
+   "separation_deg": 0.302,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.295
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_56/holding/spliced_blc1011121314151617_guppi_57691_02230_HIP103800_0039.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2612.090441,
+   "catalogue_drift": -0.038266,
+   "ra_deg": 315.494338,
+   "dec_deg": -6.318742,
+   "header_dec_deg": -6.3206,
+   "hit_snr": 27.56
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed is recovered in the first ON scan (scans[0].track.snr 83.9, margin_over_control_max +17.2), but none of D1-D4 is met. D1: every OFF scan is quiet. scans[1], [3] and [5] have track_vs_controls.margin_over_control_max of -1.8, -1.3 and -0.3, none of the OFF scans has track_exceeds_all_controls true, strongest_in_cutout is empty in all three, and off_scans_stacked.margin_over_control_max is -1.9. D2: no clock_probes block is present. D3: lookalikes_1khz lists only one other target (HIP22954, 700 Hz away with a negative drift), which is below the two-target requirement. D4: track_time_profile.largest_single_sample_share is 0.33, under the 0.5 threshold. In track_without_strongest_sample the share_of_full_snr is 0.69, which is below 0.70, but snr 57.5 still exceeds control_max_snr 55.75 (margin 1.8), so the track survives and this is context only. The context is strongly suspicious: the allocation is terrestrial broadband radio (2496-2690 MHz); scans[0].strongest_in_cutout holds six lines at near-exact 500 Hz spacing, all with drift 0.0478, which looks like a comb from one structured transmitter; neighbourhood.other_hits_per_scan shows 14 further hits in the first ON scan only; and the measured drift (+0.048) has the opposite sign to the catalogue drift (-0.038) and does not match expected_drift_barycentric_rest (-0.233). The signal is also absent from the two later ON scans (scans[2] and [4] sit below their controls), which lowers follow-up priority. The brief contains no direct evidence of interference, so the case stays open."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I checked D1-D4 against the brief and none qualifies. D1: the OFF scans (scans[1], [3], [5]) have track_vs_controls.margin_over_control_max of -1.8, -1.3 and -0.3, below the 1.5 threshold. None has track_exceeds_all_controls true. strongest_in_cutout is empty in all three, and off_scans_stacked.margin_over_control_max is -1.9, below the 1.0 threshold. D2: there is no clock_probes block, so the test cannot be applied. D3: lookalikes_1khz.strongest_other holds one entry (HIP22954, 2612.091269 MHz). That is about 827 Hz from the candidate at 2612.090442, outside the 300 Hz window, and its drift of -0.0574 differs from +0.0478 by 0.105, more than the allowed 0.05 + 0.012. It also comes from a single target, so it fails the two-target requirement on three counts. D4: scans[0].track_time_profile.largest_single_sample_share is 0.33, under 0.5. In track_without_strongest_sample, snr 57.54 is above control_max_snr 55.75, so the track does not vanish without its strongest sample. The share of 0.69 is under 0.70 but the track survives, which makes it context only. Context is strongly suspicious: allocation is terrestrial broadband radio, strongest_in_cutout shows six lines at 500 Hz spacing all with drift 0.0478, neighbourhood.other_hits_per_scan has 14 further hits in the first ON scan only, and the measured drift has the opposite sign to the catalogue drift and does not match expected_drift_barycentric_rest. The signal is absent from the later ON scans (scans[2], [4]), which lowers follow-up priority. Without direct evidence the case stays open."
+  }
+ ]
+}

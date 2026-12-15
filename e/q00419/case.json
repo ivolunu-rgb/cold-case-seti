@@ -1,0 +1,132 @@
+{
+ "id": "q00419",
+ "star": "HIP86340",
+ "freq": 1641.74131,
+ "drift": -0.5836,
+ "found_again": true,
+ "mjd": 57710.84380787037,
+ "band": "L",
+ "strongest": 6.2,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP86340",
+   "snr": 6.2,
+   "ctrl": 4.8,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP85509",
+   "snr": 3.9,
+   "ctrl": 4.2,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP86340",
+   "snr": 3.3,
+   "ctrl": 4.7,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP86102",
+   "snr": 3.6,
+   "ctrl": 4.7,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP86340",
+   "snr": 3.6,
+   "ctrl": 4.9,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP86137",
+   "snr": 3.8,
+   "ctrl": 4.2,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  11.3,
+  12.0
+ ],
+ "others_1khz": 1,
+ "others_10khz": 12,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "no other star observed within 30 minutes",
+ "satellites": "closest payload TRANSIT 5B-2 at 3.504 deg, -1 s from the peak; a pass this close in 55% of other times that night",
+ "probe": null,
+ "companions": "1 of 5 lead(s) rise and fall with it: 1641.801051 MHz (r = 0.81, itself open)",
+ "flags": [
+  "1 line(s) elsewhere in the band rise and fall with it: 1641.801051 MHz (r = 0.81)"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1626.5,
+    "hi": 1660.5,
+    "kind": "sat_up",
+    "service": "Mobile satellite uplink"
+   }
+  ],
+  "share_of_full_snr": 0.87,
+  "satellite": {
+   "name": "TRANSIT 5B-2",
+   "separation_deg": 3.504,
+   "seconds_from_peak": -1.0,
+   "in_window": true,
+   "share_this_close": 0.545
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "no_other_star",
+   "scans_counted": 0,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_71/holding/spliced_blc0001020304050607_guppi_57710_72905_HIP86340_0002.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1641.74131,
+   "catalogue_drift": 0.573989,
+   "ra_deg": 264.642065,
+   "dec_deg": 71.332315,
+   "header_dec_deg": 71.3333,
+   "hit_snr": 30.2
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed is recovered (seed.recovered true) and the first ON scan exceeds all 46 of its controls (scans[0].track_vs_controls.margin_over_control_max = 1.4, track_exceeds_all_controls true), so it is not 'not_recovered'. D1 does not apply: off_scans_stacked.margin_over_control_max is -0.7, no OFF scan has a track margin of 1.5 or more (-0.3, -1.1, -0.4), none has track_exceeds_all_controls true, and strongest_in_cutout is empty in every scan. D2 does not apply: there is no clock_probes block. D3 does not apply: lookalikes_1khz has only one other target (HIP88972, drift -2.1775 against the candidate's -0.58, so it is not a drift match). D4 does not apply: largest_single_sample_share is 0.26 (under 0.5), and with the strongest sample removed the track still exceeds its controls (snr 5.39 against control_max 5.08, share_of_full_snr 0.87). No direct evidence of interference exists, so the case stays open. The context is moderately suspicious: the band is a mobile satellite uplink allocation (Inmarsat terminals), the measured drift of -0.58 Hz/s is far from the expected barycentric drift of -0.046 Hz/s, the catalogue drift sign differs, and the 10 kHz lookalikes are numerous (44 hits toward 12 targets). Priority is low because the signal is weak (SNR 6.2, margin only 1.4 over controls) and appears in only one of three ON scans (on_scans_with_a_hit 1). The later ON scans, at 3.3 and 3.6 SNR, are indistinguishable from their controls. The plot is consistent with this."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I checked D1-D4 against the brief. D1: off_scans_stacked.margin_over_control_max is -0.7 (not above 1.0); the OFF scans' track_vs_controls margins are -0.3, -1.1 and -0.4 (none reaches 1.5); track_exceeds_all_controls is false for all three OFF scans; strongest_in_cutout is empty in every scan, so the blind-detection branch has nothing to test. D2: there is no clock_probes block, so it cannot apply. D3: lookalikes_1khz.strongest_other holds one entry, HIP88972, which is one target, not two, and its drift of -2.1775 is far outside the 0.05 + 0.25*0.58 = about 0.19 Hz/s allowance, though its frequency is 539 Hz away, outside the 300 Hz window anyway. D4: scans[0].track_time_profile.largest_single_sample_share is 0.26 (under 0.5), and in track_without_strongest_sample the snr of 5.39 is still above control_max_snr of 5.08, with share_of_full_snr 0.87 (over 0.70), so the signal survives removal of its strongest sample. No D1-D4 item qualifies, so closing the case would be an error and unresolved is correct. The scan 0 track exceeds all 46 controls (margin 1.4, empirical_p_floor 0.021), but only marginally. The ON scans at pos 2 and 4 (3.3 and 3.6 SNR) do not exceed their controls (margins -1.4 and -1.3), so seed.on_scans_with_a_hit is 1. The first verdict's context points are fair: the allocation is a mobile satellite uplink, the measured drift of -0.58 Hz/s is far from the expected -0.046 Hz/s (which proves nothing by itself), and the catalogue drift sign differs. There are 44 10 kHz lookalikes toward 12 targets, but only 2 with similar drift, so that is weak context. I note that neighbourhood.other_hits_per_scan shows 16 other hits in the 50 kHz neighbourhood in scan 0 and none elsewhere, which fits the heavy banding in the first panel and suggests a noisy first scan. That raises context suspicion slightly. Priority stays low because the signal is weak, a one-scan hit, and its significance is near the floor of what 46 controls can measure."
+  }
+ ]
+}

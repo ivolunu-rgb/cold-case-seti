@@ -1,0 +1,134 @@
+{
+ "id": "s3r220",
+ "star": "HIP82588",
+ "freq": 2209.005956,
+ "drift": 0.0574,
+ "found_again": true,
+ "mjd": 58018.97869212963,
+ "band": "S",
+ "strongest": 230.0,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP82588",
+   "snr": 230.0,
+   "ctrl": 4.0,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP81971",
+   "snr": 2.5,
+   "ctrl": 4.4,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP82588",
+   "snr": 183.9,
+   "ctrl": 4.3,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP82133",
+   "snr": 2.8,
+   "ctrl": 3.7,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP82588",
+   "snr": 5.1,
+   "ctrl": 4.1,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP82142",
+   "snr": 2.4,
+   "ctrl": 4.4,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  7.7,
+  11.2
+ ],
+ "others_1khz": 490,
+ "others_10khz": 516,
+ "set": "second",
+ "status": "open",
+ "flags": [
+  "off-star scan(s) 1, 3 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
+  "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "interference",
+   "open": false,
+   "text": "Checking D1-D4 strictly against the brief: (D1) off_scans_stacked.margin_over_control_max is -3.5, so the stacked OFF test fails. Every OFF scan's track margin is negative (-1.9, -0.9, -2.0), and no OFF scan has track_exceeds_all_controls true. The strong OFF lines (-142 Hz, drift -0.067, snr 121.8 in OFF 1; -233 Hz, drift 0.1435, snr 52 in OFF 2) have drifts that differ from the candidate's +0.0574 by more than 0.05 + a quarter of the drift (about 0.064), so they are context only, and the band is also crowded with other lines. (D2) clock_probes was not done. (D3) lookalikes_1khz.strongest_other has entries from many targets within about 300 Hz of 2209.005956 MHz (for example HIP76233 at 2209.006191 MHz, offset about 235 Hz, drift -0.1339; HIP109388 at 2209.006345 MHz is 389 Hz away). The ones with similar drift (within 0.05 + 0.014 = 0.064 Hz/s of +0.0574) and within 300 Hz are none: HIP76233 has drift -0.1339, HIP32766 has -0.354 and is 64 Hz away, HIP63348 has +0.3635, HIP41307 has +0.4688, none matching. D3 is not met. (D4) track_time_profile.largest_single_sample_share is 0.29, below 0.5, and track_without_strongest_sample.share_of_full_snr is 0.73 with snr 166.8 far above control_max_snr 3.95, so the track is a steady tone and not a burst. The signal is a strong narrowband tone present in ON scans 0 and 2 (snr 230 and 184, margins 226 and 180 over controls) and absent from the OFF scans, which is the pattern expected of a source at the target position. It is weak in ON scan 4 (snr 5.1, margin 1.0), where a brighter line (snr 175.9) sits 82 Hz away at drift -0.0191; this looks like the same signal drifting differently, not a loss of signal. Context raises suspicion strongly: the band 2200-2290 MHz is a spacecraft downlink allocation, there are 708 catalogue hits within 1 kHz toward 490 other targets, the same-drift twins list shows 29 of 34 lines also appearing in OFF 1 (a busy, partly off-target band), the measured drift (+0.057) does not match the expected barycentric-rest drift (-0.17), and several lines with multiple drift values cluster around the candidate (-44.6 Hz at drift 0.0957 with snr 67.9). These are context only and do not close the case. No direct evidence is present, so the case should stay open; the correct verdict under the rules is therefore unresolved rather than rfi_probable."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "D1 fails on every count. off_scans_stacked.margin_over_control_max is -3.5. The OFF track margins are -1.9, -0.9 and -2.0, and no OFF scan has track_exceeds_all_controls true. Strong OFF lines exist (scans[1] at -142.1 Hz, drift -0.067, snr 121.8; scans[3] at -233.5 Hz, drift 0.1435, snr 52.2), but the drift tolerance is 0.05 + 0.0574/4 = 0.064 Hz/s. The drift differences are 0.124 and 0.086, so both are outside it. The scans[5] line is 308 Hz away at drift 0.344, so it is out on both counts. These lines are context only. D2 cannot apply because clock_probes.done is false. D3 fails: no entry in lookalikes_1khz.strongest_other is both within 300 Hz and within drift tolerance. HIP41307 (-19 Hz), HIP63348 (-38 Hz), HIP32766 (-64 Hz) and HIP65148 (+53 Hz) are near in frequency but have drifts of 0.47, 0.36, -0.35 and 0.51. HIP76233 is 235 Hz away at drift -0.134. HIP109388 is 389 Hz away. Even one match would not close the case, and there are none. D4 fails: scans[0].track_time_profile.largest_single_sample_share is 0.29, and track_without_strongest_sample keeps snr 166.8 against control_max_snr 3.95, with share_of_full_snr 0.73 (at least 0.70). The signal exceeds its controls in ON scans 0 and 2 (margins 226 and 180). Closing the case is therefore not permitted, and unresolved is the rule-correct verdict. The context is very loud, which is why follow-up priority is low. The band is a spacecraft downlink allocation. There are 708 catalogue hits within 1 kHz toward 490 other targets. same_drift_twins shows 29 of 34 lines also present in OFF 1. The measured drift (+0.057) does not match the expected -0.17, though that proves nothing. Strong lines sit near the candidate frequency in all three OFF scans with drifts that change sign and size from scan to scan. ON 2 has broadband stripes. In ON 4 the track margin is only 1.0 while a much stronger line sits 82 Hz away at drift -0.019."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2200.0,
+    "hi": 2290.0,
+    "kind": "sat_down",
+    "service": "Space operation / space research / Earth exploration downlink"
+   }
+  ],
+  "share_of_full_snr": 0.73,
+  "satellite": {
+   "name": "GALAXY 16 (G-16)",
+   "separation_deg": 5.895,
+   "seconds_from_peak": -9.0,
+   "in_window": true,
+   "share_this_close": 0.935
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 1,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 4,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17B_999_36/holding/spliced_blc1011121314151617_guppi_58018_84559_HIP82588_0028.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2209.00597,
+   "catalogue_drift": 0.038266,
+   "ra_deg": 253.24501,
+   "dec_deg": -0.026422,
+   "header_dec_deg": -0.0337,
+   "hit_snr": 54.48
+  }
+ },
+ "repeat": "absent in 1 other observation",
+ "session": "absent toward other stars in 4 scans within 30 minutes",
+ "satellites": "closest payload GALAXY 16 (G-16) at 5.895 deg, -9 s from the peak; a pass this close in 94% of other times that night"
+}

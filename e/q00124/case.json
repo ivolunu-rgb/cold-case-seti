@@ -1,0 +1,133 @@
+{
+ "id": "q00124",
+ "star": "HIP105769",
+ "freq": 1635.934981,
+ "drift": 0.0985,
+ "found_again": true,
+ "mjd": 57458.765914351854,
+ "band": "L",
+ "strongest": 17.9,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP105769",
+   "snr": 17.9,
+   "ctrl": 14.5,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP105769_OFF",
+   "snr": 2.6,
+   "ctrl": 4.1,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP105769",
+   "snr": 3.0,
+   "ctrl": 4.3,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP105769_OFF",
+   "snr": 2.8,
+   "ctrl": 4.2,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP105769",
+   "snr": 3.3,
+   "ctrl": 4.5,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP105769_OFF",
+   "snr": 3.3,
+   "ctrl": 4.0,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  8.6,
+  10.9
+ ],
+ "others_1khz": 0,
+ "others_10khz": 1,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "no other star observed within 30 minutes",
+ "satellites": "closest payload INTEGRAL at 3.216 deg, -39 s from the peak; a pass this close in 76% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "53% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 9.73 against 9.5)",
+  "the track keeps 54% of its S/N without its strongest time sample (S/N 17.94 on the whole scan, 9.73 without it); steady test signals kept 74% or more"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1626.5,
+    "hi": 1660.5,
+    "kind": "sat_up",
+    "service": "Mobile satellite uplink"
+   }
+  ],
+  "share_of_full_snr": 0.54,
+  "satellite": {
+   "name": "INTEGRAL",
+   "separation_deg": 3.216,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.76
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "no_other_star",
+   "scans_counted": 0,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_83/holding/spliced_blc02030405_2bit_guppi_57458_66175_HIP105769_0022.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.8355,
+   "tsamp_s": 17.986,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1635.934981,
+   "catalogue_drift": -0.09853,
+   "ra_deg": 321.331454,
+   "dec_deg": 46.714341,
+   "header_dec_deg": 46.7144,
+   "hit_snr": 28.91
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed scan (scans[0]) has track_time_profile.largest_single_sample_share of 0.53 at t=197.8 s, against an even share of 0.06, so more than half of the track's power sits in one of 16 time samples; this meets D4. The same scan's brightest_sample_in_cutout is 160.7 noise units at t=215.8 s, and the plot shows broadband bright bands spanning the full 5 kHz cutout around t=90-230 s, which is a wideband burst and not a narrowband line. strongest_in_cutout lists many detections at the same 0.0985 Hz/s drift at offsets of +601 and +1724 Hz, and others (drift -1.15, +3.69) spread across the cutout, which is what a burst produces when the search fits tracks through it. track_without_strongest_sample shows share_of_full_snr 0.54 and snr 9.73 vs control_max_snr 9.5, so almost nothing remains once the strongest sample is removed. The 'recovered' hit is therefore not a persistent narrowband signal. Other ON scans (pos 2 and 4) have track margins of -1.3 and -1.2, so the signal is absent there, and no OFF scan shows it (stacked margin -2.2). Allocation (Inmarsat mobile satellite uplink band) is context only and raises suspicion but was not needed for the verdict."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "I checked the numbers myself. In scans[0], track_time_profile.largest_single_sample_share is 0.53, which meets the D4 threshold of 0.5 (even share would be 0.06). The second D4 form also holds: track_without_strongest_sample.full_snr 17.94 exceeds full_control_max_snr 14.55, but with the strongest sample removed snr is 9.73 against control_max_snr 9.5, so it is not above its controls, and share_of_full_snr 0.54 is under 0.70. Both D4 conditions qualify independently. Scans[0].brightest_sample_in_cutout is 160.7 noise units, while OFF/ON scans elsewhere top out near 5 units, which fits a burst. The plot shows broadband bright bands across the full 5 kHz cutout around 90-230 s, with no narrow tilted line. neighbourhood.other_hits_per_scan = [8,0,0,0,0,0] shows the other cutout hits occur only in this scan, consistent with a burst. The line is absent in the other ON scans (scans[2], scans[4] margins -1.3 and -1.2), so there is no persistence either. The Inmarsat uplink allocation and the drift sign mismatch with the catalogue are context only and are not needed to close the case."
+  }
+ ]
+}

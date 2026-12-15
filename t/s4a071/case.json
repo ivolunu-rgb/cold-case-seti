@@ -1,0 +1,134 @@
+{
+ "id": "s4a071",
+ "star": "HIP87558",
+ "freq": 1700.046516,
+ "drift": -4.4634,
+ "found_again": true,
+ "mjd": 57450.64878472222,
+ "band": "L",
+ "strongest": 9.4,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP87558",
+   "snr": 4.5,
+   "ctrl": 5.6,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP87558_OFF",
+   "snr": 4.9,
+   "ctrl": 8.1,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP87558",
+   "snr": 9.4,
+   "ctrl": 10.0,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP87558_OFF",
+   "snr": 1.6,
+   "ctrl": 6.9,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP87558",
+   "snr": 4.3,
+   "ctrl": 6.5,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP87558_OFF",
+   "snr": 4.6,
+   "ctrl": 6.2,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  11.1,
+  13.4
+ ],
+ "others_1khz": 0,
+ "others_10khz": 36,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 4.5, 23%, scan 2: S/N 9.4, 9%, scan 4: S/N 4.3, 54%)",
+  "in a satellite downlink band (Meteorological satellite downlink; mobile uplink, 1695 to 1710 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "No D1-D4 test fires. D1: off_scans_stacked.margin_over_control_max is -2.3, and the per-scan OFF margins are -3.2 (scans[1]), -5.3 (scans[3]) and -1.6 (scans[5]), so nothing is detected off-target. Neither OFF scan has strongest_in_cutout entries near the prediction with the candidate's drift. D2 was not tested because clock_probes is not done. D3: lookalikes_1khz.strongest_other is empty. D4: the seed-scan largest_single_sample_share is 0.22, and without its strongest sample the share is 0.91, which is above the 0.70 threshold. The main problem is that the candidate does not clearly exceed its controls in any ON scan: track_vs_controls margins are -1.1 (scans[0]), -0.6 (scans[2], seed) and -2.2 (scans[4]). Strictly, the unresolved definition is not met, so this is the fallback rather than a confirmed open detection. Context is moderately suspicious: the allocation is a weather-satellite HRPT downlink band (1698-1707 MHz), and the measured drift (-4.46 Hz/s) is far from the barycentric expectation (-0.094 Hz/s). However, these are context only. The same-drift twins (n_twins_on 35, none off-target) cluster near -46 kHz and -0.6 kHz at similar drifts, which suggests a busy ON-only neighbourhood, but they are not D3 hits."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I checked each of D1-D4 against the brief and none qualifies. D1: off_scans_stacked.margin_over_control_max is -2.3, and the per-OFF margins are -3.2 (scans[1]), -5.3 (scans[3]) and -1.6 (scans[5]). None reaches 1.0 or 1.5, and track_exceeds_all_controls is false everywhere. The OFF strongest_in_cutout entries in scans[1] sit 2.7-3.6 kHz from the prediction, not within 300 Hz, and scans[3] and scans[5] list none. D2 cannot fire because clock_probes is not done. D3 cannot fire because lookalikes_1khz.hits_other_targets and strongest_other are both empty; the 44 hits in lookalikes_10khz lie outside the 300 Hz window. D4 fails on the seed scan: full_snr 9.41 is below full_control_max_snr 9.98, and share_of_full_snr is 0.91, not under 0.70. The first verdict misread the D4 test by checking only the share, but its conclusion that D4 does not apply is correct. The first verdict is also right that the case fails the 'exceeds controls in an ON scan' condition of unresolved: margins are -1.1, -0.6 and -2.2 in ON scans 0, 2 and 4. Since no D1-D4 item applies, unresolved is still the only defensible fallback of the seven, with the caveat that the detection is weak. Context is somewhat suspicious: the allocation is a weather-satellite downlink band (1695-1710 MHz), and the measured drift of -4.46 Hz/s is far from the barycentric -0.094 Hz/s. The 35 same-drift twins are ON-only with snr_on up to 541 and snr_off about 4, which points to a busy target-only population, but they are context and not D3 hits. Low priority is warranted because the seed is at its own control level (margin -0.6) and the plot shows broad horizontal stripes, not a tilted track."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1695.0,
+    "hi": 1710.0,
+    "kind": "sat_down",
+    "service": "Meteorological satellite downlink; mobile uplink"
+   }
+  ],
+  "share_of_full_snr": 0.91,
+  "satellite": {
+   "name": "MKA-PN 2 (RELEC)",
+   "separation_deg": 6.757,
+   "seconds_from_peak": -35.0,
+   "in_window": true,
+   "share_this_close": 0.795
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_71/holding/spliced_blc02030405_2bit_guppi_57450_56055_HIP87558_0011.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.8355,
+   "tsamp_s": 17.986,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1700.046592,
+   "catalogue_drift": -3.428857,
+   "ra_deg": 268.309107,
+   "dec_deg": 6.101423,
+   "header_dec_deg": 6.1017,
+   "hit_snr": 22.29
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload MKA-PN 2 (RELEC) at 6.757 deg, -35 s from the peak; a pass this close in 80% of other times that night"
+}

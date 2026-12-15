@@ -1,0 +1,139 @@
+{
+ "id": "q00684",
+ "star": "HIP32851",
+ "freq": 1989.829515,
+ "drift": 0.0287,
+ "found_again": true,
+ "mjd": 57722.38746527778,
+ "band": "S",
+ "strongest": 64.9,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP32851",
+   "snr": 19.7,
+   "ctrl": 96.7,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP31669",
+   "snr": 56.8,
+   "ctrl": 72.8,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP32851",
+   "snr": 64.9,
+   "ctrl": 51.3,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP31677",
+   "snr": 47.1,
+   "ctrl": 66.4,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP32851",
+   "snr": 24.1,
+   "ctrl": 153.3,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP31698",
+   "snr": 12.4,
+   "ctrl": 62.8,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  116.4,
+  120.7
+ ],
+ "others_1khz": 0,
+ "others_10khz": 59,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 3 scans within 30 minutes",
+ "satellites": "closest payload NATO 2B at 1.789 deg, +39 s from the peak; a pass this close in 51% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 12.4 at -43.8 Hz, where 5 of 46 control windows hold one as strong); chance of an unrelated line that close 0.121",
+  "19 lines toward 3 other stars within 30 kHz and 30 min share the line's drift (+0.0287 Hz/s, to 0.02 Hz/s): it may be one tooth of a comb of interference; 0.7% of drifts match as many; not enough to close a case"
+ ],
+ "rfi_signs": [
+  "comb toward other stars (D13)"
+ ],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1930.0,
+    "hi": 1995.0,
+    "kind": "terrestrial",
+    "service": "Mobile broadband downlink (PCS)"
+   }
+  ],
+  "curvature": {
+   "flag": false,
+   "times_sky": 63.3
+  },
+  "share_of_full_snr": 0.87,
+  "satellite": {
+   "name": "NATO 2B",
+   "separation_deg": 1.789,
+   "seconds_from_peak": 39.0,
+   "in_window": false,
+   "share_this_close": 0.51
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 3,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_79/holding/spliced_blc0001020304050607_guppi_57722_33477_HIP32851_0053.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1989.829515,
+   "catalogue_drift": -0.019133,
+   "ra_deg": 102.707629,
+   "dec_deg": -0.54088,
+   "header_dec_deg": 0.5417,
+   "hit_snr": 29.03
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "interference",
+   "open": false,
+   "text": "On careful application of D1-D4 none is met, so the correct verdict is unresolved, not rfi_probable. Please treat the 'rfi_probable' verdict string above as superseded by this rationale: the proper verdict is `unresolved`. The seed track in ON scan 2 has SNR 11.3 against a control maximum of 51.3 (scans[2].track_vs_controls.margin_over_control_max = -40.0). In every scan the track value sits far below the control maximum (margins -74.4, -56.6, -40.0, -54.6, -138.6, -50.2), so the candidate is not distinguishable from the noise floor of this statistic in any ON scan. It also fails the 'exceeds its controls in at least one ON scan' requirement for unresolved, which makes `not_recovered`-style handling more apt than a genuine open case. D1 is not met: off_scans_stacked.margin_over_control_max is -102.9, no OFF scan margin reaches 1.5, and no OFF scan has a blind detection near the prediction. D2 cannot be tested (clock_probes not done). D3 is not met: lookalikes_1khz has zero hits toward other targets. D4 is not met: largest_single_sample_share is 0.14-0.18 in ON scans against an even share of 0.06, so the signal is not a single burst. Context is strongly suspicious: the band is the PCS mobile broadband downlink (allocation 1930-1995 MHz), the measured drift (about -0.019 to +0.038 Hz/s, inconsistent sign across scans) does not match the expected -0.19 Hz/s, the cutout is dominated by very strong persistent lines at about -1.7, -0.8, +0.9 and +1.8 kHz in all ON and OFF scans, and same_drift_twins shows 60 near-zero-drift lines all also present in the OFF scan. The track-level excess at the prediction is not isolated from this crowded interference background."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "no signal",
+   "open": false,
+   "text": "The first verdict is internally inconsistent: the verdict field says rfi_probable, but its own rationale says none of D1-D4 applies and the proper verdict is unresolved. I checked D1-D4 myself. D1: off_scans_stacked.margin_over_control_max is -102.9, below the 1.0 threshold. No OFF scan has track_vs_controls.margin_over_control_max near 1.5 (values -56.6, -54.6, -50.2). No OFF scan has track_exceeds_all_controls true. The OFF strongest_in_cutout entries all sit at about +/-1.7 to 3.5 kHz offset, so none is within 300 Hz of the prediction. D2: clock_probes.done is false, so it cannot be tested. D3: lookalikes_1khz.strongest_other is empty, so there are zero other targets. D4: the ON scans have track_time_profile.largest_single_sample_share of 0.14, 0.14 and 0.18, below 0.5. The seed scan (pos 2) has 0.14. No D item qualifies, so rfi_probable is wrong. But unresolved is also wrong. It requires the candidate to exceed its controls in at least one ON scan, and every ON scan has track_exceeds_all_controls false with margins -74.4, -40.0 and -138.6. The seed track SNR of 11.3 (scans[2].track.snr) is below even the p95 of its controls (14.8), against a control maximum of 51.3. The reported track drifts also disagree across scans (+0.0287, -0.0191, +0.0383 Hz/s against the seed drift of -0.0191), which suggests the track statistic is picking up noise or neighbouring lines. In the plot I see no distinct line at the predicted centre in any ON panel. The centre column is only a faint streak shared by ON and OFF panels, and the bright bands at about -1.7, -0.8, +0.9 and +1.8 kHz appear in every scan. There is therefore no recoverable signal at the seed frequency and drift above the noise floor of this statistic, and not_recovered fits better than an open case. The first verdict is right that the context is suspicious (PCS downlink allocation, same_drift_twins all present in OFF, and a seed drift of -0.019 Hz/s against an expected -0.19 Hz/s), but context cannot close a case."
+  }
+ ]
+}

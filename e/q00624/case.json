@@ -1,0 +1,136 @@
+{
+ "id": "q00624",
+ "star": "HIP24786",
+ "freq": 2227.485885,
+ "drift": -3.53,
+ "found_again": true,
+ "mjd": 57817.944606481484,
+ "band": "S",
+ "strongest": 22.8,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP24786",
+   "snr": 4.7,
+   "ctrl": 5.3,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP23755",
+   "snr": 4.0,
+   "ctrl": 4.8,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP24786",
+   "snr": 4.4,
+   "ctrl": 5.1,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP23970",
+   "snr": 4.2,
+   "ctrl": 4.7,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP24786",
+   "snr": 22.8,
+   "ctrl": 13.9,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP24094",
+   "snr": 4.7,
+   "ctrl": 5.2,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  12.9,
+  13.6
+ ],
+ "others_1khz": 0,
+ "others_10khz": 6,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload THEMIS D at 0.253 deg, -39 s from the peak; a pass this close in 4% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "59% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 23.35 against 18.37)",
+  "the payload THEMIS D (catalogue number 30797) passed 0.253 deg from the line of sight -39 s from the signal's peak; a payload came that close in 4.5% of 200 other times that night. Not counted as evidence: the catalogue does not say whether it was still working",
+  "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2200.0,
+    "hi": 2290.0,
+    "kind": "sat_down",
+    "service": "Space operation / space research / Earth exploration downlink"
+   }
+  ],
+  "share_of_full_snr": 1.02,
+  "satellite": {
+   "name": "THEMIS D",
+   "separation_deg": 0.253,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.045
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_20/holding/spliced_blc0001020304050607_guppi_57817_81614_HIP24786_0042.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2227.485885,
+   "catalogue_drift": 3.510902,
+   "ra_deg": 79.710304,
+   "dec_deg": -18.130052,
+   "header_dec_deg": -18.5481,
+   "hit_snr": 35.16
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed was recovered in ON scan pos 4 (snr 22.8, beating its control max of 13.9), but scans[4].track_time_profile.largest_single_sample_share is 0.59, so more than half of the track power sits in one of 16 time samples (even share would be 0.06), which meets D4. The plot agrees: the seed-scan ON panel shows saturated yellow stripes spanning most of the 5 kHz cutout at about 20-50 s and nothing else, a broadband burst rather than a narrow drifting line. brightest_sample_in_cutout (81 noise units at 18.3 s) and the strongest_in_cutout list, which holds many different drifts (-3.5, -2.7, +3.5, +1.3, +0.4), also look like the pattern a burst leaves in a drift search. The leave-one-out test does not support a tone, though: track_without_strongest_sample gives snr 23.35 against control_max_snr 18.37 and share_of_full_snr 1.02, because removing the sample also removes burst-contaminated power from the controls, so that check is uninformative here and is not what closes the case. D1-D3 do not apply (off_scans_stacked margin -0.7, no OFF scan above its controls, lookalikes_1khz empty). Context only: the 2200-2290 MHz band is a spacecraft downlink allocation, there are no other ON scans with a hit (on_scans_with_a_hit 1), and the same-drift twins listing is stale and unusable. The case closes on D4 alone; the burst may be a more interesting object than a tone, but it does not meet the narrowband-signal definition."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "D1: the seed is only detected in scans[4]. Every OFF scan has track_vs_controls.margin_over_control_max below 0 (-0.8, -0.5, -0.5), none exceeds all of its controls, off_scans_stacked.margin_over_control_max is -0.7, and no OFF scan lists any strongest_in_cutout entry near the prediction. D1 does not apply. D2: clock_probes was not done, so there is nothing to apply. D3: lookalikes_1khz.strongest_other is empty. The 10 kHz lookalikes are context only. D4 qualifies: scans[4].track_time_profile.largest_single_sample_share is 0.59 against the 0.5 threshold, with the peak at 36.5 s. The first verdict's own arithmetic on this is correct. The plot agrees: the seed-scan ON panel shows saturated yellow bands across the full 5 kHz width at about 20-50 s and nothing else, with brightest_sample_in_cutout at 81 noise units at 18.3 s. That is broadband impulsive power, not a narrow line. The first verdict is right that track_without_strongest_sample (share_of_full_snr 1.02, snr 23.35 above control_max_snr 18.37) does not support the D4 'nothing left' clause. That clause is not what closes the case. The first test, share >= 0.5, is satisfied on its own. The 1.02 result is better explained by the burst contaminating the control windows than by a surviving tone. The strongest_in_cutout entries at scattered drifts of -3.5, -2.7, +3.5, +1.3 and +0.4 Hz/s fit that explanation. The catalogue drift is +3.51 against a measured -3.53, so the sign is flipped, which is context only. The 2200-2290 MHz spacecraft downlink allocation raises context_suspicion but is not direct evidence."
+  }
+ ]
+}

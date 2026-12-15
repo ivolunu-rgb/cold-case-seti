@@ -1,0 +1,126 @@
+{
+ "id": "s4a370",
+ "star": "HIP61099",
+ "freq": 2440.526868,
+ "drift": -4.4293,
+ "found_again": true,
+ "mjd": 57718.57674768518,
+ "band": "S",
+ "strongest": 26.0,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP61099",
+   "snr": 26.0,
+   "ctrl": 21.4,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP59911",
+   "snr": 4.5,
+   "ctrl": 10.2,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP61099",
+   "snr": 12.3,
+   "ctrl": 4.9,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP59942",
+   "snr": 4.6,
+   "ctrl": 5.1,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP61099",
+   "snr": 4.6,
+   "ctrl": 5.7,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP59986",
+   "snr": 4.5,
+   "ctrl": 5.7,
+   "above": false
+  }
+ ],
+ "off_summed": null,
+ "others_1khz": 0,
+ "others_10khz": 0,
+ "set": "third",
+ "status": "open",
+ "flags": [],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "medium",
+   "open": true,
+   "text": "The seed is recovered (seed.recovered true) at 2440.526868 MHz with drift -4.43 Hz/s and track SNR 26.0 in the seed ON scan, 4.6 above its control maximum (scans[0].track_vs_controls). D1 does not apply: OFF pointing 1 has margin -5.7 (scans[1].track_vs_controls), OFF pointing 2 has -0.5 and OFF pointing 3 has -1.2 (scans[3] and scans[5]), no OFF scan has track_exceeds_all_controls true, and off_scans_stacked is null. D2 does not apply because clock_probes was not run. D3 does not apply because lookalikes_1khz.strongest_other is empty and hits_other_targets is 0. D4 does not apply: the seed scan's largest_single_sample_share is 0.27 (under 0.5), and without its strongest sample the track still has snr 26.03, above control_max_snr 21.05, with share_of_full_snr 1.0. The signal also exceeds controls in ON scan 2 (margin 7.4, scans[2].track_vs_controls), though that hit is about 205 Hz off the prediction with drift -3.7. Context is suspicious: the band is the ISM allocation (allocation), the measured drift is far from the barycentric expectation of -0.18 Hz/s (expected_drift_barycentric_rest), and the drift sign differs from the catalogue. The same-drift twins are numerous and strong in the ON scan (same_drift_twins.n_twins_on 59), and 26 of them also appear off-target, which indicates a crowded, RFI-rich band, but they sit hundreds of kHz away and do not match this candidate's frequency. The track is a single strong hit in a 16-sample scan, with no other family members in the neighbourhood (neighbourhood.other_hits_in_cadence 0)."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "medium",
+   "open": true,
+   "text": "I checked each test against the brief. D1: off_scans_stacked is null. The OFF margins are -5.7 (scans[1]), -0.5 (scans[3]) and -1.2 (scans[5]), so none reaches 1.0 or 1.5, and no OFF scan has track_exceeds_all_controls true. The second D1 clause also fails: the OFF strongest_in_cutout entries are at -3745 Hz (scans[1]) or absent (scans[3], scans[5]), so none lies within 300 Hz of the prediction. D2 cannot apply because clock_probes.done is false. D3 cannot apply because lookalikes_1khz.strongest_other is empty and hits_other_targets is 0. D4 fails: scans[0].track_time_profile.largest_single_sample_share is 0.27, and track_without_strongest_sample has snr 26.03 above control_max_snr 21.05, so the track is not carried by one sample. The signal is a real ON-only excess in the seed scan (scans[0].track_vs_controls margin 4.6) and in scans[2] (margin 7.4), so unresolved is correct. The context is suspicious: allocation is the 2400-2483.5 MHz ISM band, the drift sign differs from the catalogue, and same_drift_twins.n_twins_on is 59 with 26 also in OFF. Note that seed.on_scans_with_a_hit reports 1, which conflicts with the scans[2] excess and should be checked. Follow-up should target the ON scan 2 hit and the broad ON-panel structure."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2400.0,
+    "hi": 2483.5,
+    "kind": "ism",
+    "service": "ISM band"
+   }
+  ],
+  "share_of_full_snr": 1.0,
+  "satellite": {
+   "name": "GLOBALSTAR M060",
+   "separation_deg": 1.936,
+   "seconds_from_peak": -19.0,
+   "in_window": true,
+   "share_this_close": 0.205
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 4,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_76/holding/spliced_blc0001020304050607_guppi_57718_49831_HIP61099_0039.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2440.526753,
+   "catalogue_drift": 3.855295,
+   "ra_deg": 187.826237,
+   "dec_deg": 20.217812,
+   "header_dec_deg": 20.2167,
+   "hit_snr": 16.84
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 4 scans within 30 minutes",
+ "satellites": "closest payload GLOBALSTAR M060 at 1.936 deg, -19 s from the peak; a pass this close in 20% of other times that night"
+}

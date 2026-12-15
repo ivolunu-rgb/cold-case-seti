@@ -1,0 +1,140 @@
+{
+ "id": "q00575",
+ "star": "HIP44984",
+ "freq": 2244.146839,
+ "drift": -3.4535,
+ "found_again": true,
+ "mjd": 57660.72769675926,
+ "band": "S",
+ "strongest": 84.2,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP44984",
+   "snr": 5.0,
+   "ctrl": 4.6,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP44200",
+   "snr": 4.8,
+   "ctrl": 4.7,
+   "above": true
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP44984",
+   "snr": 4.2,
+   "ctrl": 4.8,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP44361",
+   "snr": 30.9,
+   "ctrl": 37.0,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP44984",
+   "snr": 84.2,
+   "ctrl": 86.4,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP44956",
+   "snr": 9.8,
+   "ctrl": 10.8,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  45.5,
+  46.2
+ ],
+ "others_1khz": 0,
+ "others_10khz": 19,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 4 scans within 30 minutes",
+ "satellites": "closest payload COSMOS 535 at 1.279 deg, +39 s from the peak; a pass this close in 14% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 3: S/N 30.9 at -39.5 Hz, where 22 of 46 control windows hold one as strong); chance of an unrelated line that close 0.274",
+  "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 5.0, 7%, scan 2: S/N 4.2, 72%, scan 4: S/N 84.2, 6%)",
+  "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2200.0,
+    "hi": 2290.0,
+    "kind": "sat_down",
+    "service": "Space operation / space research / Earth exploration downlink"
+   }
+  ],
+  "curvature": {
+   "flag": false,
+   "times_sky": 1.9
+  },
+  "share_of_full_snr": 0.96,
+  "satellite": {
+   "name": "COSMOS 535",
+   "separation_deg": 1.279,
+   "seconds_from_peak": 39.0,
+   "in_window": false,
+   "share_this_close": 0.145
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 4,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_32/holding/spliced_blc0001020304050607_guppi_57660_62873_HIP44984_0037.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2244.146839,
+   "catalogue_drift": -3.396104,
+   "ra_deg": 137.443434,
+   "dec_deg": 11.564376,
+   "header_dec_deg": 11.5639,
+   "hit_snr": 42.38
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed is recovered (seeds.recovered true, snr 84.2 in the seed ON scan), but its track does not rise above its own control windows: track_vs_controls.margin_over_control_max is -2.2 and track_exceeds_all_controls is false. The seed scan sits in a bright, noisy band, with control_windows.median_snr 70.3 against a track of 84.2. The ON scan at pos 0 beats its controls by only 0.4, and the ON scan at pos 2 does not exceed them (-0.6). D1 does not apply: off_scans_stacked.margin_over_control_max is -0.7, no OFF scan has a margin of 1.5 or more (-6.1 at pos 3, -1.0 at pos 5), and no OFF strongest_in_cutout entry lies near the prediction with a matching drift. D2 cannot be tested because clock_probes was not done (and is stale). D3 does not apply: lookalikes_1khz.strongest_other is empty, and the 10 kHz lookalikes are unspecified. D4 does not apply: largest_single_sample_share is 0.09 in the seed scan and share_of_full_snr is 0.96. Context is very suspicious: the band is a space-research downlink allocation, a very strong broadband comb of lines sits at the same drift across many tens of kHz (same_drift_twins, with n_twins_on at the 60 cap and 29 also present in OFF), and the plot shows heavy broadband comb-like interference in ON pos 4 and OFF pos 3 and 5. The neighbourhood is crowded (other_hits_per_scan 6 and 8). None of this is direct evidence under D1-D4, so the case stays open at low priority: the track is not distinguishable from its controls and the signal appears strongly in only one ON scan."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I applied D1-D4 number by number and none qualifies, so I agree the case stays open, though two points in the first verdict need correcting. D1: off_scans_stacked.margin_over_control_max is -0.7 (not above 1.0). The OFF margins are -0.1 / +0.1 at pos 1 (0.1, under 1.5), -6.1 at pos 3 and -1.0 at pos 5, so none reaches 1.5, and only pos 1 has track_exceeds_all_controls true (the case needs two or more). The OFF strongest_in_cutout entries are 5-11 kHz from the prediction with near-zero drift, not within 300 Hz of it. D2: clock_probes.done is false, so it cannot be tested. D3: lookalikes_1khz.strongest_other is empty. The 10 kHz block has 19 other targets, but that window is outside the 300 Hz criterion. D4: the seed scan largest_single_sample_share is 0.09 (under 0.5), and track_without_strongest_sample.share_of_full_snr is 0.96 with snr 80.64 against control_max 82.86, so the test does not fire. Context is strongly suspicious: the band is a space-research downlink allocation, and same_drift_twins shows 60 lines at the same drift (capped), with 29 also in OFF pointing 3. The twin list is marked stale. The seed is within a bright comb-like forest in the ON scan, where the track (84.2) sits inside its controls (median 70.3, max 86.4). There is a single ON scan hit (on_scans_with_a_hit 1). Open is correct but follow-up priority is low."
+  }
+ ]
+}

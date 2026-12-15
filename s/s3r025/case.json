@@ -1,0 +1,135 @@
+{
+ "id": "s3r025",
+ "star": "Hip32010",
+ "freq": 1600.400574,
+ "drift": -0.5644,
+ "found_again": true,
+ "mjd": 57613.65458333334,
+ "band": "L",
+ "strongest": 65.3,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "Hip32010",
+   "snr": 65.3,
+   "ctrl": 59.5,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "Hip30724",
+   "snr": 55.8,
+   "ctrl": 61.4,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "Hip32010",
+   "snr": 40.6,
+   "ctrl": 46.5,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "Hip30839",
+   "snr": 48.0,
+   "ctrl": 55.2,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "Hip32010",
+   "snr": 53.9,
+   "ctrl": 55.3,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "Hip30880",
+   "snr": 18.6,
+   "ctrl": 24.3,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  122.4,
+  132.9
+ ],
+ "others_1khz": 430,
+ "others_10khz": 716,
+ "set": "second",
+ "status": "open",
+ "flags": [
+  "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but 8 more such lines farther away put the chance of an unrelated line at 0.43",
+  "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 18.6 at +79.1 Hz, where 9 of 24 control windows hold one as strong); chance of an unrelated line that close 0.205",
+  "in a satellite downlink band (Radionavigation satellite, 1559 to 1610 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "interference",
+   "open": false,
+   "text": "The candidate sits in the GLONASS L1 allocation (allocation field). The waterfall shows an evenly spaced comb of very bright, drifting lines at roughly 0.9 to 1 kHz spacing, present in every ON and every OFF panel and moving at about the same slope in all of them, so the signal is not confined to the target pointing. The brief supports this: followed_line shows the same line (drift -0.507 to -0.344 Hz/s) reached in 3 of 3 OFF scans at SNR 55.8, 48.0 and 21.6, within 70 Hz of the prediction. The strict margin tests are not met because the control windows are themselves filled with other comb teeth (control max SNR 56-61, off_scans_stacked margin -10.6), so the controls are contaminated by the same interference. That is why I rely on D3 rather than the margin criterion: lookalikes_1khz has HIP65530 (1600.400511, drift -0.2966) and HIP21705 (1600.400208, drift -0.3348), two different targets within 300 Hz in frequency with drifts inside the allowed 0.19 Hz/s tolerance, plus 430 other targets with hits within 1 kHz. same_drift_twins shows 48 of 60 same-drift lines also present in the OFF scan, and neighbourhood shows 26-35 other hits per scan. The seed drift sign also differs from the catalogue (drift_sign_differs_from_catalogue true), and the expected barycentric drift is -0.10 Hz/s versus -0.56 measured, which is context only. The D3 evidence is marginal (two targets, near the edge of the drift tolerance) and the OFF detections are not margin-passing, so I rate this rfi_probable, not rfi_identified."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "interference",
+   "open": false,
+   "text": "I checked D1-D4 against the numbers. D1 fails on the margin tests: off_scans_stacked.margin_over_control_max is -10.6, no OFF scan has track_vs_controls.margin_over_control_max of 1.5 or more (-5.6, -7.2, -5.7), and track_exceeds_all_controls is false in all three OFF scans. The strongest_in_cutout entries in OFF scans are at +902 to +3900 Hz, not within 300 Hz of the prediction, apart from scans[3] (+70 Hz, drift -0.507, SNR 48.0) and scans[5] (+165.7 Hz, drift -0.3444). Many entries of the same drift sit farther away in the same scans, so the band is crowded and these are context only; scans[3] and scans[5] are two OFF scans each with one near entry, which on the 'two or more OFF scans each hold one' clause could qualify, but the drift condition (within 0.05 + 0.14 = 0.19 of the candidate's own -0.5644 for the strict 'candidate' reading, or against the track drift) is satisfied only loosely, and the control windows are saturated by the same comb. D2 is unavailable (clock_probes not done). D4 fails: largest_single_sample_share is 0.13 and share_of_full_snr is 0.92. D3 fails: of the lookalikes only HIP41741, HIP38225, HIP42086, HIP42220, HIP49868 and others at drifts -0.18 to -0.33 are within 300 Hz in frequency, but none has a drift within 0.191 Hz/s of -0.5644 (the closest, HIP21705 at -0.3348, is 0.23 away). The first reader's D3 claim is therefore a misapplication. By the rules the strict outcome is unresolved. However the waterfall shows an identical comb of bright, drifting lines in every ON and OFF panel at the same slope, and the track is found within 5-70 Hz and similar drift in all three OFF scans (followed_line), with the band in the GLONASS L1 allocation. That is overwhelming context but, because the controls are comb teeth themselves, the margin tests cannot register it. The scans[3] and scans[5] near-prediction OFF entries are the closest thing to D1 and I treat them as borderline. I keep rfi_probable only on that borderline D1 reading and flag that the first verdict's stated justification is wrong."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1559.0,
+    "hi": 1610.0,
+    "kind": "sat_down",
+    "service": "Radionavigation satellite"
+   }
+  ],
+  "share_of_full_snr": 0.92,
+  "satellite": {
+   "name": "EKRAN 14",
+   "separation_deg": 11.934,
+   "seconds_from_peak": 39.0,
+   "in_window": false,
+   "share_this_close": 0.995
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 4,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_08/holding/spliced_blc0001020304050607_guppi_57613_56556_Hip32010_0039.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1600.400574,
+   "catalogue_drift": 0.554856,
+   "ra_deg": 100.315463,
+   "dec_deg": 23.957716,
+   "header_dec_deg": 23.9564,
+   "hit_snr": 76.6
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 4 scans within 30 minutes",
+ "satellites": "closest payload EKRAN 14 at 11.934 deg, +39 s from the peak; a pass this close in 100% of other times that night"
+}

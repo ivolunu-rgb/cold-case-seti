@@ -1,0 +1,129 @@
+{
+ "id": "s4a264",
+ "star": "HIP77660",
+ "freq": 2116.845224,
+ "drift": 0.0096,
+ "found_again": true,
+ "mjd": 57902.05370370371,
+ "band": "S",
+ "strongest": 65.0,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP77660",
+   "snr": 65.0,
+   "ctrl": 7.0,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP76892",
+   "snr": 3.6,
+   "ctrl": 4.3,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP77660",
+   "snr": 3.4,
+   "ctrl": 4.0,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP76913",
+   "snr": 2.7,
+   "ctrl": 3.7,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP77660",
+   "snr": 3.3,
+   "ctrl": 8.7,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP77227",
+   "snr": 4.5,
+   "ctrl": 9.2,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  10.8,
+  15.5
+ ],
+ "others_1khz": 1,
+ "others_10khz": 16,
+ "set": "third",
+ "status": "open",
+ "flags": [],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The candidate is recovered in the seed scan (scans[0].track.snr 65.0 against a control max of 7.03), so it exceeds its controls in one ON scan. D1 fails: off_scans_stacked.margin_over_control_max is -4.7, the OFF scans have track_vs_controls margins of -0.7, -1.0 and -4.7, and no OFF scan has track_exceeds_all_controls true. The only OFF strongest_in_cutout entry (scans[5]) sits 2570.7 Hz from the prediction, well outside the 300 Hz window. D2 cannot be tested because clock_probes was not run. D3 fails: the single other-target hit (HIP109980, lookalikes_1khz.strongest_other) is about 970 Hz away, and it is one target only. D4 fails: largest_single_sample_share is 0.2, and track_without_strongest_sample.share_of_full_snr is 0.82, above 0.70. Context raises suspicion without closing the case. The candidate is strong in scan 0 only; scans 2 and 4 show no track (snr 3.4 and 3.3, both below their controls). neighbourhood.other_hits_per_scan lists 13 other hits in scan 0 and none in the other scans, which suggests a short band-wide disturbance during that scan. The band is allocated to terrestrial AWS downlink, and same_drift_twins shows many zero-drift lines, 43 of 60 also present in OFF pointing 1, including a line about 1 MHz away at SNR near 42000 in both ON and OFF. The measured drift (+0.0096) differs from the expected barycentric drift (-0.155), though that mismatch proves nothing alone."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I checked each D test against the brief. D1 fails: off_scans_stacked.margin_over_control_max is -4.7, the OFF track_vs_controls margins are -0.7, -1.0 and -4.7 (none reaches 1.5), and no OFF scan has track_exceeds_all_controls true. The only OFF strongest_in_cutout entry is scans[5] at offset_from_prediction_hz 2570.7, far outside 300 Hz; scans[1] and scans[3] have empty lists. D2 cannot be applied because clock_probes.done is false. D3 fails: lookalikes_1khz.strongest_other has one hit (HIP109980, freq 2116.846196 against the candidate's 2116.845224, about 970 Hz away), and it is one target only. D4 fails: scans[0].track_time_profile.largest_single_sample_share is 0.2, and track_without_strongest_sample.share_of_full_snr is 0.82, so it is not under 0.70; its snr 53.26 is also above control_max_snr 7.18. The candidate exceeds its controls in scan 0 only (track snr 65.0 against control max 7.0), so unresolved is the correct default. Context is not quiet: the band is allocated to terrestrial AWS downlink, neighbourhood.other_hits_per_scan shows 13 hits in scan 0 and none elsewhere, and same_drift_twins has 43 of 60 zero-drift lines also in OFF pointing 1, including a line at -1024.9 kHz with snr_on 41892 and snr_off 43251. The drift of +0.0096 Hz/s is one channel (2.794 Hz) over the roughly 290 s scan, so it is barely distinguishable from zero drift, which the first verdict did not note. The image does not show a visible track in the seed panel despite snr 65.0, which should be checked against the plot scaling."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2110.0,
+    "hi": 2200.0,
+    "kind": "terrestrial",
+    "service": "Mobile broadband downlink (AWS)"
+   }
+  ],
+  "share_of_full_snr": 0.82,
+  "satellite": {
+   "name": "ST-1",
+   "separation_deg": 1.569,
+   "seconds_from_peak": 39.0,
+   "in_window": false,
+   "share_this_close": 0.56
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "no_other_star",
+   "scans_counted": 0,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_73/holding/spliced_blc0001020304050607_guppi_57902_04640_HIP77660_0002.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2116.845224,
+   "catalogue_drift": 0.009566,
+   "ra_deg": 237.814967,
+   "dec_deg": -3.090506,
+   "header_dec_deg": -3.0906,
+   "hit_snr": 16.66
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "no other star observed within 30 minutes",
+ "satellites": "closest payload ST-1 at 1.569 deg, +39 s from the peak; a pass this close in 56% of other times that night"
+}

@@ -1,0 +1,140 @@
+{
+ "id": "q00192",
+ "star": "HIP41307",
+ "freq": 2751.366095,
+ "drift": -0.0478,
+ "found_again": true,
+ "mjd": 57838.099814814814,
+ "band": "S",
+ "strongest": 289.3,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP41307",
+   "snr": 1.8,
+   "ctrl": 4.1,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP40087",
+   "snr": 215.1,
+   "ctrl": 332.4,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP41307",
+   "snr": 289.3,
+   "ctrl": 96.6,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP40426",
+   "snr": 3.9,
+   "ctrl": 4.2,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP41307",
+   "snr": 3.3,
+   "ctrl": 4.4,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP40858",
+   "snr": 3.6,
+   "ctrl": 4.4,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  222.6,
+  337.2
+ ],
+ "others_1khz": 1,
+ "others_10khz": 5,
+ "status": "open",
+ "repeat": "absent in 1 other observation (1 with on-star scans only)",
+ "session": "absent toward other stars in 3 scans within 30 minutes",
+ "satellites": "closest payload BRASILSAT B4 at 0.961 deg, +15 s from the peak; a pass this close in 37% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but 3 more such lines farther away put the chance of an unrelated line at 0.18",
+  "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 1: S/N 215.1 at +17.3 Hz, where 1 of 46 control windows hold one as strong); chance of an unrelated line that close 0.070",
+  "50% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 209.19 against 78.55)",
+  "1 lines toward 1 other stars within 30 kHz and 30 min share the line's drift (-0.0478 Hz/s, to 0.02 Hz/s): it may be one tooth of a comb of interference; 0.8% of drifts match as many; not enough to close a case"
+ ],
+ "rfi_signs": [
+  "comb toward other stars (D13)"
+ ],
+ "members": [
+  "q00193",
+  "q00194"
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2700.0,
+    "hi": 2900.0,
+    "kind": "radar",
+    "service": "Aeronautical radionavigation and weather radar"
+   }
+  ],
+  "share_of_full_snr": 0.72,
+  "satellite": {
+   "name": "BRASILSAT B4",
+   "separation_deg": 0.961,
+   "seconds_from_peak": 15.0,
+   "in_window": true,
+   "share_this_close": 0.37
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 1,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 3,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_31/holding/spliced_blc0001020304050607_guppi_57838_08624_HIP41307_0034.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2751.366087,
+   "catalogue_drift": -0.019133,
+   "ra_deg": 126.415133,
+   "dec_deg": -3.906427,
+   "header_dec_deg": -2.7714,
+   "hit_snr": 192.09
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed hit is in scans[2] (snr 289.3), the only ON scan with a hit (seed.on_scans_with_a_hit = 1). Its track_time_profile.largest_single_sample_share is 0.5 against an even-share expectation of 0.06, which meets the D4 threshold. The plot shows the signal as a full-width yellow band across the whole cutout at about 110-145 s, not a narrow drifting line, and scans[2].brightest_sample_in_cutout is 1531.6 noise units at 109.5 s. Removing the strongest sample leaves snr 209.19 against a control max of 78.55 and a share of 0.72. That share is under 0.70 only marginally, so the second D4 clause does not fire and the case rests on the 0.5 share alone, which is borderline. The context fits a burst: the band is allocated to radar (allocation 2700-2900 MHz), and scans[1] (OFF) also shows strong broadband bursts, with control windows reaching snr 332 and 15-28 other hits per scan in the neighbourhood. Neither of those is direct evidence on its own. The three ON scans with no signal (pos 0, 4) and the weak OFF track margins do not trigger D1, and the nearby lookalike hit toward one other target is below the D3 bar."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "The only ON scan with a hit is scans[2] (seed.on_scans_with_a_hit = 1). Its track_time_profile.largest_single_sample_share is exactly 0.5, and the D4 rule is 'is 0.5 or more', so it qualifies as written. The rule is satisfied even though the margin is zero. The plot supports this: the third panel shows a saturated full-width band at roughly 110-145 s and no narrow drifting line. In the brief, the brightest sample in the cutout (1531.6 noise units at 109.5 s, offset -4947.9 Hz) is at the same time as the track's strongest sample (109.5 s), so the track power is concentrated in the burst. The blind detections in strongest_in_cutout for this scan include drifts of about +/-3.1 to 3.2 Hz/s at offsets of kHz, which a broadband burst produces and a narrowband tone would not. The first verdict's second D4 clause is correctly judged not to fire (0.72 is not under 0.70, and the snr without the sample still exceeds its controls), so the case rests on the 0.5 share alone. I disagree with calling it borderline on the numbers: 0.5 is on the qualifying side of a stated threshold. D1 and D3 do not apply: off_scans_stacked.margin_over_control_max is -114.6, no OFF scan has a margin of 1.5 or more, and lookalikes_1khz has one other target. D2 is not available (clock_probes.done is false). Context (radar allocation, strong bursts in OFF pointing 1, 43 other hits in the neighbourhood) is consistent with a burst but is not what closes the case."
+  }
+ ]
+}

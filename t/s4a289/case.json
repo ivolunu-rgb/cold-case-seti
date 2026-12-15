@@ -1,0 +1,132 @@
+{
+ "id": "s4a289",
+ "star": "HIP31703",
+ "freq": 1353.292393,
+ "drift": 3.53,
+ "found_again": true,
+ "mjd": 57556.711863425924,
+ "band": "L",
+ "strongest": 93.9,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP31703",
+   "snr": 4.1,
+   "ctrl": 4.7,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP30568",
+   "snr": 3.8,
+   "ctrl": 5.2,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP31703",
+   "snr": 93.9,
+   "ctrl": 8.6,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP30892",
+   "snr": 5.3,
+   "ctrl": 4.9,
+   "above": true
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP31703",
+   "snr": 4.6,
+   "ctrl": 5.2,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP31272",
+   "snr": 4.9,
+   "ctrl": 5.3,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  14.0,
+  13.8
+ ],
+ "others_1khz": 0,
+ "others_10khz": 2,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "93% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 28.32 against 5.86)",
+  "the track keeps 30% of its S/N without its strongest time sample (S/N 93.86 on the whole scan, 28.32 without it); steady test signals kept 74% or more"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed ON scan (scans[2]) has a track SNR of 93.9, but 93% of the track's power sits in one time sample at 73.0 s (largest_single_sample_share 0.93, even share 0.06), so D4's first clause applies. The plot agrees: the yellow feature in the seed panel is a horizontal streak at roughly 70-90 s spanning the whole cutout width, not a sloped line. The second D4 clause is not met because track_without_strongest_sample keeps snr 28.32 above control_max_snr 5.86, so the remainder is a strongly varying signal rather than nothing. D1 is not met: off_scans_stacked margin is 0.3, the OFF margins are -1.4, 0.4 and -0.4, and only one OFF scan has track_exceeds_all_controls true. D2 is not met because clock_probes was not run. D3 is not met because lookalikes_1khz.strongest_other is empty. Context points to interference: the allocation is military radar (1350-1390 MHz), and the measured drift of +3.53 Hz/s differs in sign from the barycentric expectation of -0.016 Hz/s. The same-drift twins at about 222 kHz offset are other lines and do not match this candidate's frequency. The verdict rests on the burst structure, not on this context."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "D4's first clause is met in the seed scan: scans[2].track_time_profile.largest_single_sample_share is 0.93 against a threshold of 0.5, and the brightest sample in the cutout is the same 73.0 s sample at 360.3 noise units. The second D4 clause is not met, because track_without_strongest_sample.snr (28.32) is above control_max_snr (5.86), so the first verdict correctly does not use it. D1 does not apply: off_scans_stacked.margin_over_control_max is 0.3, the OFF track margins are -1.4 (scans[1]), 0.4 (scans[3]) and -0.4 (scans[5]), and only scans[3] has track_exceeds_all_controls true. D3 does not apply: lookalikes_1khz.strongest_other is empty. D2 does not apply because clock_probes was not run. The plot supports a burst: the seed panel shows a yellow band near 70-90 s with no sloped track. Context points toward interference: allocation is military radar in 1350-1390 MHz, and the measured drift of +3.53 Hz/s differs in sign from the barycentric expectation of -0.016 Hz/s. The first verdict's description that the yellow feature spans the full cutout width is overstated; in the image it runs from about -2.4 to +1.0 kHz and is densest from -0.5 to +1.0 kHz. That does not change the D4 result."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1350.0,
+    "hi": 1390.0,
+    "kind": "radar",
+    "service": "Fixed/mobile/radiolocation"
+   }
+  ],
+  "share_of_full_snr": 0.3,
+  "satellite": {
+   "name": "CXO",
+   "separation_deg": 8.807,
+   "seconds_from_peak": 39.0,
+   "in_window": false,
+   "share_this_close": 0.97
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 3,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 2,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_223/holding/spliced_blc0001020304050607_guppi_57556_61505_HIP31703_0005.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1353.292395,
+   "catalogue_drift": -3.463069,
+   "ra_deg": 99.47885,
+   "dec_deg": 73.695537,
+   "header_dec_deg": 73.6956,
+   "hit_snr": 22.83
+  }
+ },
+ "repeat": "absent in 3 other observations (1 with on-star scans only)",
+ "session": "absent toward other stars in 2 scans within 30 minutes",
+ "satellites": "closest payload CXO at 8.807 deg, +39 s from the peak; a pass this close in 97% of other times that night"
+}

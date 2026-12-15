@@ -1,0 +1,136 @@
+{
+ "id": "q00207",
+ "star": "Gj244",
+ "freq": 2289.548795,
+ "drift": -1.6167,
+ "found_again": true,
+ "mjd": 57627.548263888886,
+ "band": "S",
+ "strongest": 63.6,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "Gj244",
+   "snr": 3.8,
+   "ctrl": 4.9,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "Hip31055",
+   "snr": 3.6,
+   "ctrl": 5.4,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "Gj244",
+   "snr": 63.6,
+   "ctrl": 33.6,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "Hip31075",
+   "snr": 3.6,
+   "ctrl": 4.8,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "Gj244",
+   "snr": 4.3,
+   "ctrl": 4.8,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "Hip31244",
+   "snr": 3.7,
+   "ctrl": 4.8,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  10.9,
+  13.5
+ ],
+ "others_1khz": 1,
+ "others_10khz": 7,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 4 scans within 30 minutes",
+ "satellites": "closest payload ZHEDA PIXING 1B at 1.955 deg, +7 s from the peak; a pass this close in 26% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "74% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 43.31 against 41.0)",
+  "the track keeps 68% of its S/N without its strongest time sample (S/N 63.57 on the whole scan, 43.31 without it); steady test signals kept 74% or more",
+  "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2200.0,
+    "hi": 2290.0,
+    "kind": "sat_down",
+    "service": "Space operation / space research / Earth exploration downlink"
+   }
+  ],
+  "share_of_full_snr": 0.68,
+  "satellite": {
+   "name": "ZHEDA PIXING 1B",
+   "separation_deg": 1.955,
+   "seconds_from_peak": 7.0,
+   "in_window": true,
+   "share_this_close": 0.26
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 4,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_17/holding/spliced_blc0001020304050607_guppi_57627_47370_Gj244_0023.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2289.548801,
+   "catalogue_drift": 1.63587,
+   "ra_deg": 101.287155,
+   "dec_deg": -16.716116,
+   "header_dec_deg": -15.9564,
+   "hit_snr": 136.44
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "In the seed scan (scans[2]) 74% of the track power sits in a single time sample at t=200.8 s (track_time_profile.largest_single_sample_share = 0.74 against an even-share expectation of 0.06), which meets the D4 burst criterion of 0.5. brightest_sample_in_cutout is 379.4 noise units at the same time but 324 Hz away from the prediction, so the energy is spread across frequency, not confined to a narrow line. The waterfall confirms this: scan 3 shows a full-width horizontal bright band at about 200-240 s, with no diagonal track visible at any other time. Removing the strongest sample drops the track from 63.6 to 43.3 (share 0.68), and the remainder (43.3) no longer exceeds its control maximum (41.0), so the signal does not survive without that one sample. All other ON scans (pos 0 and 4) have tracks below their controls (margins -1.1 and -0.5), so the signal does not repeat. A similar broadband burst appears in OFF pointing 2 at about 219 s (scans[3].brightest_sample_in_cutout 15.0 noise units, share 0.39). That also suggests a local impulsive source, though it does not itself close the case (that scan's track is below its controls). The sign of the drift also disagrees with the catalogue (-1.62 vs +1.64 Hz/s), which fits a burst fitted by a drift search rather than a real tone. The 2200-2290 MHz allocation is spacecraft downlink, which is only context."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "The verdict stands, but on the first branch of D4 alone. scans[2].track_time_profile.largest_single_sample_share is 0.74 against an even share of 0.06, and the sample sits at 200.8 s, so the largest-sample criterion (>= 0.5) is met. scans[2].brightest_sample_in_cutout is 379.4 noise units at the same time, 323.8 Hz from the prediction, and the plot shows the bright rows spanning the whole 5 kHz of the ON scan-3 panel with no diagonal line. That is a burst, not a narrowband drifting tone. The first verdict also cited the without-strongest-sample numbers as a second D4 item. That is wrong: the rule needs snr (43.31) to be NOT above control_max_snr (41.0), and it is above it, by 2.3. A share of 0.68 with snr still above controls is the context-only category. Only the first branch qualifies, so nothing is lost for the verdict. scans[0] and scans[4] show no track above controls (margins -1.1 and -0.5), and the OFF stack is below controls (margin -2.6), so no D1 applies. The OFF-pointing-2 burst (scans[3].track_time_profile share 0.39, brightest sample 15.0) is context only, since that scan's track does not exceed its controls."
+  }
+ ]
+}

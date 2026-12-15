@@ -1,0 +1,134 @@
+{
+ "id": "q00465",
+ "star": "HIP9724",
+ "freq": 1659.020995,
+ "drift": 0.1913,
+ "found_again": true,
+ "mjd": 57928.597395833334,
+ "band": "L",
+ "strongest": 32.9,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP9724",
+   "snr": 3.0,
+   "ctrl": 4.6,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP9056",
+   "snr": 2.8,
+   "ctrl": 4.4,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP9724",
+   "snr": 12.5,
+   "ctrl": 14.8,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP9216",
+   "snr": 3.3,
+   "ctrl": 4.0,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP9724",
+   "snr": 32.9,
+   "ctrl": 16.9,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP9361",
+   "snr": 4.0,
+   "ctrl": 3.9,
+   "above": true
+  }
+ ],
+ "off_summed": [
+  10.1,
+  11.0
+ ],
+ "others_1khz": 0,
+ "others_10khz": 1,
+ "status": "open",
+ "repeat": "absent in 1 other observation (1 with on-star scans only)",
+ "session": "absent toward other stars in 4 scans within 30 minutes",
+ "satellites": "closest payload GLOBALSTAR M028 at 3.116 deg, -39 s from the peak; a pass this close in 54% of other times that night",
+ "probe": null,
+ "companions": "3 lead(s) measured; none rises and falls with it",
+ "flags": [],
+ "rfi_signs": [],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1626.5,
+    "hi": 1660.5,
+    "kind": "sat_up",
+    "service": "Mobile satellite uplink"
+   }
+  ],
+  "curvature": {
+   "flag": false,
+   "times_sky": 650.5
+  },
+  "share_of_full_snr": 1.04,
+  "satellite": {
+   "name": "GLOBALSTAR M028",
+   "separation_deg": 3.116,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.54
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 1,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 4,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_86/holding/spliced_blc0001020304050607_guppi_57928_51615_HIP9724_0036.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1659.020995,
+   "catalogue_drift": -0.19133,
+   "ra_deg": 31.270329,
+   "dec_deg": -17.614649,
+   "header_dec_deg": -17.0625,
+   "hit_snr": 118.72
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed scan's control windows have a median SNR of 7.3 and a maximum of 16.9, so the whole cutout is elevated, and strongest_in_cutout lists five other detections of 13-17 SNR at drifts from -0.39 to +0.29 Hz/s, none consistent with the seed's. In the plot the ON scans at pos 2 and pos 4 show horizontal stripes across the full +/-2.5 kHz span, i.e. wideband power in a few time samples rather than a narrow line. The 'track' therefore picks up a bright broadband burst, and the largest_single_sample_share of 0.26 (against 0.06 for an even signal) is consistent with that; it does not meet the 0.5 D4 threshold, and track_without_strongest_sample shows the SNR does not drop (share 1.04), so the strict D4 criteria are not met by the numbers alone. I have therefore rated this as a weak D4, not a clean one. The OFF scans do not show the candidate (margin -1.6, -0.7, +0.1; stacked margin -1.0), so D1 is not met, no lookalikes meet D3, and clock probes were not done. The band is Inmarsat mobile satellite uplink, and 53 same-drift twins appear in ON, which is context only. Strictly, no direct-evidence rule is clearly satisfied, so the safe reading is that this belongs in unresolved with high suspicion, but the image shows no narrowband line, only broadband smearing."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "D4 is not met by the numbers: scans[4].track_time_profile.largest_single_sample_share is 0.26, below the 0.5 threshold, and track_without_strongest_sample gives snr 34.27 vs control_max_snr 18.26 with share_of_full_snr 1.04, so the track survives removal of its strongest sample and stays far above its controls. The first verdict's own rationale admits the D4 numbers fail, yet it still returned not_a_tone; closing on an appearance in the plot is not permitted. D1 fails: OFF track margins are -1.6, -0.7 and +0.1 (the +0.1 is under the 1.5 floor), only one OFF scan has track_exceeds_all_controls true, off_scans_stacked.margin_over_control_max is -1.0, and OFF strongest_in_cutout lists are empty. D2 cannot apply because clock_probes was not done. D3 fails: lookalikes_1khz.strongest_other is empty. So no D1-D4 item qualifies and the default is unresolved. Context is strongly suspicious: the allocation is the Inmarsat mobile satellite uplink, the seed scan's control windows are elevated (median 7.3, max 16.9) with five other blind detections of 13-17 SNR, scans[2] shows broadband smearing and a track that does not exceed its controls, and same_drift_twins shows 53 ON twins, though that field is flagged stale and measured for an earlier seed, so it is weak. The signal is strong (SNR 32.9, margin +16.0 over controls) but appears in only two ON scans, and in scan 2 it does not clear its controls, which lowers follow-up priority. The first verdict's claim that the cutout is saturated is partly right, but the track still stands 16 above the control maximum, which is not a burst artefact by D4."
+  }
+ ]
+}

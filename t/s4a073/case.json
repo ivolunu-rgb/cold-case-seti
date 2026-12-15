@@ -1,0 +1,132 @@
+{
+ "id": "s4a073",
+ "star": "HIP80366",
+ "freq": 1956.232472,
+ "drift": -1.2341,
+ "found_again": true,
+ "mjd": 57837.42737268518,
+ "band": "S",
+ "strongest": 156.8,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP80366",
+   "snr": 3.4,
+   "ctrl": 5.5,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP79228",
+   "snr": 3.6,
+   "ctrl": 4.6,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP80366",
+   "snr": 156.8,
+   "ctrl": 14.0,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP79324",
+   "snr": 3.3,
+   "ctrl": 5.5,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP80366",
+   "snr": 4.4,
+   "ctrl": 4.7,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP79339",
+   "snr": 4.1,
+   "ctrl": 4.9,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  11.0,
+  12.4
+ ],
+ "others_1khz": 0,
+ "others_10khz": 2,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "98% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 4.12 against 4.08)",
+  "the track keeps 3% of its S/N without its strongest time sample (S/N 156.76 on the whole scan, 4.12 without it); steady test signals kept 74% or more"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "a burst",
+   "open": false,
+   "text": "The seed detection in ON scan pos 2 has SNR 156.8, but 98% of its track power sits in one 18 s sample at 54.8 s (scans[2].track_time_profile.largest_single_sample_share = 0.98; even share would be 0.06). That meets the D4 burst test. Removing that sample drops the track to snr 4.12 against control_max_snr 4.08, a share of 0.03 of the full value (track_without_strongest_sample). The 4.12 vs 4.08 gap is within noise and does not change the outcome. The panel for ON scan pos 2 shows a bright vertical stripe at about 55 s spanning the whole cutout, not a line at one frequency. The brightest_sample_in_cutout is at the same time (654.8 noise units at 54.8 s). The neighbourhood field lists four other hits, all in this seed scan and none in other scans, which fits a broadband event. No other scan shows the candidate: the three OFF scans have margins of -1.0, -2.2 and -0.8, and the ON scans at positions 0 and 4 are below their controls. Context is also noted but does not decide the verdict: the measured drift (-1.2341 Hz/s) has the opposite sign to the catalogue drift and does not match the barycentric expectation (-0.1837 Hz/s), and there are 59 same-drift twins on target with none off target. The twins are context only. The verdict rests on D4 alone."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "a burst",
+   "open": false,
+   "text": "D4's first clause is met: scans[2].track_time_profile.largest_single_sample_share is 0.98 against a threshold of 0.5, so the hit is one burst and the case closes as not_a_tone. The second D4 clause does not hold: in scans[2].track_without_strongest_sample, snr 4.12 is above control_max_snr 4.08, so the first verdict's second clause is misapplied, though the first clause alone is sufficient. The first verdict's statement that the 4.12/4.08 gap is 'within noise' has no basis in the D4 rules and should not be relied on. The strongest_in_cutout list in scans[2] supports a burst: several entries at drift -1.2341 Hz/s appear at offsets from -5.2 to +3.5 kHz with SNR 129 to 157, which is what a time-localised event looks like to a drift search. D1 does not apply: off_scans_stacked.margin_over_control_max is -1.4, and the three OFF scans have margins -1.0, -2.2 and -0.8. D3 does not apply: lookalikes_1khz.strongest_other is empty. D2 does not apply: clock_probes.done is false. The ON scans at pos 0 and 4 are below their controls (margins -2.1 and -0.3). The first verdict's rationale calls the burst a 'vertical stripe'; the plot and what_you_saw_in_plot show a horizontal band at about 55 s on the time axis, so the rationale's wording is wrong but the conclusion is not affected. The drift-sign mismatch and the 59 on-target twins are context only and play no part in the closure."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1930.0,
+    "hi": 1995.0,
+    "kind": "terrestrial",
+    "service": "Mobile broadband downlink (PCS)"
+   }
+  ],
+  "share_of_full_snr": 0.03,
+  "satellite": {
+   "name": "INMARSAT 2-F2",
+   "separation_deg": 2.307,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.78
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_30/holding/spliced_blc0001020304050607_guppi_57837_36925_HIP80366_0044.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1956.232497,
+   "catalogue_drift": 1.655003,
+   "ra_deg": 246.082545,
+   "dec_deg": -13.641661,
+   "header_dec_deg": -13.6426,
+   "hit_snr": 18.75
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload INMARSAT 2-F2 at 2.307 deg, -39 s from the peak; a pass this close in 78% of other times that night"
+}

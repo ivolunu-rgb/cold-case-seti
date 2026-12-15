@@ -1,0 +1,131 @@
+{
+ "id": "s4a267",
+ "star": "HIP112915",
+ "freq": 1141.950279,
+ "drift": -0.0591,
+ "found_again": true,
+ "mjd": 57540.55825231481,
+ "band": "L",
+ "strongest": 29.7,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP112915",
+   "snr": 3.0,
+   "ctrl": 4.0,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP111868",
+   "snr": 3.5,
+   "ctrl": 4.2,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP112915",
+   "snr": 2.6,
+   "ctrl": 4.4,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP111924",
+   "snr": 4.3,
+   "ctrl": 4.8,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP112915",
+   "snr": 29.7,
+   "ctrl": 27.9,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP111949",
+   "snr": 7.8,
+   "ctrl": 10.4,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  15.7,
+  18.1
+ ],
+ "others_1khz": 1,
+ "others_10khz": 1,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "off-star scan(s) 5 hold a stronger line of another drift beside the predicted place, so their tracks are not counted"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed is recovered at scan 4 (ON) with snr 29.7 and drift -0.0591, and it exceeds its controls there (track_vs_controls.margin_over_control_max 1.8), so the case stays open unless D1-D4 applies. D1 fails: the OFF tracks have margins of -0.7, -0.5 and -2.6 (scans[1], scans[3], scans[5].track_vs_controls), and off_scans_stacked.margin_over_control_max is -2.4. The only OFF strongest_in_cutout entry near the prediction (scans[5], 1141.950234 MHz, offset -24.1 Hz) has drift -0.9656, far from the candidate's drift, so it does not match. D2 does not apply because clock_probes was not run. D3 fails: the single other-target hit (lookalikes_1khz.strongest_other, HIP60910) sits 762 Hz away with drift +0.1084, and only one target is involved. D4 fails: largest_single_sample_share is 0.19 and track_without_strongest_sample.share_of_full_snr is 0.84, above the 0.70 threshold. Context is suspicious. The seed scan's strongest_in_cutout lists about six entries at snr 26-29 within 400 Hz, all with drifts -0.059 or -0.069, and the plot shows a broad horizontal band near 180-200 s across the cutout, which looks like a time-localised broadband event rather than a single tone. The 59 same-drift twins, 25 of which also appear in OFF pointing 3, point to a busy band. The band is allocated to aeronautical radionavigation (DME/TACAN, allocation), which is a plausible source of pulsed broadband structure. The measured drift (-0.0591) also differs from the barycentric expectation (-0.0397), though that proves nothing alone."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I checked D1-D4 against the numbers and none qualifies, so the first verdict's 'unresolved' is correct, not an error. D1 fails: off_scans_stacked.margin_over_control_max is -2.4, and the three OFF margins are -0.7, -0.5 and -2.6 (scans[1], scans[3], scans[5]). No OFF scan has track_exceeds_all_controls true. The only OFF entry near the prediction is scans[5].strongest_in_cutout at -24.1 Hz, but its drift is -0.9656, far outside the tolerance of 0.05 + 0.25 x 0.0591 (about 0.065 Hz/s) around -0.0591. D2 cannot apply because clock_probes.done is false. D3 fails: lookalikes_1khz.strongest_other has one target (HIP60910), it sits 762 Hz away, and its drift is +0.1084. D4 fails: scans[4].track_time_profile.largest_single_sample_share is 0.19, and track_without_strongest_sample.share_of_full_snr is 0.84, above 0.70. The case is recovered and exceeds its controls in one ON scan (scans[4].track_vs_controls.margin_over_control_max 1.8), so the default is unresolved. Context is strongly suspicious. The seed scan's control windows are elevated (scans[4].control_windows median 11.6, p95 26.1, max 27.9, against about 3 elsewhere), so the 1.8 margin is small against a bright cutout. The strongest_in_cutout list is a cluster of six entries at 26-29 with drifts -0.059 or -0.069 across 400 Hz, which looks like a broad event rather than one tone. The plot's bright horizontal band near 180-200 s in the seed ON panel fits that. Follow-up priority is low because the signal is not clearly above its own control population."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 960.0,
+    "hi": 1164.0,
+    "kind": "aero",
+    "service": "Aeronautical radionavigation"
+   }
+  ],
+  "share_of_full_snr": 0.84,
+  "satellite": {
+   "name": "MERIDIAN 7",
+   "separation_deg": 3.794,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.75
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 4,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_210/holding/spliced_blc0001020304050607_guppi_57540_48233_HIP112915_0013.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.8355,
+   "tsamp_s": 17.986,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1141.950279,
+   "catalogue_drift": 0.059118,
+   "ra_deg": 343.0023,
+   "dec_deg": 57.716913,
+   "header_dec_deg": 57.7158,
+   "hit_snr": 20.18
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 4 scans within 30 minutes",
+ "satellites": "closest payload MERIDIAN 7 at 3.794 deg, -39 s from the peak; a pass this close in 75% of other times that night"
+}

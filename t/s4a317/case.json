@@ -1,0 +1,123 @@
+{
+ "id": "s4a317",
+ "star": "HIP72603",
+ "freq": 1926.942629,
+ "drift": -0.2487,
+ "found_again": true,
+ "mjd": 57732.674780092595,
+ "band": "S",
+ "strongest": 10.2,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP72603",
+   "snr": 10.2,
+   "ctrl": 9.8,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP71559",
+   "snr": 7.0,
+   "ctrl": 7.6,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP72603",
+   "snr": 5.0,
+   "ctrl": 5.6,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP71566",
+   "snr": 7.0,
+   "ctrl": 8.5,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP72603",
+   "snr": 4.3,
+   "ctrl": 4.9,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP71684",
+   "snr": 5.2,
+   "ctrl": 6.1,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  19.2,
+  20.8
+ ],
+ "others_1khz": 0,
+ "others_10khz": 74,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "off-star scan(s) 1 hold a stronger line of another drift beside the predicted place, so their tracks are not counted"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "No D1-D4 criterion is met. D1: the stacked OFF margin is -1.6 (off_scans_stacked.margin_over_control_max), and no OFF scan reaches a margin of 1.5 (track_vs_controls: OFF1 -0.6, OFF2 -1.5, OFF3 -0.9). The only OFF near-prediction entries are at drift -0.0957 or -0.0861 (OFF1), which lies outside the 0.112 Hz/s tolerance around -0.2487, and OFF3 has no strongest_in_cutout entries. D2 is not assessed (clock_probes not done). D3 is not met (lookalikes_1khz has zero other-target hits). D4 is not met: largest_single_sample_share is 0.10 in the seed scan, and without the strongest sample snr (11.06) is still above control_max_snr (10.48) with share_of_full_snr 1.08. The seed is recovered, and it exceeds its controls only in the seed ON scan, by a margin of 0.4 (scans[0].track_vs_controls). The ON scans at pos 2 and 4 are below their controls (margins -0.6). Context is mildly suspicious. The measured drift (-0.2487 Hz/s) has the opposite sign to the catalogue drift (+0.239) and differs from the barycentric expectation (-0.1217 Hz/s). The fitted drift also changes from scan to scan (-0.13, -0.27, -0.36, -0.18). The same-drift twin list is large (59 ON lines), and several neighbours at about 27 SNR in ON show about 9 SNR in OFF pointing 1, below the 12.1 detection threshold. These are context only. The case stays open because the evidence is weak and not because of anything exotic."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "D1 does not qualify. off_scans_stacked.margin_over_control_max is -1.6, below 1.0. The OFF margins are -0.6, -1.5 and -0.9 (scans[1], [3], [5].track_vs_controls), none at 1.5 or more, and no OFF scan has track_exceeds_all_controls true. The near-prediction clause fails too: the drift tolerance is 0.05 + 0.25×0.2487 = 0.112 Hz/s, and the OFF1 strongest_in_cutout entries near 0 Hz offset have drift -0.0861 or -0.0957, outside it. OFF3 lists nothing and OFF2 has no entry within 300 Hz. D2 cannot be assessed because clock_probes.done is false. D3 does not qualify because lookalikes_1khz.hits_other_targets is 0 and strongest_other is empty. The 93 hits in lookalikes_10khz do not count toward D3. D4 does not qualify: largest_single_sample_share is 0.10 in the seed scan, and in track_without_strongest_sample the snr of 11.06 is above control_max_snr of 10.48, so the second clause fails, and share_of_full_snr is 1.08, not under 0.70. The case is recovered and exceeds its controls in the seed ON scan (track_exceeds_all_controls true, margin 0.4), so unresolved is the correct default. The first verdict's reading of these fields is accurate. Its context section omits one point: same_drift_twins lists an entry at offset 1377.759 kHz with snr_off 5063.8, a strong OFF detection. It sits 1.4 MHz from the candidate, so it is context only, but it indicates a busy band. Together with the dense set of ON-only twins at the candidate's drift (about 25 to 27 SNR in ON, about 9 in OFF), that raises context_suspicion somewhat, to 0.5. Priority stays low because the seed exceeds its controls by only 0.4 in a single ON scan, and ON scans at pos 2 and 4 are below their controls."
+  }
+ ],
+ "detail": {
+  "share_of_full_snr": 1.08,
+  "satellite": {
+   "name": "COSMOS 628",
+   "separation_deg": 2.221,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.71
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 4,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_88/holding/spliced_blc0001020304050607_guppi_57732_58301_HIP72603_0015.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1926.942629,
+   "catalogue_drift": 0.239162,
+   "ra_deg": 222.67155,
+   "dec_deg": -15.99721,
+   "header_dec_deg": -15.9975,
+   "hit_snr": 15.94
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 4 scans within 30 minutes",
+ "satellites": "closest payload COSMOS 628 at 2.221 deg, -39 s from the peak; a pass this close in 71% of other times that night"
+}

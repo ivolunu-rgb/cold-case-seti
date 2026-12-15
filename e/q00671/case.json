@@ -1,0 +1,138 @@
+{
+ "id": "q00671",
+ "star": "HIP36357",
+ "freq": 2051.616734,
+ "drift": -0.1244,
+ "found_again": true,
+ "mjd": 57807.068715277775,
+ "band": "S",
+ "strongest": 134.2,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP36357",
+   "snr": 75.1,
+   "ctrl": 4.2,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP35198",
+   "snr": 2.5,
+   "ctrl": 4.2,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP36357",
+   "snr": 134.2,
+   "ctrl": 3.9,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP35252",
+   "snr": 2.6,
+   "ctrl": 4.8,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP36357",
+   "snr": 3.2,
+   "ctrl": 4.5,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP35346",
+   "snr": 3.1,
+   "ctrl": 4.4,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  8.2,
+  10.6
+ ],
+ "others_1khz": 0,
+ "others_10khz": 2,
+ "status": "open",
+ "repeat": "absent in 1 other observation (1 with on-star scans only)",
+ "session": "absent toward other stars in 1 scans within 30 minutes",
+ "satellites": "closest payload ORBCOMM FM05 at 3.962 deg, -39 s from the peak; a pass this close in 49% of other times that night",
+ "probe": "toward other stars the event's frequency does not stand out from the rest of the same spectra: 1 of 54 scans, chance 0.49 (window +-500 Hz), 1 with the factor of 32 set for up to 32 events",
+ "companions": "not measured",
+ "flags": [],
+ "rfi_signs": [],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2025.0,
+    "hi": 2110.0,
+    "kind": "sat_up",
+    "service": "Space operation and research uplink; broadcast auxiliary"
+   }
+  ],
+  "curvature": {
+   "flag": false,
+   "times_sky": 0.9
+  },
+  "share_of_full_snr": 0.83,
+  "satellite": {
+   "name": "ORBCOMM FM05",
+   "separation_deg": 3.962,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.49
+  },
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 1,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 1,
+   "scans_matched": 0
+  },
+  "probe": {
+   "scans": 54,
+   "standing_out": 1
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_11/holding/spliced_blc0001020304050607_guppi_57807_05937_HIP36357_0004.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2051.616731,
+   "catalogue_drift": 0.105231,
+   "ra_deg": 112.25737,
+   "dec_deg": 31.993843,
+   "header_dec_deg": 31.9945,
+   "hit_snr": 30.21
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "medium",
+   "open": true,
+   "text": "D1 does not apply. All three OFF scans have track values (2.5, 2.6, 3.1) well inside their control distributions: scans[1], scans[3] and scans[5].track_vs_controls.margin_over_control_max are -1.7, -2.2 and -1.3, none exceeds all controls, and their strongest_in_cutout lists are empty. off_scans_stacked.margin_over_control_max is -2.4, below the 1.0 threshold. D2 does not apply: clock_probes was not done, so the comb test could not be made. D3 does not apply: lookalikes_1khz has no hits toward other targets (strongest_other empty), and the 10 kHz hits are only 2 targets at a wider window. D4 does not apply: in the seed scan (scans[2]) largest_single_sample_share is 0.19, and track_without_strongest_sample keeps share_of_full_snr 0.83 with snr 111.06 far above control_max_snr 4.0, so it is a steady tone rather than a burst. The signal is very strong (snr 134.2 and 75.1) and clearly above controls in two ON scans (scans[0], scans[2]). It is absent in the third ON scan (scans[4], snr 3.2, margin -1.3), so the case stays open with no direct evidence of interference. Context raises suspicion: the band is a space-operation uplink allocation, and the measured drift (-0.12 to -0.11 Hz/s) differs in sign from the catalogue drift and from the expected barycentric drift (-0.1786). The same_drift_twins entry is stale and refers to a different track, so it was not used."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "medium",
+   "open": true,
+   "text": "I re-checked D1-D4 against the brief and none qualifies. D1: scans[1], [3] and [5] have track_vs_controls.margin_over_control_max of -1.7, -2.2 and -1.3, so none exceeds its controls, track_exceeds_all_controls is false in all three, and each OFF strongest_in_cutout is empty. off_scans_stacked.margin_over_control_max is -2.4, below the 1.0 threshold. D2: clock_probes.done is false, so the comb test cannot be applied and cannot count. D3: lookalikes_1khz.strongest_other is empty with 0 other targets; the 10 kHz hits (2 targets) give no frequency or drift match inside 300 Hz and do not meet the test. D4: scans[2].track_time_profile.largest_single_sample_share is 0.19, under 0.5, and track_without_strongest_sample has full_snr 134.22 above full_control_max_snr 3.91, snr 111.06 above control_max_snr 4.0, and share_of_full_snr 0.83 (at or above 0.70), so the signal stays a tone without its strongest sample. The signal is clearly above its controls in two ON scans (scans[0] snr 75.1 with margin 70.9, scans[2] snr 134.2 with margin 130.3), so it is recovered and the case stays open. I think the first verdict understates context suspicion. The band is a space-operation uplink allocation (allocation[0].kind sat_up), the measured drift of -0.11 to -0.12 Hz/s has the opposite sign to the catalogue drift (drift_sign_differs_from_catalogue true), and it does not match expected_drift_barycentric_rest of -0.1786. Both ON hits have a similar drift but differ by about 0.01 Hz/s, and the signal is absent in scans[4]. This raises context_suspicion but is not direct evidence. The same_drift_twins entry is marked stale for a different track, and I did not use it."
+  }
+ ]
+}

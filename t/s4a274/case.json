@@ -1,0 +1,132 @@
+{
+ "id": "s4a274",
+ "star": "HIP21932",
+ "freq": 2447.958288,
+ "drift": -0.0383,
+ "found_again": true,
+ "mjd": 57804.00199074074,
+ "band": "S",
+ "strongest": 63.7,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP21932",
+   "snr": 7.1,
+   "ctrl": 8.5,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP20897",
+   "snr": 56.9,
+   "ctrl": 61.0,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP21932",
+   "snr": 63.7,
+   "ctrl": 59.9,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP20917",
+   "snr": 54.8,
+   "ctrl": 67.2,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP21932",
+   "snr": 2.4,
+   "ctrl": 4.1,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP20994",
+   "snr": 2.9,
+   "ctrl": 4.0,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  114.6,
+  122.7
+ ],
+ "others_1khz": 0,
+ "others_10khz": 2,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but 11 more such lines farther away put the chance of an unrelated line at 0.55",
+  "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 3: S/N 54.8 at +2.8 Hz, where 14 of 46 control windows hold one as strong); chance of an unrelated line that close 0.078"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "No D1-D4 test is met. D1 fails on the stacked and per-scan OFF values: off_scans_stacked.margin_over_control_max is -8.1, and the OFF track margins are -4.1 (scans[1]) and -12.4 (scans[3]), so neither OFF scan's track exceeds its controls. The only OFF scan with a hit within 300 Hz of the prediction at a qualifying drift is scans[3] (the 201 Hz entry at -0.0096 Hz/s in strongest_in_cutout), but that band is crowded with farther entries of the same drift (3601, 3201, 2201, 2601 Hz), and only one OFF scan holds such an entry, so it is context only. D2 is not tested (clock_probes.done is false). D3 is not met: lookalikes_1khz.strongest_other is empty and lookalikes_1khz.hits_other_targets is 0; the two 10 kHz hits are outside the 300 Hz criterion. D4 is not met: track_time_profile.largest_single_sample_share in the seed scan is 0.12, and track_without_strongest_sample gives snr 64.43 above control_max_snr 59.5, so the track survives without its strongest sample. The seed ON scan does exceed its controls (track_vs_controls.margin_over_control_max 3.8), so the case stays open. The context is strongly suspicious: the band is 2400-2483.5 MHz ISM (allocation), same_drift_twins lists 59 lines with the same drift that are also in OFF pointing 1 at comparable SNR, and the strongest_in_cutout entries in both ON and OFF scans form a dense field of similar drifts. The seed's only ON excess is one scan, and scans[0] and scans[4] track SNRs are below their controls. The family and neighbourhood context is also busy (other_hits_in_cadence 3)."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I checked each D1-D4 item against its field and none qualifies, so the first verdict's closing-free outcome is correct. D1 fails on the stacked test: off_scans_stacked.margin_over_control_max is -8.1, not above 1.0. D1 also fails on the per-scan test: scans[1].track_vs_controls.margin_over_control_max is -4.1 and scans[3] is -12.4, both far below 1.5, and neither OFF scan has track_exceeds_all_controls true. The OFF-scan clause does have one entry within 300 Hz at a qualifying drift: scans[3].strongest_in_cutout lists 201.2 Hz at -0.0096 Hz/s, and that drift is within 0.06 Hz/s of -0.0383. But the same scan lists farther entries at that drift (3601, 3201, 2201, 2601 Hz), and scans[1] holds no entry within 300 Hz, so this is context only. D2 cannot be applied because clock_probes.done is false. D3 fails: lookalikes_1khz.strongest_other is empty and hits_other_targets is 0; the two lookalikes_10khz hits fall outside the 1 kHz window and so outside the 300 Hz test. D4 fails: scans[2].track_time_profile.largest_single_sample_share is 0.12, and track_without_strongest_sample.snr is 64.43, which is above control_max_snr 59.5, so the track survives without its strongest sample. The seed ON excess is real but small (scans[2].track_vs_controls.margin_over_control_max 3.8) and appears in one ON scan only. The context is strongly suspicious: allocation is the 2400-2483.5 MHz ISM band, same_drift_twins lists 59 lines at the same drift that are also in OFF pointing 1 with comparable SNR, and the plot shows many near-vertical persistent lines across both ON and OFF panels. The seed also has compatible_signals_in_seed_scan of 2, with a second line 2.5 Hz away (other_compatible), which the first verdict did not mention. That ambiguity supports leaving the case open, with low follow-up priority, rather than closing it."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2400.0,
+    "hi": 2483.5,
+    "kind": "ism",
+    "service": "ISM band"
+   }
+  ],
+  "share_of_full_snr": 1.01,
+  "satellite": {
+   "name": "LEASAT 2",
+   "separation_deg": 6.446,
+   "seconds_from_peak": 39.0,
+   "in_window": false,
+   "share_this_close": 0.815
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 1,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_08/holding/spliced_blc0001020304050607_guppi_57804_00172_HIP21932_0047.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2447.958288,
+   "catalogue_drift": 0.038266,
+   "ra_deg": 70.732396,
+   "dec_deg": 18.958166,
+   "header_dec_deg": 18.953,
+   "hit_snr": 17.67
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 1 scans within 30 minutes",
+ "satellites": "closest payload LEASAT 2 at 6.446 deg, +39 s from the peak; a pass this close in 82% of other times that night"
+}

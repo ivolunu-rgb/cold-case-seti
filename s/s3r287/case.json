@@ -1,0 +1,135 @@
+{
+ "id": "s3r287",
+ "star": "HIP19855",
+ "freq": 2200.929065,
+ "drift": -0.0096,
+ "found_again": true,
+ "mjd": 57722.25530092593,
+ "band": "S",
+ "strongest": 4329.6,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP19855",
+   "snr": 4329.6,
+   "ctrl": 569.0,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP18763",
+   "snr": 653.7,
+   "ctrl": 1277.8,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP19855",
+   "snr": 3578.2,
+   "ctrl": 2491.9,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP18778",
+   "snr": 552.1,
+   "ctrl": 963.8,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP19855",
+   "snr": 2029.8,
+   "ctrl": 1402.1,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP18810",
+   "snr": 720.3,
+   "ctrl": 2081.3,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  1926.1,
+  2963.4
+ ],
+ "others_1khz": 1640,
+ "others_10khz": 2780,
+ "set": "second",
+ "status": "open",
+ "flags": [
+  "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but 16 more such lines farther away put the chance of an unrelated line at 0.27",
+  "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 720.3 at -16.9 Hz, where 9 of 46 control windows hold one as strong); chance of an unrelated line that close 0.063",
+  "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed is recovered and very strong in all three ON scans (seed.on_scans_with_a_hit = 3; track_exceeds_all_controls true in scans[0], [2] and [4], margins 3760.6, 1086.3 and 627.7). D1 is not met: off_scans_stacked.margin_over_control_max is -1037.3 (below 1.0), and every OFF scan has a negative track_vs_controls.margin_over_control_max (-624.1, -411.7, -1361.0), so no OFF scan reaches the 1.5 threshold and none exceeds its controls. The OFF-scan strongest_in_cutout entries near the prediction have drift -0.0191, versus -0.0096 for the candidate, which is outside the 0.05 plus a quarter-of-drift tolerance only marginally. The off-target bands are also crowded with many other lines at other offsets, so those entries are context only. D2 cannot be tested because clock_probes.done is false. D3 is not met: lookalikes_1khz.strongest_other lists many targets, but the nearest (HIP22288 at 2200.92914, HIP22762 at 2200.929126) are 60-75 Hz away. D4 is not met: largest_single_sample_share is 0.1 and track_without_strongest_sample keeps a share of 0.92 with snr (3996) well above its control maximum (585). Context is strongly suspicious but cannot close the case: the band is a 2200-2290 MHz space-research downlink, the measured drift (-0.0096 Hz/s) is far from the expected barycentric drift (-0.2282), the neighbourhood is full of 2-3 kHz-spaced lines, and 59 same_drift_twins all appear in the OFF scan. The seed drift sign also differs from the catalogue. These raise context_suspicion and lower follow-up priority, but are not direct evidence."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "interference",
+   "open": false,
+   "text": "D3 is met. Eight different targets in lookalikes_1khz.strongest_other sit within 300 Hz of 2200.929065 MHz with a drift inside the allowed 0.05 + 0.0024 Hz/s. The first reader only checked the nearest two entries, which are 60-75 Hz away. That is well inside the 300 Hz window, so it does not disqualify them, and the other six qualify too. The same frequency and drift toward many different stars marks a local emitter, so the case closes on D3. D1 also qualifies through the exception. scans[1] and scans[3] both list an entry within 300 Hz with drift -0.0191, which is inside tolerance (difference 0.0095 against a limit of 0.0524). The first reader treated the drift gap as marginally outside tolerance, which is a misreading. The first reader was right that D1's margin clauses fail (off_scans_stacked.margin_over_control_max is -1037.3 and every OFF track_vs_controls margin is negative). D4 is not met (largest_single_sample_share 0.1; share_of_full_snr 0.92 with snr 3996 above the 585 control maximum). D2 cannot be tested because clock_probes.done is false. The context agrees with the closure: the allocation is a 2200-2290 MHz space-research downlink, the measured drift (-0.0096) is far from the expected barycentric drift (-0.2282), all 59 same_drift_twins appear in the OFF scan, and the seed drift sign differs from the catalogue. The mechanism is not established, so rfi_probable fits better than rfi_identified."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2200.0,
+    "hi": 2290.0,
+    "kind": "sat_down",
+    "service": "Space operation / space research / Earth exploration downlink"
+   }
+  ],
+  "share_of_full_snr": 0.92,
+  "satellite": {
+   "name": "YURI-3B (BS-3B)",
+   "separation_deg": 2.29,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.82
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 3,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_79/holding/spliced_blc0001020304050607_guppi_57722_22058_HIP19855_0021.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2200.929065,
+   "catalogue_drift": 0.009566,
+   "ra_deg": 63.857446,
+   "dec_deg": 6.199653,
+   "header_dec_deg": 6.1989,
+   "hit_snr": 462.24
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 3 scans within 30 minutes",
+ "satellites": "closest payload YURI-3B (BS-3B) at 2.29 deg, -39 s from the peak; a pass this close in 82% of other times that night"
+}

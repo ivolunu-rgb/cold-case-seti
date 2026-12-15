@@ -1,0 +1,131 @@
+{
+ "id": "s4a171",
+ "star": "HIP9487",
+ "freq": 2172.174404,
+ "drift": -2.2386,
+ "found_again": true,
+ "mjd": 57900.66611111111,
+ "band": "S",
+ "strongest": 38.3,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP9487",
+   "snr": 4.4,
+   "ctrl": 4.8,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP8775",
+   "snr": 4.1,
+   "ctrl": 5.0,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP9487",
+   "snr": 4.2,
+   "ctrl": 5.1,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP9096",
+   "snr": 3.0,
+   "ctrl": 10.9,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP9487",
+   "snr": 38.3,
+   "ctrl": 30.9,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP9410",
+   "snr": 2.8,
+   "ctrl": 17.6,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  9.8,
+  24.8
+ ],
+ "others_1khz": 0,
+ "others_10khz": 1,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "the track keeps 59% of its S/N without its strongest time sample (S/N 38.31 on the whole scan, 22.54 without it); steady test signals kept 74% or more"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed is recovered at 38.3 sigma in ON scan 4 (seed.snr, scans[4].track.snr), so the case is recovered and exceeds its controls in one ON scan. D1 fails: the three OFF scans have track SNRs of 4.1, 3.0 and 2.8 (scans[1,3,5].track.snr), all below their control maxima (margins -0.9, -7.9, -14.8), and off_scans_stacked.margin_over_control_max is -15.0. No OFF scan lists an entry within 300 Hz of the prediction with matching drift. D2 is not applicable because clock_probes was not run. D3 fails: lookalikes_1khz.strongest_other is empty and hits_other_targets is 0; the single 10 kHz hit is outside the 1 kHz criterion. D4 fails: largest_single_sample_share is 0.46, below 0.5, and in track_without_strongest_sample, snr (22.54) is still above control_max_snr (17.3), so the second clause is not met. Context: the measured drift (-2.24 Hz/s) has the opposite sign to the catalogue drift (+2.23 Hz/s) and differs from the barycentric expectation (-0.15 Hz/s), though a transmitter's own acceleration can account for this. The allocation is 2110-2200 MHz terrestrial AWS with a mobile satellite downlink at 2180-2200 MHz, so 2172 MHz is in a busy terrestrial band. same_drift_twins lists 52 ON-only lines in the band with drifts near -2.1 to -2.4 Hz/s, none in OFF pointing 3, many of them within 3 kHz of the target, which suggests a crowded or field-wide ON-only population. In the plot the seed track is strong only in the bottom ON panel (pos 4), with a stepped, steeper path than the predicted line between the triangles, and it is absent from the other two ON scans. Each claim rests on the fields cited above, and none of them closes the case."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "The seed is recovered in ON scan pos 4 at 38.3 (seed.snr, scans[4].track.snr), and it is the only ON scan above its controls (scans[0], scans[2] margins -0.4 and -0.9). D1 fails: scans[1], scans[3] and scans[5] have margins -0.9, -7.9 and -14.8, and off_scans_stacked.margin_over_control_max is -15.0. The OFF strongest_in_cutout lists (scans[3], scans[5]) hold no entry within 300 Hz of the prediction; the nearest is about 2 kHz away. D2 cannot apply because clock_probes was not run. D3 fails because lookalikes_1khz.strongest_other is empty and hits_other_targets is 0; the one 10 kHz hit is outside the criterion. D4 fails on the first clause, since largest_single_sample_share is 0.46 (scans[4].track_time_profile), and on the second, since snr 22.54 is above control_max_snr 17.3 (track_without_strongest_sample). The first verdict's D1-D4 reading is therefore correct. Context raises suspicion: the measured drift (-2.24 Hz/s) has the opposite sign to the catalogue (seed.drift_sign_differs_from_catalogue), and the plotted yellow trace in the pos 4 panel sweeps roughly 4 kHz across the cutout, which is far steeper than the fitted drift implies. same_drift_twins lists 13 ON-only lines near -690 kHz with snr_on around 2000 and drift within the search window, plus about 40 more ON-only lines near the target, and only OFF pointing 3 was checked. These are context, not D3, because they are not other targets. The case stays open, and follow-up is low priority because the signal is in one ON scan and its structure is burst-like."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2110.0,
+    "hi": 2200.0,
+    "kind": "terrestrial",
+    "service": "Mobile broadband downlink (AWS)"
+   }
+  ],
+  "share_of_full_snr": 0.59,
+  "satellite": {
+   "name": "NAVSTAR 55 (USA 178)",
+   "separation_deg": 2.411,
+   "seconds_from_peak": 39.0,
+   "in_window": false,
+   "share_this_close": 0.775
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 4,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_71/holding/spliced_blc0001020304050607_guppi_57900_57552_HIP9487_0029.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2172.174404,
+   "catalogue_drift": 2.228992,
+   "ra_deg": 30.511749,
+   "dec_deg": 2.763761,
+   "header_dec_deg": 2.7636,
+   "hit_snr": 19.11
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 4 scans within 30 minutes",
+ "satellites": "closest payload NAVSTAR 55 (USA 178) at 2.411 deg, +39 s from the peak; a pass this close in 78% of other times that night"
+}

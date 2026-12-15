@@ -1,0 +1,134 @@
+{
+ "id": "q00576",
+ "star": "HIP86620",
+ "freq": 1640.961571,
+ "drift": -1.4878,
+ "found_again": true,
+ "mjd": 57405.81704861111,
+ "band": "L",
+ "strongest": 144.1,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP86620",
+   "snr": 144.1,
+   "ctrl": 36.9,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP86620_OFF",
+   "snr": 23.2,
+   "ctrl": 44.0,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP86620",
+   "snr": 3.6,
+   "ctrl": 40.1,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP86620_OFF",
+   "snr": 4.0,
+   "ctrl": 4.8,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP86620",
+   "snr": 3.9,
+   "ctrl": 4.7,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP86620_OFF",
+   "snr": 4.9,
+   "ctrl": 4.7,
+   "above": true
+  }
+ ],
+ "off_summed": [
+  32.2,
+  51.9
+ ],
+ "others_1khz": 0,
+ "others_10khz": 5,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 3 scans within 30 minutes",
+ "satellites": "closest payload COSMOS 2202 at 0.0 deg, +31 s from the peak; a pass this close in 0% of other times that night",
+ "probe": null,
+ "companions": "1 lead(s) measured; none rises and falls with it",
+ "flags": [
+  "the line followed from scan to scan reaches off-star scan 1 only on a line of another drift (-3.981 Hz/s)",
+  "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 1: S/N 23.2 at -45.9 Hz, where 2 of 46 control windows hold one as strong); chance of an unrelated line that close 0.115",
+  "the payload COSMOS 2202 (catalogue number 22039) passed 0.0 deg from the line of sight +31 s from the signal's peak; a payload came that close in 0.0% of 200 other times that night. Not counted as evidence: the catalogue does not say whether it was still working"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1626.5,
+    "hi": 1660.5,
+    "kind": "sat_up",
+    "service": "Mobile satellite uplink"
+   }
+  ],
+  "share_of_full_snr": 0.74,
+  "satellite": {
+   "name": "COSMOS 2202",
+   "separation_deg": 0.0,
+   "seconds_from_peak": 31.0,
+   "in_window": true,
+   "share_this_close": 0.0
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 3,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_27/holding/spliced_blc02030405_2bit_guppi_57405_70593_HIP86620_0015.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.8355,
+   "tsamp_s": 17.986,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1640.961583,
+   "catalogue_drift": 1.527221,
+   "ra_deg": 265.492097,
+   "dec_deg": 72.156902,
+   "header_dec_deg": 72.1556,
+   "hit_snr": 42.21
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed is recovered: scans[0] is an ON scan with track.snr 144.1 against control max 36.9, a margin of 107.2. D4 does not apply, because track_time_profile.largest_single_sample_share is 0.27, and with the strongest sample removed track_without_strongest_sample.snr is 106.4 against control_max_snr 37.13 (share 0.74). D1 is not met by the stated rules. scans[1] (OFF) has track_vs_controls.margin_over_control_max of -20.8 and scans[5] only 0.2. off_scans_stacked.margin_over_control_max is -19.8. The strong lines listed in scans[1].strongest_in_cutout lie within 300 Hz of the prediction but have drift about -3.9 Hz/s against the candidate's -1.49, far outside the 0.05 + quarter-drift tolerance, so I do not count them as the candidate itself. D2 cannot be tested because clock_probes.done is false. D3 does not apply because lookalikes_1khz.strongest_other is empty. Context is very suspicious. In the plot the ON line in panel 1 ends near -0.42 kHz and the strong OFF line in panel 2 starts near -0.5 kHz. That OFF line ends near -1.55 kHz, where the ON line in panel 3 picks up near -1.7 kHz at a drift of about -1.43 (scans[2].strongest_in_cutout). followed_line gives chance 0.03. This looks like one continuous chirp passing through an OFF scan, but because the drift is not constant I cannot close the case on D1. The band is the Inmarsat mobile satellite uplink (allocation). The seed drift sign differs from the catalogue's, and same_drift_twins shows a crowded band with 34 of 58 twins also seen in OFF (stale measurement, context only). The signal is also gone in ON scans 4 and above."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I rechecked D1-D4 number by number. D1: off_scans_stacked.margin_over_control_max is -19.8, below the 1.0 threshold. OFF-scan track margins are -20.8 (scans[1]), -0.8 (scans[3]) and 0.2 (scans[5]), none reaching 1.5. Only scans[5] has track_exceeds_all_controls true, so the 'two or more OFF scans' clause fails. The strongest_in_cutout entries in scans[1] are within 300 Hz of the prediction, but their drifts of -3.98, -3.90 and -3.97 Hz/s differ from the candidate's -1.4878 by about 2.4 Hz/s, against a tolerance of 0.05 + 0.25*1.4878, about 0.42 Hz/s. They fail the drift test, so the first reader was right not to count them. D2: clock_probes.done is false, so it cannot be tested. D3: lookalikes_1khz.strongest_other is empty. D4: seed-scan largest_single_sample_share is 0.27, below 0.5. Without the strongest sample, track_without_strongest_sample.snr is 106.4 against control_max_snr 37.13, so the track survives and share_of_full_snr is 0.74, which is not below 0.70. No D1-D4 item qualifies, and the seed clearly exceeds its controls in scans[0] (margin 107.2), so 'unresolved' is the correct verdict under the rules. The context is extremely suspicious. The Inmarsat uplink allocation fits, and the plot shows one continuous curved chirp. The ON line ends near -0.42 kHz, the OFF line in panel 2 starts near -0.5 kHz and runs to about -1.55 kHz, and the ON line in panel 3 resumes near -1.7 kHz at drift -1.43 (scans[2].strongest_in_cutout). The gaps between scans fit an extrapolation at -1.4 to -1.5 Hz/s. followed_line.chance of 0.03 is consistent with this. A thin line in the ON panel 3 at the seed's drift is therefore likely the same emitter, but the drift in the OFF scan is not within the D1 tolerance, so the rules cannot be stretched to close the case. I give priority low because the signal is gone in the later ON scans and the context points to interference."
+  }
+ ]
+}

@@ -1,0 +1,129 @@
+{
+ "id": "s4a233",
+ "star": "Gj1111",
+ "freq": 2405.200949,
+ "drift": 2.1142,
+ "found_again": true,
+ "mjd": 57635.56699074074,
+ "band": "S",
+ "strongest": 14.5,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "Gj1111",
+   "snr": 4.0,
+   "ctrl": 10.3,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "Hip40676",
+   "snr": 4.1,
+   "ctrl": 5.2,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "Gj1111",
+   "snr": 4.0,
+   "ctrl": 4.9,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "Hip41124",
+   "snr": 5.9,
+   "ctrl": 5.5,
+   "above": true
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "Gj1111",
+   "snr": 14.5,
+   "ctrl": 11.5,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "Hip41187",
+   "snr": 3.9,
+   "ctrl": 4.9,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  13.9,
+  13.3
+ ],
+ "others_1khz": 0,
+ "others_10khz": 0,
+ "set": "third",
+ "status": "open",
+ "flags": [],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed is a strong hit in the seed scan (scans[4].track.snr 14.5, margin_over_control_max +3.0), but it appears in no other ON scan: scans[0] and scans[2] sit below their controls (margin -6.3 and -0.9). D1 is not met. The OFF scans never exceed their controls by 1.5: scans[1] margin -1.1, scans[3] +0.4, scans[5] -1.0, and off_scans_stacked.margin_over_control_max is 0.6, below the 1.0 threshold. No OFF scan lists a strongest_in_cutout entry near the prediction. D2 is not tested (clock_probes not done), and lookalikes_1khz and lookalikes_10khz are empty, so D3 is not met. D4 is not met: track_time_profile.largest_single_sample_share is 0.24, and in track_without_strongest_sample snr (13.69) stays above control_max_snr (12.45), so the track survives without its strongest sample (share_of_full_snr 0.94). The drift is +2.114 Hz/s, but the catalogue drift is -2.105 Hz/s and expected_drift_barycentric_rest is -0.144 Hz/s; the sign flip and mismatch are context only. The band is ISM (Wi-Fi/Bluetooth), and same_drift_twins lists 57 on-target lines with no OFF detection at 658 and 749 kHz offsets, which suggests a crowded or strongly structured band; this is context, not direct evidence. The case therefore stays open, with raised context suspicion from the single-scan appearance, the drift sign flip and the busy band."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "D1 fails on every clause. off_scans_stacked.margin_over_control_max is 0.6, below 1.0. The OFF margins are scans[1] -1.1, scans[3] +0.4 and scans[5] -1.0, so none reaches 1.5 and only one OFF scan has track_exceeds_all_controls true. scans[1], scans[3] and scans[5] all have empty strongest_in_cutout, so the near-prediction clause is not met. D2 is not tested (clock_probes.done false), so it cannot be counted. D3 fails: lookalikes_1khz.strongest_other is empty and lookalikes_10khz has no hits. same_drift_twins are on-target lines, so they cannot satisfy the other-targets requirement of D3. D4 fails: scans[4].track_time_profile.largest_single_sample_share is 0.24, below 0.5. In track_without_strongest_sample, snr 13.69 is still above control_max_snr 12.45, so the second clause (snr not above control max) is not met, and share_of_full_snr is 0.94, above 0.70. No qualifying item exists, so unresolved is correct. The first verdict's margin and share figures match the brief. Its context reasoning is reasonable, but it omits that same_drift_twins shows many on-target lines at the candidate's exact drift (2.1142 Hz/s) within about 1 kHz (offsets -0.13 to -0.97 kHz, snr_on 10-16, snr_off below detection), plus a dense cluster near -749 kHz. Those raise context suspicion above the 0.6 it assigned, though they are still not direct evidence."
+  }
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2400.0,
+    "hi": 2483.5,
+    "kind": "ism",
+    "service": "ISM band"
+   }
+  ],
+  "share_of_full_snr": 0.94,
+  "satellite": {
+   "name": "METEOR 1-16",
+   "separation_deg": 5.567,
+   "seconds_from_peak": -25.0,
+   "in_window": true,
+   "share_this_close": 0.81
+  },
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 3,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_20/holding/spliced_blc0001020304050607_guppi_57635_48988_Gj1111_0043.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2405.200949,
+   "catalogue_drift": -2.104628,
+   "ra_deg": 127.455637,
+   "dec_deg": 26.776007,
+   "header_dec_deg": 26.7742,
+   "hit_snr": 20.99
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 3 scans within 30 minutes",
+ "satellites": "closest payload METEOR 1-16 at 5.567 deg, -25 s from the peak; a pass this close in 81% of other times that night"
+}
