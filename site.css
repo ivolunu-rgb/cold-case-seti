@@ -66,7 +66,7 @@ img { max-width: 100%; }
 a { color: inherit; text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: #8d919b; }
 a:hover { text-decoration-color: currentColor; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-.scans :focus-visible { outline-color: var(--on-dark); }
+.scanblock :focus-visible { outline-color: var(--on-dark); }
 
 .skip {
   position: absolute; left: 16px; top: 8px; z-index: 10;
@@ -105,7 +105,7 @@ a:hover { text-decoration-color: currentColor; }
 .sec.sec-near { margin-top: 80px; }
 .sec.sec-fold { margin-top: 48px; }
 .sec-fold > .fold { margin-top: 0; }
-.sec-head + .scans { margin-top: 0; }
+.sec-head + .scanblock { margin-top: 0; }
 .foot.foot-gap { margin-top: 104px; }
 
 /* Home: opening */
@@ -114,7 +114,7 @@ a:hover { text-decoration-color: currentColor; }
 .hero .lede { grid-column: 8 / span 5; }
 
 /* The six scans */
-.scans { background: var(--ink); color: var(--on-dark); padding: 16px 24px 20px; margin-top: 40px; }
+.scanblock { background: var(--ink); color: var(--on-dark); padding: 16px 24px 20px; margin-top: 40px; }
 .scans-head, .scan { display: grid; grid-template-columns: 184px minmax(0, 1fr) 208px; grid-template-areas: "who img val"; column-gap: 24px; }
 .scans-head { align-items: end; padding-bottom: 10px; font-size: 13px; line-height: 1.4; color: var(--on-dark-sub); }
 .scans-head .h-who { grid-area: who; }
@@ -278,10 +278,10 @@ a:hover { text-decoration-color: currentColor; }
 .status { display: flex; align-items: center; gap: 8px; margin-top: 24px; font-size: 16px; font-weight: 500; color: var(--amber); }
 .status svg { flex: none; }
 .case-title { margin-top: 10px; }
-.facts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 28px 0 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--hair); }
-.facts div { padding: 12px 16px 14px 0; }
-.facts dt { font-size: 13px; color: var(--sub); }
-.facts dd { margin: 2px 0 0; font-size: 17px; font-weight: 500; }
+dl.facts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 28px 0 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--hair); }
+dl.facts > div { padding: 12px 16px 14px 0; }
+dl.facts dt { font-size: 13px; color: var(--sub); }
+dl.facts dd { margin: 2px 0 0; font-size: 17px; font-weight: 500; }
 .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; row-gap: 40px; margin-top: 56px; }
 .two h2, .h-sm { font-size: 24px; margin-bottom: 12px; }
 .plain { list-style: none; border-top: 1px solid var(--ink); }
@@ -349,7 +349,7 @@ a:hover { text-decoration-color: currentColor; }
   .scantab td.snr .num { color: var(--on-dark); font-weight: 500; }
   .hero { grid-template-columns: minmax(0, 1fr); padding-top: 32px; row-gap: 16px; }
   .hero h1, .hero .lede { grid-column: 1 / -1; }
-  .scans { padding: 12px 12px 14px; margin-top: 28px; margin-inline: calc(-1 * var(--pad)); }
+  .scanblock { padding: 12px 12px 14px; margin-top: 28px; margin-inline: calc(-1 * var(--pad)); }
   .scans-head { grid-template-columns: minmax(0, 1fr); grid-template-areas: "img"; }
   .scans-head .h-who, .scans-head .h-val { display: none; }
   .scan { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "who val" "img img"; row-gap: 6px; padding-block: 8px; }
@@ -380,8 +380,8 @@ a:hover { text-decoration-color: currentColor; }
   .copyline { flex-direction: column; }
   .copyline button { border-left: 0; border-top: 1px solid var(--ink); }
   .sec + .foot, .changes-sec + .foot { margin-top: 72px; }
-  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .facts div:last-child { grid-column: 1 / -1; }
+  dl.facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  dl.facts > div:last-child { grid-column: 1 / -1; }
   .two { grid-template-columns: minmax(0, 1fr); margin-top: 40px; }
   .checks li { grid-template-columns: 28px minmax(0, 1fr); column-gap: 12px; }
   .checks .res { grid-column: 2; font-size: 15px; color: var(--sub); }
@@ -621,3 +621,6 @@ a:hover { text-decoration-color: currentColor; }
 
 /* long file names and data paths break anywhere rather than widen the page */
 .prov dd, .prov code { overflow-wrap: anywhere; min-width: 0; }
+
+/* a strip whose line is too faint to see says so under the picture */
+.scantab .plot .faint-note { margin: 6px 0 0; font-size: 13px; color: var(--on-dark-sub); }

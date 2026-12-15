@@ -75,6 +75,10 @@
    }
   ],
   "share_of_full_snr": 1.06,
+  "controls": [
+   46,
+   46
+  ],
   "session": {
    "outcome": "absent",
    "scans_counted": 4,

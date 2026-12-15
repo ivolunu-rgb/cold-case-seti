@@ -75,6 +75,10 @@
    }
   ],
   "share_of_full_snr": 0.45,
+  "controls": [
+   12,
+   46
+  ],
   "source": {
    "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_19/holding/spliced_blc0001020304050607_guppi_57817_07617_HIP39494_0014.gpuspec.0000.h5",
    "scan": 1,

@@ -79,6 +79,10 @@
    "times_sky": 89.3
   },
   "share_of_full_snr": 0.89,
+  "controls": [
+   46,
+   46
+  ],
   "source": {
    "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_18/holding/spliced_blc0001020304050607_guppi_57628_25874_Gj876_0009.gpuspec.0000.h5",
    "scan": 1,

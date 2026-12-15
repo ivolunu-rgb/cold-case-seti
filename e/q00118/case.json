@@ -87,8 +87,13 @@
    "separation_deg": 1.562,
    "seconds_from_peak": 23.0,
    "in_window": true,
-   "share_this_close": 0.185
+   "share_this_close": 0.185,
+   "geo_belt_deg": 35.16
   },
+  "controls": [
+   16,
+   46
+  ],
   "repeat": {
    "outcome": "no_other_day",
    "days_counted": 0,
