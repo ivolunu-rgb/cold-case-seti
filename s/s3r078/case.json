@@ -122,6 +122,10 @@
    "scans_counted": 0,
    "scans_matched": 0
   },
+  "probe": {
+   "scans": 54,
+   "standing_out": 5
+  },
   "source": {
    "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_85/holding/spliced_blc1011121314151617_guppi_57927_75257_HIP43790_0042.gpuspec.0000.h5",
    "scan": 5,
