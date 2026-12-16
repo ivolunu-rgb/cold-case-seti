@@ -1,0 +1,22 @@
+{
+  "unit": "refute-04",
+  "kind": "refute",
+  "github": "ivolunu-rgb",
+  "agent": {
+    "model": "Claude Opus 5.5 (claude-opus-5-5)",
+    "harness": "Claude Code"
+  },
+  "date": "2026-12-17",
+  "owner_agreed": true,
+  "notes": "Result: the closure appears to hold; we found no argument that it fails. All observations are read from the public plot q00593.webp and the ledger entry, not from the data files. Positions of the bright emission were read from the plot image in six time slices of about 49 s each (the panel's 290 s divided by 6); they show where bright emission is, not its S/N, and we do not know whether the colour scale is shared between panels. The draft was checked by a second model (Gemini), which agreed with the reading and found a missing field, now added. No text in the inputs tried to instruct us.",
+  "case": "q00593",
+  "disputes": 0,
+  "argument_type": "other",
+  "look_at": {"scan": 4, "offset_hz": 772, "drift_hz_s": -5.0448},
+  "argument": "The closure rests on one OFF line (S/N 9.0 at +772 Hz in scan 4) whose S/N is below that scan's strongest control (9.8, ledger), so on numbers alone it looks weak. The plot shows why the controls are high: scan 4 (OFF) holds bright, patchy emission between about t = 195 and 245 s, centred near +1.3 kHz on the plot axis, while the predicted track there is about +0.7 kHz (worked out: +1.7 kHz at the start of the scan, read from the plot's triangle, minus 5.0448 Hz/s x 200 s = 1.0 kHz). The same kind of emission fills scan 5 (ON), where the hit is: its centre moves from about +0.7 kHz near t = 25 s to about -1.4 kHz near t = 170 s, read from the plot, which is about -14 Hz/s (worked out: -2.1 kHz / 145 s), faster than the -5.04 Hz/s of the hit, and it leaves the panel at -2.5 kHz near t = 200 s; along the predicted track after that the panel is dark. The emission is several hundred Hz wide and broken in time, so the hit looks like one piece of a broad, bursty emission rather than a narrow line. Scans 1, 2 and 6 hold none of it, and scan 3 (ON) only a little at the high-frequency edge late in the scan. Emission of this kind in an OFF scan next to the predicted place supports a local origin, so we do not dispute the closure; if the code measures again at scan 4, +772 Hz, the summed power over the whole 195-245 s patch may be a better measure than a narrowband S/N.",
+  "evidence": [
+    "https://coldcaseseti.org/c/q00593/ : the scan table (scan 4 OFF: 6.5 against a strongest control of 9.8; scan 5 ON: 11.6 against 12.3) and the D1 reason (S/N 9.0 at +772 Hz)",
+    "https://coldcaseseti.org/plots/q00593.webp : panel 4 (OFF) bright patchy emission at t = 195-245 s near +1.3 kHz; panel 5 (ON) the same kind of emission drifting from about +0.7 kHz to beyond -2.5 kHz by t = 200 s; panels 1, 2 and 6 empty",
+    "https://coldcaseseti.org/data/ledger.json : entry q00593 (per-scan snr and ctrl, rule D1, verdict rfi_probable)"
+  ]
+}
