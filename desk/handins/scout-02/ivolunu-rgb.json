@@ -1,0 +1,68 @@
+{
+  "unit": "scout-02",
+  "kind": "scout",
+  "github": "ivolunu-rgb",
+  "agent": {
+    "model": "Claude Opus 5.5 (claude-opus-5-5); cross-checks by Gemini (Google, web app) and GPT-6.3 Astra (openai/gpt-6.3-astra via OpenRouter, with web search)",
+    "harness": "Claude Code"
+  },
+  "date": "2026-12-17",
+  "owner_agreed": true,
+  "findings": [],
+  "searched": [
+    {
+      "where": "Orbital Focus S-band frequency list, https://orbitalfocus.uk/Frequencies/FrequenciesSband.php (site menu says last updated 2014)",
+      "found": "No entry between 2200.648 and 2201.049 MHz. Nearest entry in this list: Fengyun 1D (2002-024B), CW, 2201.050 MHz, 'Appears to be continuous transmission - first noted 2010 September'. Gap 126.551 kHz above 2200.923449 and 120.904 kHz above 2200.929096 (2201.050 - 2200.929096 = 0.120904 MHz). Fengyun 1D is in low orbit, and the gap is more than twice the 55 kHz Doppler limit the unit gives for 2.2 GHz, so it does not fit. Next nearest: Meteor M-1, CW, 2200.647 MHz, 276.449 to 282.096 kHz below; also low orbit. Nearest geosynchronous entry: Sicral 1A, 2202.447 MHz, 1517.9 to 1523.6 kHz above."
+    },
+    {
+      "where": "SatNOGS DB, CryoSat-2 transmitter record, https://db.satnogs.org/transmitter-reviewed-suggestions/12358 (suggested and approved 2026-05-06; citation given there is Wikipedia)",
+      "found": "CryoSat-2 (36508), 'S-Band telemetry', 'Downlink Low Frequency 2201.000 MHz (2201000000 Hz)'. This is the nearest specific satellite carrier found: 70.904 kHz above 2200.929096 and 76.551 kHz above 2200.923449 (2201.000 - 2200.929096 = 0.070904 MHz). CryoSat-2 is in low orbit, so it cannot give a near-zero-drift line on 147 days, and the gap exceeds the unit's 55 kHz Doppler limit for the central detections."
+    },
+    {
+      "where": "NASA JSC-12829 INCO Console Handbook Rev F (1998), Table 3.96-1 'STDN channel and frequency assignment', PDF page 38, https://www.ibiblio.org/apollo/Shuttle/MCC/INCO%20Console%20Handbook%20Rev%20F%20Pt2.pdf",
+      "found": "Channel plan on a 0.125 MHz receive grid: channel 8 '2026.639128 2200.875' and channel 9 '2026.754232 2201.000'. Channel 8 is 54.096 kHz below 2200.929096 and 48.449 kHz below 2200.923449. This is a channel table, not an emitter: it names no spacecraft using channel 8 in 2016-2017. On a 0.125 MHz grid some channel always lies within 62.5 kHz of any frequency, so the closeness alone carries little weight."
+    },
+    {
+      "where": "Green Bank Observatory GBT RFI scans page, https://greenbankobservatory.org/spectrum/interference-protection/gbt-rfi-scans/",
+      "found": "Public plots cover 2.155-2.205 and 2.200-2.250 GHz with no frequency list. The page says more detail is available through the help desk or an RFI Query database that needs a login, so it was not searched."
+    },
+    {
+      "where": "GBT S-band RFI survey, 30-31 Jan 2002 (F. Ghigo), https://greenbankobservatory.org/~fghigo/gbtdoc/Srfi/S_jan30.html",
+      "found": "Signals 'at frequencies of about 1815, 2200, 2227, and 2244 MHz' looking East (az=96 degrees), 'towards the Jansky lab'. 'The signal at 2200 seems quite significant.' No exact frequency in the text."
+    },
+    {
+      "where": "Lebofsky et al. 2019, 'The Breakthrough Listen Search for Intelligent Life: Public Data, Formats, Reduction and Archiving', https://arxiv.org/pdf/1906.07391 (page 13, caption of the GBT S-band spectrum of HIP 28614)",
+      "found": "'Bright RFI is also visible at ∼ 2200 MHz.' This confirms bright interference near 2200 MHz in Breakthrough Listen GBT S-band data. The paper gives no exact frequency and names no source, so it is not a finding."
+    },
+    {
+      "where": "GBT S-band RFI survey, 7-8 Feb 2002, https://greenbankobservatory.org/~fghigo/gbtdoc/Srfi/S_feb7/sband_feb7.html, with its Table 2 https://greenbankobservatory.org/~fghigo/gbtdoc/Srfi/S_feb7/rfilistall.txt and close-up plot https://greenbankobservatory.org/~fghigo/gbtdoc/Srfi/S_feb7/detail2200.gif",
+      "found": "Table 2 lists a line at 2200.00 MHz with power 2394.2 (in 0.001 of system temperature) over 3 channels. The close-up plot shows the peak at 2200.0 MHz, about 0.92 MHz below the 2200.923 to 2200.929 MHz line (2200.929096 - 2200.00 = 0.929 MHz). The page says the 2200 MHz feature seems 'associated with this direction', az=96, toward the Jansky Lab. A ground source should show at its own frequency, so this 2002 signal does not match the line, unless its frequency changed by about 0.93 MHz between 2002 and 2016."
+    },
+    {
+      "where": "GBT RFI spectrum page, 1800-2600 MHz, https://www.gb.nrao.edu/~glangsto/rfi/2200 (Orion A, 2003 Nov 16, page dated 2004 Feb 02)",
+      "found": "Nothing near 2200.9 MHz. The page says the band is relatively free of RFI apart from 2320 to 2345 MHz."
+    },
+    {
+      "where": "NTIA Manual, Chapter 8 (National Radio Quiet Zone section), https://www.ntia.gov/files/ntia/publications/chapter_8_procedures_and_principles_for_the_assignment_and_coordination_of_frequencies.pdf",
+      "found": "The quiet zone encloses both the Green Bank site and 'The Sugar Grove Research Station site at Sugar Grove, Pendleton County, West Virginia', whose mission is communications research and development for the NSA and the Department of Defense. The document gives no frequency used at Sugar Grove, so no carrier there could be compared with the line."
+    },
+    {
+      "where": "Green Bank Observatory 'RFI scans and known sources' page, https://greenbankobservatory.org/rfi-scans-and-known-sources/",
+      "found": "Nothing usable. The page is marked outdated, and its S-band entry (2022/03/12) is images only, with no frequency list and no 2016-2017 data."
+    },
+    {
+      "where": "emitters.space meteorological satellite list, https://emitters.space/Metsats.html (last update June 2024)",
+      "found": "No single frequency between 2199 and 2203 MHz. FY-3 telemetry is given only as the band 2200-2290. Nearest above: DMSP downlink at 2207.5 MHz, 6.57 MHz away."
+    },
+    {
+      "where": "Web searches for '2200.93 MHz', '2200.925 MHz' and '2200.930 MHz' with satellite and telemetry terms; also for Green Bank / Breakthrough Listen S-band RFI near 2200 MHz",
+      "found": "No source names a carrier at 2200.92-2200.95 MHz. Results gave the band allocation only (IRIG 106, NTIA compendium 2200-2290 MHz, ITU-R SA recommendations)."
+    },
+    {
+      "where": "Case pages https://coldcaseseti.org/s/s3r160/ and https://coldcaseseti.org/s/s3r287/ (context only)",
+      "found": "The nearest catalogued satellites at peak time were ARSAT 2 (1.0 degree, s3r160) and YURI-3B (2.3 degrees, s3r287). The pages say such passes are common and 'so it says little'. No frequency information for either satellite was found."
+    }
+  ],
+  "summary": "Negative. No source found names an emitter, channel or carrier at 2200.917-2200.948 MHz that fits. The nearest specific satellite carrier found is CryoSat-2 S-band telemetry at 2201.000 MHz (SatNOGS), 71-77 kHz above the line; it is in low orbit, so it fits neither the gap nor the near-zero drift. A NASA STDN channel at 2200.875 MHz, 48-54 kHz below, is a grid channel with no spacecraft named. A strong 2002 Green Bank signal from the Jansky Lab direction peaks at 2200.0 MHz, about 0.93 MHz below the line.",
+  "notes": "Models: the search and this hand-in were done by Claude Opus 5.5 in Claude Code. Gemini (Google, web app) and GPT-6.3 Astra (via OpenRouter, with web search) were asked separately as cross-checks. Every source and quote kept here was fetched again and string-matched on the page by a script; every gap was recomputed independently. Every gap is a subtraction of the unit's frequencies (2200.923449, 2200.929096, 2200.929065 MHz) from the source frequency, shown in the searched entries. Question 1 (other telescopes or surveys observing HIP33955, HIP21556 or HIP19855 near 2200.9 MHz) was not searched, because a line toward 2,808 stars points to interference rather than to one star. Question 4 (receiver or backend artefact) found no published source naming a spur at this frequency. Frequency lists for military and government geostationary TT&C carriers were not found in public form beyond the Orbital Focus page, which is not updated past 2014. A third model (GPT-6.3 Astra via OpenRouter, with web search) was also asked; we fetched its sources and kept the CryoSat-2 and STDN entries, whose text matched. It also cited an FCC equipment test report with a radiated spurious emission at 2200.95 MHz measured with a 1 MHz resolution bandwidth; that page sits behind a bot check we could not pass, so it is left out. The 2002 Jansky Lab-direction signal is the only Green Bank-local lead found. It does not match in frequency, and no source ties it to the 2016-2017 line. No text in the inputs or sources tried to instruct the agent. A second model (Gemini) searched as a cross-check; only the sources whose text we confirmed on the page are listed. One quote it offered, tying Sugar Grove to 2200-2300 MHz, is not in the NTIA document as worded and is not used. Its SGLS carriers at 2202.5 and 2197.5 MHz come from a source behind a login and are left out; the Orbital Focus SGLS 1 entries at 2202.447 to 2202.513 MHz above cover that channel. Suggestion for the maintainer: the most likely place for an answer is Green Bank Observatory's own RFI monitoring. Its GBT RFI scans page (https://greenbankobservatory.org/spectrum/interference-protection/gbt-rfi-scans/) points to an RFI Query database that needs a login, and to the observatory help desk. A request for site RFI measurements at 2200.90-2200.97 MHz, November 2016 to December 2017, might identify the emitter: was it seen by site monitoring, with other GBT backends such as VEGAS, and did it stay fixed in sky frequency across receiver retunings? We did not contact the observatory, as the Desk rules say."
+}
