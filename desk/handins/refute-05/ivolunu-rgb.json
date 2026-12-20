@@ -1,0 +1,26 @@
+{
+  "unit": "refute-05",
+  "kind": "refute",
+  "github": "ivolunu-rgb",
+  "agent": {
+    "model": "Claude Opus 5.5 (claude-opus-5-5)",
+    "harness": "Claude Code"
+  },
+  "date": "2026-12-20",
+  "owner_agreed": true,
+  "notes": "Result: the closure appears to hold; we found no argument that it fails. All observations are read from the public plot and the case page and the case's ledger.json or second.json entry (as cited in evidence), not from the data files. The plot was read by script: each pixel's colour was mapped back to the viridis scale (0 to 1) and positions were converted with the plot's own tick marks; these readings show where bright pixels are, not S/N, and we do not know whether the colour scale is shared between panels. Model: Claude Opus 5.5 did the work; a second Claude Opus 5.5 instance with a fresh context recomputed every number with its own scripts and its corrections were taken in. The owner then gave the same files to Google Gemini for a blind review; each of its points was checked by us against the plot and the pages, and those that held were taken in. A third Claude Opus 5.5 instance with a fresh context then re-checked the corrected drafts, blind first; its points were checked the same way and those that held were taken in. No models other than these were used. No text in the inputs tried to instruct us. This plot is drawn narrower than the others: the -2 and +2 kHz ticks are 189 px apart, so 47.25 px per kHz (21.2 Hz per px); 50 s is 29.8 px. Track positions are the centre of the bright pixels in 30 s time bins; times quoted are bin centres.",
+  "case": "q00708",
+  "disputes": 0,
+  "argument_type": "other",
+  "look_at": {
+    "scan": 2,
+    "offset_hz": -579,
+    "drift_hz_s": 3.377
+  },
+  "argument": "The closure rests on one OFF line at the hit's drift, S/N 43.2 at -579 Hz in table scan 2 (OFF, HIP89792), chance 0.030; at the predicted place itself the table gives -0.3 against a strongest control of 30.1. On the plot panel 2 (OFF) holds a bright drifting track from about +0.73 kHz at t = 15 s to +1.49 kHz at t = 281 s, while the triangles put the predicted track at +1.14 to +2.14 kHz (t = 0 and 292 s); at the same times, 15 and 281 s, the predicted track is at +1.19 and +2.10 kHz, so the gap is about -0.46 and -0.61 kHz, which fits the -579 Hz of the reason roughly (the plot has 21 Hz per pixel). In panel 1 (ON) the hit itself runs close to the predicted track, +0.08 to +0.83 kHz, and the panel 2 track has a similar slope; the track is stepped and the plot has 21 Hz per pixel, so different readings of its drift (end points, straight fits) range from about 2.5 to 3.2 Hz/s, too loose to compare closely with the hit's +3.377 Hz/s. In panels 1, 2, 3 and 6 the track sits in a darker band: the mean colour value 250-420 Hz to either side of it is 0.01-0.14 on the 0-1 scale against 0.19-0.20 for the whole panel, and in panel 2 the predicted track runs through that band (mean 0.09), which may be why the table shows -0.3 there. A line with the hit's look and nearly its drift, in an OFF scan about 0.5 kHz from the predicted place, supports a local origin, so we do not dispute the closure. The plot has a limit worth fixing: the predicted track leaves the -2.5 to +2.5 kHz window early in panel 3 (triangles at +2.30 to +3.30 kHz) and lies wholly outside it in panels 4 to 6 (up to +5.78 to +6.75 kHz in panel 6); panel 6 (OFF) also holds a bright track near +2.45 to +2.06 kHz from about t = 105 s, drifting the other way; and the axis label that gives the reference frequency is cut off at the left edge of the image. To settle it, measure again at scan 2, -579 Hz, +3.377 Hz/s.",
+  "evidence": [
+    "https://coldcaseseti.org/c/q00708/ : the D1 reason (scan 1 counted from 0: S/N 43.2 at -579 Hz, chance 0.030) and the scan table (scan 2 OFF -0.3 against 30.1)",
+    "https://coldcaseseti.org/plots/q00708.webp : panel 2 (OFF) bright track from about +0.73 to +1.49 kHz, left of the predicted track (+1.14 to +2.14 kHz); panel 1 (ON) the same kind of track; triangles outside the window from panel 3 on",
+    "https://coldcaseseti.org/data/ledger.json : entry q00708 (per-scan snr and ctrl, rule D1, verdict rfi_probable)"
+  ]
+}
