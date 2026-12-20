@@ -1,0 +1,26 @@
+{
+  "unit": "refute-03",
+  "kind": "refute",
+  "github": "ivolunu-rgb",
+  "agent": {
+    "model": "Claude Opus 5.5 (claude-opus-5-5)",
+    "harness": "Claude Code"
+  },
+  "date": "2026-12-20",
+  "owner_agreed": true,
+  "notes": "Result: the closure appears to hold; we found no argument that it fails, but the plot and the page disagree on the drift (see argument). All observations are read from the public plot and the case page and the case's ledger.json or second.json entry (as cited in evidence), not from the data files. The plot was read by script: each pixel's colour was mapped back to the viridis scale (0 to 1) and positions were converted with the plot's own tick marks; these readings show where bright pixels are, not S/N, and we do not know whether the colour scale is shared between panels. Model: Claude Opus 5.5 did the work; a second Claude Opus 5.5 instance with a fresh context recomputed every number with its own scripts and its corrections were taken in. The owner then gave the same files to Google Gemini for a blind review; each of its points was checked by us against the plot and the pages, and those that held were taken in. A third Claude Opus 5.5 instance with a fresh context then re-checked the corrected drafts, blind first; its points were checked the same way and those that held were taken in. No models other than these were used. No text in the inputs tried to instruct us. Plot scale: 178.75 px per kHz (5.59 Hz per px); 50 s is 29.8 px, so a panel is about 292 s. Track positions are the centre of the bright pixels in 30 s time bins; times quoted are bin centres. Scan spacing from the plot's triangles: the top triangles stand at +0.001 and +0.973 kHz in panels 1 and 6, so (0.973-0.001)/5 = 0.194 kHz per scan, which at 0.574 Hz/s is about 339 s.",
+  "case": "q00551",
+  "disputes": 0,
+  "argument_type": "other",
+  "look_at": {
+    "scan": 2,
+    "offset_hz": -219,
+    "drift_hz_s": -0.9375
+  },
+  "argument": "The closure rests on one OFF line at the hit's drift, S/N 38.3 at -219 Hz in table scan 2 (OFF, Hip61837), chance 0.030; the table's own figure at the predicted place in that scan is 2.3. The plot is drawn for a drift of +0.5740 Hz/s from 1457.983551 MHz (its title and axis), while the page and ledger give -0.9375 Hz/s and 1457.983606 MHz, and the red triangles follow the +0.574 track (panel 1: +0.001 to +0.169 kHz). On the plot a bright track is seen in four panels: in panel 1 (ON) it stays within 0.05 kHz of the axis zero until about t = 180 s, then falls to -0.24 kHz by t = 281 s (-2.6 Hz/s: from -0.02 kHz at t = 195 s to -0.24 kHz at t = 281 s, centres of 30 s bins, that is -0.225 kHz in 86 s; a straight fit over the whole panel gives about -0.9 Hz/s); in panel 2 (OFF) it runs from -0.43 to -0.67 kHz (-0.92 Hz/s: -0.245 kHz in 266 s); in panel 3 (ON) from -0.78 to -1.49 kHz (-3.0 Hz/s: -0.713 kHz in 240 s); in panel 4 (OFF) a short piece sits near -1.45 kHz in the first minute, a little above where panel 3's track was heading, so we do not claim it is the same line; in panels 5 and 6 no bright track is visible on the plot. Across the gap between panels 1 and 2 (about 73 s between the last and first time bins, at the 339 s scan spacing the triangles imply) the track moves -0.185 kHz, -2.5 Hz/s, which matches the end of panel 1, so panels 1 to 3 read as one line whose drift changes, present in the OFF scan for the whole scan with a drift close to the hit's -0.94 Hz/s; with the page's own drift from 1457.983606 MHz and the 339 s spacing, the line in panel 2 sits about 0.13-0.18 kHz below the predicted place (our two readings), the same sign as the reason's -219 Hz and inside its 300 Hz window, but 40-90 Hz smaller; the plot's timing, with the scan spacing inferred from the triangles, may account for part of this. That supports a local origin, so we do not dispute the closure. One thing should be checked: which drift is right for this case, since the plotted +0.574 Hz/s track lies 0.6 to 2.1 kHz from the line in panels 2 to 4. To settle it, measure again at scan 2, -219 Hz, -0.9375 Hz/s, and at scan 4 near -1.45 kHz from 1457.983551 MHz in the first minute.",
+  "evidence": [
+    "https://coldcaseseti.org/c/q00551/ : the D1 reason (scan 1 counted from 0: S/N 38.3 at -219 Hz, chance 0.030), the drift -0.9375 Hz/s, and the scan table (scan 1 ON 201.5 against 18.4; scan 2 OFF 2.3 against 4.9)",
+    "https://coldcaseseti.org/plots/q00551.webp : title 'drift +0.5740 Hz/s', axis 'offset from 1457.983551 MHz'; a bright track in panels 1-3 (ON, OFF, ON) and a short piece in panel 4 (OFF), at the positions given in the argument",
+    "https://coldcaseseti.org/data/ledger.json : entry q00551 (freq 1457.983606, drift -0.9375, per-scan snr and ctrl, rule D1)"
+  ]
+}
