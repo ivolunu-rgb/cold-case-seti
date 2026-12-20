@@ -1,0 +1,26 @@
+{
+  "unit": "refute-02",
+  "kind": "refute",
+  "github": "ivolunu-rgb",
+  "agent": {
+    "model": "Claude Opus 5.5 (claude-opus-5-5)",
+    "harness": "Claude Code"
+  },
+  "date": "2026-12-20",
+  "owner_agreed": true,
+  "notes": "Result: the closure appears to hold; we found no argument that it fails. All observations are read from the public plot and the case page and the case's ledger.json or second.json entry (as cited in evidence), not from the data files. The plot was read by script: each pixel's colour was mapped back to the viridis scale (0 to 1) and positions were converted with the plot's own tick marks; these readings show where bright pixels are, not S/N, and we do not know whether the colour scale is shared between panels. Model: Claude Opus 5.5 did the work; a second Claude Opus 5.5 instance with a fresh context recomputed every number with its own scripts and its corrections were taken in. The owner then gave the same files to Google Gemini for a blind review; each of its points was checked by us against the plot and the pages, and those that held were taken in. A third Claude Opus 5.5 instance with a fresh context then re-checked the corrected drafts, blind first; its points were checked the same way and those that held were taken in. No models other than these were used. No text in the inputs tried to instruct us. Plot scale: the -2 and +2 kHz ticks are 715 px apart, so 178.75 px per kHz (5.59 Hz per px); 50 s of time is 29.8 px.",
+  "case": "q00544",
+  "disputes": 0,
+  "argument_type": "other",
+  "look_at": {
+    "scan": 2,
+    "offset_hz": -8.2,
+    "drift_hz_s": -0.0383
+  },
+  "argument": "The closure rests on one OFF line, S/N 13.1 at -8.2 Hz in table scan 2 (OFF, Hip13957), where 2 of 46 control windows hold one as strong (chance 0.038); the strongest control in that scan is 22.1 (page table). The hit is seen in one scan only, table scan 5 (ON), at 117.4 against a strongest control of 83.3, so the same window holds another line of 83.3 in that scan. On the plot, panel 5 is filled across the whole -2.5 to +2.5 kHz window with short bright streaks for most of the scan (sparser at about t = 130-175 s), and the bright columns repeat at a step of about 62.4 Hz (autocorrelation peaks at 11.1, 22.2, 55.9, 67.0 and 145.1 px at 178.75 px per kHz, that is 62.1, 62.1, 62.5, 62.5 and 62.4 Hz per step for 1, 2, 5, 6 and 13 steps; 0.59 at 11 px by our reading, against a random 95% maximum of 0.11; a Fourier transform of the same columns is strongest at half that step, about 31.2 Hz, which suggests teeth between the main ones). Panel 2 (OFF) shows streaks of the same kind from about t = 150 s, with bright pixels within 17 Hz of the predicted track from about t = 210 s to the end of the scan (about 0.8 to 1.0 on the 0-1 scale), where the D1 line was measured; at 5.6 Hz per pixel the plot cannot tell which tooth that is. Whether these OFF streaks share the ON comb's step the plot does not show: with the tooth positions fixed by panel 5, 4 of 12 bright OFF streaks fall on a tooth, no more than chance (4.0), so we do not claim the OFF line is a tooth of that comb. Even so, a line at the predicted place in an OFF scan, while a comb of streaks fills the ON scan, supports a local origin, and we do not dispute the closure. To settle it, measure again at scan 2, -8.2 Hz, in the last 90 s of the scan, and test scan 5 for a comb at a step near 62.4 Hz or its half, 31.2 Hz (rule D2).",
+  "evidence": [
+    "https://coldcaseseti.org/c/q00544/ : the D1 reason (scan 1 counted from 0: S/N 13.1 at -8.2 Hz, 2 of 46 control windows, chance 0.038) and the scan table (scan 2 OFF 13.1 against 22.1; scan 5 ON 117.4 against 83.3)",
+    "https://coldcaseseti.org/plots/q00544.webp : panel 5 (ON) streaks across the whole window, spaced about 62.4 Hz (with teeth at half that step); panel 2 (OFF) streaks from about t = 150 s (not shown to share that spacing), bright at the predicted track from about t = 210 s",
+    "https://coldcaseseti.org/data/ledger.json : entry q00544 (per-scan snr and ctrl, rule D1, verdict rfi_probable)"
+  ]
+}
