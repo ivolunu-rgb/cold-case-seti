@@ -1,0 +1,26 @@
+{
+  "unit": "refute-11",
+  "kind": "refute",
+  "github": "ivolunu-rgb",
+  "agent": {
+    "model": "Claude Opus 5.5 (claude-opus-5-5)",
+    "harness": "Claude Code"
+  },
+  "date": "2026-12-20",
+  "owner_agreed": true,
+  "notes": "Result: the closure appears to hold; we found no argument that it fails. All observations are read from the public plot and the case page and the case's ledger.json or second.json entry (as cited in evidence), not from the data files. The plot was read by script: each pixel's colour was mapped back to the viridis scale (0 to 1) and positions were converted with the plot's own tick marks; these readings show where bright pixels are, not S/N, and we do not know whether the colour scale is shared between panels. Model: Claude Opus 5.5 did the work; a second Claude Opus 5.5 instance with a fresh context recomputed every number with its own scripts and its corrections were taken in. The owner then gave the same files to Google Gemini for a blind review; each of its points was checked by us against the plot and the pages, and those that held were taken in. A third Claude Opus 5.5 instance with a fresh context then re-checked the corrected drafts, blind first; its points were checked the same way and those that held were taken in. No models other than these were used. No text in the inputs tried to instruct us. Plot scale: 178.75 px per kHz (5.59 Hz per px). The companion has no page or plot of its own that we found, so we could not look at it; it is not a case in ledger.json or second.json.",
+  "case": "s3r092",
+  "disputes": 0,
+  "argument_type": "other",
+  "look_at": {
+    "scan": 4,
+    "offset_hz": 0.0,
+    "drift_hz_s": -0.5644
+  },
+  "argument": "The closure rests on D8: a companion at 1380.809298 MHz that rises and falls with the signal is itself closed by D1, a line within 300 Hz of its predicted place in 3 of 3 OFF scans (S/N 214.6 at -45 Hz in scan 1 counted from 0), chance 0.007. The signal's own OFF scans also hold strong power at its predicted place, 99.8, 154.0 and 63.1 (table scans 2, 4 and 6), though below their strongest controls of 190.0, 288.1 and 421.7. On the plot all six panels, ON and OFF alike, hold many short drifting segments across the whole -2.5 to +2.5 kHz window, and in every panel the pattern of bright columns repeats at a step of about 1.0 kHz (best autocorrelation lag 179 px in each panel, 0.44-0.60 by our reading against a random 95% maximum of 0.11-0.13; with all panels summed, 1, 2 and 3 steps give 1000.3, 1000.5 and 999.8 Hz at 178.75 px per kHz). The companion lies 307,999 Hz above the signal (1380.809298 - 1380.501299 MHz), far outside the plot, so the plot cannot tell whether the two belong to the same pattern. A signal sitting in a 1 kHz pattern seen in all six scans, ON and OFF, looks local in any case, and rising and falling with a companion closed in 3 of 3 OFF scans points the same way; we do not dispute it. A general caveat on D8: in a band this crowded (the page counts 569 stars with catalogue signals within 1 kHz) two unrelated lines could rise and fall together with the overall interference level, so the frequency relation matters more than the co-variation alone. To settle it without D8, test the signal's own OFF scans for a comb at a step near 1 kHz (rule D2); scan 4 is where its own power is highest (154.0), and D1 may not have fired there because the strongest control, 288.1, is stronger still, as a comb filling the controls would make it.",
+  "evidence": [
+    "https://coldcaseseti.org/s/s3r092/ : the D8 reason (companion 1380.809298 MHz closed by D1 in 3 of 3 OFF scans, S/N 214.6 at -45 Hz, chance 0.007), the scan table (OFF 99.8, 154.0, 63.1 against 190.0, 288.1, 421.7) and '569 stars within 1 kHz'",
+    "https://coldcaseseti.org/plots/s3r092.webp : all six panels hold short drifting segments across the window; the pattern repeats about every 1.0 kHz in each panel",
+    "https://coldcaseseti.org/data/second.json : entry s3r092 (freq 1380.501299, per-scan snr and ctrl, rule D8, verdict rfi_probable)"
+  ]
+}
