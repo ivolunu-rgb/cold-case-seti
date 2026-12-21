@@ -1,0 +1,56 @@
+{
+  "unit": "scout-13",
+  "kind": "scout",
+  "github": "ivolunu-rgb",
+  "agent": {
+    "model": "Claude Opus 5.6 (claude-opus-5-6)",
+    "harness": "Claude Code"
+  },
+  "date": "2026-12-22",
+  "owner_agreed": true,
+  "findings": [],
+  "searched": [
+    {
+      "where": "DRIFT, the NRAO public interference monitor: 136 GBT S-band scans from 2014, 2015, 2017 and 2019-2021, 2036-2050 MHz, through https://drift.nrao.edu/api/readings (example: https://drift.nrao.edu/api/readings?plot_type=spectral&scale=linear&min_frequency=2.0381&max_frequency=2.0382&scan_id=01B65SYN3ZHVEW21G2PKZDAJ91&zoom_level=4)",
+      "found": "Nothing at the line. We scored each frequency bin (92 kHz) by its height above the scan median in robust standard deviations, in the 123 scans that have such bins. The bins at 2038.4-2038.5 MHz pass 5 in one scan, 2021-01-05, whose peak is lower, at 2037.9 MHz. Nearest peak in 2017: the 2038.123 MHz bin on 2017-01-11 (score about 9), -315.1 kHz from 2038.438076. That gap is several bins wide, so it is not a match. The archive has no scan nearer to the event than that one, four weeks before."
+    },
+    {
+      "where": "Star identity: https://en.wikipedia.org/wiki/Aldebaran (SIMBAD and VizieR answered \"currently unavailable\" on 2026-12-22)",
+      "found": "HIP 21421 is Aldebaran (Alpha Tauri); the page gives RA 04 h 35 m 55.239 s, Dec +16 deg 30 min 33.5 s, which is the unit's position."
+    },
+    {
+      "where": "Text of Enriquez et al. 2017 https://arxiv.org/pdf/1709.03491 , Price et al. 2020 https://arxiv.org/pdf/1906.07750 , and the 2024 GBT archive search https://arxiv.org/pdf/2412.05786 , searched for \"21421\" (first two also for \"Aldebaran\" and \"GJ 171\")",
+      "found": "Nothing. Only the paper PDFs were searched, not their online target or event tables. One web search for HIP21421 with S band also gave nothing."
+    },
+    {
+      "where": "FCC licence search (ULS), https://wireless2.fcc.gov/UlsApp/UlsSearch/searchAdvanced.jsp",
+      "found": "Not searched: the site returned \"Access Denied\" (403). Broadcast-auxiliary licences near Green Bank are therefore unchecked. Federal assignments in the band were not looked for beyond the NTIA band compendium, whose text names no carrier near the lines."
+    },
+    {
+      "where": "SatNOGS DB transmitter list, https://db.satnogs.org/api/transmitters/?format=json (5,224 records, uplink and downlink fields in 2025-2110 MHz)",
+      "found": "Nearest: 2030.4 MHz uplink (NORAD 98494), -8038.1 kHz from 2038.438076. Not a match."
+    },
+    {
+      "where": "NASA JSC-12829 INCO Console Handbook Rev F, Table 3.96-1 \"STDN channel and frequency assignment\", https://www.ibiblio.org/apollo/Shuttle/MCC/INCO%20Console%20Handbook%20Rev%20F%20Pt2.pdf",
+      "found": "Nearest grid channels: 111 at 2038.379736 MHz, -58.3 kHz from 2038.438076, and 112 at 2038.494840 MHz, +56.8 kHz from 2038.438076. The grid step is 115.104 kHz, so any frequency lies within 57.6 kHz of a channel; no spacecraft is named for these channels, and a ground transmitter would sit on its own frequency. Not a match."
+    },
+    {
+      "where": "emitters.space meteorological satellite list, https://emitters.space/Metsats.html",
+      "found": "Nearest uplink: LRIT at 2037.640 MHz, on a satellite the page describes as centred on Korea, -798.1 kHz from 2038.438076. Not a match."
+    },
+    {
+      "where": "47 CFR 74.602 broadcast-auxiliary channels, https://www.law.cornell.edu/cfr/text/47/74.602",
+      "found": "The line is inside channel A2r, 2037.5-2049.5 MHz. The middle of the channel, 2043.5 MHz (our arithmetic), is +5061.9 kHz from 2038.438076. This is band context, not a finding."
+    },
+    {
+      "where": "Green Bank 2002 S-band surveys: table https://greenbankobservatory.org/~fghigo/gbtdoc/Srfi/S_feb7/rfilistall.txt and memo https://www.gb.nrao.edu/~fghigo/gbtdoc/Srfi/sband_survey_feb02.pdf",
+      "found": "The table has no entry between 2025 and 2099 MHz. The memo's lists contain 2040.00 MHz, +1561.9 kHz from 2038.438076. Not a match."
+    },
+    {
+      "where": "Receiver or backend artefact",
+      "found": "No published source naming a spur at this frequency was found; no dedicated search of instrument papers was made beyond the papers above, so this question stays open."
+    }
+  ],
+  "summary": "Negative: no source found names an emitter, channel or carrier at 2038.435-2038.446 MHz. The nearest specific entries are NASA STDN grid channels 58.3 kHz below and 56.8 kHz above, which name no spacecraft and are no match. Green Bank's public monitor shows nothing recurring at the line; its nearest peak in 2017 is about 315 kHz lower. The near-zero drift and the 0.5 kHz comb look like a man-made digital signal, but the emitter is not identified and the case stays open.",
+  "notes": "Method: web searches and downloaded sources, read by script; gaps are source frequency minus line, in kHz. Structure, our measurement on the published plot: the short strokes in the first scan lie on a comb of 0.5 kHz (our fits give 498 to 500 Hz, coherence 0.98), and the three listed lines are 3.001 and 7.999 kHz apart, whole kHz within the 2.8 Hz channel. A comb that regular looks like a periodic digital signal; that is a reading, not an identification. At the start of the scan the star was 67 degrees above the Green Bank horizon (our calculation), and the case file (https://coldcaseseti.org/e/q00177/case.json, geo_belt_deg) puts the geostationary belt 22.6 degrees away, so an emitter on the ground or in that belt would have come in through the sidelobes. Monitor scores are heights above the median of 2036-2050 MHz in one scan, divided by 1.4826 times the median absolute deviation. The monitor bins are 92 kHz wide, so it cannot show a narrow line as such; no scan was made on the event's date, and scans from other years in the archive (2009-2013, 2022 on) were not read. Suggestion: list all lines of the first scan at 2037.5-2039.5 MHz with their spacings; the strongest one is probably the carrier to look up. Nobody was contacted and nothing was downloaded from Breakthrough Listen servers. No text in the inputs or sources tried to instruct the agent. The hand-in was checked before sending: the owner gave an earlier version to Google Gemini for a blind review, each of its points was compared with the sources and those that held were taken in; a second Claude instance with a fresh context then rechecked the numbers and its confirmed corrections were taken in."
+}
