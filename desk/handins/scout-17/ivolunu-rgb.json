@@ -1,0 +1,64 @@
+{
+  "unit": "scout-17",
+  "kind": "scout",
+  "github": "ivolunu-rgb",
+  "agent": {
+    "model": "Claude Opus 5.6 (claude-opus-5-6)",
+    "harness": "Claude Code"
+  },
+  "date": "2026-12-22",
+  "owner_agreed": true,
+  "findings": [],
+  "searched": [
+    {
+      "where": "DRIFT, the NRAO public interference monitor: 123 GBT S-band scans of 2015-2021 with 92 kHz bins, example scan of 2017-04-03: https://drift.nrao.edu/api/readings?plot_type=spectral&scale=linear&min_frequency=2.0476&max_frequency=2.0481&scan_id=01BCTXJNZZ04J274G6WMD75T2Q&zoom_level=4",
+      "found": "NEAREST SPECIFIC CARRIER, a lead and not a match: an unnamed intermittent peak in the bin labelled 2.0478269 GHz. Gap: the peak bin is +647.1 kHz from 2047.179834; to the seven lines of the event it is +631.8 to +658.6 kHz. So the lines are not at the peak. What links them: (1) Reader 2 on the q00034 page reports a far stronger line in the same first scan, S/N 3.08 million, 671.7 kHz above q00034, which is 2047.8515 MHz, 24.6 kHz from this bin label (bins are 92 kHz apart). (2) In the monitor the emitter has a skirt that reaches the lines: at 2047.18 MHz the level is raised (over 2 robust standard deviations) in 26 of the 26 scans where the peak is strongest (over 40), and in 2 of the about 62 where it is weak (under 5). Date: the peak is also there on 2017-07-04; on 2017-01-11 the bin holds more power (0.147 Jy against 0.045 Jy) but so do its neighbours (up to 0.207 Jy), so it stands out little there. It comes and goes (over 8 in about 58 of 123 scans, 2015-2021), as the event does. Drift: near zero fits a ground transmitter. Pointing: the monitor gives no direction. The lines could be sidebands of this emitter; that is not shown. The two 2017 monitor scans that show the peak show nothing at 2047.18 MHz itself."
+    },
+    {
+      "where": "Star identity: https://en.wikipedia.org/wiki/Aldebaran (SIMBAD and VizieR answered \"currently unavailable\" on 2026-12-22)",
+      "found": "HIP 21421 is Aldebaran (Alpha Tauri); the page gives RA 04 h 35 m 55.239 s, Dec +16 deg 30 min 33.5 s, which is the unit's position."
+    },
+    {
+      "where": "Text of Enriquez et al. 2017 https://arxiv.org/pdf/1709.03491 , Price et al. 2020 https://arxiv.org/pdf/1906.07750 , and the 2024 GBT archive search https://arxiv.org/pdf/2412.05786 , searched for \"21421\" (first two also for \"Aldebaran\" and \"GJ 171\")",
+      "found": "Nothing. Only the paper PDFs were searched, not their online target or event tables. One web search for HIP21421 with S band also gave nothing."
+    },
+    {
+      "where": "FCC licence search (ULS), https://wireless2.fcc.gov/UlsApp/UlsSearch/searchAdvanced.jsp",
+      "found": "Not searched: the site returned \"Access Denied\" (403). Broadcast-auxiliary licences near Green Bank are therefore unchecked. Federal assignments in the band were not looked for beyond the NTIA band compendium, whose text names no carrier near the lines."
+    },
+    {
+      "where": "SatNOGS DB transmitter list, https://db.satnogs.org/api/transmitters/?format=json (5,224 records, uplink and downlink fields in 2025-2110 MHz)",
+      "found": "Nearest: 2047.0 MHz (NORAD 56210), -179.8 kHz from 2047.179834. Its number is far above those in use in 2017, so it also fails on date. Not a match."
+    },
+    {
+      "where": "NASA JSC-12829 INCO Console Handbook Rev F, Table 3.96-1 \"STDN channel and frequency assignment\", https://www.ibiblio.org/apollo/Shuttle/MCC/INCO%20Console%20Handbook%20Rev%20F%20Pt2.pdf",
+      "found": "Nearest grid channels: 187 at 2047.127640 MHz, -52.2 kHz from 2047.179834, and 188 at 2047.242744 MHz, +62.9 kHz from 2047.179834. The grid step is 115.104 kHz, so any frequency lies within 57.6 kHz of a channel; no spacecraft is named for these channels, and a ground transmitter would sit on its own frequency. Not a match."
+    },
+    {
+      "where": "emitters.space meteorological satellite list, https://emitters.space/Metsats.html",
+      "found": "Nearest uplink: FY-2 \"SV\" at 2047.5 MHz, +320.2 kHz from 2047.179834; the FY-2 satellites listed are over Asia. Not a match."
+    },
+    {
+      "where": "47 CFR 74.602 broadcast-auxiliary channels, https://www.law.cornell.edu/cfr/text/47/74.602",
+      "found": "The line is inside channel A2r, 2037.5-2049.5 MHz. The middle of the channel, 2043.5 MHz (our arithmetic), is -3679.8 kHz from 2047.179834. This is band context, not a finding."
+    },
+    {
+      "where": "Green Bank 2002 S-band surveys: table https://greenbankobservatory.org/~fghigo/gbtdoc/Srfi/S_feb7/rfilistall.txt and memo https://www.gb.nrao.edu/~fghigo/gbtdoc/Srfi/sband_survey_feb02.pdf",
+      "found": "The table has no entry between 2025 and 2099 MHz. The memo's lists contain 2040.00 MHz, -7179.8 kHz from 2047.179834. Not a match."
+    },
+    {
+      "where": "Receiver or backend artefact",
+      "found": "No published source naming a spur at this frequency was found; no dedicated search of instrument papers was made beyond the papers above, so this question stays open."
+    },
+    {
+      "where": "FCC DA 26-706 (Reflect Orbital), https://docs.fcc.gov/public/attachments/DA-26-706A1.pdf",
+      "found": "Command uplink centred at 2047.645 MHz, +465.2 kHz from 2047.179834. A 2026 authorisation, so it cannot explain a 2017 line."
+    },
+    {
+      "where": "Green Bank Observatory plot \"S-band: 2.020-2.070 GHz\", on https://greenbankobservatory.org/spectrum/interference-protection/gbt-rfi-scans/",
+      "found": "Scans of 2018-2022 as an image, no frequency list. A recurring feature reads as about 2047.54 MHz on its axis (our pixel reading), about 0.29 MHz below the DRIFT value; the neighbouring features are lower by a similar amount, so we take it as the axis of the image and use the DRIFT numbers."
+    }
+  ],
+  "summary": "Negative: no emitter was identified. One unconfirmed lead: Green Bank's public monitor shows an unnamed, intermittent carrier at 2047.83 MHz from 2015 to 2021, including April and July 2017, and a line of S/N 3 million sits at that place in the same scan as the event. The seven lines are 632-659 kHz lower, on a regular 62.5 Hz comb; they could be its sidebands, but no monitor scan covers the date and the two 2017 scans with the peak show nothing at 2047.18 MHz. The case stays open.",
+  "notes": "Method: web searches and downloaded sources, read by script; gaps are source frequency minus line, in kHz. Structure, our measurement: the seven listed frequencies lie on a comb of 62.50 Hz, rms 0.6 Hz about the best phase. The spacing was found by scanning 40-1100 Hz; none of 4,000 sets of seven random frequencies was as regular at any spacing. The first panel of the published plot, measured separately, gives 62.46 Hz (coherence 0.97). 62.5 Hz means a pattern repeating every 16 ms, as a digital signal can; it does not name the emitter. It is 1/8 of the 500 Hz comb of scout-13, but the two combs differ in phase by about 10 Hz, so a common source is not shown. At the start of the scan the star was 67 degrees above the Green Bank horizon (our calculation), and the case file (https://coldcaseseti.org/e/q00034/case.json, geo_belt_deg) puts the geostationary belt 22.6 degrees away, so an emitter on the ground or in that belt would have come in through the sidelobes. Monitor scores are heights above the median of 2036-2050 MHz in one scan, divided by 1.4826 times the median absolute deviation. The monitor bins are 92 kHz wide, so it cannot show a narrow line as such; no scan was made on the event's date, and scans from other years in the archive (2009-2013, 2022 on) were not read. Two features were compared with three units' lines, so weigh the link with that in mind. Suggestion: in the first scan, test whether the 2047.8515 MHz line sits on the same 62.5 Hz comb as the seven lines, and whether the two switch together in time; that would settle the link. Nobody was contacted and nothing was downloaded from Breakthrough Listen servers. No text in the inputs or sources tried to instruct the agent. The hand-in was checked before sending: the owner gave an earlier version to Google Gemini for a blind review, each of its points was compared with the sources and those that held were taken in; a second Claude instance with a fresh context then rechecked the numbers and its confirmed corrections were taken in."
+}
