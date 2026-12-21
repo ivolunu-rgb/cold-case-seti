@@ -1,0 +1,84 @@
+{
+  "unit": "scout-57",
+  "kind": "scout",
+  "github": "ivolunu-rgb",
+  "agent": {
+    "model": "Claude Opus 5.6 (claude-opus-5-6)",
+    "harness": "Claude Code"
+  },
+  "date": "2026-12-22",
+  "owner_agreed": true,
+  "findings": [
+    {
+      "type": "transmitter",
+      "claim": "FAA Order 6050.32B, Figure 13-9, lists 1352.81 MHz among the transmit frequencies of the ARSR-4 long-range radar.",
+      "source_url": "https://www.faa.gov/documentlibrary/media/order/6050_32b_with_chg_1_and_2_incorporated.pdf",
+      "quote": "10 49.9685 1502.99 1259.60 1342.46 1269.96 1352.81",
+      "fits": "Page 151 of the order (PDF page 118), crystal 10, set 2, higher frequency. Gap: 1352.81 MHz is -482.4 kHz from the line (1352.81 - 1353.292393). The order gives this radar the emission designator 5M00P0N, a 5 MHz wide pulsed emission, so the line would lie inside the emission of a radar on this channel. This is a channel of a named system, not an identification. Against: the table's channels near here are 2.59 MHz apart, so any frequency there lies within 482 kHz of one about 37% of the time (2 x 0.4824 / 2.59); we found no source for an ARSR-4 near Green Bank or for the channels any site used in 2016. Event shape: power in one or two samples and a patch about 1.3 kHz wide are not a steady carrier, but a radar on a fixed frequency should show in most samples (NTIA's 5 to 6 turns a minute for these radars is 1.5 to 1.8 turns per 18.254 s sample). The order says the ARSR-4 can hop in frequency but works day to day on two assigned frequencies. Drift: +3.53 Hz/s says little for a patch this wide. Pointing: a ground radar would come in through the sidelobes or by reflection; nothing shows it."
+    }
+  ],
+  "searched": [
+    {
+      "where": "FAA Order 6050.32B with changes 1 and 2, https://www.faa.gov/documentlibrary/media/order/6050_32b_with_chg_1_and_2_incorporated.pdf",
+      "found": "See the finding. The neighbouring ARSR-4 channels in Figure 13-9 are 1350.22 MHz (-3072.4 kHz from the line) and 1355.40 MHz (+2107.6 kHz). Text on PDF page 118: \"Although the ARSR-4 can operate and frequency hop throughout the 1215-1400 MHz band, day-to-day frequency assignments/operations are confined to two frequencies\". No station list is given there."
+    },
+    {
+      "where": "NTIA Federal Spectrum Compendium, 1350-1390 MHz (1 Dec 2015), https://www.ntia.gov/files/ntia/publications/compendium/1350.00-1390.00_01DEC15.pdf",
+      "found": "A system-level lead, no channel. Quote: \"Surveillance Radar (ARSR) system operates in the 1350-1370 MHz portion of the band\". The line lies 3292.393 kHz above the lower edge of that portion. The document also describes military tactical radars, tactical radio relay (most assignments in 1370-1390 MHz) and an air-ground-air system for GPS-derived aircraft positions in 1352-1390 MHz. No station, assignment or channel at 1353.292 MHz is given. The coverage maps for 1350-1355 MHz were not read."
+    },
+    {
+      "where": "Radar characteristics, Recommendation ITU-R M.1463-2, https://www.itu.int/dms_pubrec/itu-r/rec/m/R-REC-M.1463-2-201302-S!!MSW-E.docx",
+      "found": "No absolute channel list. It describes a radar with 44 channel pairs separated by 82.854 MHz, one with 20 channels in 8.96 MHz steps, and one tunable in 0.1 MHz steps. A 0.1 MHz raster has a step within 50 kHz of any frequency, so closeness to such a step would mean nothing and is not offered as a match."
+    },
+    {
+      "where": "Green Bank RFI scan plots, L-band 1.325-1.375 GHz, https://greenbankobservatory.org/spectrum/interference-protection/gbt-rfi-scans/ (image L_1.325_1.375.jpg, read by pixel position)",
+      "found": "A faint, unidentified, intermittent vertical line at about 1353.0 MHz, probably the same as the 1353.011 MHz peak in the monitor entry below. Stronger persistent lines are read at about 1360.28 and 1350.00 MHz. The plot also shows a strong broad event around the start of 2023 that covers 1353.3 MHz. The time axis labels run from 19 to 24, so June 2016 does not appear to be covered."
+    },
+    {
+      "where": "NRAO DRIFT, the public interference monitor: 20 GBT L-band scans of 2014-2015 and 19 of 2019-2020, picked evenly from the list, 1340-1366 MHz, through https://drift.nrao.edu/api/readings (example: https://drift.nrao.edu/api/readings?plot_type=spectral&scale=linear&min_frequency=1.3529&max_frequency=1.3531&scan_id=01DZSP3EC011HE2H0XKGNBYD3D&zoom_level=4)",
+      "found": "Nearest carrier seen at Green Bank: an unnamed narrow peak in the 1.353011 GHz bin, 281.4 kHz below the line; it passes 8 robust standard deviations in 6 of the 19 scans of 2019-2020 and in none of the 20 of 2014-2015. Next, a one-bin peak at 1.353706 GHz on 2015-01-25 only, 413.6 kHz above the line. Neither is a match. At the line itself no scan passes 8; the highest, 7.6 on 2020-02-07, comes with raised power across the band. The monitor lists no L-band scan for 2016 to 2018, so the event's year is not covered."
+    },
+    {
+      "where": "GBT L-band RFI table from tests of 15 February 2003, https://www.gb.nrao.edu/~glangsto/rfi/lband/",
+      "found": "The table lists 1.311 to 1.375 GHz as \"Periodic Narrow lines\", with no source named. The range includes the line, but no individual frequencies are given and the tests are 13 years earlier. Named entries nearest to the line are the 1.381 GHz GPS line and the 1.292 GHz radar."
+    },
+    {
+      "where": "NRAO Electronics Division Internal Report 316 (2006), https://www.gb.nrao.edu/electronics/edir/edir316.pdf",
+      "found": "The strong radar at Green Bank is an ARSR-3 near Bedford, VA, about 106 km away, at 1256 and 1292 MHz. The measured carrier is close to 1292.15 MHz, 61142 kHz below the line. Not a match."
+    },
+    {
+      "where": "Auld et al., Arecibo Galaxy Environment Survey precursor observations, https://arxiv.org/pdf/astro-ph/0607452",
+      "found": "Interference at \"1350 MHz (FAA radar)\" and 1381 MHz (GPS L3), seen at Arecibo in Puerto Rico. The nominal 1350 MHz is 3292.393 kHz below the line, and the site is a different one. Not a match."
+    },
+    {
+      "where": "GPS L3 at 1381.05 MHz (NTIA compendium above) and the satellite note on the case page",
+      "found": "The line is 27757.607 kHz below L3; 25 ppm at the line is 33.832 kHz. Not a match. The page lists only CXO, 8.8 degrees away, and says a pass that close happens 97% of the time that night. No other downlink at 1353.292 MHz was found in web searches."
+    },
+    {
+      "where": "Price et al. 2020, https://arxiv.org/pdf/1906.07750",
+      "found": "HIP 31703 and HD 45947 do not occur in the text of the paper. The unit's own observation is from this survey. Table 6 lists 1350-1390 MHz among bands with high hit densities, as air traffic control. That is a band, not a carrier."
+    },
+    {
+      "where": "Enriquez et al. 2017, https://arxiv.org/pdf/1709.03491; Ma et al. 2023, https://arxiv.org/pdf/2301.12670; the 2024 GBT archive search, https://arxiv.org/pdf/2412.05786; Margot et al. 2021, https://arxiv.org/pdf/2011.05265",
+      "found": "No mention of HIP 31703 or HD 45947 in the text of these papers. Ma et al. list a signal at 1351.625410 MHz toward HIP 54677, 1666.983 kHz below this line and toward another star. Machine-readable target tables published separately were not opened."
+    },
+    {
+      "where": "Web searches for HIP 31703 and HD 45947 with radio, SETI and L-band",
+      "found": "Nothing beyond catalogue entries. The ARICNS page https://wwwadd.zah.uni-heidelberg.de/datenbanken/aricns/cnspages/4c03550.htm confirms HD 45947 = HIP 31703."
+    },
+    {
+      "where": "Receiver and backend: MacMahon et al. 2018, https://arxiv.org/pdf/1707.06024; GBT L-band baseline page, https://www.gb.nrao.edu/GBT/baseline/subpages/phenomena/lband.html",
+      "found": "No spur or clock harmonic at the line found in the text. The baseline page describes ripples of about 1.5 to 10 MHz, not kHz-wide short features. The position of the line within the backend's coarse channels was not checked."
+    },
+    {
+      "where": "Federal documents and sites that could not be read: DTIC ADA327689; the fortwiki radar site list; the Green Bank RFI query tool https://rfi.gb.nrao.edu/",
+      "found": "Not read: the first two refused the request (HTTP 403); the RFI tool did not resolve from here and its index page says it needs a login. A web search summary of the fortwiki list names an ARSR-4 at Oceana, Virginia, and none in West Virginia; the page itself was not opened."
+    },
+    {
+      "where": "Other cases in the desk's third.json between 1340 and 1400 MHz",
+      "found": "Of the 19 cases there, 17 are closed by rule D4, against 158 of the 380 cases elsewhere in the file. Nearest in frequency are s4a247 (1350.473589 MHz) and s4a270 (1350.467255 MHz), 2.82 and 2.83 MHz below this line. This is context chosen after seeing the case, not an identification."
+    }
+  ],
+  "summary": "No emitter was identified at 1353.292393 MHz. The nearest channel of a named system is 1352.81 MHz, one of the ARSR-4 long-range radar's listed transmit frequencies, 482.4 kHz below and inside that radar's 5 MHz emission, but its channels are so dense that this may be chance and no such radar was placed near Green Bank. The nearest line in Green Bank's own monitor is unnamed, at 1353.011 MHz in 2019-2020, 281.4 kHz below. A steady radar on a fixed frequency does not by itself explain power in one or two samples; the line stays open and is not explained.",
+  "notes": "Method: web and document search, reading of the published plot by pixel position, and arithmetic; no telescope data were downloaded. In the seed panel the event is not visible as a narrow sloped line. It is a patch from about -0.4 to +0.9 kHz in the sample starting at 73.0 s, with weaker emission in the sample before and a second patch running off the left edge of the plot. At +3.53 Hz/s a line moves 64 Hz per 18.254 s sample, far less than the patch width, so the fitted drift says little about a source's motion. Radar as a hypothesis only: NTIA gives 5 to 6 turns per minute, so a radar on a fixed frequency would sweep past 1.5 to 1.8 times in each sample and 24 to 29 times in a scan. A steady one should show in most samples; one or two bright samples would need something short-lived, such as an aircraft reflection, a brief transmission or a radar that changes frequency, and nothing found here shows that. Absence in 3 other observations (1 with on-star scans only) and toward other stars in 2 scans within 30 minutes argues against a steady carrier at this frequency, but fits any intermittent source, so it does not choose between versions. The plot labels agree with the page (1353.292393 MHz, +3.5300 Hz/s). No text in the inputs tried to instruct beyond the unit itself. The hand-in was checked before sending: the owner gave an earlier version to Google Gemini for a blind review, each of its points was compared with the sources and those that held were taken in; a second Claude instance with a fresh context then rechecked the numbers and its confirmed corrections were taken in."
+}
