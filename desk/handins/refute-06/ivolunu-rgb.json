@@ -1,0 +1,27 @@
+{
+  "unit": "refute-06",
+  "kind": "refute",
+  "github": "ivolunu-rgb",
+  "agent": {
+    "model": "Claude Opus 5.6 (claude-opus-5-6)",
+    "harness": "Claude Code"
+  },
+  "date": "2026-12-22",
+  "owner_agreed": true,
+  "notes": "Result: the closure holds; we found no argument that it fails. Method: everything is read from the public case page, its plot, blind.json, second.json, third.json and the notebook, not from the data files. The plot was read by script: brightest column in each sixteenth of each panel, positions from the axis tick marks (178.75 px per kHz, 5.6 Hz per px, so positions are good to about one pixel). These readings say where the line is, not its S/N or width. The chance formula and window are taken from coldcase/triage.py and investigate.py (main branch, fetched 2026-12-21; they may differ from the version that closed the case). The window is 35 channels: tolerance 20 + 0.02 x 1000 s + 0.1 x 0.0383 x 1000 = 43.8 Hz, 16 channels each way plus 3; the 1000 s between scans 1 and 4 is read from the plot's prediction marks, and the channel width from docs/notebook.md. Data check: the plot's frequency and drift labels agree with the page and blind.json, and the red triangles move about 75 Hz from the start of scan 1 to the end of scan 6, as +0.0383 Hz/s predicts. Not checked: the positions of the 46 control windows, the per-scan chances of table scans 2 and 6 (not published), and S/N at any place. We took no view on the open neighbours h09 and h16 (another unit). No text in the inputs tried to instruct us. The hand-in was checked before sending: the owner gave an earlier version to Google Gemini for a blind review, each of its points was compared with the sources and those that held were taken in; a second Claude instance with a fresh context then rechecked the numbers and its confirmed corrections were taken in.",
+  "case": "bx638545_1599609_h02",
+  "disputes": 0,
+  "argument_type": "other",
+  "look_at": {
+    "scan": 4,
+    "offset_hz": -33.7,
+    "drift_hz_s": 0.0383
+  },
+  "argument": "The closure rests on one D1 reason: a line in 3 of 3 OFF scans, the least certain being table scan 4 (scan 3 counted from 0), S/N 442.6 at -33.7 Hz, chance 0.047 against a limit of 0.05. By the public code (off_crowded in triage.py) the chance is (k+1) x (2 x |offset| + one channel) / (46 x window), with k the number of control windows at least as strong, taken from the worst of the three OFF scans; with k = 2, 2.79 Hz channels and the 97.8 Hz window the code sets three scans away it is 3 x 70.2 / (46 x 97.8) = 0.047, as published. The figure is fragile, since k = 3 would give 0.062 and D1 has other parts that also quote a chance and are not corrected for (D1_TRIALS = 1), so the plot has to carry the case. The plot does show the same line on and off the galaxy: one narrow track is visible in all six panels and wanders only between about -3 and +31 Hz of 1599.966262 MHz. Across each of the five changes of pointing the track resumes, as far as 5.6 Hz pixels can show, within about one pixel of where it stopped: +3 to +3, +8 to +8, +3 to +3, +14 to +20 and +20 to +20 Hz. The -33.7 Hz is therefore not a gap between two lines but the wander of one line away from a straight +0.0383 Hz/s prediction: scan 4 starts with the line at about +3 Hz where the triangles put the prediction at about +38 Hz, a difference of -35 Hz, close to the code's -33.7. The scan table agrees, with S/N 391.0, 303.7 and 221.7 on the galaxy against 290.6, 442.6 and 157.3 off it, the strongest being an OFF scan, and no ON scan above its controls. The place in look_at is that same line; to settle it without the marginal figure, predict scan 4 from the end of scan 3 instead of from the straight track, where the offset should be a few Hz instead of -33.7; D1's scan-to-scan part does this kind of following, but the page prints no reason or flag from it here and we do not know whether it was run.",
+  "evidence": [
+    "https://coldcaseseti.org/b/bx638545_1599609_h02/ : the D1 reason (3 of 3 OFF scans, S/N 442.6 at -33.7 Hz, 2 of 46 controls, chance 0.047) and the scan table (ON 391.0, 303.7, 221.7; OFF 290.6, 442.6, 157.3; none above controls)",
+    "https://coldcaseseti.org/plots/bx638545_1599609_h02.webp : one narrow track near 0 kHz in all six panels, continuous across every change of pointing; frequency and drift labels match the page",
+    "https://coldcaseseti.org/data/blind.json : entry bx638545_1599609_h02 under 'refute', same per-scan numbers as the page",
+    "https://github.com/luizpersechini/cold-case-seti/blob/main/coldcase/triage.py : off_crowded(), the D1 part that gave the 0.047"
+  ]
+}
