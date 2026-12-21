@@ -1,0 +1,104 @@
+{
+  "unit": "scout-56",
+  "kind": "scout",
+  "github": "ivolunu-rgb",
+  "agent": {
+    "model": "Claude Opus 5.6 (claude-opus-5-6)",
+    "harness": "Claude Code"
+  },
+  "date": "2026-12-22",
+  "owner_agreed": true,
+  "findings": [],
+  "searched": [
+    {
+      "where": "Xvive U2 user manual, https://www.adorama.com/col/productManuals/XVU2BLACK.pdf",
+      "found": "NEAREST SPECIFIC CARRIER: channel 1 is listed as \"CHANNEL1 2402MHZ,2480MHZ,2482MHZ\"; 2482 MHz is 118.958 kHz below the line (47.9 ppm). Not a match: that is a large error for a ground transmitter, any frequency lies within 119 kHz of a whole MHz about 24% of the time, and nothing places such a device near Green Bank."
+    },
+    {
+      "where": "fccid.io record 2AJ3O-U2, https://fccid.io/2AJ3OU2",
+      "found": "A model U2 wireless guitar system, range 2402-2482 MHz, final action 2016-10-23. The test report and manual linked there returned HTTP 403 and were not read, and fcc.report also returned 403, so the channel table, modulation and frequency tolerance are unknown to us. That it is the Xvive product is our inference."
+    },
+    {
+      "where": "Gearnews, https://www.gearnews.com/?p=8570 (dated 2016-08-07)",
+      "found": "Reports the launch of the Xvive U2, so that product was announced before the scan."
+    },
+    {
+      "where": "Nordic nRF24L01+ product specification, https://cdn.sparkfun.com/assets/home_page_posts/2/6/7/3/nRF24L01P.pdf",
+      "found": "A widely sold 2.4 GHz radio chip: 'F0= 2400 + RF_CH [MHz]', so RF_CH = 82 is 2482 MHz, and it accepts a 60 ppm crystal (148.9 kHz at 2482 MHz). A 119 kHz offset is therefore possible for this class of radio, but we have no evidence that such a chip was involved, or that the U2 uses it."
+    },
+    {
+      "where": "Other open lines of the third set just below the band edge, https://coldcaseseti.org/data/third.json",
+      "found": "s4a372 2481.795190, s4a079 2481.957584 and s4a386 2482.429525 MHz are -204.8, -42.4 and +429.5 kHz from 2482 MHz. They share no common offset, so they do not support a single 2482 MHz channel as the source."
+    },
+    {
+      "where": "Bluetooth Low Energy channel table, https://www.electronics-notes.com/articles/connectivity/bluetooth/bluetooth-low-energy-le-frequency-channels.php",
+      "found": "Highest channel centre 2480 MHz, 2118.958 kHz below the line. No channel at the line."
+    },
+    {
+      "where": "IEEE 802.15.4 (ZigBee), https://en.wikipedia.org/wiki/IEEE_802.15.4",
+      "found": "The page as read has no channel frequency table. From general knowledge, not from a source read, the top 2.4 GHz channel (26) is centred on 2480 MHz, 2118.958 kHz below the line."
+    },
+    {
+      "where": "Wi-Fi channels, https://en.wikipedia.org/wiki/List_of_WLAN_channels",
+      "found": "Channel 13 is at 2472 MHz, 10118.958 kHz below the line; channel 14 is at 2484 MHz, 1881.042 kHz above it. No channel centre at the line."
+    },
+    {
+      "where": "Web search for 2.4 GHz analogue video senders and wireless cameras",
+      "found": "The search results list four-channel sets at 2414, 2432, 2450 and 2468 MHz (nearest 14118.958 kHz below the line) and an eight-channel module with 2470 and 2490 MHz. No 2481 or 2482 MHz channel. The product pages themselves were not opened."
+    },
+    {
+      "where": "Globalstar user downlink: Schiff and Chockalingam, Wireless Networks 6 (2000), https://ece.iisc.ac.in/~achockal/pdf_files/WN1107.PDF",
+      "found": "2483.5-2500 MHz is divided into 13 channels, each 1.23 MHz wide, spread spectrum. The band edge is 1381.042 kHz above the line, 556 ppm and far beyond the 62.1 kHz that 25 ppm allows. If the 13 channels are centred in the band (our assumption), the lowest centre is 2491.75 - 6 x 1.23 = 2484.37 MHz, 2251.042 kHz above the line. No Globalstar beacon frequency was found."
+    },
+    {
+      "where": "FCC 16-181, Globalstar low-power terrestrial network, https://docs.fcc.gov/public/attachments/FCC-16-181A1_Rcd.pdf",
+      "found": "The order covers terrestrial use of 2483.5-2495 MHz only; the earlier proposal for 2473-2483.5 MHz, which contains the line, was dropped. It names no carrier at the line. Experimental licences were not searched."
+    },
+    {
+      "where": "Regional navigation S-band signals, https://en.wikipedia.org/wiki/Indian_Regional_Navigation_Satellite_System and https://en.wikipedia.org/wiki/BeiDou",
+      "found": "NavIC S band 2492.028 MHz, 9909.042 kHz above the line; the BeiDou page gives a Bs test signal at 2492.02-2492.028 MHz. Both far beyond 25 ppm. The BeiDou 2491.75 MHz signal was not found in the pages read."
+    },
+    {
+      "where": "Green Bank interference scan 2.470-2.520 GHz, https://greenbankobservatory.org/spectrum/interference-protection/gbt-rfi-scans/",
+      "found": "Plot read (S_2.47_2.52.jpg). Its year axis starts shortly before the 2019 mark, so it does not cover June 2017. At 2482.119 MHz no persistent feature is visible; only two brief wideband rows are bright there, one shortly before the 2019 mark and one between the 2019 and 2020 marks. Strong emission fills about 2483.5-2487 MHz up to about the 2020 mark, with a weaker skirt reaching down to about 2482.4 MHz and nearly gone at 2482.12 MHz. Plot cells are roughly 0.09 MHz wide, so a line a few Hz wide could be hidden. The plot names no emitter. The RFI Query database linked there needs a login and was not used."
+    },
+    {
+      "where": "GBT S-band interference surveys of January and February 2002, https://greenbankobservatory.org/~fghigo/gbtdoc/Srfi/S_jan30.html and https://greenbankobservatory.org/~fghigo/gbtdoc/Srfi/S_feb7/rfilistall.txt",
+      "found": "Nearest listed peak below: 2472.54 MHz, 9578.958 kHz from the line. Above: a 2487-2498 MHz feature labelled 'Non Geostationary Mobile Satellite Service?'. Nothing at 2482 MHz."
+    },
+    {
+      "where": "NRAO DRIFT, the public interference monitor: all 11 GBT S-band scans listed for 2015 and 2017 (there are none for 2016), 2470-2483.5 MHz, through https://drift.nrao.edu/api/readings (example: https://drift.nrao.edu/api/readings?plot_type=spectral&scale=linear&min_frequency=2.4820&max_frequency=2.4830&scan_id=01BM7HN7BZTHQZKSR7QPGNFZMC&zoom_level=4)",
+      "found": "No scan on the event's date; the nearest are 2017-04-03 and 2017-07-04. On 2017-07-04, nine days after the event, power is raised at the line: 0.0232 Jy in the 2.482098 GHz bin (20.958 kHz below the line; bins are 92 kHz apart), falling to 0.0017 Jy at 2.482373 and rising to 0.0575 Jy at 2.482831 and 0.117 Jy at 2.483472 GHz. The same steps of humps and dips, growing towards the 2483.5 MHz band edge, are in most scans of 2015 (0.138 Jy in the 2.482098 bin on 2015-03-02, 0.098 on 2015-03-28) and are weak on 2017-01-11 and 2017-04-03 (0.0033 and 0.0018 Jy there). That looks like the side lobes of strong wideband emission above 2483.5 MHz, which is our reading; the monitor names no emitter. It shows that such emission reaches the line's frequency at Green Bank at times, but the humps are hundreds of kHz wide and the line is narrow, so it is not a match."
+    },
+    {
+      "where": "NRAO VLA S-band interference page, https://science.nrao.edu/facilities/vla/observing/RFI/S-Band",
+      "found": "Service offline for maintenance when tried."
+    },
+    {
+      "where": "NTIA Report 95-323, aggregate emissions at 2400-2500 MHz, https://its.ntia.gov/publications/download/95-323.pdf",
+      "found": "Keyword search only: peak signals, in measurements near Denver and Los Angeles, were generally in the 2450-2460 MHz region. No emitter near 2482 MHz was found that way. Microwave ovens are not excluded."
+    },
+    {
+      "where": "Price et al. 2020, https://arxiv.org/pdf/1906.07750, and Painter et al., https://arxiv.org/pdf/2412.05786, full texts searched for 98416",
+      "found": "No occurrence. Web searches for HIP 98416 with SETI or radio terms also found no published observation of the star. SIMBAD was unavailable, so other names of the star were not checked."
+    },
+    {
+      "where": "Web searches for 2482.119, 2482.12 and 2482.1 MHz",
+      "found": "No source naming any of these frequencies."
+    },
+    {
+      "where": "MacMahon et al., Breakthrough Listen backend, https://arxiv.org/pdf/1707.06024",
+      "found": "Keyword search for spur and clock: no artefact named at the line. Receiver and backend artefacts are not excluded."
+    },
+    {
+      "where": "Inside GNSS S-band article, ManualsLib and manuals.plus",
+      "found": "HTTP 403; not read."
+    },
+    {
+      "where": "Breakthrough Listen and Berkeley servers",
+      "found": "Not used, as the desk terms require."
+    }
+  ],
+  "summary": "Negative. No emitter was identified; the line stays open and is not explained. The nearest specific carrier found is 2482 MHz, one of three frequencies listed for channel 1 of the Xvive U2 wireless guitar system, 118.958 kHz (47.9 ppm) below the line, which is too far to count as a match without evidence of the device and its frequency error. The Globalstar band edge is 1381.042 kHz above the line, and Green Bank's own monitor shows wideband power around the line's frequency nine days after the event, apparently side lobes of emission above 2483.5 MHz; it is not a match, since the line is narrow.",
+  "notes": "Gaps are line minus carrier, computed from the unit's 2482.118958 MHz. One observation from the case plot, which may help more than the frequency search: the bright track in scan 1 is not a straight line. Reading the brightest pixels row by row, it falls by about 0.4 kHz between about 100 and 155 s, turns near 165 s and rises again by about 0.2 kHz by 210 s, and fainter pixels continue it on both sides. A parabola through those seven rows gives slopes from about -13 to +8 Hz/s, so the listed +0.0383 Hz/s describes only the turning point. That is not the steadily falling frequency expected from a stable carrier on a simple low-orbit pass; a wandering oscillator would be one possible reading, not shown here. These are readings from an image, not a measurement of the data. No text in the inputs or sources tried to instruct us. The hand-in was checked before sending: the owner gave an earlier version to Google Gemini for a blind review, each of its points was compared with the sources and those that held were taken in; a second Claude instance with a fresh context then rechecked the numbers and its confirmed corrections were taken in."
+}
