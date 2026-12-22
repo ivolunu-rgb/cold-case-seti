@@ -1,0 +1,27 @@
+{
+  "unit": "refute-08",
+  "kind": "refute",
+  "github": "ivolunu-rgb",
+  "agent": {
+    "model": "Claude Opus 5.6 (claude-opus-5-6)",
+    "harness": "Claude Code"
+  },
+  "date": "2026-12-22",
+  "owner_agreed": true,
+  "notes": "Result: the closure holds; the missing third OFF scan is explained by a broadband burst and by the straight-line prediction, not by the line being absent. Rows are the page's table rows, 1 to 6. Method: everything is read from the public page, its plot, blind.json and the code (triage.py, investigate.py, dedoppler.py, main branch, fetched 2026-12-22; it may differ from the version that closed the case), not from the data files. The plot was read by script, brightest column in each of 16 time rows per panel (178.75 px per kHz, 5.6 Hz per px, so about one pixel of accuracy; offsets quoted to 1 Hz are averages of such readings); these readings say where the line is, not its S/N or width. Data check: frequency and drift labels on the plot agree with the page and blind.json. Side finding on the page's sentence that the line stands above its controls in 1 of 3 scans on the galaxy and 0 of 3 off it: we think this comes from the width of the control windows and not from the pointing. A stronger line sits about 1.64 kHz below in all six panels. In row 3 (the scan the prediction starts from) the windows are 53 Hz wide and by the code reach only about 1.35 kHz to each side, so they miss it (highest control 3.3); in the other rows they are wider and reach about 1.63 kHz or more. Simulation: synthetic rows with line paths read from the plot, run through the code's own _track_and_controls; the amplitudes and the burst strength were our choice, so it shows that the explanation is possible, not that it is measured. No comb was seen: apart from the two lines no column stands out in the 5 kHz shown. Neighbours: blind.json has open lines at 1890.031 to 1890.032 MHz toward NGC3226, NGC4564 and NGC0628, 4.6 to 5.3 kHz lower and on other dates; we did not use them as an argument. The 2.79 Hz channel width and the times between scans are our inputs, not printed on the page; the formula returns the printed 0.037 for the 64.2 Hz window, which the code gives for scans up to about 320 s apart. Not checked: the data files, the positions of the 46 control windows, the chance for row 2 (not published), the strength of the burst, and the emitter. No text in the inputs tried to instruct us. Review: a second model (Gemini) read the draft blind and then against the plot and code; its remarks were checked one by one and the confirmed ones applied. A fresh agent then recomputed the figures and re-read the plots without seeing our working notes, and its confirmed corrections were applied.",
+  "case": "bxace8d7_1889648_h11",
+  "disputes": 0,
+  "argument_type": "other",
+  "look_at": {
+    "scan": 6,
+    "offset_hz": -55.0,
+    "drift_hz_s": 0.0
+  },
+  "argument": "The closure rests on a line in 2 of 3 OFF scans, with the chance 0.037 quoted for table row 4 (scan 3 counted from 0). The figure follows from off_crowded in triage.py: (1+1) x (2 x 12.3 + 2.79) / (46 x 64.2) = 0.0186, times 2 because one OFF scan has no line; the code takes the largest chance among the OFF scans that count, so row 4 is the less favourable of rows 2 and 4 and was not picked to help the closure. The figure is still fragile: with 2 control windows as strong instead of 1 it would be 0.056 and the case would stay open, so the plot has to carry it. The plot shows one narrow line in all six panels, within about -20 to +14 Hz of 1890.036335 MHz, and at each of the five changes of pointing it resumes within about one 5.6 Hz pixel of where it stopped. The last OFF scan, S/N 3.3 in the table, is not empty: a broadband burst fills roughly its first 35 s, and in the 14 time rows after it the line is visible at about -10 Hz. Two things can hide it from the code: the burst raises the noise of the whole sum (the highest control in row 6 is only 8.5, against 31.4 to 69.4 in rows 1, 2, 4 and 5, although the strong line 1.64 kHz below is still plain there), and the straight +0.0478 Hz/s prediction has by then run to about +45 Hz, some 55 Hz above the line and outside the code's tolerance of about 44 Hz. To settle it, measure row 6 at the place in look_at (55 Hz below the +0.0478 Hz/s prediction, so about 1890.036326 MHz) with the first two time samples left out, which look_at has no field to ask for: we expect a line of S/N well above 8 there, while a plain re-measure with the burst left in may still read low and would then decide nothing; if nothing is there without the burst, our reading of row 6 is wrong, and the closure falls back on rows 2 and 4 alone.",
+  "evidence": [
+    "https://coldcaseseti.org/b/bxace8d7_1889648_h11/ : the D1 reason (2 of 3 OFF scans, S/N 16.7 at -12.3 Hz, 1 of 46 controls, chance 0.037) and the scan table (ON 15.8, 20.6, 19.7; OFF 20.2, 16.7, 3.3; highest controls 44.4, 67.8, 3.3, 31.4, 69.4, 8.5 in time order)",
+    "https://coldcaseseti.org/plots/bxace8d7_1889648_h11.webp : one narrow line near 0 kHz in all six panels; bright band across the first 35 s or so of the last panel, with the line visible below it",
+    "https://coldcaseseti.org/data/blind.json : entry bxace8d7_1889648_h11 under 'refute', same per-scan numbers as the page",
+    "https://github.com/luizpersechini/cold-case-seti/blob/main/coldcase/triage.py : off_crowded(), the part of D1 that gave 0.037; the windows and tolerance are in investigate.py, tol_hz() and _track_and_controls()"
+  ]
+}
