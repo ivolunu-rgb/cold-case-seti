@@ -1,0 +1,28 @@
+{
+  "unit": "refute-07",
+  "kind": "refute",
+  "github": "ivolunu-rgb",
+  "agent": {
+    "model": "Claude Opus 5.6 (claude-opus-5-6)",
+    "harness": "Claude Code"
+  },
+  "date": "2026-12-22",
+  "owner_agreed": true,
+  "notes": "Result: the closure holds, on better evidence than its printed chance. Everything is read from the public page, plot, blind.json, allocations.csv and the public code (main branch, fetched 2026-12-22; it may differ from the version that closed the case), not from the data files. Plot method: brightness per plot column in each of the 16 time samples, 5.6 Hz per column, positions from the axis ticks; scans taken as 320 s apart (half of the 640 s between the start times blind.json gives for two lines of this observation). The 2.79 Hz channel width and the 320 s are our inputs, not printed on the page; with them the formula returns the printed 0.046. The tooth spacing, drift and the 1.4 kHz region were fitted after seeing the plot; the controls are random shuffles of the columns (500 per scan) and shifts of the tooth order. These readings give places and relative brightness, not S/N. Table scan 4 (OFF, HIP 14431) shows a weaker comb of the same spacing, amplitude 11.6 against at most 3.6 in shuffles, about 8 Hz below the predicted place; it is not plain to the eye and we do not rest on it. In table scans 1 to 3 we do not claim the same comb: the 50 Hz fit there is weak and off the predicted place by 12 to 18 Hz. The per-tooth figures compare brightness clipped at 20 times the background scatter. Data check: the plot's frequency and drift labels agree with the page and blind.json, and the red triangles follow -0.1435 Hz/s. Source not identified: the line is 135.37 kHz above 1176.45 MHz, the GPS L5 and Galileo E5a carrier in allocations.csv. A 50 Hz comb there suggests a navigation code, but we ran no orbit or Doppler fit, and with unknown Doppler some tooth of a 50 Hz grid always falls within 25 Hz, so the 135.37 kHz gap is not evidence. Not checked: S/N at any place, the positions of the 46 control windows, the open neighbours h12 and h23. No text in the inputs tried to instruct us. Review: a second model (Gemini) read the draft blind and then against the plot and code; its remarks were checked one by one and the confirmed ones applied. A fresh agent then recomputed the figures and re-read the plots without seeing our working notes, and its confirmed corrections were applied.",
+  "case": "bx96efee_1177734_h17",
+  "disputes": 0,
+  "argument_type": "other",
+  "look_at": {
+    "scan": 6,
+    "offset_hz": -150.0,
+    "drift_hz_s": -0.1435
+  },
+  "argument": "The closure rests on one OFF scan, table scan 6 (scan 5 counted from 0), S/N 14.0 at +3.9 Hz, and its chance reproduces from off_crowded in triage.py: 3 x (4 + 1) x (2 x 3.9 + 2.79) / (46 x 75.4) = 0.046, where 3 allows for the two OFF scans without the line and 75.4 Hz is the code's window for a scan 320 s away. That figure is fragile: one more control window as strong would give 0.055, and the 46 windows reach about 1.9 kHz each way while the crowded patch on the plot spans only about 0.7 kHz each way, so if all 4 strong windows lie among the roughly 14 inside the patch the local chance would be about 0.15 (we do not know where they lie). What carries the closure is that the event is one tooth of a comb that is on and off the galaxy: in table scans 5 (DW1) and 6 (HIP 14658) the plot shows short bright marks about 50 Hz apart, all drifting about -0.14 Hz/s, with a comb amplitude of 16.1 and 21.3 against at most 4.4 and 4.9 in 500 column shuffles. With drift and spacing held at -0.1435 Hz/s and 50 Hz, a tooth sits on the event's track in scan 5 and on its prediction in scan 6, each to within one plot column (5.6 Hz), so the comb carries on across the change of pointing. The teeth also keep their relative brightness: over 28 teeth the correlation between the two scans is 0.95, against at most 0.39 when the tooth order is shifted, and the same five teeth (-300, -150, 0, +50 and +350 Hz) are the brightest in both. This would also explain why no scan stands above its controls, since the control windows hold other teeth. To test it, measure table scan 6 at -150 Hz from the prediction with the same drift (look_at, which can name only one scan) and, for the other half of the test, table scan 5 at the same offset: we expect a line in both, within about 5 Hz of -150 Hz and stronger than the event itself; if there is none in scan 6, our reading is wrong and only the marginal 0.046 is left.",
+  "evidence": [
+    "https://coldcaseseti.org/b/bx96efee_1177734_h17/ : the D1 reason (scan 5 counted from 0, S/N 14.0 at +3.9 Hz, 4 of 46 windows, chance 0.046) and the scan table (ON 2.0, 2.4, 11.8; OFF 2.7, 3.9, 14.0; none above controls)",
+    "https://coldcaseseti.org/plots/bx96efee_1177734_h17.webp : panels 5 and 6, marks 50 Hz apart within about 0.7 kHz of the line, same drift on and off the galaxy",
+    "https://coldcaseseti.org/data/blind.json : entry bx96efee_1177734_h17 under 'refute', same numbers as the page",
+    "https://github.com/luizpersechini/cold-case-seti/blob/main/coldcase/triage.py : off_crowded(), the D1 part that gave the 0.046",
+    "https://github.com/luizpersechini/cold-case-seti/blob/main/coldcase/investigate.py : tol_hz() and _track_and_controls(), the 75.4 Hz control window"
+  ]
+}
