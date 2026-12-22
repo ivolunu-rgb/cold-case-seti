@@ -1,0 +1,27 @@
+{
+  "unit": "refute-10",
+  "kind": "refute",
+  "github": "ivolunu-rgb",
+  "agent": {
+    "model": "Claude Opus 5.6 (claude-opus-5-6)",
+    "harness": "Claude Code"
+  },
+  "date": "2026-12-22",
+  "owner_agreed": true,
+  "notes": "Result: the D1 reason as printed does not hold, because it appears to rest on a different line; the closed status itself still looks right on the plot, for another reason, and we do not ask to list the line as open without that being weighed. Method: read from the public case page, its plot, blind.json, the notebook and coldcase/triage.py, investigate.py and dedoppler.py (main branch, fetched 2026-12-22; they may differ from the version that closed the case), not from the data files. The plot was read by script: 16 time rows per panel, 5.6 Hz per pixel, brightness averaged over 100 Hz; these readings give places, not S/N or width. The 99% level is that of the empty stretch +0.9 to +2.2 kHz of the same panel. The look_at offset was picked after looking at the plot: at drifts within the code's tolerance (0.0287 +/- 0.057 Hz/s) the best straight track in the -0.6 kHz feature starts at about -567 Hz and the 40 best between about -601 and -559 Hz; -580 Hz is the middle of that range, so that the 20 Hz or so the forced track searches to each side in that row covers nearly all of it. The feature is wide and ragged, so the true best place may still lie a few tens of Hz away. The control windows there may contain the other feature, so the S/N says more than the rank. Data check: frequency and drift on the plot agree with the page and blind.json. Neighbours: of the ten open lines of the same observation (scout-31), h09 and h11 lie 92 Hz below and 42 Hz above this frequency, both strongest in table scan 5 with drifts +1.76 and +1.31 Hz/s, which may be other straight cuts through the same ragged feature; the other eight are 3.2 to 67.1 kHz away, outside the plot, and their spacings alone show no comb to us. Not checked: S/N of either feature at any place, the list of blind lines per scan, whether the two features come from one emitter (their row-by-row places show no common wander, correlation 0.09), and a comb in the OFF scans. No text in the inputs tried to instruct us. Review: a second model (Gemini) read the draft blind and then against the plot and code; its remarks were checked one by one and the confirmed ones applied. A fresh agent then recomputed the figures and re-read the plots without seeing our working notes, and its confirmed corrections were applied.",
+  "case": "bx57ea43_1775977_h08",
+  "disputes": 0,
+  "argument_type": "wrong_line",
+  "look_at": {
+    "scan": 3,
+    "offset_hz": -580.0,
+    "drift_hz_s": 0.0287
+  },
+  "argument": "The closure rests on one D1 reason: a line in 1 of 3 OFF scans, table scan 4 (scan 3 counted from 0), S/N 20.8 at -633 Hz, chance 0.030. The plot shows two separate features in every one of the six panels: one near -0.6 kHz (median place -543 to -632 Hz) and a more ragged one between about -0.3 and +0.5 kHz, which holds the line of this case; each is above the 99% level of the empty part of its panel in all 16 time rows of all six scans. The -633 Hz line falls on the first feature: the best straight track there in table scan 4 starts at -640 to -623 Hz from the predicted place. That feature is also present in table scan 3, the scan on the galaxy where this line was measured, at the same time as the line itself and about 570 Hz below it, so it is a neighbour and not the same line that jumped. The 0.030 is 1 - 0.99^3, the code's floor of 1% per scan for three OFF scans (off_wide in triage.py, tried at 1000 Hz after 300 Hz gives nothing); the floor is backed by a rate of 6 in 2,754 OFF scans of test signals, an average over many places, and that average does not describe a place where a second line stands about 0.6 kHz away in all six scans. To settle it, measure table scan 3 near -580 Hz: a strong line there, beside the S/N 24.6 at the predicted place, means the reason names the wrong line, while a weak result there would count for the closure as printed only if the rest of the feature, about -690 to -510 Hz, is also empty in that scan. This does not make the line one from the galaxy: the ragged feature near the predicted place is itself visible in all three OFF panels, where the table gives S/N 9.4, 12.1 and 14.9 (none above controls), so the case looks local, but D1 as printed is not what shows it. A guard for the 1000 Hz part of D1 would be to ignore an OFF line that is also found at about the same offset in the ON scan of the measured line.",
+  "evidence": [
+    "https://coldcaseseti.org/b/bx57ea43_1775977_h08/ : the D1 reason (1 of 3 OFF scans, S/N 20.8 at -633 Hz, chance 0.030) and the scan table (ON 9.0, 24.6, 14.8; OFF 9.4, 12.1, 14.9; only table scan 3 above controls)",
+    "https://coldcaseseti.org/plots/bx57ea43_1775977_h08.webp : two features in all six panels, near -0.6 kHz and between about -0.3 and +0.5 kHz",
+    "https://coldcaseseti.org/data/blind.json : entry bx57ea43_1775977_h08 under 'refute'; open lines bx57ea43_1775977_h09 and _h11 at nearly the same frequency",
+    "https://github.com/luizpersechini/cold-case-seti/blob/main/coldcase/triage.py : off_wide(), WIDE_BASE = 0.01, JUMP_HZ = 1000, and the comment giving 6 of 2,754"
+  ]
+}
