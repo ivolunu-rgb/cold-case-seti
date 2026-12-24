@@ -1,0 +1,84 @@
+{
+ "unit": "scout-33",
+ "kind": "scout",
+ "github": "ivolunu-rgb",
+ "agent": {
+  "model": "Claude Fable 5.2 (claude-fable-5-2)",
+  "harness": "Claude Code"
+ },
+ "date": "2026-12-24",
+ "owner_agreed": true,
+ "notes": "Result: negative. No emitter, channel or carrier was found at these frequencies, and the lines stay not explained. Method: questions 2, 3 and 4 first, then 1, as the unit asks. Each quote above was checked by script as an exact string in the file we downloaded (work/check_quotes.py); the arithmetic is in work/calc.py; gaps are line minus carrier, in kHz. What the unit's own data add: the two frequencies are not particular to IC 342 and NGC 3226. The project's blind.json holds them toward 8 galaxies on six dates in 2020 to 2022, and the unit gives 38 stars of the 2016 catalogue within 1 kHz (the maintainer's notebook assigns them to the lower frequency). In the published plots the lines run through the off scans as well. A source that stays within about 5 kHz for years, at any pointing, with |drift| x 300 s of 34.44 Hz or less per scan (0.1148 x 300), reads like something fixed on the ground near the telescope or inside the receiving chain; we could not say which, and a satellite in low orbit is unlikely on these numbers. A check the maintainer could run, if the neighbouring channels were searched: a clock harmonic keeps its offset in ppm at every harmonic. For the IC 342 line (-12.80 ppm) a 10 MHz clock would also show at 1879.975937 and 1899.975681 MHz, a 27 MHz clock at 1862.976155 and 1916.975463 MHz; for NGC 3226 h02 (+16.42 ppm), 1880.030877 and 1900.031205 MHz, or 1863.030598 and 1917.031484 MHz. Finding none would count against this idea for those clocks only. Limits: no data files were read, only pages, plots and published numbers. Line presence in the off scans is by eye from the plots; the tables give S/N 9 to 21 in two of three off scans for the h09 and IC 342 lines and under 6 for h02. Not checked: the Green Bank RFI scans for 1.840-1.935 GHz and the DRIFT monitor (hosts down on 2026-12-24), FCC licence records (403), federal assignments, cell sites and carriers actually on air near Green Bank, the IS-136 channel plan, the hit tables of Price et al., and any internal memo of the observatory. The unit text says two lines toward NGC 3226; its page and blind.json now list four in that group. No text in the inputs or sources tried to instruct us beyond the unit's own pointer to join.txt. Review, 2026-12-25: a second model (Gemini, run by the owner) checked the arithmetic and wording of this draft; it worked from search snippets and did not open the source pages. A fresh instance of the first model, not shown our checks, then recomputed the numbers from the unit's frequencies and looked for every quoted phrase in the saved source files (all found). Remarks we could confirm are applied; the result did not change.",
+ "findings": [],
+ "searched": [
+  {
+   "where": "The unit's case pages and plots: https://coldcaseseti.org/b/bx8854ba_1889648_h02/ , https://coldcaseseti.org/b/bx8854ba_1889648_h09/ , https://coldcaseseti.org/b/bxf38093_1889648_h09/ and https://coldcaseseti.org/plots/<id>.webp (fetched 2026-12-24)",
+   "found": "Frequencies, drifts, dates and S/N agree with the unit. Read by eye from the plots, not measured: each of the three lines can be followed through all six panels, on the galaxy and off it, and each plot shows other narrow lines within 2.5 kHz (for h02 near -0.9, +0.4 and +1.3 kHz; for the IC 342 line near -0.95 and -1.25 kHz). The NGC 3226 page lists four lines in its group, not two: also 1889.974591 MHz (h06) and 1890.034944 MHz (h08)."
+  },
+  {
+   "where": "The project's own list of blind-search lines, https://coldcaseseti.org/data/blind.json (repository copy site_data/blind.json at commit e42b7d9, generated 2026-12-23), every entry within 100 kHz of 1890.000 MHz",
+   "found": "12 distinct entries toward 8 galaxies on six dates from 2020-08-21 to 2022-11-19, in three places: 1889.972722 to 1889.975809 MHz (NGC 2403, NGC 3226, IC 342; spread 3.087 kHz), 1890.030915 to 1890.031775 MHz (NGC 1400, NGC 4564, NGC 3226 twice, NGC 1407, NGC 0628; spread 0.860 kHz) and 1890.034944 to 1890.036352 MHz (NGC 3226, NGC 2403, Maffei 2; spread 1.408 kHz). Eleven are open, one is closed (bxace8d7_1889648_h11, our refute-08, where the maintainer measured the line in all three off scans). The same frequencies recur at very different pointings over more than two years; no source read here says what emits them."
+  },
+  {
+   "where": "47 CFR 24.229, broadband PCS frequency blocks, https://www.ecfr.gov/api/versioner/v1/full/2024-03-26/title-47.xml?part=24&section=24.229",
+   "found": "\"Block E: 1885-1890 MHz paired with 1965-1970 MHz;\" and \"Block F: 1890-1895 MHz paired with 1970-1975 MHz;\". So 1890.000 MHz is the edge between two mobile-transmit blocks. The lines are -24.191 kHz (IC 342), +31.041 kHz and +31.415 kHz (NGC 3226) from that edge. This is a block edge, not a carrier."
+  },
+  {
+   "where": "47 CFR 24.235, frequency stability, https://www.ecfr.gov/api/versioner/v1/full/2024-03-26/title-47.xml?part=24&section=24.235",
+   "found": "\"The frequency stability shall be sufficient to ensure that the fundamental emission stays within the authorized frequency block.\" The rule gives no figure in ppm."
+  },
+  {
+   "where": "LTE handset specification 3GPP TS 36.101 (ETSI TS 136 101 V10.3.0), https://www.etsi.org/deliver/etsi_ts/136100_136199/136101/10.03.00_60/ts_136101v100300p.pdf , clauses 5.7.2, 5.7.3, 6.5.1 and 6.5.2.2",
+   "found": "Nearest specific carrier position found: the 100 kHz channel raster point at 1890.0 MHz, uplink channel number 19000 of band 2 (computed from Table 5.7.3-1: 1850 + 0.1 x (19000 - 18600)). Gaps: -24.191 kHz, +31.041 kHz and +31.415 kHz. Not a match: the document limits a handset's carrier error to 0.1 ppm, which is 189 Hz at 1890 MHz, and a raster point lies within 50 kHz of any frequency. The document says a handset leaks an unmodulated component at its carrier frequency (\"Carrier leakage\", 6.5.2.2); the lines are not there. Whether any operator runs a carrier centred on 1890.0 MHz near Green Bank was not established."
+  },
+  {
+   "where": "GSM specification 3GPP TS 45.005 (ETSI TS 145 005 V10.0.0), https://www.etsi.org/deliver/etsi_ts/145000_145099/145005/10.00.00_60/ts_145005v100000p.pdf , clause 2, PCS 1900 channel numbering",
+   "found": "The PCS 1900 mobile-transmit formula 1850.2 + 0.2 x (n - 512) puts channel 711 at 1890.0 MHz: the same gaps as above, and not a match for the same reason."
+  },
+  {
+   "where": "Older 30 kHz TDMA (IS-136) channels in the PCS band: two web searches and https://www.qsl.net/n4tyv/freq/F3.html",
+   "found": "The page says only that TDMA carriers are 30 kHz wide. No readable source for the channel-number formula was found, so no channel frequency is given here."
+  },
+  {
+   "where": "SatNOGS DB transmitter list, https://db.satnogs.org/api/transmitters/?format=json (5,224 records, fetched 2026-12-24)",
+   "found": "No downlink between 1800 and 1980 MHz. Nearest listed downlinks: 1707.0 MHz (183.0 MHz below) and 2022.5 MHz (132.5 MHz above), far beyond the unit's 25 ppm (47.25 kHz at 1890 MHz). The pages give |drift| x 300 s of 34.44 Hz or less per scan."
+  },
+  {
+   "where": "Green Bank's own RFI scans, https://greenbankobservatory.org/spectrum/interference-protection/gbt-rfi-scans/ , and the public monitor https://drift.nrao.edu/api/scans/?instrument=GBT&receiver=Rcvr2_3&polarization=I",
+   "found": "Not read. On 2026-12-24 greenbankobservatory.org did not connect, its images behind i0.wp.com returned 400, and drift.nrao.edu returned 404 on every path tried. Our copy of the index page from 2026-12-22 lists S-band images for 1.840-1.890 GHz and 1.885-1.935 GHz; these are the scans to read next."
+  },
+  {
+   "where": "Green Bank 2002 S-band RFI table, https://www.gb.nrao.edu/~fghigo/gbtdoc/Srfi/S_feb7/rfilistall.txt (our copy of 2026-12-22; the host did not connect on 2026-12-24)",
+   "found": "No entry near 1890 MHz. The nearest entries are 1843.98 MHz (46.02 MHz below 1890.000 MHz) and 1945.23 MHz (55.23 MHz above it)."
+  },
+  {
+   "where": "FCC licence search (ULS), https://wireless2.fcc.gov/UlsApp/UlsSearch/searchLicense.jsp",
+   "found": "Not searched: the site returned 403. Who holds PCS blocks E and F around Green Bank is therefore unchecked."
+  },
+  {
+   "where": "Published search of the same galaxy sample, Choza et al. 2024, https://arxiv.org/html/2312.03943 (PDF text also read), searched for 1890, IC 342 and NGC 3226",
+   "found": "Its sample table lists IC0342 and NGC3226, and the Green Bank S-band receiver was one of four used. No frequency near 1890 MHz is named. The paper's own conclusion on its events: \"Ultimately, we determined that all events were attributable to RFI.\" It is the same telescope and survey, so it is not an independent observation. No search by another telescope of either galaxy near this frequency was found (one web search)."
+  },
+  {
+   "where": "Price et al. 2020, https://arxiv.org/html/1906.07750v3 , searched for 1889, 1890, IC 342, NGC 3226",
+   "found": "Nothing on these frequencies or galaxies. The only cellular remark is about another frequency: \"associated with RFI around 1930.2 MHz, within the cellular band\"."
+  },
+  {
+   "where": "Instrument papers: MacMahon et al. 2018, https://arxiv.org/html/1707.06024v2 , and Lebofsky et al. 2019, https://arxiv.org/pdf/1906.07391 , searched for 1889, 1890, spur, harmonic, DC",
+   "found": "No spur or artefact near 1890 MHz is named. Lebofsky et al. describe one artefact per coarse channel, \"a spike in the DC bin at the center of the coarse channel\". The case ids carry that centre (1889648, that is 645 x 3000/1024 = 1889.6484375 MHz); the lines are 327.4 kHz and 382.6 to 383.0 kHz above it, so they are not that spike."
+  },
+  {
+   "where": "Web searches for 1890 MHz with Green Bank Telescope RFI, for PCS interference at Green Bank, and for clock-harmonic interference at Green Bank",
+   "found": "Nothing that names 1889.98 or 1890.03 MHz. No published Green Bank report of a carrier or spur at these frequencies was found."
+  },
+  {
+   "where": "Arithmetic only, no external source: 1890 MHz as a harmonic",
+   "found": "1890 = 189 x 10 = 70 x 27 = 63 x 30 MHz, and the lines sit -12.80 ppm and +16.42 to +16.62 ppm from 1890.000. A free-running clock in nearby equipment could put a harmonic there, but so many clock frequencies divide 1890 that the fit proves nothing. Untested idea, not a finding."
+  },
+  {
+   "where": "Breakthrough Listen and Berkeley hosts",
+   "found": "Not used, as the desk terms require."
+  }
+ ],
+ "summary": "Negative: no emitter, channel or carrier was found for 1889.975809, 1890.031041 or 1890.031415 MHz. The nearest specific carrier position is the LTE raster point and GSM channel 711 at 1890.0 MHz, which is also the edge between PCS blocks E and F; the lines are -24.191, +31.041 and +31.415 kHz from it, far outside a handset's 0.1 ppm (189 Hz), so it is not a match. The project's own list shows lines within about 5 kHz of these frequencies toward 8 galaxies between 2020 and 2022, on and off target, which points to a source fixed near the telescope or in the receiving chain, but nothing read here names it. Green Bank's RFI scans for this range could not be reached and are the next thing to read."
+}
