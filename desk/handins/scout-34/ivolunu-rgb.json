@@ -1,0 +1,76 @@
+{
+ "unit": "scout-34",
+ "kind": "scout",
+ "github": "ivolunu-rgb",
+ "agent": {
+  "model": "Claude Fable 5.2 (claude-fable-5-2)",
+  "harness": "Claude Code"
+ },
+ "date": "2026-12-24",
+ "owner_agreed": true,
+ "findings": [],
+ "searched": [
+  {
+   "where": "Question 2. NTIA federal spectrum compendium, band 1660.5-1668.4 MHz, 1 December 2015: https://www.ntia.doc.gov/files/ntia/publications/compendium/1660.50-1668.40_01DEC15.pdf (and the 1660-1660.5 MHz page, https://www.ntia.gov/files/ntia/publications/compendium/1660.00-1660.50_01MAY15.pdf)",
+   "found": "No emitter. The page says \"There are no federal frequency assignments in this band.\" It names the threats only in general: \"spurious, harmonic, and adjacent band emissions from satellite and airborne transmitters\". The bottom of the band, 1660.5 MHz, where the mobile-satellite uplink band ends, is -1457.244 kHz from 1661.957244 MHz and -1454.627 kHz from 1661.954627 MHz; that is a band edge, not a carrier. The page is dated three years before the observation."
+  },
+  {
+   "where": "Question 2. Green Bank's table of the strongest L-band interference (G. Langston, tests of 15 February 2003), https://www.gb.nrao.edu/~glangsto/rfi/lband , read in the Internet Archive copy https://web.archive.org/web/20250513233151/https://www.gb.nrao.edu/~glangsto/rfi/lband/ because the live address did not answer from our network",
+   "found": "No row between the rows \"1.621 1.627 IRIDIUM\" and \"1.681 1.686 GEOS SAT ?\". The nearer edges of those rows are -34957.244 kHz from 1661.957244 MHz and -34954.627 kHz from 1661.954627 MHz (1.627 GHz) and +19042.756 kHz from 1661.957244 MHz and +19045.373 kHz from 1661.954627 MHz (1.681 GHz). The table lists only the strongest sources seen in 2003 and would not show a weak narrow line."
+  },
+  {
+   "where": "Question 2. Green Bank's current interference scans and its list of known sources: https://greenbankobservatory.org/rfi-scans-and-known-sources/ , https://greenbankobservatory.org/spectrum/interference-protection/gbt-rfi-scans/ , https://rfi.gb.nrao.edu/ , and the NRAO monitor https://drift.nrao.edu/api/readings",
+   "found": "Not read. On 24 December 2026 greenbankobservatory.org and www.gb.nrao.edu timed out from our network and drift.nrao.edu answered \"404 page not found\". An Internet Archive copy of the first page (September 2024) only says it is outdated and points to the scan viewer at rfi.gb.nrao.edu, which we did not open. So Green Bank's own L-band scans were not checked at 1661.95 MHz; this is the main gap of this hand-in."
+  },
+  {
+   "where": "Question 2. FCC licence databases",
+   "found": "Not searched. The band is passive, so no licence is expected at the lines; transmitters whose harmonics or spurious products could fall here were not looked for in any licence database."
+  },
+  {
+   "where": "Question 3. Evan Smith's catalogue of known L-band interference sources (a spreadsheet compiled from the WMO OSCAR list, SigID Wiki, JE9PEL, a meteorological-satellite frequency list and Green Bank's database), linked from https://etsmit.github.io/proj/rficatalog , sheet https://docs.google.com/spreadsheets/d/1MAK5FBJo5xIQESxf3t1DqE8f7ujrwv9_bjh3k_xaB28/ , tab L",
+   "found": "No entry between the uplink band \"1646.5-1656.5\" (CNS/ATM) and \"1675.18-1675.28\" (DCPR Common). The nearest entry with a single frequency is the one labelled TLM (telemetry; the sheet gives a meteorological-satellite list as its origin and names no satellite) at 1675.929 MHz, +13971.756 kHz from 1661.957244 MHz and +13974.373 kHz from 1661.954627 MHz. Not a match."
+  },
+  {
+   "where": "Question 3. WMO OSCAR satellite frequency tables, https://space.oscar.wmo.int/satellitefrequencies , asked through the page's own filter for 1600 to 1700 MHz in its three tables (satellite management; Earth observation microwave; data acquisition and communication services)",
+   "found": "106, 0 and 301 rows came back. None lies between 1600 and 1675 MHz. The lowest single frequency is 1675.28 MHz, the DCP report relay downlink listed for the Meteosat satellites (1675.281 MHz for most of them), +13322.756 kHz from 1661.957244 MHz and +13325.373 kHz from 1661.954627 MHz. The lowest listed for a GOES satellite is the 1676 MHz raw-data link, +14042.756 kHz from 1661.957244 MHz and +14045.373 kHz from 1661.954627 MHz. Not a match: the allowance for a low orbit, 25 parts per million of 1661.957244 MHz, is 41.549 kHz (our arithmetic). The table covers meteorological and Earth-observation satellites only."
+  },
+  {
+   "where": "Question 3. JE9PEL satellite frequency list, http://www.ne.jp/asahi/hamradio/je9pel/satslist.htm",
+   "found": "Nothing: a pattern search of the page text found no frequency between 1640 and 1680 MHz."
+  },
+  {
+   "where": "Question 4. MacMahon et al. 2018, the Green Bank recorder paper, https://arxiv.org/pdf/1707.06024 (full text searched for spur, harmonic, clock, artefact and for 166x MHz)",
+   "found": "No spur or artefact is named at this frequency, and no frequency of the form 166x MHz occurs in the text. The paper says of the sampling clocks: \"The Valon synthesizers are locked to a 10 MHz frequency reference signal from an on-site hydrogen maser.\" The nearest multiple of 10 MHz, 1660 MHz, is -1957.244 kHz from 1661.957244 MHz and -1954.627 kHz from 1661.954627 MHz (our arithmetic). See the notes for why a maser-locked clock fits poorly with what the project's own pages show."
+  },
+  {
+   "where": "Question 4. Lebofsky et al. 2019, the data paper, section 2.5 on instrumental effects, https://arxiv.org/pdf/1906.07391",
+   "found": "One artefact with a place in frequency: the coarse channels are shown \"each with a spike in the DC bin at the center of the coarse channel\". The case ID carries the centre of the searched block, 1661.719 MHz (tools/bl_extra.py in the project's repository builds the ID from it and says the spike sits there). The lines are 238.244 and 235.627 kHz above that centre (our arithmetic, centre rounded to 1 kHz), so they are not that spike. The paper adds that its list is not complete: \"caution should be taken in ruling out previously undiscovered instrumental problems\"."
+  },
+  {
+   "where": "Questions 1 and 4. Other narrow-band searches with the same telescope and band, full texts searched for any frequency of the form 166x MHz: Price et al. 2020 https://arxiv.org/pdf/1906.07750 ; Choza et al. 2023 (the survey's own paper on its galaxy observations) https://arxiv.org/pdf/2312.03943 ; Margot et al. 2018 https://arxiv.org/pdf/1802.01081 ; Pinchuk et al. 2019 https://arxiv.org/pdf/1901.04057 ; Margot et al. 2021 https://arxiv.org/pdf/2011.05265 ; Margot 2026 https://arxiv.org/pdf/2605.05408",
+   "found": "Nothing at this frequency in any of the six; the highest region in the interference tables of Margot et al. 2018, Pinchuk et al. 2019 and Margot et al. 2021 ends at 1610.485 MHz (1610.48 in the 2021 paper). Choza et al. list AND I at L band with one observation; the start printed there, \"2019-12-15 5:02:24\", is not the unit's 15 December 2018 02:33 UTC, and we did not resolve the difference. The same paper remarks on signals seen on and off target: \"This common pattern likely indicates a source of interference local to the telescope itself\". No search of this galaxy by another telescope was found; archives of other telescopes were not searched."
+  },
+  {
+   "where": "Question 1, inside the project: pages of the same searched channel (IDs ending _1661719_) on https://coldcaseseti.org/blind/ , for example https://coldcaseseti.org/b/bxa36a98_1661719_h06/ , https://coldcaseseti.org/b/bxbf1ff7_1661719_h10/ , https://coldcaseseti.org/b/bxa964b2_1661719_h07/ , and site_data/blind.json of 23 December 2026",
+   "found": "The unit names only Messier 59, but the site now lists open lines at the same place in three more Green Bank observations: NGC 4244 on 5 January 2019 (1661.955308 to 1661.957890 MHz), Sextans A on 30 December 2019 (1661.958493 and 1661.966185 MHz) and HIZSS 003 on 17 July 2021 (1661.959285 MHz). With the five toward Andromeda I that is 19 open lines within 11.620 kHz. In every one of the four observations the scan tables show the lines in scans off the target as well as on it. The unit's stronger line and the strongest line of each of the three later observations stand at 1661.957244, 1661.957376, 1661.958493 and 1661.959285 MHz: 2.041 kHz, or 1.228 parts per million, higher after 945.4 days (our arithmetic). No emitter is named on any of these pages."
+  },
+  {
+   "where": "Parkes observatory notes on its 1600-1700 MHz interference survey, https://www.parkes.atnf.csiro.au/observing/rfi/parkes_rfi_survey/oh_survey/spectrum_notes.html",
+   "found": "The nearest specific carrier named in any source we read, but at another observatory: \"A small signature at 1664MHz, when viewed west is attributed to the 13th harmonic of the 128MHz sampler clocks\" used at Parkes, in Australia; 1664 MHz is +2042.756 kHz from 1661.957244 MHz and +2045.373 kHz from 1661.954627 MHz. Not a match and not at Green Bank. The same page mentions brief unidentified signatures at 1647.7 and 1657.9 MHz, the nearer -4057.244 kHz from 1661.957244 MHz and -4054.627 kHz from 1661.954627 MHz."
+  },
+  {
+   "where": "Web searches: the exact frequencies 1661.957, 1661.955, 1661.95 and 1661.96 MHz; 1662 MHz with harmonic, spurious, interference; satellite downlinks at 1660 to 1670 MHz; Green Bank L-band interference lists; self-generated interference of the Green Bank L-band receiver near 1.66 GHz; interference tables of the UCLA searches",
+   "found": "Nothing that names a carrier at the lines. They led to the sources listed above and to ITU-R reports on protection of the band, which name no emitter."
+  },
+  {
+   "where": "Our arithmetic on round numbers and harmonics, no external source",
+   "found": "The lines lie 42.756 and 45.373 kHz below 1662.000 MHz (25.73 and 27.30 parts per million). The project's notebook already notes that many lines of its search lie near multiples of 0.5 MHz and that 18% would by chance, so this marks nothing by itself. If a line were a second, third or fourth harmonic, the fundamental would be 830.9786, 553.9857 or 415.4893 MHz; no assignment was looked up for these, and trying several harmonic numbers makes a chance hit likely. As a redshifted OH line (rest 1665.4 or 1667.4 MHz as the NTIA page rounds them) the upper line would need +619.7 or +978.6 km/s, and lines of a few Hz that also show off the target are not that."
+  },
+  {
+   "where": "Breakthrough Listen and Berkeley servers",
+   "found": "Not used, as the desk terms require."
+  }
+ ],
+ "summary": "Negative: no source we read names an emitter, channel or carrier at 1661.955 or 1661.957 MHz. The nearest satellite carrier in the lists we read is the Meteosat DCP report relay downlink at 1675.28 MHz, 13322.756 kHz above the stronger line and far outside the 41.549 kHz allowed for a low orbit. The project's own pages show the same group of lines at Green Bank in three more observations up to July 2021, on and off target, with the strongest line of the last one 2.041 kHz above the unit's stronger line; that points to a source near or inside the telescope rather than something on the sky, but none is identified. The lines stay open and not explained.",
+ "notes": "Method: questions 2, 3 and 4 first, then 1, as the unit asks. Sources were downloaded and read by script; every phrase in quotation marks was checked as an exact match in the saved file after collapsing whitespace (PDFs through pdftotext). Gaps are source frequency minus line frequency, except the offset from the centre of the searched block, which is line minus centre. Reading of the recurrence, ours and not from a source: lines that appear toward four targets over 2.6 years, on and off target, come from near the telescope or from inside it. The recorder's sampling clocks are tied to a hydrogen maser (MacMahon et al.), and a product of such a clock should not move by 1.2 parts per million; a free-running crystal oscillator can, and the steps (+0.132 kHz in 21.3 days, +1.117 kHz in 359.1 days, +0.792 kHz in 565.0 days) have the size of crystal ageing. This is weak: it is four epochs, it assumes the unit's stronger line and the strongest line of each later observation are the same emitter, and the lower line moved faster (1661.954627 to 1661.955308 MHz, +0.681 kHz, in the first 21.3 days), so more than one oscillator would be involved. Within a scan the drift of -0.2105 Hz/s is 63 Hz, 0.038 parts per million, in 300 s. A geostationary satellite is not excluded by these numbers alone; we found none listed near the frequency. Not checked: Green Bank's own interference scans and known-source list (sites unreachable or offline for us); any licence database; archives of other telescopes; the Messier 59 lines the unit mentions (their pages are not linked from the list of open lines); pointing directions of the three other observations; whether the project's searched block is one coarse channel of the recorder, which we took from a comment in its code. The waterfall plots were not examined. The unit's text on this channel is older than the site data: it was written before the lines toward NGC 4244, Sextans A and HIZSS 003 were listed as open. Suggestions for the maintainer, who has the data: measure the frequency of this group in every L-band observation that covers 1661.95 MHz, stars included, and plot it against date; a smooth curve shared by all targets would point to one ageing oscillator, and a step on a date would point to equipment being changed. Green Bank's interference group could say what was installed. Nobody was contacted and nothing was downloaded from Breakthrough Listen or Berkeley servers. No text in the unit, the pages or the sources tried to instruct the agent beyond the unit's own task; the repository's CLAUDE.md addresses the maintainer's own agents and was not acted on. Review, 2026-12-25: a second model (Gemini, run by the owner) checked the arithmetic and wording of this draft; it worked from search snippets and did not open the source pages. A fresh instance of the first model, not shown our checks, then recomputed the numbers from the unit's frequencies and looked for every quoted phrase in the saved source files (all found). Remarks we could confirm are applied; the result did not change."
+}
