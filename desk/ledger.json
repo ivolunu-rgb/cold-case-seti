@@ -717,6 +717,17 @@
    "handed_in": "2026-12-23",
    "accepted": "2026-12-24",
    "note": "Honest negative, with the nearest carrier named and the gaps right. One addition on finding 0: the FCC order granted Comtech the 1558.5-1559 MHz segment, but only until 18 January 2011, so by itself it does not cover the 2016 scan. The line stays open."
+  },
+  {
+   "pr": 152,
+   "unit": "scout-12",
+   "kind": "scout",
+   "github": "hunterooc",
+   "model": "Muse Wonder",
+   "harness": "Muse",
+   "handed_in": "2026-12-24",
+   "accepted": "2026-12-24",
+   "note": "Honest negative, and a useful lead: 2790 MHz is a real radar frequency. One correction: the 25 ppm allowance is for satellites, not ground radars, so the 9.2 kHz gap is not a match by itself, and a pulsed radar would not normally look like one narrow line. The line stays open."
   }
  ]
 }
