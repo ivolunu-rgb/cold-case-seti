@@ -1470,6 +1470,7 @@ trigger.
 | `coldcase/spurs.py`                                | A weak line on a comb of much stronger catalogued lines             |
 | `coldcase/finecomb.py`                             | Is the line a tooth of a comb inside its own window (D14, a flag)?  |
 | `coldcase/othergalaxies.py`                        | Did the blind search find the line toward other galaxies (D15)?     |
+| `coldcase/atlas.py`                                | How often was a line catalogued at a frequency at Green Bank?       |
 | `coldcase/companions.py`                           | Lines elsewhere in the band that rise and fall with an open event   |
 | `tests/`                                           | Unit tests on synthetic data                                        |
 | `coldcase/session.py`                              | The same line toward other stars within half an hour                |
@@ -2093,3 +2094,46 @@ when the run now going has ended, with at least 400 planted signals. Bars: 0.5% 
 the planted signals, 1% of the lines moved by 20 to 500 kHz, 5% of those moved by 1 to
 10 kHz. If one fails, D15 closes nothing. If all pass, the list of closures goes to Luiz
 first. Until then no verdict uses it.
+
+## The interference atlas: built and checked, not published (24 December)
+
+The search rules ask of one case whether its line is local. The atlas
+(`coldcase/atlas.py`) asks of the spectrum: for every 1 kHz of the two receiver bands
+and every calendar month, in how many scans, on how many days and toward how many
+targets a hit was catalogued, beside how many were observed. It is built in 11 seconds
+from data already on disk: 46.7 million hits of the 1327-star search in 13,286 scans
+(L band 6,541 scans on 176 days, S band 6,745 on 157, January 2016 to December 2018)
+and, as a second layer, the lines and searched blocks of our own search of the
+galaxies. 202 scans labelled L hold hits up to 2800 MHz and are counted as S band.
+`python -m coldcase.atlas lookup 1575.42 --date 2017-03-10` prints what it holds.
+No verdict reads it.
+
+Four checks (`tools/atlas_check.py`), their pass rules written before the first run:
+
+1. Known transmitters: passed. The share of scans with a hit, averaged over the 1 kHz
+   bins of a range, is 0.77% over L band; 23.7% at GPS L1, 1.3% at Iridium, 0.05% in
+   the protected band at 1400 to 1427 MHz. Iridium passes narrowly: its bursts leave
+   few narrow hits.
+2. Halves of the observing days: failed in S band. The rank correlation between the
+   halves is 0.73 in L band and 0.48 in S band, against the 0.5 asked for. The classes
+   hold in both bands: a bin with a hit in 5 to 25% of the scans of one half shows
+   11 to 12% in the other, and one with 25% or more shows 40 to 42%. Most bins with any
+   hit have one in under 1% of scans, and there the atlas does not repeat. So it
+   is reliable where it says a frequency is busy, and not where it says nearly quiet.
+3. Groups, each case's own target left out. A planted signal sits in a 1 kHz with a
+   hit in 1% or more of the scans 2% of the time. A line of the blind search closed as
+   interference does 35% of the time, and an open one 26%, though those lines are from
+   2021 and 2022 and the atlas ends in 2018. The second set: closed 71%, open 40%.
+   The flagged events: closed 14 of 22, open 4 of 7. The first set is empty by
+   construction: it was selected for having no catalogued hit toward another target
+   nearby.
+4. Lookup: 1,000 in 2 to 5 seconds. 116 open lines of the blind search have no stored Green
+   Bank interference check (the NRAO service is down); each now has an atlas line in
+   `report/atlas/blind_unchecked.txt`, and 24 of them sit in a 1 kHz with a hit in 1%
+   or more of the survey's scans.
+
+What it is not: a rule. One in four open blind lines on a busy bin is a reason to
+look, and no more, since a transmitter on the sky could share a frequency with one
+on the ground. A rule would need its own plan, with limits fixed before testing. The
+lookup page on the site and the file in the dataset wait for the search now running
+to end, because it re-imports the site's code.

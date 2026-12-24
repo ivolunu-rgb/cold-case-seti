@@ -1203,3 +1203,98 @@ def test_a_crowd_of_other_lines_keeps_the_line_open():
     assert len(r["galaxies"]) == 2 and r["chance"] > 0.05 and not r["closes"]
     # the chance of two is smaller than the chance of one, and none is none
     assert og.chance_of(2, 0.3) < og.chance_of(1, 0.3) and og.chance_of(2, 0) == 0
+
+
+def _atlas(scans, hits):
+    import duckdb
+
+    from coldcase import atlas
+
+    con = duckdb.connect()
+    con.execute("create schema src")
+    con.execute("create table src.scans (file_id int, source text, mjd double, band text)")
+    con.execute("create table src.hits_u (file_id int, freq double, snr double)")
+    con.executemany("insert into src.scans values (?, ?, ?, ?)", scans)
+    con.executemany("insert into src.hits_u values (?, ?, ?)", hits)
+    atlas.survey(con)
+    return con
+
+
+ATLAS_SCANS = [
+    (1, "STAR_A", 57800.1, "L"),  # 16 February 2017
+    (2, "STAR_A", 57800.1, "L"),  # the archive ships every scan twice
+    (3, "STAR_B_OFF", 57800.2, "L"),
+    (5, "STAR_C", 57840.3, "L"),  # 28 March 2017
+    (6, "STAR_D", 57800.3, "L"),  # labelled L, hits at 2100 MHz: an S-band scan
+]
+ATLAS_HITS = [
+    (1, 1500.0004, 12.0),
+    (1, 1500.0006, 30.0),
+    (3, 1500.0002, 11.0),
+    (5, 1500.9, 15.0),
+    (6, 2100.5, 20.0),
+]
+
+
+def test_atlas_counts_scans_days_and_targets_once():
+    from coldcase import atlas
+
+    con = _atlas(ATLAS_SCANS, ATLAS_HITS)
+    con.execute("create table blind_blocks (lo_khz int, hi_khz int, month int, target text, cadence text, crowded int)")
+    r = atlas.lookup(con, 1500.0005, 57800.5)["survey"]
+    assert list(r) == ["L"]
+    r = r["L"]
+    assert r["observed"] == {"scans": 3, "days": 2, "targets": 3}
+    assert r["with_a_hit"] == {"scans": 2, "days": 1, "targets": 2}
+    assert r["hits"] == 3 and r["strongest_snr"] == 30.0
+    assert (r["months_with_a_hit"], r["months_observed"]) == (1, 2)
+    assert r["that_month"]["with_a_hit"]["scans"] == 2
+    assert r["that_month"]["observed"]["scans"] == 2
+    # a quiet month is zero of the scans observed, and an unobserved one is None
+    march = atlas.lookup(con, 1500.0005, 57840.0)["survey"]["L"]["that_month"]
+    assert march["with_a_hit"]["scans"] == 0 and march["observed"]["scans"] == 1
+    assert atlas.lookup(con, 1500.0005, 58200.0)["survey"]["L"]["that_month"] is None
+
+
+def test_atlas_moves_a_mislabelled_scan_to_its_band():
+    from coldcase import atlas
+
+    con = _atlas(ATLAS_SCANS, ATLAS_HITS)
+    con.execute("create table blind_blocks (lo_khz int, hi_khz int, month int, target text, cadence text, crowded int)")
+    s = atlas.lookup(con, 2100.5)["survey"]["S"]
+    assert s["observed"]["scans"] == 1 and s["with_a_hit"]["scans"] == 1
+    assert atlas.month_of(57800.9) == 201702 and atlas.mjd_of("2017-02-16") == 57800.0
+
+
+def test_atlas_blind_layer_counts_lines_and_crowded_blocks():
+    import sqlite3
+
+    from coldcase import atlas
+
+    con = _atlas(ATLAS_SCANS, ATLAS_HITS)
+    led = sqlite3.connect(":memory:")
+    led.execute("create table bl_extra (freq_mhz, cadence, target, verdict, recovered)")
+    led.execute("create table bl_extra_blocks (block_mhz, cadence, target, crowded, error)")
+    led.executemany(
+        "insert into bl_extra values (?, ?, ?, ?, ?)",
+        [
+            (1500.0003, "P/blc00/59405.6", "NGC1", "rfi_probable", 1),
+            (1500.0007, "P/blc00/59500.1", "ngc2", "unresolved", 1),
+            (1500.0002, "P/blc00/59500.1", "NGC2", "not_recovered", 0),  # no line found
+        ],
+    )
+    led.executemany(
+        "insert into bl_extra_blocks values (?, ?, ?, ?, ?)",
+        [
+            (1500.0, "P/blc00/59405.6", "NGC1", "[false, false, false]", None),
+            (1500.5, "P/blc00/59600.2", "NGC3", "[true, false, false]", None),
+            (1500.0, "P/blc00/59700.2", "NGC4", "[false]", "failed"),  # never searched
+            (1510.0, "P/blc00/59405.6", "NGC1", "[false]", None),  # does not cover it
+        ],
+    )
+    atlas.blind(con, led)
+    b = atlas.lookup(con, 1500.0005)["blind"]
+    assert (b["blocks_searched"], b["galaxies_searched"]) == (2, 2)
+    assert b["blocks_with_a_crowded_scan"] == 1
+    assert (b["lines"], b["galaxies_with_a_line"]) == (2, 2)
+    assert atlas.lookup(con, 1700.0)["blind"] is None
