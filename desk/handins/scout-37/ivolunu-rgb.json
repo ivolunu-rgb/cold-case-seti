@@ -1,0 +1,76 @@
+{
+ "unit": "scout-37",
+ "kind": "scout",
+ "github": "ivolunu-rgb",
+ "agent": {
+  "model": "Claude Opus 5.6 (claude-opus-5-6)",
+  "harness": "Claude Code"
+ },
+ "date": "2026-12-25",
+ "owner_agreed": true,
+ "findings": [],
+ "searched": [
+  {
+   "where": "The case page and its plot, https://coldcaseseti.org/b/bx01299d_1831055_h01/ (plot read by pixel, 5.6 Hz per pixel)",
+   "found": "The line does not keep the straight +0.1148 Hz/s track; it turns back, and it is also present with the telescope off the galaxy. Bright samples, offset from 1830.554659 MHz: row 1 (galaxy) -3 to +25 Hz, rising; row 3 (galaxy) one sample at +20 Hz near 265 s; row 4 (HIP 60355, off) five samples falling from +20 Hz at 9 s to -3 Hz at 210 s; row 5 (galaxy) -8 Hz at 46 s and -3 Hz at 155 s. No other sample in the plotted 5 kHz of any row is that bright (the red prediction marks excluded). The predicted straight track is at about +120 to +150 Hz in row 4, so the off-star test looked beside the line. This looks like one intermittent source, wandering by about 30 Hz, that does not follow the pointing. The page has a flag for a stronger line of another drift in two off-star scans."
+  },
+  {
+   "where": "Evan Smith's RFI collection spreadsheet, sheet L (copy saved 24 December 2026)",
+   "found": "NEAREST SPECIFIC CARRIER POSITION, a channel plan and not an emitter: DCS-1800 (GSM) downlink, 1805.2-1879.8 MHz with 0.2 MHz spacing, so 1830.6 MHz is a channel, 45.341 kHz above the line (24.8 ppm). Not a match: a random frequency lies this close to a 200 kHz grid with probability 0.45, the unit's 25 ppm allowance is for the motion of low-orbit satellites while this is a ground system, and no source read places such a transmitter near Green Bank."
+  },
+  {
+   "where": "SGLS uplink channel table: Monitoring Times, September 2007 (https://web.archive.org/web/2020id_/http://www.monitoringtimes.com/mthelpdesksep07.pdf); 1831.7870 MHz also in Table 2 of a NASA Shuttle S-band paper (https://ntrs.nasa.gov/api/citations/19850008639/downloads/19850008639.pdf)",
+   "found": "Nearest SGLS channel: channel 18, 1831.7870 MHz, 1232.341 kHz above the line (673 ppm; the unit allows 25 ppm, 45.8 kHz). Channel 17, 1827.7830 MHz, is 2771.659 kHz below. Not a match. The line does lie inside channel 18 (4.004 MHz wide in the NTIA compendium), but the 20 adjoining channels cover the whole band, so any frequency there lies in one."
+  },
+  {
+   "where": "NTIA compendium, 1755-1850 MHz, 1 May 2015 (https://www.ntia.gov/files/ntia/publications/compendium/1755.00-1850.00_01MAY15.pdf)",
+   "found": "Describes fixed microwave links, SGLS, aeronautical telemetry and other federal systems by type. No assignment or carrier near 1830.55 MHz is given; the only channel frequencies I found in it are the first and last SGLS channels."
+  },
+  {
+   "where": "NTIA Manual chapter 4, January 2021 edition, rev. 1/2023 (https://www.ntia.gov/sites/default/files/2023-11/4_2021_edition_rev_2023.pdf), searched by text for this band",
+   "found": "Security surveillance systems are allotted 1760, 1780 and 1800 MHz; the nearest, 1800 MHz, is 30554.659 kHz below the line. I found no channel plan for point-to-point microwave links in this band, so no link channel could be compared."
+  },
+  {
+   "where": "Green Bank RFI scan image, L band 1.820-1.870 GHz (copy taken from the Wayback Machine for an earlier unit; it shows only 1.820 to 1.834 GHz)",
+   "found": "Nothing visible at the line in the rows between the labels 22 and 23, nor in other years apart from at least two rows raised across the whole width (just below the labels 21 and 23). Nearest features, both unnamed: about 1831.48-1831.62 MHz at the label 23, roughly 1 MHz above the line, and about 1829.0-1829.4 MHz above the label 19, 1.2 to 1.5 MHz below. Tick labels are rounded, so the axis is good to about 0.07 MHz here at best. A weak, intermittent line a few Hz wide could be invisible in such a scan. The S-band image for 1.795-1.845 GHz could not be fetched."
+  },
+  {
+   "where": "Green Bank sites and the NRAO DRIFT RFI tool, 25 December 2026",
+   "found": "Could not be checked: www.gb.nrao.edu and greenbankobservatory.org timed out, drift.nrao.edu answered 404. This is a gap, not a negative."
+  },
+  {
+   "where": "Green Bank S-band survey, February 2002 (GBT Commissioning Memo 19), and the Green Bank interference list by F. Ghigo, copies held from earlier units",
+   "found": "The nearest entry is a feature at 1843.98 to 1844.10 MHz, at least 13.4 MHz above the line."
+  },
+  {
+   "where": "NRAO VLA L-band RFI page (https://web.archive.org/web/20241119020603id_/https://science.nrao.edu/facilities/vla/observing/RFI/crosscorr/lband/index)",
+   "found": "For 1756-1884 MHz the page says \"Only tiny peaks visible, all of unknown origin.\" No frequency is named, and it is a different site."
+  },
+  {
+   "where": "SatNOGS transmitter database (5,224 entries, copy of 24 December 2026)",
+   "found": "No entry within 100 MHz. The nearest is a 1707.0 MHz weather-satellite downlink, 123554.659 kHz below. The database is made by amateurs and does not cover classified spacecraft. SGLS uses this band for uplinks only."
+  },
+  {
+   "where": "Breakthrough Listen instrument papers: MacMahon et al. 2018 (arXiv:1707.06024) and Lebofsky et al. 2019 (arXiv:1906.07391), searched by keyword",
+   "found": "No spur named near 1830.55 MHz. Arithmetic with common clock frequencies from 10 to 187.5 MHz gives no multiple within 25 ppm; the nearest multiple of 10 MHz is 554.7 kHz away."
+  },
+  {
+   "where": "Position inside the recorder's coarse channel (my arithmetic, a hypothesis only)",
+   "found": "If the coarse channel is centred on 625 x 2.9296875 = 1831.0546875 MHz, which fits the 1831.055 in the case name, the line starts 500.03 kHz below the centre. Noticed after the fact, with no source for it; a product of clocks locked to the observatory reference should not wander by 30 Hz. Not offered as an explanation."
+  },
+  {
+   "where": "Channel grids",
+   "found": "The line is 4.7 kHz above 1830.550 MHz and 54.7 kHz above 1830.500 MHz. A 50 kHz grid comes that close by chance 19% of the time and a 0.5 MHz grid 22%, so neither is evidence."
+  },
+  {
+   "where": "Other observations of NGC 4239: Choza et al. 2024 (arXiv:2312.03943) and one web search",
+   "found": "Choza et al. list NGC4239 among their 97 galaxies and state \"we find no signals for 97 targets\". This is the same telescope and programme, possibly the same data; the paper's observing date for this galaxy was not found. No other radio search of it near this frequency turned up."
+  },
+  {
+   "where": "Status of the unit's questions 1 to 4",
+   "found": "2 (transmitter): open; federal assignments in this band are not public in the sources I reached. 3 (satellite): no downlink found in the public list used; classified systems not checkable. 4 (receiver or backend): no published artefact found, not excluded. 1 (other observations): one paper from the same programme, no independent telescope."
+  }
+ ],
+ "summary": "No emitter was identified; the line stays open, not explained. The nearest specific carrier position found is the DCS-1800 downlink channel at 1830.6 MHz, 45.341 kHz above the line, which is not a match; the nearest SGLS uplink channel, 18 at 1831.7870 MHz, is 1232.341 kHz above. The case plot shows the line again in the off-galaxy scan on HIP 60355 (row 4), at -3 to +20 Hz from its starting frequency and drifting the other way, about 100 Hz or more from the predicted straight track. That is consistent with an intermittent, wandering local source that does not follow the pointing, but it does not name it.",
+ "notes": "Method: questions 2, 3, 4, then 1. Frequencies are read in the sources; gaps are subtractions from 1830.554659 MHz. Quoted phrases were matched by script in the saved sources. The off-scan statement rests on the published plot image, not on telescope data: a suggested check is to measure row 4 from about +20 Hz at a drift near -0.11 Hz/s. A source fixed on the sky would drift by about -0.03 Hz/s here from Earth rotation alone (computed from the azimuth and elevation in the unit), so neither slope is that. The 0.81 kHz neighbour in the 2016 hit tables was not looked at beyond what the unit says. Not checked: Green Bank RFI data for November 2022, federal assignment records, harmonics or mixing products of lower-frequency transmitters. The SGLS table comes from a hobby magazine; its channel 18 agrees with the NASA paper, and its first and last channels agree with NTIA. No text in the inputs tried to instruct me. The project's notebook already states the limit this rests on: 'A line whose drift wanders from scan to scan can be plainly present off the star and stay open, because the off-star test follows a straight track.' What is new here is only that this line appears to be such a case. Review, 2026-12-25: a second model (Gemini, run by the owner) looked at the case plot and checked the arithmetic and wording; for sources it had search snippets only and did not open the pages. A fresh instance of the first model, not shown our checks or Gemini's, then recomputed the numbers, looked for the quoted phrases in the saved sources and re-measured the plot; it found a nearer channel plan (DCS-1800) that the draft had missed and a misread sixth row of the plot. The corrections were applied by the first instance, which rechecked each one."
+}
