@@ -1,0 +1,76 @@
+{
+ "unit": "scout-39",
+ "kind": "scout",
+ "github": "ivolunu-rgb",
+ "agent": {
+  "model": "Claude Opus 5.6 (claude-opus-5-6)",
+  "harness": "Claude Code"
+ },
+ "date": "2026-12-25",
+ "owner_agreed": true,
+ "findings": [],
+ "searched": [
+  {
+   "where": "Coverage of questions 1 to 4",
+   "found": "Question 2: rules, federal band summary and one Green Bank RFI chart read; licence records (FCC ULS, AFTRCC, federal assignments by site) not read. Question 3: SatNOGS and WMO OSCAR filtered over the band, two other lists read. Question 4: arithmetic against coarse channels and round-number clocks; no published spur list for this frequency was found. Question 1: one paper checked. None is answered with a source."
+  },
+  {
+   "where": "Question 2. 47 CFR 87.303(d) as in force on 2021-07-01, https://www.ecfr.gov/api/versioner/v1/full/2021-07-01/title-47.xml?part=87&section=87.303 , and the 0.002 percent tolerance in 47 CFR 87.133(f), same date, https://www.ecfr.gov/api/versioner/v1/full/2021-07-01/title-47.xml?part=87&section=87.133",
+   "found": "Nearest specific carrier found: the telemetry channel centre 1512.5 MHz, derived from the rule (assignments centred from 1435.5 to 1524.5 MHz with 1 MHz spacing). The line is 77.672 kHz above it (51 ppm), outside both the 0.002 percent tolerance (30.25 kHz) and 25 ppm (37.8 kHz). On a 1 MHz grid a random frequency falls at least this close to a centre 15.5 percent of the time (2 x 0.077672), so this is not offered as a finding. The nearest frequency the rule names outright is 1515.5 MHz, 2922.328 kHz above the line."
+  },
+  {
+   "where": "Question 2. IRIG 106-17 chapter 2, telemetry standard, https://www.irig106.org/docs/106-17/chapter2.pdf",
+   "found": "Same shared frequencies as the rule, plus 1525.5 MHz, and the same 0.002 percent tolerance. No carrier at the line."
+  },
+  {
+   "where": "Question 2. NTIA federal spectrum compendium, 1435-1525 MHz, 1 September 2014, https://www.ntia.gov/files/ntia/publications/compendium/1435.00-1525.00_01SEP14.pdf",
+   "found": "Federal channel assignments are made in 1 MHz steps; most are in California, Maryland, Florida, Nevada and New Mexico, all the Maryland ones at Patuxent River Naval Air Station. No individual frequency at the line and no Green Bank assignment is named. The document predates the observation by seven years."
+  },
+  {
+   "where": "Question 2. 47 CFR 74.861 as in force on 2021-07-01 (low power auxiliary stations, which include wireless microphones), https://www.ecfr.gov/api/versioner/v1/full/2021-07-01/title-47.xml?part=74&section=74.861",
+   "found": "These stations may also use 1435-1525 MHz, at up to 250 milliwatts. The section as read lists no channel at the line. I found no equipment channel list for 1512 MHz."
+  },
+  {
+   "where": "Question 2. Green Bank Observatory RFI scan chart for 1.505-1.555 GHz, 2018 to 2024, archived copy https://web.archive.org/web/2025id_/https://i0.wp.com/greenbankobservatory.org/wp-content/uploads/2025/06/L_1.505_1.555.jpg?resize=1024%2C759&ssl=1",
+   "found": "No persistent line at 1512.58 MHz: the pixel column there is as dark as its neighbours (one pixel is about 57 kHz). The band below 1525 MHz shows scattered short events instead. Two broad patches cover the line's frequency: one between the 2021 and 2022 marks, about 1512.1 to 1516.6 MHz, and one just below the 2022 mark, about 1508.5 to 1513.2 MHz. Several weaker short events also cross it. Their dates cannot be read and none is tied to this observation. Faint narrow lines stand near 1510 and 1520 MHz in the later years; 1510 MHz is 2577.672 kHz below the line. The chart is a picture, so weak or brief narrow lines would not show."
+  },
+  {
+   "where": "Question 2. Langston's 2003 Green Bank L-band RFI table (archived copy of https://www.gb.nrao.edu/~glangsto/rfi/lband)",
+   "found": "No row at the line. Neighbouring rows are 1.499-1.501 GHz (laser range finder) and 1.515-1.530 GHz (no source named)."
+  },
+  {
+   "where": "Question 2. Live sites tried on 2026-12-24 UTC: greenbankobservatory.org RFI scan page; NRAO DRIFT monitor, https://drift.nrao.edu/api/health",
+   "found": "Could not be checked: the first did not connect within 25 s, the second answered 404. This is a gap, not a negative."
+  },
+  {
+   "where": "Question 3. SatNOGS transmitter database, saved copy of 5224 entries, all downlinks with a start frequency from 1430 to 1560 MHz",
+   "found": "Nothing between 1430 and 1521.5 MHz. The nearest entry is 1521.5 MHz (NORAD 45602 and 45603), 8922.328 kHz above the line, far beyond 25 ppm."
+  },
+  {
+   "where": "Question 3. WMO OSCAR satellite frequencies, https://space.oscar.wmo.int/satellitefrequencies , filter 1430-1545 MHz, all three tables",
+   "found": "The lowest row returned is 1544.3 MHz (Meteosat distress relay), 31722.328 kHz above the line. OSCAR covers weather and Earth-observation satellites only."
+  },
+  {
+   "where": "Question 3. Orbital Focus frequency list, https://orbitalfocus.uk/Frequencies/FrequenciesAll.php , and Wikipedia on 1worldspace, https://en.wikipedia.org/wiki/1worldspace",
+   "found": "The first has no entry from 1430 to 1559 MHz. The second gives the L-band satellite broadcasting band as 1452-1492 MHz, whose upper edge is 20577.672 kHz below the line."
+  },
+  {
+   "where": "Question 4. Artefact arithmetic: the blind search's coarse channel width of 187.5/64 MHz (coldcase/atlas.py) and round reference frequencies",
+   "found": "The line is 858.922 kHz above the multiple 516 of that width, 1511.71875 MHz, and 605.922 kHz from the half-way point 1513.18359375 MHz, so it is at neither. The nearest multiples of 10 MHz and 10.23 MHz are 1510 MHz (2577.672 kHz below) and 1514.04 MHz (1462.328 kHz above). No match."
+  },
+  {
+   "where": "Question 4. MacMahon et al. 2018, Breakthrough Listen recorder, arXiv:1707.06024, searched for clock, synthesizer and oscillator",
+   "found": "Describes the clock synthesizers; no spur at the line is named in the passages found."
+  },
+  {
+   "where": "Question 1. Choza et al., 97 nearby galaxies, arXiv:2312.03943",
+   "found": "Leo A is in its galaxy table (Table 5), which gives an estimated number of stars in the beam for each of the four bands, not limits for this galaxy. The highest ranked L-band event it names is at 1502.993574 MHz, 9584.098 kHz below the line. No event at this line was seen in the text. Surveys by other telescopes were looked for with one web search, which returned only an Arecibo pulsar search at 327 MHz."
+  },
+  {
+   "where": "Web searches on 1512.5, 1512.575, 1512.58 and 1512.6 MHz as a satellite downlink, and on 1512 MHz interference at Green Bank",
+   "found": "Nothing naming a carrier."
+  }
+ ],
+ "summary": "No emitter was found for the 1512.577672 MHz line, and it stays not explained. The nearest specific carrier is the 1512.5 MHz telemetry channel centre, 77.672 kHz below the line: outside the carrier tolerance, and close enough by chance 15.5 percent of the time. The nearest catalogued satellite downlink found is 8.9 MHz away, and the Green Bank RFI chart shows no persistent line there.",
+ "notes": "Method: public rules, catalogues and one archived chart, plus arithmetic on the unit's frequency; no telescope data was opened. One thing on the case page may matter more than the frequency: in the plot of the fifth scan the line is visible only from about 55 to 165 s of the roughly 290 s, and it does not follow the fitted slope. Read from the picture, it goes from about +0.05 kHz down to about -0.01 kHz near 100 to 120 s and back to about +0.05 kHz near 155 s. So +0.3731 Hz/s is a straight-line fit to a short, bent burst, and the line's absence from the star scans says little about direction, since it is also absent from most of the scan that holds it. A moving transmitter or a wandering oscillator could both do this, and I cannot tell which. These are pixel readings good to about 10 Hz and one time row (about 18 s); a measurement of the track in the data would settle them. Limits: licence databases were not searched, the satellite catalogues are incomplete for military and foreign systems, and no aircraft or satellite positions for 2021-07-10 were checked. No text in the inputs tried to instruct me beyond the project's own files. Review, 2026-12-25: a second model (Gemini, run by the owner) looked at the case plot and checked the arithmetic and wording; for sources it had search snippets only and did not open the pages. A fresh instance of the first model, not shown our checks or Gemini's, then recomputed the numbers, looked for the quoted phrases in the saved sources and re-measured the plot; it found a misdescribed table in Choza et al. and an unlisted patch in the Green Bank chart. The corrections were applied by the first instance, which rechecked each one."
+}
