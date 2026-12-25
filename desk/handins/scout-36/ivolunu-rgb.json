@@ -1,0 +1,84 @@
+{
+ "unit": "scout-36",
+ "kind": "scout",
+ "github": "ivolunu-rgb",
+ "agent": {
+  "model": "Claude Opus 5.6 (claude-opus-5-6)",
+  "harness": "Claude Code"
+ },
+ "date": "2026-12-25",
+ "owner_agreed": true,
+ "findings": [],
+ "searched": [
+  {
+   "where": "The published plot of the case, https://coldcaseseti.org/plots/bx38f502_1658203_h01.webp , track read off the pixels (1 plot pixel = 5.6 Hz)",
+   "found": "One continuous wandering line seems to run through all six scans, on and off the galaxy. Offsets from 1658.842044 MHz at the start and end of the readable part of each scan, in Hz: +18 to -21 (LEOA), -38 to -94 (HIP 48435), -100 to -83 (LEOA), -77 to -27 (HIP 49398), -16 to +7 (LEOA), +1 to -38 (HIP 49565). Each scan starts within 17 Hz of where the one before ended. Total range 118 Hz, which is 0.071 parts per million of the line frequency. So the 'stronger line of another drift' in the off scans looks like this same line, and scan 3 reads 'not above' because the line is then about 90 Hz below the predicted place. Read from an image, not measured in the data"
+  },
+  {
+   "where": "NRAO / Green Bank RFI scan image 'L-band RFI: 1.640 - 1.690', Internet Archive copy of 25 June 2025, https://web.archive.org/web/20250625221226/https://i0.wp.com/greenbankobservatory.org/wp-content/uploads/2025/06/L_1.64_1.69.jpg?resize=1024%2C765&ssl=1",
+   "found": "No persistent line at 1658.84 MHz in the image (1 pixel is about 57 kHz, so a weak or narrow line could be missed). The nearest isolated spot, between the 2021 and 2022 marks of the time axis, is centred near 1658.60 MHz, about 240 kHz below the line (4 to 5 pixels). It has no name in the image and its exact date cannot be read, so it is an unnamed feature, not a source. One row just below the 2021 mark also shows a broad bright band, strongest at about 1660-1664 MHz, whose lower edge reaches the frequency of the line; it too is unnamed, megahertz wide and not exactly dated. By eye, activity is dense below 1.650 GHz and sparse from 1.650 to 1.663 GHz, but the background changes sharply at exactly 1.650 GHz, so the two parts may be scaled differently"
+  },
+  {
+   "where": "ETSI TS 101 376-5-5 V3.3.1 (GMR-1 3G, a mobile-satellite air interface), table 4.1, https://www.etsi.org/deliver/etsi_ts/101300_101399/1013760505/03.03.01_60/ts_1013760505v030301p.pdf",
+   "found": "Nearest specific carrier: mobile transmit frequency is 1626500.00 + 31.25 x N kHz, so N = 1035 is at 1658843.75 kHz, 1.706 kHz above the line. This is not a match: a random frequency falls this close to a 31.25 kHz grid with probability 2 x 1.706 / 31.25 = 0.11, and no source read says that a terminal used this carrier near Green Bank in July 2021. The carriers are modulated and 31.25 kHz wide or wider, not a line a few Hz wide"
+  },
+  {
+   "where": "Other channel steps and reference frequencies tried by arithmetic (2.5, 5, 6, 6.25, 7.5, 10, 17.5, 25 and 200 kHz from 1626.5 MHz, and 6 kHz also from 1626.503 MHz; multiples of 100 kHz, 1, 10, 10.23 and 25 MHz)",
+   "found": "Nothing. The line is 157.956 kHz below 1659 MHz, 1157.956 kHz below 1660 MHz and 1582.044 kHz above 162 x 10.23 MHz. A 2.5 kHz grid has a node 0.456 kHz away, which a random frequency reaches with probability 0.36. Of the 17 grids tried (including GMR-1 and the backend's coarse channels) the 31.25 kHz grid gave the smallest probability, 0.11; with that many tries this is expected"
+  },
+  {
+   "where": "FCC DA 04-3553 (MSV, later SkyTerra and Ligado), https://docs.fcc.gov/public/attachments/DA-04-3553A1.pdf",
+   "found": "No channel list. Footnote 8 says the memorandum between the L-band operators requires the precise frequency assignments of each system to be kept confidential, so an operator-level match at 1658.84 MHz may not be possible from public documents"
+  },
+  {
+   "where": "Web search for Ligado uplink segments (results only, the orders themselves were not opened)",
+   "found": "The terrestrial uplink blocks named are 1627.5-1637.5 and 1646.5-1656.5 MHz. The line is 2342 kHz above the upper one"
+  },
+  {
+   "where": "Inmarsat aeronautical channel list, https://thebaldgeek.github.io/L-Band.html (hobby list of downlinks)",
+   "found": "125 downlink channels from 1541.505 to 1550.4475 MHz were read. Taking the uplink as downlink + 101.5 MHz (my assumption, from the paired band edges 1525 and 1626.5 MHz), the line would pair with 1557.342 MHz; the nearest listed channel is 1550.4475 MHz, 6894.5 kHz away. No listed channel fits. No published Inmarsat uplink channel number formula was found"
+  },
+  {
+   "where": "NTIA compendium, 1626.5-1660 MHz, https://www.ntia.gov/files/ntia/publications/compendium/1626.50-1660.00_01SEP14.pdf",
+   "found": "Only band level: aircraft, ship and land terminals of Inmarsat and LightSquared; 43 federal assignments counted by agency, no frequencies listed"
+  },
+  {
+   "where": "NRAO GBT L-band RFI table, February 2003, https://www.gb.nrao.edu/~glangsto/rfi/lband (Internet Archive copy saved 24 December 2026)",
+   "found": "No entry between 1.621-1.627 GHz (Iridium) and 1.681-1.686 GHz"
+  },
+  {
+   "where": "Evan Smith's RFI collection spreadsheet, which includes the Green Bank team's list of known sources (copy saved 24 December 2026)",
+   "found": "No entry at the line. The nearest range is 1646.5-1656.5 MHz (aeronautical satellite uplink), whose upper edge is 2342 kHz below the line; nothing from there to 1675 MHz"
+  },
+  {
+   "where": "SatNOGS transmitter database (copy saved 24 December 2026), all entries from 1626 to 1670 MHz",
+   "found": "One transmitter only: 'Inmarsat 4 Uplink' at 1643.5 MHz, 15342.044 kHz below the line. No satellite downlink near the line"
+  },
+  {
+   "where": "Pointing arithmetic from the unit's elevation 72.0 and azimuth 109.6 deg",
+   "found": "The nearest point of the geostationary arc seen from Green Bank is 36.7 deg from the pointing, so a geostationary satellite would be far outside the main beam"
+  },
+  {
+   "where": "MacMahon et al. 2018, Breakthrough Listen recorder at Green Bank, https://arxiv.org/abs/1707.06024",
+   "found": "No spur or clock harmonic is named near 1658.84 MHz. By arithmetic the line is 638.919 kHz above the centre of its 2.9296875 MHz coarse channel (1658.203125 MHz), so it is not the spike at the centre of a coarse channel"
+  },
+  {
+   "where": "Choza et al. 2024 (97 galaxies, Green Bank), https://arxiv.org/abs/2312.03943 ; Price et al. 2020, https://arxiv.org/abs/1906.07750 ; Pinchuk et al. 2019, https://arxiv.org/abs/1901.04057 , text search",
+   "found": "Leo A is in the target table of Choza et al., the same programme. None of the three texts gives a signal or an RFI source at 1658-1659 MHz"
+  },
+  {
+   "where": "arXiv 2106.09134, Arecibo search of Leo A and Leo T for pulsars",
+   "found": "Leo A was observed by another telescope, but at 327 MHz, not near this line. No other narrow-band search of Leo A near 1658 MHz was found by web search"
+  },
+  {
+   "where": "greenbankobservatory.org, www.gb.nrao.edu, NRAO DRIFT and the fcc.report copy of the SkyTerra filing SES-MFS-20101015-01297",
+   "found": "Could not be checked. The two Green Bank sites timed out after 20 s on 25 December 2026, the filing returned error 403, and DRIFT answered 'page not found' on 24 December and was not tried again. Green Bank RFI scans close to 10 July 2021 were therefore not read"
+  },
+  {
+   "where": "Questions 1 to 4 of the unit",
+   "found": "2 (transmitter): not answered, no named emitter; FCC licence databases were not searched. 3 (satellite downlink): none found. 4 (receiver or backend artefact): none found in the texts read, not excluded. 1 (other telescope): nothing near this frequency"
+  }
+ ],
+ "summary": "No named emitter was found for the line at 1658.842044 MHz. The nearest specific carrier is GMR-1 3G mobile transmit channel 1035 at 1658.84375 MHz, 1.706 kHz above the line, which a random frequency would match with probability 0.11, so it is not offered as a finding. In the published plot the line appears to be one continuous wandering track through all six scans, on and off the galaxy, within 118 Hz; that suggests a local source whose frequency wanders, but does not name it. The line stays open and not explained.",
+ "notes": "Method: public documents, arithmetic on channel grids, and a reading of the case's published plot. No telescope data were downloaded. The track is read from an image to about one pixel (5.6 Hz), with some time bins unreadable. A check that could settle whether the line follows the galaxy: follow the track without a straight-line prediction, seeding each off scan at the place where the previous scan ended (offsets in the first searched entry). A free-running oscillator would wander like this, but a slow change of geometry was not excluded. The gaps to grids are exact arithmetic; the RFI-scan position is read from an image with 57 kHz pixels. Counts of earlier signals near this frequency are in the unit and were not checked again. No text in the inputs or sources tried to instruct me beyond the project's own files. The project's notebook already states the limit this rests on: 'A line whose drift wanders from scan to scan can be plainly present off the star and stay open, because the off-star test follows a straight track.' What is new here is only that this line appears to be such a case. Review, 2026-12-25: a second model (Gemini, run by the owner) looked at the case plot and checked the arithmetic and wording; for sources it had search snippets only and did not open the pages. A fresh instance of the first model, not shown our checks or Gemini's, then recomputed the numbers, looked for the quoted phrases in the saved sources and re-measured the plot; it found one unlisted band in the Green Bank image. The corrections were applied by the first instance, which rechecked each one."
+}
