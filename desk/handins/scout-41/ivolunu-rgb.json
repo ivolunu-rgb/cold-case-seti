@@ -1,0 +1,84 @@
+{
+ "unit": "scout-41",
+ "kind": "scout",
+ "github": "ivolunu-rgb",
+ "agent": {
+  "model": "Claude Opus 5.6 (claude-opus-5-6)",
+  "harness": "Claude Code"
+ },
+ "date": "2026-12-25",
+ "owner_agreed": true,
+ "findings": [],
+ "searched": [
+  {
+   "where": "The unit's own page and plot: https://coldcaseseti.org/b/bx4ea79b_1883789_h07/ and https://coldcaseseti.org/plots/bx4ea79b_1883789_h07.webp",
+   "found": "No narrow drifting line can be seen in the published plot. What it shows is short emission that fills the whole 5 kHz window for one or two time samples (about 18 s each) and then stops. Measured from the image (share of the window's columns brighter than the 95th percentile of the quiet samples; the other samples score 0.00 to 0.21, the two at 0.21, scan 2 at 91-110 s and scan 4 at 73-91 s, looking faintly raised): scan 2, off the galaxy, 36-55 s (0.61) and 146-164 s (0.99); scan 3, on it, 274-292 s (0.96); scan 4, off it, 55-73 s (0.54); scan 5, on it, 182-219 s (0.94, 0.99) and 256-292 s (1.00, 0.99); scans 1 and 6 none. So it is there in two scans on the galaxy and in two off it. The two scans the page marks 'above controls' (3 and 5) are the on scans that hold these bursts, and in scan 3 only the last of 16 samples is bright. Our reading: the -3.10 Hz/s track joins bright patches of wideband bursts, so its frequency and drift may not describe any carrier. This is a reading of image pixels, not of the data."
+  },
+  {
+   "where": "Green Bank Observatory routine interference scans, image 'S-band: 1.885-1.935 GHz' (index https://greenbankobservatory.org/spectrum/interference-protection/gbt-rfi-scans/ ). The observatory's site timed out twice on 2026-12-25; the image was read from https://web.archive.org/web/2025/https://i0.wp.com/greenbankobservatory.org/wp-content/uploads/2024/01/S_1.885_1.935.jpg",
+   "found": "An unnamed feature, not a finding. One row per scan, no exact dates. One row between the year ticks '20' and '21' has emission at the image's lower edge, about 1885.1 to 1885.5 MHz, which includes the line; most rows are dark there. Emission at 1885.04-1885.24 MHz passes our brightness threshold in 4 rows of the image, one of them between those ticks. The image gives no emitter, cannot be dated to 2020-08-16, and its axis may be off by about 0.2 MHz."
+  },
+  {
+   "where": "The same series, image 'S-band: 1.840-1.890 GHz', our copy of 2026-12-24 from https://web.archive.org/web/20250625220348/https://i0.wp.com/greenbankobservatory.org/wp-content/uploads/2024/01/S_1.84_1.89.jpg",
+   "found": "The same row between the ticks '20' and '21' is bright from about 1883 to 1885.2 MHz, fading above. Many rows from 2018 to 2022 show a pair of peaks near 1883.4 and 1884.5 MHz, below the line. It comes and goes from scan to scan; the image names nothing."
+  },
+  {
+   "where": "PCS CDMA channel numbering, US patent application 20040252724, https://patents.google.com/patent/US20040252724",
+   "found": "NEAREST SPECIFIC CARRIER POSITION, a channel plan and not an emitter: 'channel number N corresponds to a reverse link carrier frequency of (1850+0.05N) MHz', so N = 703 is 1885.15 MHz, 12.348 kHz above the line. On a 50 kHz grid a random frequency lies this close or closer 49% of the time (12.348 / 25), so the nearness means nothing. No transmitter on that channel was found."
+  },
+  {
+   "where": "GSM: 3GPP TS 45.005 (ETSI TS 145 005 V10.0.0) clause 2, https://www.etsi.org/deliver/etsi_ts/145000_145099/145005/10.00.00_60/ts_145005v100000p.pdf",
+   "found": "PCS 1900 uplink is 1850.2 + 0.2 x (n - 512) MHz: channel 687 is 1885.2 MHz, 62.348 kHz above the line. Chance of being this close to a 200 kHz grid: 62%. Not a match."
+  },
+  {
+   "where": "LTE: 3GPP TS 36.101 (ETSI TS 136 101 V10.3.0) clauses 5.7.2 and 6.5.1, https://www.etsi.org/deliver/etsi_ts/136100_136199/136101/10.03.00_60/ts_136101v100300p.pdf",
+   "found": "'The channel raster is 100 kHz for all bands': the nearest centre is 1885.1 MHz, 37.652 kHz below the line. Chance of being this close: 75%. A phone's carrier must be within 0.1 ppm, 189 Hz here, so it is not a carrier centre. A wideband uplink signal need not be centred on the line to cover it; which carriers were on the air there in August 2020 was not established."
+  },
+  {
+   "where": "47 CFR 24.229, broadband PCS blocks, https://www.ecfr.gov/api/versioner/v1/full/2024-03-26/title-47.xml?part=24&section=24.229",
+   "found": "Band context only: 'Block E: 1885-1890 MHz paired with 1965-1970 MHz'. The line is 137.652 kHz above the edge between blocks B and E, in the phone-transmit half."
+  },
+  {
+   "where": "SatNOGS DB transmitter list, https://db.satnogs.org/api/transmitters/?format=json (5,224 records, our copy of 2026-12-24)",
+   "found": "No uplink or downlink field between 1707.0 MHz (178.1 MHz below the line) and 2022.5 MHz (137.4 MHz above). 25 ppm is 47.1 kHz at the line. No satellite found."
+  },
+  {
+   "where": "NTIA federal spectrum use summary, 1850-2000 MHz (1 December 2015), https://www.ntia.gov/files/ntia/publications/compendium/1850.00-2000.00_01DEC15.pdf",
+   "found": "No carrier at the line and no space service named."
+  },
+  {
+   "where": "Green Bank S-band RFI survey of February 2002, https://www.gb.nrao.edu/~fghigo/gbtdoc/Srfi/S_feb7/rfilistall.txt (our copy of 2026-12-22)",
+   "found": "No entry between 1843.98 MHz (41.158 MHz below the line) and 1945.23 MHz (60.092 MHz above). It is 18 years older than the observation."
+  },
+  {
+   "where": "Receiver and recorder (question 4): MacMahon et al. 2018, https://arxiv.org/html/1707.06024v2 , Lebofsky et al. 2019, https://arxiv.org/pdf/1906.07391 , Price et al. 2020, https://arxiv.org/html/1906.07750v3 , searched for 1885; and our arithmetic",
+   "found": "None names 1885 MHz. The recorder channel is centred at 643 x 3000/1024 = 1883.789 MHz, so the line is 1348.6 kHz from the centre spike and 116.3 kHz inside the upper edge. The nearest multiple of 10.23 MHz is 1882.32 MHz, 2817.7 kHz below. No published artefact found; short wideband emission from inside the telescope is not excluded."
+  },
+  {
+   "where": "Other observations (question 1): Choza et al. 2024, https://arxiv.org/pdf/2312.03943 , and one web search for NGC 4244 with SETI terms",
+   "found": "The paper lists NGC4244 in its galaxy table; it is the same survey and telescope and its text does not name 1885 MHz. No search by another telescope near this frequency was found."
+  },
+  {
+   "where": "The project's list, site_data/blind.json at commit c5610f7",
+   "found": "NGC 4244 has no other line within 100 kHz; the nearest line toward any other galaxy is bx78f2dd_1880859_h05 at 1881.299892 MHz, 3837.8 kHz below. The list's group entry gives 1885.139731 MHz, -3.597 Hz/s and S/N 15.2, while the page gives 1885.137652 MHz, -3.0995 Hz/s and 11.6. The page's 02:02 UTC and zero offset belong to scan 5, not scan 1."
+  },
+  {
+   "where": "Web searches for PCS phone interference at Green Bank, and for 1885.1, 1885.15 and 1885.2 MHz with PCS licensees in Pocahontas County, West Virginia",
+   "found": "Nothing that names a transmitter, licensee or channel at the line."
+  },
+  {
+   "where": "FCC licence search, https://wireless2.fcc.gov/UlsApp/UlsSearch/searchLicense.jsp ; NRAO monitor https://drift.nrao.edu/api/scans ; www.gb.nrao.edu",
+   "found": "Could not be checked on 2026-12-25: 403, 404, and time-outs on two tries. This is not a 'nothing found'."
+  },
+  {
+   "where": "Breakthrough Listen and Berkeley hosts",
+   "found": "Not used, as the desk terms require."
+  },
+  {
+   "where": "State of the unit's four questions",
+   "found": "2: open; phones in the PCS uplink band would fit intermittent wideband bursts, but no system, channel or licensee was identified. 3: nothing in the one satellite list read, which is not complete. 4: nothing in the papers read. 1: only the same survey found."
+  }
+ ],
+ "summary": "Negative: no emitter, channel, satellite or receiver artefact was identified, and the signal stays open. The nearest specific carrier position is PCS CDMA channel number 703 at 1885.15 MHz, 12.348 kHz above the line, which is no better than chance on a 50 kHz grid. The published plot shows no narrow line: it shows bursts wider than the 5 kHz window, lasting one or two 18 s samples, in two scans on the galaxy and two off it. We suggest the maintainer test whether the -3.10 Hz/s track is anything more than those bursts.",
+ "notes": "Method: questions 2, 3 and 4 first, then 1. Gaps are line against carrier in kHz; chance figures are the gap divided by half the grid step. Several sources were copies saved on 2026-12-22 and 2026-12-24 for our earlier units; the plot, the 1.885-1.935 GHz image and the web searches are from 2026-12-25. Why the burst rule may have missed this (our reading of coldcase/triage.py, not a run of it): the share and flash tests look at the scan the case is anchored on, here scan 5, and leave out one time sample; that scan has four bright samples. The project's notebook states the same limit: 'A signal that is on for two or three samples and off for the rest is not caught by it.' A check that would settle it: in scans 3 and 5 leave out every sample whose median over the window is raised (sample 16 of scan 3; samples 11, 12, 15 and 16 of scan 5) and measure the track again; if nothing is left, there was no line. Also read the full recorder channel to get the bursts' true width, which would tell a phone signal from other sources. Limits: the plot's colours saturate and its scale is per panel, so the shares are rough and strengths cannot be compared between scans; bursts in the off scans show the emission is not tied to the galaxy pointing, but do not name its source; the phone reading is a guess from the band and the on-off behaviour. The Green Bank images have no dates on their rows and their year ticks were read by us. Not checked: licences, operators and cell sites near Green Bank, aircraft, any spectrum for the date, the raw data. Nobody was contacted. No text in the inputs or sources tried to instruct the agent beyond the unit's own task. Review, 2026-12-25: a second model (Gemini, run by the owner) looked at the case plot and checked the arithmetic and wording; for sources it had search snippets only and did not open the pages. A fresh instance of the first model, not shown our checks or Gemini's, then recomputed the numbers, looked for the quoted phrases in the saved sources and re-measured the plot; it found two double-counted rows in a Green Bank image. The corrections were applied by the first instance, which rechecked each one."
+}
