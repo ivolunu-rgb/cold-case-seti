@@ -22,7 +22,8 @@ API = "http://seti.berkeley.edu/opendata/api/query-files"
 # while data/cutouts holds more than CACHE_CAP_GB or the disk has less than
 # MIN_FREE_GB free; a warning above CACHE_WARN_GB. Reading what is already
 # cached is never refused. GB are 10^9 bytes. Change only with approval.
-CACHE_CAP_GB, CACHE_WARN_GB, MIN_FREE_GB = 50.0, 45.0, 40.0
+# Cap raised from 50 to 90 GB, warning from 45 to 85, on 26 December 2026.
+CACHE_CAP_GB, CACHE_WARN_GB, MIN_FREE_GB = 90.0, 85.0, 40.0
 CACHE_SIZE_TTL_S = 600  # the cache is summed again after this many seconds
 _cache_size = {"t": -1e9, "bytes": 0, "warned": False}
 

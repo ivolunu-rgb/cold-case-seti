@@ -2214,3 +2214,14 @@ other-star scans), against the 0.06% it stated for this case, because
 neighbouring scans are not independent. A change needs a spec. Ledger backup:
 cases/ledger.before-q00613.sqlite. Counts now: 596 of the 771 closed, 173
 open (133 events).
+
+## Cutout cap raised to 90 GB (26 December)
+
+The blind search stops when a download is refused (since 26 December it
+skips nothing). Its run of 26 December ended at 08:33 UTC because the disk
+fell under 40 GB free, with data/cutouts at 46.5 GB of the 50 allowed. The
+4,235 blocks still to search should add 17 to 37 GB (4 to 9 MB a block, from
+tools/cache_report.py: 7.1 GB of blind-search cutouts and up to 8.3 GB of
+controls for 1,780 blocks), ending at 63 to 83 GB. With Luiz's ok the cap is
+90 GB and the warning 85 GB (coldcase/remote.py). The disk minimum stays at
+40 GB free.
