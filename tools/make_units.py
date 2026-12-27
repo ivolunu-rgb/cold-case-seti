@@ -1266,6 +1266,111 @@ def d6_refute_units(d):
     return units
 
 
+# Added 2026-12-27. The closures by D7 and by D2, which no unit had
+# challenged: one unit per star and reason.
+RULE_REFUTE = [
+    (["s3r076"], "session"),
+    (["s3r093"], "session"),
+    (["s3r139", "s3r203"], "session"),
+    (["s3r206"], "session"),
+    (["s3r232"], "session"),
+    (["s4a068"], "session"),
+    (["s4a174"], "session"),
+    (
+        ["q00012", "q00013", "q00014", "q00015", "q00016", "q00017", "q00018",
+         "q00019", "q00377", "q00378"],
+        "comb",
+    ),
+    (["q00707"], "spur"),
+    (["s4a314"], "spur"),
+]
+RULE_ASK = {
+    "session": "D7 closes a line found again at the same telescope frequency (within "
+    "300 Hz), at the same drift, while the telescope pointed at other stars within "
+    "half an hour, standing 1.5 or more above the control windows in two scans or "
+    "more, when that many chance matches are unlikely: under 0.05. No unit has "
+    "challenged a closure by D7 before, and our own check of 25 December found the "
+    "rule weaker than it states (docs/notebook.md in the repository): placed at "
+    "shifted frequencies it passes at 0.55% of places, more than its chance figure "
+    "allows, because neighbouring scans are not independent; and one closure, "
+    "q00613, was reopened when its two matches proved to be one faint line running "
+    "through two neighbouring scans. Are the matches here separate detections, or "
+    "one line running through neighbouring scans? Does each sit where this line's "
+    "own drift would put it by then, or tens of hertz away? Is the chance figure "
+    "fair for scans taken minutes apart with one receiver? Is the line there in "
+    "this event's own off-star scans too?",
+    "comb": "D2 closes the lines of an event when at least 80% of them (three at "
+    "least) sit at whole multiples of one spacing, within 120 Hz, and that spacing "
+    "is a round clock rate: here 2^17 Hz. The last two lines above were closed "
+    "later, for sitting on the same comb 4 and 5 teeth below it. No unit has "
+    "challenged a closure by D2 before. Do the lines fit this spacing only, or "
+    "others as well? With up to 24 multiples tried for each pair of lines, how "
+    "likely is such a fit by chance? Is the comb there off the star too, as a "
+    "transmitter near the telescope would be, or only on it? Do the two lines "
+    "joined later fit as well as the first eight?",
+    "spur": "This part of D2 closes a line that is one tooth of a comb of much "
+    "stronger lines: lines at least 10 times stronger, of the same drift, at whole "
+    "multiples of a round clock rate from it in its scan, and there off the star "
+    "too. No unit has challenged a closure of this kind before. Are the stronger "
+    "lines really at whole multiples, and of this rate only? How many lines of "
+    "that scan would fit such a grid by chance? Do the stronger lines drift and "
+    "vary as this line does? Is this line itself there off the star, as the "
+    "stronger ones are?",
+}
+
+
+def rule_refute_units(*sets):
+    """Refute units for RULE_REFUTE, numbered last."""
+    folder = {"q": ("c", "ledger"), "s3r": ("s", "second"), "s4a": ("t", "third")}
+    by = {c["id"]: c for d in sets for c in d["cases"]}
+    units = []
+    for ids, part in RULE_REFUTE:
+        cs = [by[i] for i in ids if by[i]["status"] == "closed"]
+        if len(cs) < len(ids):
+            continue  # one was reopened since: handed_out keeps the unit as it was
+        rule = cs[0]["rule"]
+        for c in cs:
+            assert c["rule"] == rule and len(c["why"]) == 1, (c["id"], c["why"])
+        c = cs[0]
+        page, data = folder["q" if c["id"][0] == "q" else c["id"][:3]]
+        title = (
+            f"Does the closure of {c['id']} by {rule} hold? ({c['star']}, "
+            f"{c['freq']:.3f} MHz)"
+            if len(cs) == 1
+            else f"Do the {len(cs)} closures by {rule} toward {c['star']} hold?"
+        )
+        units.append(
+            {
+                "kind": "refute",
+                "ref": list(ids),
+                "title": title,
+                "body": (
+                    "## Inputs\n\n"
+                    + "".join(
+                        signal_block(c, {}, f"{WEB}/{page}/{c['id']}/").replace(
+                            ", position not in our table", ""
+                        )
+                        + f"  closed by {rule} on one reason (index 0 on the page):\n"
+                        f"  {c['why'][0]}\n"
+                        for c in cs
+                    )
+                    + f"\nThe set as one file: {WEB}/data/{data}.json\n"
+                    f"The rules and their error rates: {WEB}/rules/\n\n"
+                    f"## What to do\n\n{RULE_ASK[part]} "
+                    + (
+                        ""
+                        if len(cs) == 1
+                        else "Name one of the lines above as `case` in your hand-in. "
+                    )
+                    + "The page's scan table counts from 1. If the closure holds, say "
+                    "so: that is a result too. Hand in where the code should measure "
+                    "again; it decides.\n"
+                ),
+            }
+        )
+    return units
+
+
 def handed_out(kind):
     """The units of a kind already in the list, with the text they were handed
     out with. A refute unit is not written again from today's data: its case
@@ -1292,10 +1397,15 @@ def refutes(d, d2, d4):
             + third_refute_units(d4)
             + limit_refute_units(d, d2, d4)
             + d6_refute_units(d)
+            + rule_refute_units(d, d2, d4)
         )
     units = handed_out("refute")
     seen = {r for u in units for r in u["ref"]}
-    for u in limit_refute_units(d, d2, d4) + d6_refute_units(d):
+    for u in (
+        limit_refute_units(d, d2, d4)
+        + d6_refute_units(d)
+        + rule_refute_units(d, d2, d4)
+    ):
         if not seen & set(u["ref"]):
             units.append({**u, "id": f"refute-{len(units) + 1:02d}"})
     return units

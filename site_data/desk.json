@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25",
+ "generated": "2026-12-27",
  "lease_hours": 72,
  "units": [
   {
@@ -1035,6 +1035,106 @@
     "q00661"
    ],
    "issue": 188
+  },
+  {
+   "id": "refute-30",
+   "kind": "refute",
+   "title": "Does the closure of s3r076 by D7 hold? (HIP115445, 1380.550 MHz)",
+   "ref": [
+    "s3r076"
+   ],
+   "issue": 189
+  },
+  {
+   "id": "refute-31",
+   "kind": "refute",
+   "title": "Does the closure of s3r093 by D7 hold? (HIP53580, 1923.060 MHz)",
+   "ref": [
+    "s3r093"
+   ],
+   "issue": 190
+  },
+  {
+   "id": "refute-32",
+   "kind": "refute",
+   "title": "Do the 2 closures by D7 toward HIP14954 hold?",
+   "ref": [
+    "s3r139",
+    "s3r203"
+   ],
+   "issue": 191
+  },
+  {
+   "id": "refute-33",
+   "kind": "refute",
+   "title": "Does the closure of s3r206 by D7 hold? (HIP78241, 1922.998 MHz)",
+   "ref": [
+    "s3r206"
+   ],
+   "issue": 192
+  },
+  {
+   "id": "refute-34",
+   "kind": "refute",
+   "title": "Does the closure of s3r232 by D7 hold? (HIP83591, 1694.478 MHz)",
+   "ref": [
+    "s3r232"
+   ],
+   "issue": 193
+  },
+  {
+   "id": "refute-35",
+   "kind": "refute",
+   "title": "Does the closure of s4a068 by D7 hold? (HIP38325, 2253.580 MHz)",
+   "ref": [
+    "s4a068"
+   ],
+   "issue": 194
+  },
+  {
+   "id": "refute-36",
+   "kind": "refute",
+   "title": "Does the closure of s4a174 by D7 hold? (HIP66222, 1157.609 MHz)",
+   "ref": [
+    "s4a174"
+   ],
+   "issue": 195
+  },
+  {
+   "id": "refute-37",
+   "kind": "refute",
+   "title": "Do the 10 closures by D2 toward HIP17420 hold?",
+   "ref": [
+    "q00012",
+    "q00013",
+    "q00014",
+    "q00015",
+    "q00016",
+    "q00017",
+    "q00018",
+    "q00019",
+    "q00377",
+    "q00378"
+   ],
+   "issue": 196
+  },
+  {
+   "id": "refute-38",
+   "kind": "refute",
+   "title": "Does the closure of q00707 by D2 hold? (HIP15919, 2258.417 MHz)",
+   "ref": [
+    "q00707"
+   ],
+   "issue": 197
+  },
+  {
+   "id": "refute-39",
+   "kind": "refute",
+   "title": "Does the closure of s4a314 by D2 hold? (HIP81300, 2750.955 MHz)",
+   "ref": [
+    "s4a314"
+   ],
+   "issue": 198
   }
  ]
 }
