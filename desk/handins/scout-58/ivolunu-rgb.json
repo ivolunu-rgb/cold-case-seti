@@ -1,0 +1,92 @@
+{
+ "unit": "scout-58",
+ "kind": "scout",
+ "github": "ivolunu-rgb",
+ "agent": {
+  "model": "Claude Opus 5.6 (claude-opus-5-6)",
+  "harness": "Claude Code"
+ },
+ "date": "2026-12-26",
+ "owner_agreed": true,
+ "notes": "Result: negative; the line stays open, not explained. The four questions were taken in the unit's order. Every gap is line minus carrier, or the distance stated, in kHz; each chance figure is the gap divided by half the grid step. The channel grids compared are 50, 100, 200, 1728 and 5000 kHz; they are partly nested, so the chance that one of them comes as close as DECT was counted on 4 million random frequencies between 1850 and 1915 MHz and not from a formula for independent trials. Quoted phrases were matched by script in the saved sources. Several sources are copies saved on 24 and 25 December 2026 for our earlier units, and the standards for CDMA2000, UMTS and DECT were fetched on 26 December. The burst's length and width are read from the published plot, whose colours saturate; no telescope data were read. Not checked: SIMBAD (down), FCC licence records, block C licensees and carriers on the air near Green Bank in November 2016, the older 30 kHz TDMA channel plan, private or classified systems, satellites near the line of sight, mixing products, and current Green Bank pages. A check the maintainer could run: read the wider recorder channel around scan 5 at 36 to 110 s. Other lines or a wide pedestal at the same moments would point to a phone or other modulated device; a line alone would not. The owner also gave the draft to Google Gemini for review; each remark was compared with the data, and those that held are in. No text in the inputs or sources tried to instruct us beyond the unit's own pointer to join.txt.",
+ "findings": [],
+ "searched": [
+  {
+   "where": "Question 1. The star's names. Wikipedia, List of stars in Leo, https://en.wikipedia.org/wiki/List_of_stars_in_Leo ; SIMBAD tried three ways on 2026-12-26",
+   "found": "HIP 47701 is 15 Leonis (f Leonis), HD 84107, magnitude 5.64, type A2IV, in the Wikipedia list. SIMBAD's main site answered 404 'This page is currently unavailable' and its Harvard mirror and the Sesame resolver timed out, so the names are not confirmed there."
+  },
+  {
+   "where": "Question 1. Isaacson et al. 2017, target list of Breakthrough Listen, https://arxiv.org/abs/1701.06227 ; text searches of Enriquez et al. 2017 and Price et al. 2020 (https://arxiv.org/abs/1906.07750) for HIP47701; two web searches, by HIP number and by the names 15 Leonis / HD 84107 / HR 3861 (the HR number was from memory and is not confirmed; it was only a search word)",
+   "found": "Isaacson et al. list the star (HIP47701, V 5.64, A2IV). That is the programme this line comes from, and the case page says the line is in the hit tables of Price et al. Neither paper names the star in its text. No search of this star by another telescope or programme was found, and nothing published at 1895.627 MHz."
+  },
+  {
+   "where": "Question 1. The project's own lists: ledger.json and site_data/blind.json, all entries near the line",
+   "found": "No repeat of the frequency there. The unit describes, and docs/notebook.md of the project calls faint, a line 81 and 67 Hz below this one toward other stars 18 and 24 minutes later (1895.62704 and 1895.62705 MHz). Its distance from every carrier below is the same to 0.1 kHz, so it names no emitter either. A second line so close, off this star, is what a local source could give, but nothing shows that the two are related. The nearest ledger entries are q00555 (HIP2, 1895.023665 MHz, 603.456 kHz below, closed D4) and q00413 (HIP46843, 1896.473948 MHz, 846.827 kHz above, closed D1). The nearest blind-search entry is 1897.071783 MHz toward AND II, 1444.662 kHz above."
+  },
+  {
+   "where": "Question 2. Case plot of q00613, https://coldcaseseti.org/e/q00613/ , read from the image at 5.6 Hz per pixel (our reading, not a measurement of the data)",
+   "found": "In scan 5 the emission fills four time samples, 3 to 6 of 16, from 36.5 to 109.5 s: 73 s. Its bright pixels lie between about -25 and +36 Hz of 1895.627121 MHz, with single ones at -70 and +42 Hz, so it is tens of Hz wide. At +0.1339 Hz/s it moves 9.8 Hz in 73 s. Separately, sample 15 of scan 6 (255.6 to 273.8 s, off the star) is raised across the whole 5 kHz window, which is a short emission at least 5 kHz wide. It shows that something wideband came and went here within the same half hour; it does not say that the two are related."
+  },
+  {
+   "where": "Question 2. 47 CFR 24.229, PCS blocks, https://www.ecfr.gov/api/versioner/v1/full/2024-03-26/title-47.xml?part=24&section=24.229",
+   "found": "Band context only. The line lies in \"Block C: 1895-1910 MHz paired with 1975-1990 MHz\", in the part listed after the later split as \"1895-1900 MHz paired with 1975-1980 MHz\". It is 627.121 kHz above the block's lower edge, in the half used by phones to transmit."
+  },
+  {
+   "where": "Question 2. DECT cordless phones, ETSI EN 300 175-2 V2.6.1, clause 4.1, https://www.etsi.org/deliver/etsi_en/300100_300199/30017502/02.06.01_60/en_30017502v020601p.pdf ; US rule 47 CFR 15.301, https://www.ecfr.gov/api/versioner/v1/full/2017-01-03/title-47.xml?part=15&section=15.301",
+   "found": "NEAREST SPECIFIC CARRIER, a channel plan and not an emitter: \"Ten RF carriers are defined in the frequency band 1 880 MHz to 1 900 MHz\" at 1897.344 - c x 1.728 MHz, so c = 1 is 1895.616 MHz. The line is 11.121 kHz above it (5.87 ppm). A random frequency falls this close to that grid 1.3% of the time, but we compared five channel grids, and one of them does this well 5.1% of the time; with the 19 clock and recorder grids below counted too, 22%. The standard lets a carrier be off by 50 kHz, which covers the line. We do not claim it as a finding, for three reasons. The standard gives a rate of \"1 152 ksymbol/s\", far wider than tens of Hz. The US rule puts unlicensed PCS devices in \"the 1920-1930 MHz band\", 24.4 MHz higher, so a phone on this carrier would be a foreign model. And no source places one near Green Bank."
+  },
+  {
+   "where": "Question 2. CDMA2000 PCS channels, 3GPP2 C.S0057-E, band class 1, https://www.3gpp2.org/Public_html/Specs/C.S0057-E_v1.0_Bandclass_Specification.pdf",
+   "found": "Phone channels are at 1850.000 + 0.050 N MHz. The nearest is N = 913, 1895.650 MHz; the line is 22.879 kHz below it. A random frequency is at least this close 91.5% of the time, so the nearness means nothing. The lowest preferred channel in block C is 925, 1896.250 MHz; the line is 622.879 kHz below it."
+  },
+  {
+   "where": "Question 2. GSM-1900 channels, 3GPP TS 45.005 (ETSI TS 145 005 V10.0.0), Table 2-2, https://www.etsi.org/deliver/etsi_ts/145000_145099/145005/10.00.00_60/ts_145005v100000p.pdf",
+   "found": "Phone channels are at 1850.2 + 0.2 x (n - 512) MHz. The nearest is ARFCN 739, 1895.600 MHz; the line is 27.121 kHz above it (14.31 ppm). Chance of being this close: 27.1%. Not a match."
+  },
+  {
+   "where": "Question 2. LTE band 2 and 25, 3GPP TS 36.101 (ETSI TS 136 101 V10.3.0), clauses 5.7.2, 5.7.3 and 6.5.1, https://www.etsi.org/deliver/etsi_ts/136100_136199/136101/10.03.00_60/ts_136101v100300p.pdf",
+   "found": "The nearest 100 kHz raster point is again 1895.600 MHz (uplink channel 19056 in band 2, 26496 in band 25); the line is 27.121 kHz above it, and the chance of being this close is 54.2%. A phone's carrier must be within 0.1 ppm of the carrier it receives, 190 Hz here, so the line is about 143 times too far off to be a carrier centre on this raster."
+  },
+  {
+   "where": "Question 2. UMTS band II, 3GPP TS 25.101 (ETSI TS 125 101 V10.2.0), clauses 5.4.2, 5.4.3 and 6.3, https://www.etsi.org/deliver/etsi_ts/125100_125199/125101/10.02.00_60/ts_125101v100200p.pdf",
+   "found": "General 200 kHz raster: 1895.600 MHz (channel 9478), line 27.121 kHz above, chance 27.1%. Additional channels at 5 MHz block centres: 1897.5 MHz, line 1872.879 kHz below, chance 74.9%. The same 0.1 ppm limit applies. Not a match."
+  },
+  {
+   "where": "Question 2. Does the burst suit a phone? Our reasoning from the specifications above",
+   "found": "The length does: a transmission of about 70 s that comes once is what a phone call or data session could look like, though we have no source giving typical lengths. A drift of 9.8 Hz over the burst is 5% of the 0.1 ppm the LTE and UMTS standards allow a phone. The width does not: GSM channels are 200 kHz apart and the other systems are wider still, while this is tens of Hz. A leaked unmodulated carrier would be narrow, but should then sit close to a channel centre (within 190 Hz by the LTE and UMTS limit; we did not look up the CDMA and GSM ones), and it is 22.9 kHz or more from every CDMA, GSM, UMTS and LTE position. Spurs, mixing products and single LTE subcarriers need not sit on a channel centre, so these gaps do not test them. A narrow spur from a phone or other device is not excluded; nothing read here documents one."
+  },
+  {
+   "where": "Question 2. Who held PCS block C around Green Bank: two web searches; FCC licence search not tried again (it returned 403 to us on 2026-12-24 and 25)",
+   "found": "Not established. No source read ties a company to this block in Pocahontas County, West Virginia. The federal use summary for 1850-2000 MHz (NTIA, 1 December 2015, https://www.ntia.gov/files/ntia/publications/compendium/1850.00-2000.00_01DEC15.pdf ) names no carrier: \"This band is exclusively allocated for non-Federal use\"."
+  },
+  {
+   "where": "Question 2. Green Bank Observatory routine interference scans, image 'S-band: 1.885-1.935 GHz', our copy of 2026-12-25 from https://web.archive.org/web/2025/https://i0.wp.com/greenbankobservatory.org/wp-content/uploads/2024/01/S_1.885_1.935.jpg",
+   "found": "Nothing at the line in most rows. Unnamed features, not findings: one row above the tick '19' is raised at 1895.46-1895.79 MHz as part of patchy emission across much of the image, and one row between the ticks '20' and '21' has a weak peak at about 1895.37 MHz, some 257 kHz below the line, with the axis good to about 200 kHz. The rows start after 2016, so the image says nothing direct about the date."
+  },
+  {
+   "where": "Question 2. Green Bank S-band survey of February 2002 (F. Ghigo, commissioning memo 19), https://web.archive.org/web/20070710001613/http://www.gb.nrao.edu/~fghigo/gbtdoc/Srfi/sband_survey_feb02.pdf (our copy)",
+   "found": "No entry near the line. The nearest are 1844.10 MHz, 51.527 MHz below, and 1938.83 MHz, 43.203 MHz above. It is 14 years older than the observation."
+  },
+  {
+   "where": "Question 3. SatNOGS DB transmitter list, https://db.satnogs.org/api/transmitters/?format=json (5,224 records, our copy of 2026-12-24)",
+   "found": "No satellite. No uplink or downlink field lies between 1707.0 MHz (188.627 MHz below) and 2022.5 MHz (126.873 MHz above); 25 ppm is 47.4 kHz here. The list is made by amateurs and does not cover classified spacecraft. Which satellites were near the line of sight was not computed."
+  },
+  {
+   "where": "Question 4. Breakthrough Listen instrument papers: MacMahon et al. 2018, https://arxiv.org/abs/1707.06024 , and Lebofsky et al. 2019, https://arxiv.org/abs/1906.07391",
+   "found": "Neither names a spur near 1895.6 MHz. Lebofsky et al. describe \"a spike in the\" DC bin at the centre of each coarse channel. The nearest centre is 647 x 3000/1024 = 1895.507813 MHz; the line is 119.3 kHz above it, so it is not that spike. Such a spike would also not last only 73 s."
+  },
+  {
+   "where": "Question 4. Arithmetic: multiples of 17 common clock frequencies from 10 to 187.5 MHz, and of 24 MHz",
+   "found": "None of the 17 fits. The closest is 148 x 12.8 = 1894.4 MHz, 1227.121 kHz (648 ppm) from the line; multiples of 10 MHz come no closer than 1900 MHz, 4372.879 kHz away. Taken separately, because this project has a rule for it: 79 x 24 = 1896.000 MHz, and the line is 372.879 kHz (196.7 ppm) below. That is just inside the 200 ppm the rule D6 allows, but a random frequency does that 3.2% of the time (2 x 200 ppm x 1895.6 MHz = 0.758 MHz out of every 24 MHz), no second line shares the offset in the lists we have, and the 24 MHz lines of February and March 2016 in the ledger sat 70 to 119 ppm low and ran for whole scans. Not a match. Mixing products were not checked."
+  },
+  {
+   "where": "Question 4. One web search for a spur or phone interference near 1895.6 MHz at Green Bank; greenbankobservatory.org and www.gb.nrao.edu",
+   "found": "The search returned nothing that names this frequency. Both observatory hosts failed to connect on 2026-12-26, so their current pages could not be checked. That is a gap, not a negative."
+  },
+  {
+   "where": "Breakthrough Listen and Berkeley hosts",
+   "found": "Not used, as the desk terms require."
+  }
+ ],
+ "summary": "Negative: no emitter, satellite or receiver artefact was found for 1895.627121 MHz, and the line stays not explained. The nearest specific carrier is DECT channel 1 of the European cordless-phone plan, 1895.616 MHz, 11.121 kHz below the line; one of the five channel grids comes this close by chance 5.1% of the time, one of all the grids we compared 22%, DECT is far wider than this line, and the plan is not the US one. The nearest US phone channel positions are 22.879 kHz (CDMA2000) and 27.121 kHz (GSM, UMTS, LTE) away, against a phone tolerance of about 0.19 kHz in the LTE and UMTS standards. A single 73 s burst in the phone-transmit band is suggestive of a local device, but its width of tens of Hz is not that of a phone signal, and nothing read here names a source."
+}
