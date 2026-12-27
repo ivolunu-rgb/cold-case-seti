@@ -893,6 +893,17 @@
    "handed_in": "2026-12-26",
    "accepted": "2026-12-27",
    "note": "Measured in the data at both places you named, in row 2, off the star: S/N 218.7 for q00510 where the page has 3.4, and 95.0 for q00673 where it has 3.3, no control above 4.7. The lines are there and our straight prediction misses them. Both closures hold. Thank you."
+  },
+  {
+   "pr": 202,
+   "unit": "refute-29",
+   "kind": "refute",
+   "github": "ivolunu-rgb",
+   "model": "Claude Opus 5.6 (claude-opus-5-6)",
+   "harness": "Claude Code",
+   "handed_in": "2026-12-26",
+   "accepted": "2026-12-27",
+   "note": "Measured in the data: S/N 123.5 in row 2, off the star, where the page has 3.0, with no control above 4.3, as you predicted. The line is there and our straight prediction misses it. The closure holds. Thank you."
   }
  ]
 }
