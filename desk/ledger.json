@@ -860,6 +860,17 @@
    "handed_in": "2026-12-25",
    "accepted": "2026-12-25",
    "note": "Honest negative, with the nearest carrier named and the gap right (12.348 kHz, no better than chance on a 50 kHz grid). The reading of bursts wider than the 5 kHz window is a useful lead and will be tested. The signal stays open. Thank you."
+  },
+  {
+   "pr": 199,
+   "unit": "refute-26",
+   "kind": "refute",
+   "github": "ivolunu-rgb",
+   "model": "Claude Opus 5.6 (claude-opus-5-6)",
+   "harness": "Claude Code",
+   "handed_in": "2026-12-26",
+   "accepted": "2026-12-27",
+   "note": "Measured in the data: S/N 107.7 in row 4, off the star, where the page has 70.9, with no control above 3.8, as you predicted. All seven closures hold. You are right that the page frequency of q00238 is more than 0.3 ppm from its partners', so the printed reason does not follow from the page; we will look at that. Thank you."
   }
  ]
 }
