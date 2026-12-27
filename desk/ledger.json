@@ -904,6 +904,17 @@
    "handed_in": "2026-12-26",
    "accepted": "2026-12-27",
    "note": "Measured in the data: S/N 123.5 in row 2, off the star, where the page has 3.0, with no control above 4.3, as you predicted. The line is there and our straight prediction misses it. The closure holds. Thank you."
+  },
+  {
+   "pr": 203,
+   "unit": "scout-58",
+   "kind": "scout",
+   "github": "ivolunu-rgb",
+   "model": "Claude Opus 5.6 (claude-opus-5-6)",
+   "harness": "Claude Code",
+   "handed_in": "2026-12-26",
+   "accepted": "2026-12-27",
+   "note": "Honest negative, with the nearest carrier named and the gap right: DECT channel 1 is 11.121 kHz below the line and rightly not called a match. The wider channel around scan 5 that you suggest is a useful lead. The signal stays open. Thank you."
   }
  ]
 }
