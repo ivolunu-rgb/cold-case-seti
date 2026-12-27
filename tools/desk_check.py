@@ -37,6 +37,39 @@ TYPES = {
     "other",
 }
 ARGS = {"wrong_line", "chance_too_low", "data_error", "other"}
+# The numbers a reproduce unit asks for, by set: the name each has in the
+# hand-in and how it is counted from the set's public file. A signal with no
+# public data is listed as closed there and counted apart here.
+SETS = {
+    "ledger": "The 771",
+    "second": "Seen three times",
+    "third": "Just below the cut",
+}
+
+
+def counted(cases):
+    """The published counts of one set, counted from its list of cases."""
+    closed = [
+        c for c in cases if c["status"] == "closed" and c.get("kind") != "no_data"
+    ]
+    out = {
+        "examined": len(cases),
+        "closed": len(closed),
+        "open": sum(c["status"] in ("open", "member") for c in cases),
+        "no_data": sum(c.get("kind") == "no_data" for c in cases),
+    }
+    for k in ("local", "burst", "none"):
+        out[f"closed_{k}"] = sum(c.get("kind") == k for c in closed)
+    return out
+
+
+def counted_now(name):
+    """counted() over site_data/<name>.json as it is now."""
+    return counted(
+        json.loads((ROOT / "site_data" / f"{name}.json").read_text())["cases"]
+    )
+
+
 BANNED = ("candidate", "detection", "technosignature", "alien", "extraterrestrial")
 
 
@@ -143,6 +176,28 @@ def check(path):
         if not isinstance(h.get("look_at"), dict):
             errs.append("look_at must be an object")
         notes.append("to do: measure again where look_at points")
+    elif k == "reproduce":
+        want, vs = set(u.get("values") or {}), h.get("values")
+        if not isinstance(vs, dict):
+            errs.append("values must be an object")
+            vs = {}
+        if set(vs) != want:
+            errs.append(f"values must name exactly {sorted(want)}")
+        for name, v in vs.items():
+            if isinstance(v, bool) or not isinstance(v, int):
+                errs.append(f"values.{name} is not a whole number")
+        fs = h.get("files")
+        if not (
+            isinstance(fs, list)
+            and fs
+            and all(str(f).startswith("https://") for f in fs)
+        ):
+            errs.append("files must be a non-empty list of https links")
+        if len(str(h.get("method", "")).split()) < 20:
+            errs.append("method missing or under 20 words")
+        if not isinstance(h.get("agrees"), bool):
+            errs.append("agrees must be true or false")
+        notes.append("to do: compare the values with the published ones")
     return errs, notes
 
 

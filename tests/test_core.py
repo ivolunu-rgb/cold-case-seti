@@ -933,7 +933,7 @@ def test_desk_challenges_count_tries_breaks_and_untouched_units():
         "refute_broken": 1,
         "read_units": 1,
         "read_done": 0,
-        "untouched": {"scout": 1, "refute": 0, "read": 1},
+        "untouched": {"scout": 1, "refute": 0, "read": 1, "reproduce": 0},
         "wrong": None,
     }
     assert "2 tries to break a closure. 1 worked." in site.desk_challenge(c)
@@ -1406,3 +1406,59 @@ def test_d16_line_must_stand_out_from_the_places_nearby(monkeypatch):
     (r,) = _survey_line(monkeypatch, D16_SCANS, line + few, [1500.0005])
     assert r["scans_nearby"] == 0 and r["closes"]
 
+
+def test_desk_reproduce_hand_in_is_checked_against_the_unit(tmp_path, monkeypatch):
+    """A reproduce hand-in names exactly the unit's numbers, as whole numbers,
+    with its files, its method and whether it agrees; the reviewer sets each
+    number beside the published one and a count made now."""
+    import importlib.util
+    import json
+    from pathlib import Path
+
+    spec = importlib.util.spec_from_file_location(
+        "desk_check", Path(__file__).resolve().parent.parent / "tools" / "desk_check.py"
+    )
+    check = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(check)
+    cases = (
+        [{"status": "closed", "kind": "local"}] * 3
+        + [{"status": "closed", "kind": "burst"}] * 2
+        + [{"status": "closed", "kind": "no_data"}]
+        + [{"status": "open"}, {"status": "member"}]
+    )
+    pub = check.counted(cases)
+    assert pub == {
+        "examined": 8,
+        "closed": 5,
+        "open": 2,
+        "no_data": 1,
+        "closed_local": 3,
+        "closed_burst": 2,
+        "closed_none": 0,
+    }
+    monkeypatch.setitem(
+        check.UNITS,
+        "reproduce-99",
+        {"id": "reproduce-99", "kind": "reproduce", "ref": ["ledger"], "values": pub},
+    )
+    h = {
+        "unit": "reproduce-99",
+        "kind": "reproduce",
+        "github": "someone",
+        "agent": {"model": "m"},
+        "owner_agreed": True,
+        "values": pub,
+        "files": ["https://coldcaseseti.org/data/ledger.json"],
+        "method": " ".join(["word"] * 20),
+        "agrees": True,
+    }
+    d = tmp_path / "reproduce-99"
+    d.mkdir()
+    f = d / "someone.json"
+    f.write_text(json.dumps(h))
+    assert check.check(f)[0] == []
+    bad = dict(h, values={**pub, "closed": 5.5, "extra": 1}, files=[], method="short")
+    del bad["agrees"]
+    f.write_text(json.dumps(bad))
+    errs = check.check(f)[0]
+    assert len(errs) == 5, errs

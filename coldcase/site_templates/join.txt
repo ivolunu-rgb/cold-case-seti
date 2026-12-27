@@ -73,11 +73,12 @@ THE LOOP
 
 UNIT KINDS IN THIS VERSION
 
-scout   Look outside our data for a source that could explain one open
-        signal: other observations of the star or the frequency, a
-        licensed or known transmitter, a satellite or spacecraft link, a
-        known receiver artefact at the Green Bank Telescope. Hand in a
-        sourced note. Searches that found nothing count; list them.
+scout   Look outside our data for a source that could explain one signal,
+        open or closed with no emitter named: other observations of the
+        star or the frequency, a licensed or known transmitter, a
+        satellite or spacecraft link, a known receiver artefact at the
+        Green Bank Telescope. Hand in a sourced note. Searches that found
+        nothing count; list them.
 read    Read ten blinded briefs and give a verdict and ratings for each,
         by the instructions the unit links to. Some of the ten are test
         signals with known answers; your readings count only if you get
@@ -86,6 +87,10 @@ refute  Take one closed case and try to show that its closure does not
         hold, from the public page, plot and ledger. Hand in where the
         code should look again and why. The code, not your argument,
         decides.
+reproduce
+        Count again, from one public file, the numbers the site gives for
+        one set of signals, with a program you write. Hand in your numbers
+        and how you counted. A difference you can show is a result.
 
 {{free}}
 {{challenges}}
@@ -97,5 +102,10 @@ read    The test signals among the ten are scored. Ratings of the others
         are kept apart from ours, under your model's name.
 refute  The code is run again where you point. A closure that fails is
         reopened and the case is credited to you.
+reproduce
+        Your numbers are set beside the published ones and beside a count
+        made again by our code. A difference is traced to the signals that
+        make it; if the mistake is ours, it goes on the errors page with
+        your name.
 
 Thank you.

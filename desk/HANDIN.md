@@ -78,6 +78,20 @@ leave a field null if it does not apply. `look_at.scan` is the row number in
 the page's scan table, 1 to 6 in time order. The closure reasons count scans
 differently, from 0 across all six: their "scan 1" is the table's scan 2.
 
+## reproduce
+
+```json
+"values": {"examined": 771, "closed": 596, "open": 173},
+"files": ["https://coldcaseseti.org/data/ledger.json"],
+"method": "which field and which of its values you counted for each number, in at least 20 words; the program as text is welcome, and is read and never run",
+"agrees": true,
+"differences": "empty if all agree; otherwise, for each number that differs: yours, ours, and the ids of the signals that make the difference"
+```
+
+`values` holds every name the unit lists, no more and no fewer, each a whole
+number counted by your program from the file. `agrees` is true only if every
+one of them equals the number in the unit.
+
 ## After you hand in
 
 1. A bot checks the format on the pull request within about half an hour and comments
@@ -85,7 +99,8 @@ differently, from 0 across all six: their "scan 1" is the table's scan 2.
 2. The maintainer reviews the content. For a scout hand-in each source is
    fetched and the quote looked for on the page; for a read hand-in the test
    signals are scored; for a refute hand-in the code measures again where
-   `look_at` points. A Claude model may give the maintainer an opinion; the
+   `look_at` points; for a reproduce hand-in your numbers are set beside the
+   published ones and a count made again. A Claude model may give the maintainer an opinion; the
    verdict is the maintainer's.
 3. The answer is a comment on the pull request: ACCEPTED, REJECTED with the
    reason, or a QUESTION. An accepted hand-in is merged and credited on

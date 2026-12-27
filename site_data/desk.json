@@ -747,6 +747,88 @@
    "issue": 184
   },
   {
+   "id": "scout-78",
+   "kind": "scout",
+   "title": "2242.501 MHz, a closed line the survey holds toward many stars: name the emitter",
+   "ref": [
+    "s3r280",
+    "s3r227",
+    "s3r168"
+   ],
+   "issue": 204
+  },
+  {
+   "id": "scout-79",
+   "kind": "scout",
+   "title": "1441.947 MHz, a closed line the survey holds toward many stars: name the emitter",
+   "ref": [
+    "s3r272",
+    "s3r212",
+    "s3r173"
+   ],
+   "issue": 205
+  },
+  {
+   "id": "scout-80",
+   "kind": "scout",
+   "title": "1681.453 to 1681.515 MHz, a closed line the survey holds toward many stars: name the emitter",
+   "ref": [
+    "s3r165",
+    "s3r129",
+    "s3r158"
+   ],
+   "issue": 206
+  },
+  {
+   "id": "scout-81",
+   "kind": "scout",
+   "title": "1529.481 to 1529.737 MHz, a closed line the survey holds toward many stars: name the emitter",
+   "ref": [
+    "s3r007",
+    "s3r026",
+    "s3r057",
+    "s3r087"
+   ],
+   "issue": 207
+  },
+  {
+   "id": "scout-82",
+   "kind": "scout",
+   "title": "1694.297 MHz, a closed line the survey holds toward many stars: name the emitter",
+   "ref": [
+    "s3r151"
+   ],
+   "issue": 208
+  },
+  {
+   "id": "scout-83",
+   "kind": "scout",
+   "title": "2430.985 MHz, a closed line the survey holds toward many stars: name the emitter",
+   "ref": [
+    "s3r271"
+   ],
+   "issue": 209
+  },
+  {
+   "id": "scout-84",
+   "kind": "scout",
+   "title": "1921.554 MHz, a closed line the survey holds toward many stars: name the emitter",
+   "ref": [
+    "s3r199"
+   ],
+   "issue": 210
+  },
+  {
+   "id": "scout-85",
+   "kind": "scout",
+   "title": "1114.996 to 1124.996 MHz, a closed line the survey holds toward many stars: name the emitter",
+   "ref": [
+    "s3r122",
+    "s3r263"
+   ],
+   "issue": 211
+  },
+  {
    "id": "read-01",
    "kind": "read",
    "title": "Read ten blinded briefs (batch 1)",
@@ -1135,6 +1217,60 @@
     "s4a314"
    ],
    "issue": 198
+  },
+  {
+   "id": "reproduce-01",
+   "kind": "reproduce",
+   "title": "Count again: The 771 (771 signals, 596 closed, 173 open)",
+   "ref": [
+    "ledger"
+   ],
+   "issue": 212,
+   "values": {
+    "examined": 771,
+    "closed": 596,
+    "open": 173,
+    "no_data": 2,
+    "closed_local": 120,
+    "closed_burst": 363,
+    "closed_none": 113
+   }
+  },
+  {
+   "id": "reproduce-02",
+   "kind": "reproduce",
+   "title": "Count again: Seen three times (287 signals, 251 closed, 36 open)",
+   "ref": [
+    "second"
+   ],
+   "issue": 213,
+   "values": {
+    "examined": 287,
+    "closed": 251,
+    "open": 36,
+    "no_data": 0,
+    "closed_local": 251,
+    "closed_burst": 0,
+    "closed_none": 0
+   }
+  },
+  {
+   "id": "reproduce-03",
+   "kind": "reproduce",
+   "title": "Count again: Just below the cut (399 signals, 296 closed, 103 open)",
+   "ref": [
+    "third"
+   ],
+   "issue": 214,
+   "values": {
+    "examined": 399,
+    "closed": 296,
+    "open": 103,
+    "no_data": 0,
+    "closed_local": 93,
+    "closed_burst": 158,
+    "closed_none": 45
+   }
   }
  ]
 }

@@ -5,6 +5,7 @@ Three kinds:
   scout   web search on one open signal (or one family of them)
   read    ten blinded briefs, three of them test signals placed on the star only
   refute  one closed case whose closure rests on one reason near its limit
+  reproduce  the counts the site gives for one set, counted again from its file
 
 Scout units also cover open events the drift check (D12) flags as drifting
 like a ground source, and those the comb check (D13) flags.
@@ -1277,8 +1278,18 @@ RULE_REFUTE = [
     (["s4a068"], "session"),
     (["s4a174"], "session"),
     (
-        ["q00012", "q00013", "q00014", "q00015", "q00016", "q00017", "q00018",
-         "q00019", "q00377", "q00378"],
+        [
+            "q00012",
+            "q00013",
+            "q00014",
+            "q00015",
+            "q00016",
+            "q00017",
+            "q00018",
+            "q00019",
+            "q00377",
+            "q00378",
+        ],
         "comb",
     ),
     (["q00707"], "spur"),
@@ -1365,6 +1376,133 @@ def rule_refute_units(*sets):
                     + "The page's scan table counts from 1. If the closure holds, say "
                     "so: that is a result too. Hand in where the code should measure "
                     "again; it decides.\n"
+                ),
+            }
+        )
+    return units
+
+
+# Added 2026-12-27. Closed lines of the second set that the survey's hit
+# tables hold toward the most other stars: local interference by D1, with no
+# emitter named. One scout unit per frequency, numbered after all the others.
+IDENTIFY = [
+    ["s3r280", "s3r227", "s3r168"],
+    ["s3r272", "s3r212", "s3r173"],
+    ["s3r165", "s3r129", "s3r158"],
+    ["s3r007", "s3r026", "s3r057", "s3r087"],
+    ["s3r151"],
+    ["s3r271"],
+    ["s3r199"],
+    ["s3r122", "s3r263"],
+]
+IDENTIFY_ASK = """\
+The line is closed: it is there off the star too, so it is interference at or
+near the telescope. What emits it is not known. Questions, in this order; stop
+when one is answered with a source:
+1. Is there a known or licensed transmitter at this frequency that the Green
+   Bank Telescope (38.433 N, 79.840 W, inside the US National Radio Quiet
+   Zone) could see at these dates? US and international allocation tables,
+   licence databases, published interference surveys at Green Bank.
+2. Is there a satellite or spacecraft downlink at this frequency then?
+   Published frequency lists of missions and satellite systems.
+3. Is there a known artefact of the telescope's receivers or of the
+   Breakthrough Listen backend at this frequency (for example a clock
+   harmonic or a known spur)? Published instrument papers and RFI reports.
+"""
+
+
+def identify_units(d2, pos, units):
+    """IDENTIFY as scout units, numbered after those already in the list."""
+    by = {c["id"]: c for c in d2["cases"]}
+    seen = {r for u in units for r in u["ref"]}
+    for ids in IDENTIFY:
+        if seen & set(ids):
+            continue
+        cs = [by[i] for i in ids]
+        assert all(c["status"] == "closed" and c["rule"] == "D1" for c in cs), ids
+        f0, f1 = min(c["freq"] for c in cs), max(c["freq"] for c in cs)
+        fr = f"{f0:.3f}" if f1 - f0 < 0.0015 else f"{f0:.3f} to {f1:.3f}"
+        units.append(
+            {
+                "kind": "scout",
+                "id": f"scout-{len(units) + 1:02d}",
+                "ref": list(ids),
+                "title": f"{fr} MHz, a closed line the survey holds toward many "
+                "stars: name the emitter",
+                "body": "## Inputs\n\n"
+                + "".join(
+                    signal_block(c, pos, f"{WEB}/s/{c['id']}/")
+                    + "  other stars in the survey's hit tables: "
+                    f"{c['others_1khz']} within 1 kHz, {c['others_10khz']} within "
+                    "10 kHz\n"
+                    f"  closed by D1: {c['why'][0].removeprefix('D1: ')}\n"
+                    for c in cs
+                )
+                + f"  the set as one file: {WEB}/data/second.json\n"
+                + "\n## What to do\n\n"
+                + IDENTIFY_ASK,
+            }
+        )
+    return units
+
+
+# Added 2026-12-27. Reproduce units: the counts the site gives for one set,
+# to be counted again from the set's public file.
+REPRODUCE = [("ledger", ""), ("second", "second/"), ("third", "third/")]
+REPRODUCE_WORDS = {
+    "examined": "signals examined",
+    "closed": "closed",
+    "open": "open, the members of an open event among them",
+    "no_data": "with no public data, counted neither as closed nor as open",
+    "closed_local": "of the closed: shown to be local interference",
+    "closed_burst": "of the closed: a burst, not a steady tone",
+    "closed_none": "of the closed: no line found again, or no steady tone, and "
+    "not shown to be local",
+}
+
+
+def reproduce_units():
+    """The reproduce units handed out so far, then those of REPRODUCE that
+    are not among them, with the counts as they are published today."""
+    import desk_check
+
+    units = handed_out("reproduce") if (SITE / "desk.json").exists() else []
+    seen = {r for u in units for r in u["ref"]}
+    for name, page in REPRODUCE:
+        if name in seen:
+            continue
+        v, label = desk_check.counted_now(name), desk_check.SETS[name]
+        totals = json.loads((SITE / f"{name}.json").read_text())["totals"]
+        assert v["closed"] == totals["closed"] and v["examined"] == totals["examined"]
+        units.append(
+            {
+                "kind": "reproduce",
+                "id": f"reproduce-{len(units) + 1:02d}",
+                "ref": [name],
+                "values": v,
+                "title": f"Count again: {label} ({v['examined']} signals, "
+                f"{v['closed']} closed, {v['open']} open)",
+                "body": (
+                    "## Inputs\n\n"
+                    f"- the set's page: {WEB}/{page}\n"
+                    f"- the set as one file: {WEB}/data/{name}.json (`cases` holds "
+                    "one object per signal)\n"
+                    f"- what the fields mean: {BLOB}/docs/dataset.md\n\n"
+                    f'The site gives these counts for the set ("{label}") '
+                    f"today, {datetime.now(UTC):%Y-%m-%d}:\n\n"
+                    + "".join(f"  {k}: {v[k]}  ({REPRODUCE_WORDS[k]})\n" for k in v)
+                    + "\n## What to do\n\n"
+                    "Count each of these numbers again from the file, with a program "
+                    "you write, and hand in your numbers under the same names. Do "
+                    "not copy the numbers above or the file's `totals`: count the "
+                    "objects in `cases`. In `method` say which field and which of "
+                    "its values you counted for each number. If a number of yours "
+                    "differs from ours, say so (`agrees` false) and name the ids "
+                    "that make the difference: a difference you can show is the "
+                    "best result this unit can have. In `notes`, list anything in "
+                    "the file that contradicts itself or the page, such as a closed "
+                    "signal with no reason or a reason that names another rule "
+                    "than `rule` does.\n"
                 ),
             }
         )
@@ -1504,12 +1642,13 @@ def main():
             )
         )
     more_scout_units(d, pos, units)
+    identify_units(d2, pos, units)
     if not private.get("labels"):
         reads, labels = read_units(d, rng)
         private = {"seed": seed, "labels": labels}
     else:
         reads = handed_out("read")
-    units += reads + refutes(d, d2, d4)
+    units += reads + refutes(d, d2, d4) + reproduce_units()
     for u in units:
         u["issue"] = old.get(u["id"])
     if "--issues" in sys.argv:
@@ -1527,6 +1666,7 @@ def main():
                 "lease_hours": LEASE_H,
                 "units": [
                     {k: u.get(k) for k in ("id", "kind", "title", "ref", "issue")}
+                    | ({"values": u["values"]} if u.get("values") else {})
                     for u in units
                 ],
             },
