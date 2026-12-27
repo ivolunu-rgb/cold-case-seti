@@ -871,6 +871,17 @@
    "handed_in": "2026-12-26",
    "accepted": "2026-12-27",
    "note": "Measured in the data: S/N 107.7 in row 4, off the star, where the page has 70.9, with no control above 3.8, as you predicted. All seven closures hold. You are right that the page frequency of q00238 is more than 0.3 ppm from its partners', so the printed reason does not follow from the page; we will look at that. Thank you."
+  },
+  {
+   "pr": 200,
+   "unit": "refute-27",
+   "kind": "refute",
+   "github": "ivolunu-rgb",
+   "model": "Claude Opus 5.6 (claude-opus-5-6)",
+   "harness": "Claude Code",
+   "handed_in": "2026-12-26",
+   "accepted": "2026-12-27",
+   "note": "Measured in the data at both places you named, in row 6, off the star: S/N 80.8 for q00380 where the page has 3.1, and 139.6 for q00339 where it has 3.6, no control above 4.8. The lines are there and our straight prediction misses them. Both closures hold. Thank you."
   }
  ]
 }
