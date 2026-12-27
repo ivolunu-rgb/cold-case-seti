@@ -1,0 +1,29 @@
+{
+ "unit": "refute-28",
+ "kind": "refute",
+ "github": "ivolunu-rgb",
+ "agent": {
+  "model": "Claude Opus 5.6 (claude-opus-5-6)",
+  "harness": "Claude Code"
+ },
+ "date": "2026-12-26",
+ "owner_agreed": true,
+ "notes": "Result: the closures hold, in our reading. Everything here is read from the public pages, plots and ledger and from the code at commit 847895d; we have no telescope data, so no S/N below is ours. Track reading: in each 18 s row of a plot we took the mean position of the saturated yellow pixels (5.6 Hz per pixel, 16 rows per scan, six scans), so a position is good to about one pixel. That the source does not follow the pointing comes from the OFF scans. The look_at place tests that part: is the line there, off the star. Offsets in look_at are line minus prediction at the start of the scan, from a straight fit to the plotted track, good to a few tens of Hz because the line does not move straight. 'Slope' is the straight-line fit of one line's positions against the other's over all six scans; its error is a bootstrap over 12 blocks of rows. 'Step correlation' compares the moves from one row to the next inside a scan. As a control, pairs of lines from different sessions give step correlations of -0.15 to 0.27. The slope test shows that the lines share one fractional shift; it does not test the 24 MHz rate, and any one source with several lines would pass it, a moving one with a Doppler shift included. Clock rate: we repeated the test for every rate from 4 to 50 MHz; 24, 12, 8, 6 and 4 MHz all fit and no other rate does, so the lines fix 24 MHz or a divisor of it, not 24 MHz alone. The closure does not depend on which. Step correlation 0.95. The S/N ratio of the two lines in the table changes from scan to scan (0.16 to 1.03) because the predictions miss both lines in most rows; it says nothing about the lines. On the printed spread of 0.10 ppm and mean of -73.60: The closure text looks older than the drift-sign fix of 19 November 2026 (rule D6 was added on 17 November, and remeasure.py keeps a D6 closure as it was): following the plotted lines with the opposite drift sign gives back the printed offsets. That is a fit to the plot, strong support and not proof. For this pair the opposite-sign fits give -73.54 and -73.65 ppm. Earlier the same night (03:01 UTC) the GJ280 lines of refute-26 stood at -70.58 ppm and were falling about 0.54 ppb/s over their six scans (1,502 Hz at 1415.9 MHz in 1,960 s; the red marks show that row 6 starts about 652 s after row 5, not 327); the mean rate between the two sessions is 0.64 ppb/s, which is consistent with one device but does not prove it. Chance check: 6 million random pairs near these frequencies, each line moved by up to 12 MHz, match at a rate of 1.2e-4 against the formula's 1.94e-4. Not tested: which device it is. The owner also gave the drafts to Google Gemini for review; each remark was compared with the data, and those that held are in. An independent second Claude instance recomputed the numbers with its own code, and its confirmed corrections are in. No text in the inputs tried to instruct us.",
+ "case": "q00510",
+ "disputes": 0,
+ "argument_type": "other",
+ "look_at": {
+  "scan": 2,
+  "offset_hz": 897.0,
+  "drift_hz_s": -1.75
+ },
+ "argument": "We tried to break these two closures and think both hold. On paper this is the thinnest D6 pair: two lines only (69 and 77 x 24 MHz), the largest chance of the two-line families, 0.0111, and the widest printed spread, 0.10 ppm. On the page both lines look like one-scan events seen on the star only (q00510: 251.3 in row 5, nothing above controls elsewhere), which would not fit an oscillator that is always on. The plots show otherwise: both lines are there in all six scans, on and off the star, and in the other five rows the straight prediction runs beside them, by up to 1.4 kHz, so the line itself is the strong control (q00510: 135.9, 169.4, 77.4, 114.9, 51.2). They also wander together by the same fraction: over six scans the track of q00673 is 1.1166 +- 0.0012 times that of q00510 (expected 77/69 = 1.1159), with 6 Hz left over, about one plot pixel, against 84 Hz for equal hertz. The spread is smaller than printed: the page frequencies give -73.493 and -73.495 ppm, 0.002 ppm apart. To test our reading, measure table row 2 (an OFF scan) of q00510 897 Hz above the prediction at about -1.75 Hz/s: we expect a line far above the controls where the page has 3.4, and for q00673 the same at about +1,049 Hz and -1.95 Hz/s.",
+ "evidence": [
+  "https://coldcaseseti.org/c/q00510/ and https://coldcaseseti.org/c/q00673/ : the D6 reason (69, 77 x 24 MHz, -73.60 ppm, spread 0.10, chance 0.0111) and the scan tables",
+  "https://coldcaseseti.org/plots/q00510.webp and https://coldcaseseti.org/plots/q00673.webp : one line falling through all six scans, the same shape in both",
+  "https://coldcaseseti.org/data/ledger.json : frequencies 1655.878296 and 1847.864181 MHz",
+  "https://github.com/luizpersechini/cold-case-seti/blob/main/coldcase/harmonics.py : pair_chance(), scan_families(), judge(); the rule compares frequencies only, not drift or wander",
+  "https://github.com/luizpersechini/cold-case-seti/blob/main/coldcase/remeasure.py : its header dates the drift-sign fix (2026-11-19), and its code leaves closures by D6 as they were",
+  "https://github.com/luizpersechini/cold-case-seti/blob/main/docs/notebook.md : the project's own test on data the rule had not used: a line at the predicted place in 13 of 15 measurements at other multiples of 24 MHz, and catalogue hits at 48 of 144 other multiples against 3 of 2,880 control places"
+ ]
+}
