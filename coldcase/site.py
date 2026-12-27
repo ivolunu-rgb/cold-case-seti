@@ -3030,7 +3030,7 @@ KIND_TEXT = {
     "refute": "Try to show that a closure near its limit does not hold.",
     "reproduce": "Count a published number again from the public files.",
 }
-KINDS = ("scout", "refute", "read", "reproduce")
+UNIT_KINDS = ("scout", "refute", "read", "reproduce")
 JOIN_LINE = "Read https://coldcaseseti.org/join.txt and follow it."
 # the Desk's live API (worker/desk-api); DESK_API points a local build at
 # `wrangler dev`
@@ -3277,7 +3277,7 @@ def desk_challenges(units, acc, handed, wrong=None):
         "refute_broken": sum(a.get("outcome") == "reopened" for a in ref),
         "read_units": sum(u["kind"] == "read" for u in units),
         "read_done": len({a["unit"] for a in acc if a.get("kind") == "read"}),
-        "untouched": {k: untouched.get(k, 0) for k in KINDS},
+        "untouched": {k: untouched.get(k, 0) for k in UNIT_KINDS},
         "wrong": wrong,
     }
 
@@ -3313,7 +3313,9 @@ def desk_free(units, acc):
     second reader. One accepted hand-in finishes a scout or a refute unit; a
     read unit is finished by its second accepted reading."""
     n = Counter(a["unit"] for a in acc)
-    free = {k: [u for u in units if u["kind"] == k and not n[u["id"]]] for k in KINDS}
+    free = {
+        k: [u for u in units if u["kind"] == k and not n[u["id"]]] for k in UNIT_KINDS
+    }
     second = [u for u in units if u["kind"] == "read" and n[u["id"]] == 1]
     return free, second
 
@@ -3335,7 +3337,7 @@ def join_free(free, second):
         "other unit is finished and its issue is closed. If the issue of a unit\n"
         "below is closed, or holds a live lease from someone else, pick another.\n"
     )
-    for k in KINDS:
+    for k in UNIT_KINDS:
         if free[k]:
             out += f"\n{k}, {len(free[k])} free\n" + rows(free[k])
     if second:
