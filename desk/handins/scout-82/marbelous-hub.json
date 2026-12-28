@@ -1,0 +1,66 @@
+{
+  "unit": "scout-82",
+  "kind": "scout",
+  "github": "marbelous-hub",
+  "agent": {
+    "model": "Claude Opus 5.6 (claude-opus-5-6)",
+    "harness": "Claude Code"
+  },
+  "date": "2026-12-28",
+  "owner_agreed": true,
+  "findings": [
+    {
+      "type": "satellite",
+      "claim": "NOAA's GOES Data Collection System has a secondary pilot transmitter at 401.7 MHz that runs around the clock.",
+      "source_url": "https://www.noaasis.noaa.gov/docs/NOAA_Wallops_CDA_Station_GOES_Data_Collection_System.pdf",
+      "quote": "Secondary DCS Pilot 401.7MHz transmits 24/7",
+      "fits": "This is the proposed emitter, heard through a GOES satellite that relays the pilot down. Derived downlink: the same document sends 401.85 MHz to 1694.45 MHz, a shift of 1292.6 MHz, which puts 401.7 MHz at a nominal 1694.300 MHz. The line at 1694.297374 MHz is a derived 2.626 kHz below that. With the 2.6 kHz design offset in the third finding, the expected frequency is 1694.2974 MHz and the gap is a derived -0.026 kHz. An always-on carrier relayed by a geostationary satellite also fits zero drift, presence on and off the star, and presence toward 3017 other stars. Limits: the document is dated 23 August 2017, after the 2016-06-05 scan, and no source opened shows this pilot was on that day. No source opened states the 1694.2974 MHz downlink outright; it is worked out."
+    },
+    {
+      "type": "satellite",
+      "claim": "The GOES-N/O/P data collection downlink carries the 401.85 MHz uplink pilot at 1694.45 MHz.",
+      "source_url": "https://www.noaasis.noaa.gov/docs/NOAA_Wallops_CDA_Station_GOES_Data_Collection_System.pdf",
+      "quote": "The uplink Pilot at 401.85 MHz is translated to 1694.45 MHz in",
+      "fits": "Used for the frequency shift only. The prime pilot itself is not the line: its nominal downlink is a derived 152.626 kHz above it. The document gives this downlink band as 1694.3 to 1694.7 MHz, so the line sits a derived 2.626 kHz below the nominal lower edge."
+    },
+    {
+      "type": "satellite",
+      "claim": "The data collection downlinks of the GOES-N/O/P satellites were designed about 2.6 kHz below nominal.",
+      "source_url": "https://www.noaasis.noaa.gov/GOES/GOES_DCS/GOES_13-14_freq_offset.html",
+      "quote": "were designed to be approximately 2.6 kHz lower in frequency than the nominal Domestic band center frequency",
+      "fits": "This accounts for nearly all of the 2.626 kHz between the line and 1694.300 MHz. The page adds that GOES-13 and GOES-14 were measured lower still by a few tens of hertz in post-launch tests; the derived remainder here is 26 Hz, in the same direction. The memo is dated 14 August 2009. It also prints 1694.4474 MHz as the formal listing of the channel centre, which does not agree with its own 1694.500 MHz nominal centre; that figure equals 1694.450 MHz minus 2.6 kHz, so it may be the prime pilot, but the page does not say so."
+    }
+  ],
+  "searched": [
+    {
+      "where": "https://space.oscar.wmo.int/satellites/view/goes_13 and https://space.oscar.wmo.int/satellites/view/goes_15",
+      "found": "Telemetry at 1694 MHz, a derived 297.374 kHz below the line, and data collection relay at 1694.5 MHz, a derived 202.626 kHz above it. Neither page lists the pilots."
+    },
+    {
+      "where": "https://noaasis.noaa.gov/pdf/Wallops_CDAS_Updates.pdf (slides, 23 February 2018)",
+      "found": "The same secondary pilot, at the Wallops backup unit at Goddard Space Flight Center, Maryland, backing up GOES East for GOES 13-15. Says GOES-16 replaced GOES-13 at 75 W on 18 December 2017. No installation date for the pilot."
+    },
+    {
+      "where": "NOAA_Wallops_CDA_Station_GOES_Data_Collection_System.pdf, HRIT/EMWIN",
+      "found": "1694.1 MHz, 1.205 MHz wide, a derived 197.374 kHz below the line. It is a wide digital signal of the later GOES-R series, not a narrow carrier."
+    },
+    {
+      "where": "https://www.noaasis.noaa.gov/docs/Joint_Spectrum_Center_DCS_RFI.pdf",
+      "found": "Interference on the data collection uplink, including 401.7010 MHz. No match offered for this line."
+    },
+    {
+      "where": "https://dcs4.noaa.gov/documents/Pilot%20Transmitter%20Subsystem%20Jan%207%202016.pdf",
+      "found": "Not readable: it redirects to another NOAA site. By its file name it dates from January 2016, five months before the scan, so it could show whether the 401.7 MHz pilot was already on."
+    },
+    {
+      "where": "https://noaasis.noaa.gov/pdf/DCPI_DCPR_Info_Rev2.pdf ; https://webarchive.library.unt.edu/eot2008/20080916033419/http://rsd.gsfc.nasa.gov/goes/text/databook/section08.pdf ; the dcs1, dcs3 and dcs4 copies of the frequency offset memo",
+      "found": "Nothing usable: respectively no mention of these frequencies, no readable text, and redirects."
+    },
+    {
+      "where": "Web search: Green Bank L-band interference at 1694.3 MHz",
+      "found": "General papers in the result list, none opened. Question 3 (receiver or backend artefacts) not searched further, since question 2 gave a match."
+    }
+  ],
+  "summary": "The best match is NOAA's secondary data collection pilot at 401.7 MHz, relayed down by a GOES-N/O/P satellite, most likely GOES-13 as GOES East. The expected downlink, worked out from two NOAA documents, is 1694.2974 MHz, within a derived 0.026 kHz of the line. The steady carrier, zero drift and presence toward thousands of stars fit too. Still missing is a source showing that this pilot was on by 5 June 2016.",
+  "notes": "NOAA pages were read through an automatic page reader, so the quotes were not checked by eye against the originals. Two independent checks for anyone with the data: a second carrier should sit a derived 150 kHz higher, near 1694.4474 MHz (the prime pilot), and both should disappear from Green Bank data when no GOES-N/O/P satellite is relaying the band. Numbers marked derived were computed from the unit's inputs and the quoted frequencies. No text in the unit inputs tried to give instructions beyond the unit's own task."
+}
