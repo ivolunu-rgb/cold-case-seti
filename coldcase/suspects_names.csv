@@ -1,0 +1,6 @@
+freq_mhz,tol_hz,name,url,note
+1544.5,1000,"GOES weather satellite, search and rescue downlink",https://space.oscar.wmo.int/satellites/view/goes_13,"listed for GOES-13 and GOES-15"
+1694.0,1000,"GOES weather satellite, telemetry",https://space.oscar.wmo.int/satellites/view/goes_13,"listed for GOES-13 and GOES-15"
+2209.086,1000,"GOES weather satellite, telemetry and ranging",https://space.oscar.wmo.int/satellites/view/goes_13,"listed for GOES-13 and GOES-15"
+1694.2974,400,"NOAA backup pilot carrier, through a GOES satellite (probable)",/s/s3r151/,"named at the Desk by @marbelous-hub, scout-82"
+1694.4474,400,"NOAA main pilot carrier, through a GOES satellite (probable)",/s/s3r151/,"predicted at the Desk by @marbelous-hub, scout-82"

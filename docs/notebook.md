@@ -2331,3 +2331,39 @@ for the same reason. Neither twin is listed in the 24 scans of 30 November
 2018, unexplained. NOAA's site was offline: the documents
 were not opened, only read in part through search results, and none gives the
 date the backup pilot was switched on. `site_templates/notes/s3r151.html`.
+
+## The usual suspects (28 December)
+
+`coldcase/suspects.py` lists the lines the survey's hit tables show in at least
+75% of the scans of their band: 236 lines, 206 of them between 1525 and 1559
+MHz (mobile satellite downlinks) and 30 elsewhere. A scan counts when it lists
+a hit within 300 Hz. Each line must also stand 25 points above the median share
+at 40 places 3 to 30 kHz away, so that a crowded band does not make lines. The
+list closes no case; the rules do not read it.
+
+- Names: 1544.5, 1694.0 and 2209.086 MHz match downlinks that WMO's OSCAR lists
+  for GOES-13 and GOES-15 (pages opened on 28 December). The two pilot carriers
+  near 1694.3 and 1694.45 MHz are from scout-82, probable.
+- 17 of the 30 are whole multiples of 10 MHz, within 300 Hz. By chance none
+  would be. Electronics is the likely reason; no source found names any.
+- First counts were wrong three times. The first, 49 lines, made before the page
+  was built, came from fixed 200 Hz bins that split a line in two, and from
+  merging neighbours in a chain. Then a window laid on a rounded place cut
+  2209.086 MHz from 98% to 86%. Then S-band scans counted as L (next item).
+
+**203 S-band scans are labelled L in our database.** `tools/strata.py` calls a
+scan L when the median of its hits is below 1950 MHz, and S-band scans crowded
+near 1930 MHz fall under that. Their hits run from 1798 to 2801 MHz. This page
+sorts scans by the lowest frequency they hold instead. The other modules still
+use the label. Two effects, read from the tables on 28 December:
+
+- `find_cadences` wants six scans of one band in a row, so one wrong label
+  drops the observation. The database holds 1,991 on/off observations; with the
+  right labels there are 2,086: 96 gained, toward 93 stars, and one lost. The 96
+  were never searched for events.
+- Checks that compare with other scans of the same band miss 203 of 6,744
+  S-band scans, 3%. What that changes in a verdict has not been measured. No
+  case of the main set, the follow-up or the "seen three times" sets lies in an
+  observation with a wrong label.
+
+The database was not touched, because the blind search is running.

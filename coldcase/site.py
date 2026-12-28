@@ -49,6 +49,7 @@ SECTION = {  # the page's key -> its section in the menu
     "case": "signals",
     "rules": "decide",
     "atlas": "decide",
+    "suspects": "decide",
     "errors": "decide",
     "sky": "sky",
     "desk": "help",
@@ -68,6 +69,7 @@ SUBNAV = {
     "decide": (
         ("rules", "/rules/", "Rules"),
         ("atlas", "/atlas/", "Atlas"),
+        ("suspects", "/suspects/", "Usual suspects"),
         ("errors", "/errors/", "Errors"),
     ),
 }
@@ -3591,6 +3593,109 @@ def desk_live(desk):
 </section>"""
 
 
+SAT_BAND = (1525.0, 1559.0)  # MHz, downlinks to phones and ships
+
+
+def _months(r, months):
+    """One cell a month, darker the more scans list the line; a gap where the
+    band was hardly observed."""
+    cells = []
+    for i, m in enumerate(months):
+        v = r["months"].get(m)
+        if v is not None:
+            tone = f"{0.08 + 0.92 * v:.2f}"
+            cells.append(
+                f'<rect x="{i * 6}" width="5" height="16" fill-opacity="{tone}">'
+                f"<title>{m}: {v:.0%} of scans</title></rect>"
+            )
+    seen = [v for v in r["months"].values()]
+    label = f"by month, from {min(seen):.0%} to {max(seen):.0%} of scans"
+    w = len(months) * 6 - 1
+    return (
+        f'<svg class="mstrip" viewBox="0 0 {w} 16" width="{w}" height="16" role="img" '
+        f'aria-label="{label}">{"".join(cells)}</svg>'
+    )
+
+
+def _suspect_table(rows, months):
+    h = [
+        '<div class="tscroll"><table class="scans suspects"><thead><tr>'
+        '<th class="r">MHz</th><th>Band</th><th class="r">Scans</th>'
+        f"<th>{months[0]} to {months[-1]}</th><th>Who sends it</th></tr></thead><tbody>"
+    ]
+    for r in rows:
+        if r["name"]:
+            who = f'<a href="{esc(r["source"])}">{esc(r["name"])}</a>'
+        elif r["round_mhz"]:
+            who = '<span class="sub">No name yet; a multiple of 10 MHz</span>'
+        else:
+            who = '<span class="sub">No name yet</span>'
+        h.append(
+            f'<tr><td class="r mono">{r["freq"]:.4f}</td><td>{r["band"]}</td>'
+            f'<td class="r">{r["share"]:.1%}</td><td>{_months(r, months)}</td>'
+            f"<td>{who}</td></tr>"
+        )
+    return "".join(h) + "</tbody></table></div>"
+
+
+def build_suspects():
+    """The lines the survey lists in most scans (coldcase/suspects.py)."""
+    d = json.loads((DATA / "suspects.json").read_text())
+    lo, hi = SAT_BAND
+    sat = [r for r in d["lines"] if lo <= r["freq"] <= hi]
+    rest = [r for r in d["lines"] if not lo <= r["freq"] <= hi]
+    months = sorted({m for r in d["lines"] for m in r["months"]})
+    named = sum(1 for r in d["lines"] if r["name"])
+    tens = sum(1 for r in rest if r["round_mhz"])
+    n = {b: v["scans"] for b, v in d["bands"].items()}
+    bars = "".join(
+        f'<rect x="{(r["freq"] - lo) * 20:.1f}" y="{60 - 60 * r["share"]:.1f}" '
+        f'width="1.4" height="{60 * r["share"]:.1f}"/>'
+        for r in sat
+    )
+    unnamed = sum(1 for r in rest if not r["name"] and not r["round_mhz"])
+    body = f"""
+<section class="sec"><h1>The usual suspects</h1>
+<p class="lede">Point the Green Bank telescope at any star and these {len(d["lines"])} radio lines
+are probably there. Each one shows up in at least {d["share_least"]:.0%} of the scans of its band
+from January 2016 to November 2018, toward thousands of stars. A signal that is there wherever you
+look isn't coming from the star.</p>
+<p>So who is sending them? {_word(named).capitalize()} have a name so far. If you can put a name to
+another, <a href="/desk/">the Desk</a> wants to hear it.</p></section>
+<section class="sec"><h2>{len(rest)} lines, spread over both bands</h2>
+<p>{_word(tens).capitalize()} sit exactly on a multiple of 10 MHz, which is what electronic
+equipment tends to do. {_word(unnamed).capitalize()} more have no name and no such pattern. In the month
+strip, darker means heard in more scans; a gap means the band was hardly observed.</p>
+{_suspect_table(rest, months)}</section>
+<section class="sec"><h2>{len(sat)} lines between {lo:.0f} and {hi:.0f} MHz</h2>
+<p>This band is set aside for satellites that talk to phones, ships and planes, so satellites
+probably send most of these. Which satellite sends which line is open work.</p>
+<svg class="satband" viewBox="0 0 {(hi - lo) * 20:.0f} 60" preserveAspectRatio="none" role="img"
+aria-label="{len(sat)} lines from {lo:.0f} to {hi:.0f} MHz, taller when heard in more scans">{bars}</svg>
+<div class="satends sub"><span>{lo:.0f} MHz</span><span>{hi:.0f} MHz</span></div>
+<details><summary>All {len(sat)} lines</summary>{_suspect_table(sat, months)}</details></section>
+<section class="sec"><h2>How they were counted</h2>
+<p>From the public hit tables of Price et al. 2020: {n["L"]:,} scans in L band and {n["S"]:,} in S
+band. A scan counts for a line when the tables list a hit within {d["half_hz"]:.0f} Hz of it. The
+tables can leave out a line that stands close to a stronger one, so a share can be too low. Lines
+less than 1,000 Hz apart count as one, and 1800 MHz is counted in both bands.</p>
+<p>A name means that the frequency matches one published for that transmitter, or, where it says
+probable, that a prediction about it held. It is not proof.</p>
+<p>Being on this list closes no case. A signal is closed only by <a href="/rules/">the rules</a>,
+from its own observation.</p></section>
+"""
+    write(
+        "suspects/index.html",
+        page(
+            "The usual suspects · Cold Case",
+            "suspects",
+            body,
+            desc=f"{len(d['lines'])} radio lines the Green Bank telescope hears almost "
+            "everywhere it points, and who sends them.",
+        ),
+    )
+
+
 def build():
     d = json.loads((DATA / "ledger.json").read_text())
     stars = json.loads((DATA / "stars.json").read_text())
@@ -3668,6 +3773,7 @@ def build():
         write(f"{name}/index.html", page(f"{title} · Cold Case", name, body))
     build_open(d, by)
     build_closed(d, by)
+    build_suspects()
     build_desk()
     build_sky(stars, by)
     for c in cases:

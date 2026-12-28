@@ -661,3 +661,9 @@ dl.facts dd { margin: 2px 0 0; font-size: 17px; font-weight: 500; }
   .counter .ct b { font-size: 44px; }
   .counter .ct-note { grid-column: 1 / -1; margin-top: 0; }
 }
+
+/* the usual suspects */
+.suspects td { vertical-align: middle; }
+.mstrip { display: block; fill: var(--ink); }
+.satband { display: block; width: 100%; height: 90px; fill: var(--ink); border-bottom: 1px solid var(--ink); margin-top: 20px; }
+.satends { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 16px; }

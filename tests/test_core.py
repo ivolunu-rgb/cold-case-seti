@@ -1539,3 +1539,41 @@ def test_d17_says_nothing_in_a_crowded_band():
     f = cuts[2]["fch1"] + 1800 * cuts[2]["foff"]
     r = wander.follow(scans, cuts, {"seed_pos": 2, "freq_mhz": f, "drift": 0.0})
     assert not r["closes"]
+
+
+def test_suspects_centre_and_band():
+    """A window laid on a rounded place cut a line in half (98% read as 86%),
+    and the median of the hits called some S-band scans L."""
+    duckdb = pytest.importorskip("duckdb")
+    from coldcase import suspects
+
+    con = duckdb.connect()
+    con.execute("create table scans (file_id int, mjd double, band text)")
+    con.execute("create table hits_u (file_id int, freq double)")
+    rows = []
+    for i in range(20):
+        con.execute("insert into scans values (?, ?, 'L')", [i, 57400.0 + i])
+        rows += [(i, 1500.0 + (i % 5) * 1e-4), (i, 1100.0)]
+    con.execute("insert into scans values (99, 57500, 'L')")
+    rows += [(99, 1800.0), (99, 1900.0), (99, 2600.0)]
+    con.executemany("insert into hits_u values (?, ?)", rows)
+    suspects.sort_scans(con)
+    got = dict(con.execute("select band, count(*) from sb group by 1").fetchall())
+    assert got == {"L": 20, "S": 1}
+    mid = suspects.centre(con, "L", 1499.9998)
+    assert abs(mid - 1500.0002) < 1e-6
+
+
+def test_suspects_peaks_and_families():
+    from coldcase import suspects
+
+    k = np.arange(100, 130)
+    c = np.zeros(30, int)
+    c[5:8], c[9], c[25] = 90, 80, 85  # 9 is too close to the first
+    assert suspects.peaks(k, c, 75) == [(106, 90), (125, 85)]
+    a = np.array([1, 0, 1, 0, 1, 1, 0, 0], float)
+    g = suspects.families(np.array([a, 1 - a, a, np.ones(8)]))
+    assert g[0] == g[2] and len({g[0], g[1], g[3]}) == 3
+    table = [{"freq": 1694.2974, "tol": 400.0, "name": "pilot"}]
+    assert suspects.name_of(1694.2972, table)["name"] == "pilot"
+    assert suspects.name_of(1694.2968, table) is None
