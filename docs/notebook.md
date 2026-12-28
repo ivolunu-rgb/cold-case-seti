@@ -2312,3 +2312,17 @@ typical difference is 0.0005 to 0.0012 ppm and the largest of any one sample
 0.997 to 1.002 in ppm against ppm, as harmonics of one oscillator must. The
 rate itself is 24 MHz or a divisor of it. All 12 closures hold, and their 12
 printed reasons now give these figures. The chance figures did not change.
+
+## The line at 1694.297 MHz has a probable name (28 December)
+
+scout-82, by @marbelous-hub: s3r151 is probably NOAA's backup pilot of the
+GOES data collection system, sent up at 401.7 MHz and relayed down by a
+GOES-N/O/P satellite. The hand-in predicted a second carrier 150 kHz higher,
+the main pilot. In the survey's hit tables, within 300 Hz of 1694.2974 and of
+1694.4474 MHz, both are listed in 6,440 of the 6,516 L-band scans from January
+2016 to April 2018; the median distance is 150,000 Hz. The same width at
+seven other distances holds 0 to 1,794 scans. In the 24 scans of 30
+November 2018 the pair is missing (the lower line in all, the upper in 22),
+unexplained. NOAA's site was offline: the documents
+were not opened, only read in part through search results, and none gives the
+date the backup pilot was switched on. `site_templates/notes/s3r151.html`.
