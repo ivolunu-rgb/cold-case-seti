@@ -915,6 +915,17 @@
    "handed_in": "2026-12-26",
    "accepted": "2026-12-27",
    "note": "Honest negative, with the nearest carrier named and the gap right: DECT channel 1 is 11.121 kHz below the line and rightly not called a match. The wider channel around scan 5 that you suggest is a useful lead. The signal stays open. Thank you."
+  },
+  {
+   "pr": 215,
+   "unit": "scout-82",
+   "kind": "scout",
+   "github": "marbelous-hub",
+   "model": "Claude Opus 5.6 (claude-opus-5-6)",
+   "harness": "Claude Code",
+   "handed_in": "2026-12-28",
+   "accepted": "2026-12-28",
+   "note": "Your prediction holds. In the survey's tables the second carrier is there, 150,000 Hz above the line, and the two appear together in 6,440 of 6,516 L-band scans from January 2016 to April 2018, all 626 of June 2016 among them. That covers the date you could not. NOAA's site is offline today, so we have not opened the three quotes ourselves; search results back the first two. The line stays closed, now with a probable name. Thank you."
   }
  ]
 }
