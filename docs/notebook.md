@@ -2295,3 +2295,20 @@ s3r220. The 771 have 600 closed and 169 open now, the second set 252 and 35. A
 recheck (`runner.recheck`) leaves closures by D17 alone, as it does those by D6;
 `triage.decide` does not know the rule yet, because the blind search is running
 on that file.
+
+## The printed reasons of D6 (28 December)
+
+@ivolunu-rgb pointed out in refute-26 that the reason printed for q00238 does
+not follow from its page: 0.32 and 0.34 ppm from its partners, where D6 allows
+0.3. The reasons held frequencies from before the drift-sign fix of November
+(D6's closures were left as they were); the pages show the newer measurements,
+some from another scan. Five pages were affected: q00238, q00374, q00226,
+q00239 and q00227.
+
+The lines of all six families, 12 closures, were followed sample by sample
+(`tools/d6_recheck.py`) and compared at the same instants. Within a family the
+typical difference is 0.0005 to 0.0012 ppm and the largest of any one sample
+0.020 ppm. The lines wander together, by 0.38 to 1.50 ppm, with a slope of
+0.997 to 1.002 in ppm against ppm, as harmonics of one oscillator must. The
+rate itself is 24 MHz or a divisor of it. All 12 closures hold, and their 12
+printed reasons now give these figures. The chance figures did not change.
