@@ -2318,11 +2318,16 @@ printed reasons now give these figures. The chance figures did not change.
 scout-82, by @marbelous-hub: s3r151 is probably NOAA's backup pilot of the
 GOES data collection system, sent up at 401.7 MHz and relayed down by a
 GOES-N/O/P satellite. The hand-in predicted a second carrier 150 kHz higher,
-the main pilot. In the survey's hit tables, within 300 Hz of 1694.2974 and of
-1694.4474 MHz, both are listed in 6,440 of the 6,516 L-band scans from January
-2016 to April 2018; the median distance is 150,000 Hz. The same width at
-seven other distances holds 0 to 1,794 scans. In the 24 scans of 30
-November 2018 the pair is missing (the lower line in all, the upper in 22),
-unexplained. NOAA's site was offline: the documents
+the main pilot. The survey's hit tables, within 100 Hz of 1694.297374 MHz, list
+the line in 2,559 scans from January 2016 to November 2017 (1,309 stars), and
+the second carrier in all 2,559; in 2,515 the distance is 150,000 Hz, give or
+take 3. A twin line about 200 Hz lower is listed in 3,897 scans until April
+2018, with a second carrier in 3,883 of them. The tables never list both twins
+in one scan, though the plot of s3r151 shows both in all six: a scan where only
+one is listed does not show that the other was off. The twin may come through
+another satellite; not shown. First counted within 300 Hz, which mixed the
+twins (6,440 of 6,516 scans), and the page says 3,017 other stars within 1 kHz
+for the same reason. Neither twin is listed in the 24 scans of 30 November
+2018, unexplained. NOAA's site was offline: the documents
 were not opened, only read in part through search results, and none gives the
 date the backup pilot was switched on. `site_templates/notes/s3r151.html`.
