@@ -81,6 +81,14 @@
   "tested": "1 of 1,440 test signals planted inside a real comb wrongly closed when the rule is given their place, 42 (2.9%) when the search has to find them first and can pick a brighter tooth; 2 of 2,215 anywhere on the sky; 45 of 470 cases other rules had shown to be local caught"
  },
  {
+  "id": "D17",
+  "name": "A line that wanders off the star",
+  "plain": "The line's drift changes by itself, and followed step by step it runs on into a scan pointed away from the star.",
+  "closed": 4,
+  "closed_note": "1 more in the second set",
+  "tested": "none of 464 wandering lines planted only toward the star wrongly closed; 361 of the same 464 planted off the star too were caught (78%). In a first test it caught 224 of 400, short of the 70% we asked for: 130 of those lines were ones no survey search would have listed"
+ },
+ {
   "id": "R1",
   "name": "Back where the sky would put it",
   "plain": "On another day the line is back at the frequency the Earth's motion moved it to, on the star only. It flags a case; it never closes one.",

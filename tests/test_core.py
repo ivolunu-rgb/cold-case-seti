@@ -1462,3 +1462,80 @@ def test_desk_reproduce_hand_in_is_checked_against_the_unit(tmp_path, monkeypatc
     f.write_text(json.dumps(bad))
     errs = check.check(f)[0]
     assert len(errs) == 5, errs
+
+
+def _noise_cadence(seed=3, nf=3600):
+    """Six five-minute scans of nothing but noise, 40 s apart."""
+    rng = np.random.default_rng(seed)
+    scans, cuts = [], []
+    for i in range(6):
+        scans.append({"pos": i, "role": "OFF" if i % 2 else "ON"})
+        cuts.append(
+            {
+                "data": rng.normal(100.0, 1.0, (16, nf)).astype(np.float32),
+                "fch1": 1500.005,
+                "foff": -2.7939677e-6,
+                "tsamp": 18.253611,
+                "tstart": 58000.0 + i * 332.0 / 86400.0,
+            }
+        )
+    return scans, cuts
+
+
+def _wandering(t):
+    """Hz: a drift that swings between about -0.5 and 1.5 Hz/s."""
+    return 0.5 * t + 250.0 * np.sin(t / 250.0) - 1500.0
+
+
+def _d17(off, snr=80.0):
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+    import d17_rule
+
+    from coldcase import wander
+
+    scans, cuts = _noise_cadence()
+    d17_rule.plant(scans, cuts, 1500.0, _wandering, snr, off)
+    seed = d17_rule.find_seed(scans, cuts, 1500.0, _wandering)
+    return wander.follow(scans, cuts, seed), seed
+
+
+def test_d17_follows_a_wandering_line_into_the_off_star_scans():
+    from coldcase import wander
+
+    r, seed = _d17(off=True)
+    assert r["closes"] and r["off_scans_reached"] == 3
+    # the samples lie on the planted line, whatever the straight one says
+    t0 = seed["seed_pos"] * 332.0
+    f0 = (seed["freq_mhz"] - 1500.0) * 1e6
+    miss = [f + f0 - _wandering(t + t0) for t, f, _ in r["path"]]
+    assert np.median(np.abs(miss)) < 15.0
+    assert "off-star scans" in wander.closure(r)
+
+
+def test_d17_leaves_a_line_seen_only_toward_the_star():
+    from coldcase import wander
+
+    r, _ = _d17(off=False)
+    assert not r["closes"] and wander.closure(r) is None
+
+
+def test_d17_says_nothing_of_a_line_too_weak_to_follow():
+    from coldcase import wander
+
+    scans, cuts = _noise_cadence()
+    r = wander.follow(scans, cuts, {"seed_pos": 2, "freq_mhz": 1500.0, "drift": 0.5})
+    assert r == {"why": "too weak to follow", "closes": False}
+
+
+def test_d17_says_nothing_in_a_crowded_band():
+    scans, cuts = _noise_cadence()
+    for cu in cuts:
+        cu["data"][:, ::40] += 60.0  # a line every 112 Hz, on and off the star
+    from coldcase import wander
+
+    f = cuts[2]["fch1"] + 1800 * cuts[2]["foff"]
+    r = wander.follow(scans, cuts, {"seed_pos": 2, "freq_mhz": f, "drift": 0.0})
+    assert not r["closes"]

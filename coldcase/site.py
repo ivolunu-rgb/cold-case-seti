@@ -195,8 +195,24 @@ def _stem(name):
     return name.rsplit("/", 1)[-1].split(".gpuspec")[0]
 
 
-def _scans(b):
+def _followed(cid):
+    """{scan position: (S/N, Hz from the straight prediction)} of the scans the
+    line was followed into sample by sample (coldcase/wander.py), for a case
+    where an unrelated line is unlikely, taking all its scans together."""
+    p = EV / cid / "wander.json"
+    rec = json.loads(p.read_text()) if p.exists() else {}
+    if not rec.get("closes"):
+        return {}
+    return {
+        r["pos"]: (r["snr"], r["offset_from_prediction_hz"])
+        for r in rec["scans"]
+        if r["chance"] < 0.05
+    }
+
+
+def _scans(b, cid=None):
     out = []
+    followed = _followed(cid) if cid else {}
     for s in b["scans"]:
         row = {"n": s["pos"] + 1, "role": s["role"], "source": s.get("source") or "?"}
         if "error" in s:
@@ -209,6 +225,10 @@ def _scans(b):
         if above is None:
             above = snr is not None and mx is not None and snr > mx
         row.update(snr=snr, ctrl=mx, above=bool(above))
+        # the line is there, but not where a straight one would be
+        far = followed.get(s["pos"])
+        if far and not above and snr is not None and snr < far[0] / 3:
+            row["followed"] = {"snr": round(far[0]), "off": round(far[1])}
         out.append(row)
     return out
 
@@ -217,7 +237,7 @@ def _base(cid, target, b, band_of):
     """What every case page shows, from the evidence bundle."""
     seed = b["seed"]
     row = next((s for s in b["scans"] if s["pos"] == seed.get("seed_pos")), None)
-    scans = _scans(b)
+    scans = _scans(b, cid)
     on = [s.get("snr") or 0 for s in scans if s["role"] == "ON" and not s.get("error")]
     rec = bool(seed.get("recovered"))
     band = None
@@ -1470,6 +1490,18 @@ def _facts(c):
     )
 
 
+def _followed_note(s):
+    """What a page says of a scan whose line is away from its predicted place."""
+    far = s.get("followed")
+    if not far:
+        return ""
+    return (
+        "The line has left the straight path we predict, so the number for this scan "
+        f"misses it. Followed step by step it is here, about {abs(far['off']):,} Hz away, "
+        f"at about {far['snr']:,} times the noise."
+    )
+
+
 def _scan_table(c):
     if not c["scans"]:
         return ""
@@ -1498,6 +1530,8 @@ def _scan_table(c):
             f"</td><td class='r mono'>{num(s['ctrl'])}</td><td>"
             f"{'<strong>Yes</strong>' if s['above'] else 'No'}</td></tr>"
         )
+        if note := _followed_note(s):
+            h.append(f"<tr><td></td><td colspan=4 class='small sub'>{note}</td></tr>")
     h.append("</tbody></table>")
     return "".join(h)
 
@@ -2045,15 +2079,20 @@ def _scantab(c):
         if s.get("snr") is None:
             pic = '<p class="small sub">This scan could not be read.</p>'
         elif pic_path.exists():
+            gone = s.get("followed")
             alt = (
                 _hit_alt(c["id"], n, where, way)
                 if up
+                else f"Scan {n}, {where}: the line, away from its predicted place."
+                if gone
                 else f"Scan {n}, {where}: noise only."
             )
             rev = ' class="reveal"' if up else ""
             pic = f'<img{rev} src="/plots/{c["id"]}/scan{n}.webp" alt="{esc(alt)}">'
             if up and not line_seen(c["id"], n):
                 pic += f'<p class="faint-note">{FAINT}</p>'
+            if gone:
+                pic += f'<p class="faint-note">{_followed_note(s)}</p>'
         else:
             pic = '<p class="small sub">No strip for this scan.</p>'
         if s.get("snr") is None:

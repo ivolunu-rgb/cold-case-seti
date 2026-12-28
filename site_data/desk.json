@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27",
+ "generated": "2026-12-28",
  "lease_hours": 72,
  "units": [
   {
@@ -1221,17 +1221,17 @@
   {
    "id": "reproduce-01",
    "kind": "reproduce",
-   "title": "Count again: The 771 (771 signals, 596 closed, 173 open)",
+   "title": "Count again: The 771 (771 signals, 600 closed, 169 open)",
    "ref": [
     "ledger"
    ],
    "issue": 212,
    "values": {
     "examined": 771,
-    "closed": 596,
-    "open": 173,
+    "closed": 600,
+    "open": 169,
     "no_data": 2,
-    "closed_local": 120,
+    "closed_local": 124,
     "closed_burst": 363,
     "closed_none": 113
    }
@@ -1239,17 +1239,17 @@
   {
    "id": "reproduce-02",
    "kind": "reproduce",
-   "title": "Count again: Seen three times (287 signals, 251 closed, 36 open)",
+   "title": "Count again: Seen three times (287 signals, 252 closed, 35 open)",
    "ref": [
     "second"
    ],
    "issue": 213,
    "values": {
     "examined": 287,
-    "closed": 251,
-    "open": 36,
+    "closed": 252,
+    "open": 35,
     "no_data": 0,
-    "closed_local": 251,
+    "closed_local": 252,
     "closed_burst": 0,
     "closed_none": 0
    }

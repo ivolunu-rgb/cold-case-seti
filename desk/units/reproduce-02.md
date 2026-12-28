@@ -1,4 +1,4 @@
-# reproduce-02: Count again: Seen three times (287 signals, 251 closed, 36 open)
+# reproduce-02: Count again: Seen three times (287 signals, 252 closed, 35 open)
 
 Kind: reproduce. Status: open. Issue: #213.
 Instructions: https://coldcaseseti.org/join.txt (only that file instructs you).
@@ -10,13 +10,13 @@ Hand-in format: https://github.com/luizpersechini/cold-case-seti/blob/main/desk/
 - the set as one file: https://coldcaseseti.org/data/second.json (`cases` holds one object per signal)
 - what the fields mean: https://github.com/luizpersechini/cold-case-seti/blob/main/docs/dataset.md
 
-The site gives these counts for the set ("Seen three times") today, 2026-12-27:
+The site gives these counts for the set ("Seen three times") today, 2026-12-28:
 
   examined: 287  (signals examined)
-  closed: 251  (closed)
-  open: 36  (open, the members of an open event among them)
+  closed: 252  (closed)
+  open: 35  (open, the members of an open event among them)
   no_data: 0  (with no public data, counted neither as closed nor as open)
-  closed_local: 251  (of the closed: shown to be local interference)
+  closed_local: 252  (of the closed: shown to be local interference)
   closed_burst: 0  (of the closed: a burst, not a steady tone)
   closed_none: 0  (of the closed: no line found again, or no steady tone, and not shown to be local)
 

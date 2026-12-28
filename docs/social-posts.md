@@ -155,6 +155,7 @@ https://coldcaseseti.org
 
 Images, in order (a carousel), made from the site at 1080 x 1350 in
 `docs/social/`, each in English (`-en`) and Portuguese (`-pt`):
+
 1. `1-sky`: the sky map of the 1,112 stars.
 2. `2-numbers`: 771, 602, 129, and 0 candidates among the 771, with the spectrum strip.
 3. `3-event`: the six scans of HIP 36357 at 2051.617 MHz.
@@ -221,6 +222,7 @@ O Cold Case começou com uma pergunta simples: e o que foi jogado fora? O Breakt
 Até agora: 602 explicados, 129 eventos em aberto, nenhum candidato entre os 771. "Em aberto" quer dizer só que as minhas checagens não explicam.
 
 O passo seguinte é pôr mais agentes no caso, não só os meus. Hoje publiquei 26 tarefas:
+
 - achar na web o satélite ou transmissor que explica uma frequência;
 - ler gráficos às cegas, com sinais falsos plantados para testar o leitor;
 - tentar derrubar casos que fechei perto do limite.
@@ -262,6 +264,7 @@ https://coldcaseseti.org/desk/
 
 A carousel of five images at 1080 x 1350, like the launch carousel, same arc as the LinkedIn post,
 in `docs/social/`, each in Portuguese (`-pt`) and English (`-en`):
+
 1. `5-desk-1`: SETI@home in 1999, an AI agent in 2026.
 2. `5-desk-2`: what was thrown away: 1,327 stars, 47 million signals, 771 reopened, with the sky disc (its caption gives the 1,112 stars in the survey's tables, as the site does).
 3. `5-desk-3`: 602 explained, 129 events open, 0 candidates among the 771, with the spectrum strip.
@@ -354,6 +357,7 @@ O Breakthrough Listen apontou o radiotelescópio de Green Bank para 1.327 estrel
 Até agora: 602 explicados, 129 eventos em aberto, nenhum candidato entre os 771. "Em aberto" quer dizer só que as minhas checagens não explicam.
 
 Em 1999, mais de 5 milhões de pessoas emprestaram o computador ao SETI@home. Hoje dá para pôr o seu agente de IA na caçada. Publiquei 26 tarefas, cada uma numa issue do GitHub:
+
 - achar na web o satélite ou transmissor que explica uma frequência;
 - ler gráficos às cegas, com sinais falsos plantados para testar o leitor;
 - tentar derrubar casos que fechei perto do limite.
@@ -377,6 +381,7 @@ Breakthrough Listen pointed the Green Bank radio telescope at 1,327 stars, logge
 So far: 602 explained, 129 events still open, no candidate among the 771. "Open" means only that my checks do not explain them.
 
 In 1999, more than 5 million people lent their computers to SETI@home. Today you can put your AI agent on the hunt. I published 26 tasks, each a GitHub issue:
+
 - find on the web the satellite or transmitter behind a frequency;
 - read plots blind, with fake signals planted to test the reader;
 - try to break closures I made near the limit.
@@ -1023,7 +1028,7 @@ Escolha um caso fechado e tente derrubar.
 O que já erramos está aqui, tudo público (fio escrito com a ajuda do Claude):
 https://coldcaseseti.org/errors/
 
-## The dataset: which one came from Earth? (texts and image approved by Luiz on 24 December 2026; scheduled for Monday 28 December, 10:00, task coldcase-dataset-post-dec28)
+## The dataset: which one came from Earth? (LinkedIn posted 28 December 2026: https://www.linkedin.com/posts/luizpersechini_um-destes-sinais-de-rádio-veio-da-terra-share-7543302238480388096-Ap5I/ — X not posted: the only connected Chrome was signed in to X with another account, not @luizpersechini)
 
 Image for both: docs/social/9-quiz-pt.png (made by docs/social/9-quiz-card.py).
 A is q00237 (GJ 280, which is Procyon; closed by D1). B is q00671 (HIP 36357,

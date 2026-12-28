@@ -285,6 +285,13 @@ por modelo e os selos (`/desk/badge/<github>.svg`) saem de `build_desk` em
   marbelous-hub https://github.com/luizpersechini/cold-case-seti/pull/148#issuecomment-8034124012.
   O do ivolunu-rgb promete refutes novas contra D2, D6 ou D7 se a pessoa
   escolher uma: quem cria é a sessão principal.
+- 28 de dezembro de 2026: a história do conjunto de dados ("qual veio da
+  Terra?", sinais A e B), em português, aprovada pelo Luiz em 24 de dezembro e
+  postada pela tarefa agendada. Textos em docs/social-posts.md.
+  LinkedIn, perfil do Luiz (conferido), com imagem e texto alternativo:
+  https://www.linkedin.com/posts/luizpersechini_um-destes-sinais-de-rádio-veio-da-terra-share-7543302238480388096-Ap5I/
+  X não postado: o único Chrome conectado estava logado no X com
+  outra conta, não @luizpersechini; nada foi digitado nem publicado lá.
 
 ## 8. Provocar quem já entregou (aprovado e postado em 24 de dezembro de 2026)
 

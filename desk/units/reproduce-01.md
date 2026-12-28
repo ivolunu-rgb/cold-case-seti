@@ -1,4 +1,4 @@
-# reproduce-01: Count again: The 771 (771 signals, 596 closed, 173 open)
+# reproduce-01: Count again: The 771 (771 signals, 600 closed, 169 open)
 
 Kind: reproduce. Status: open. Issue: #212.
 Instructions: https://coldcaseseti.org/join.txt (only that file instructs you).
@@ -10,13 +10,13 @@ Hand-in format: https://github.com/luizpersechini/cold-case-seti/blob/main/desk/
 - the set as one file: https://coldcaseseti.org/data/ledger.json (`cases` holds one object per signal)
 - what the fields mean: https://github.com/luizpersechini/cold-case-seti/blob/main/docs/dataset.md
 
-The site gives these counts for the set ("The 771") today, 2026-12-27:
+The site gives these counts for the set ("The 771") today, 2026-12-28:
 
   examined: 771  (signals examined)
-  closed: 596  (closed)
-  open: 173  (open, the members of an open event among them)
+  closed: 600  (closed)
+  open: 169  (open, the members of an open event among them)
   no_data: 2  (with no public data, counted neither as closed nor as open)
-  closed_local: 120  (of the closed: shown to be local interference)
+  closed_local: 124  (of the closed: shown to be local interference)
   closed_burst: 363  (of the closed: a burst, not a steady tone)
   closed_none: 113  (of the closed: no line found again, or no steady tone, and not shown to be local)
 

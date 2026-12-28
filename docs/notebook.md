@@ -1472,6 +1472,7 @@ trigger.
 | `coldcase/othergalaxies.py`                        | Did the blind search find the line toward other galaxies (D15)?     |
 | `coldcase/atlas.py`                                | How often was a line catalogued at a frequency at Green Bank?       |
 | `coldcase/surveyline.py`                           | Did the survey keep catalogueing the line's frequency (D16)?        |
+| `coldcase/wander.py`                               | Does the line wander into the off-star scans (D17)?                 |
 | `coldcase/companions.py`                           | Lines elsewhere in the band that rise and fall with an open event   |
 | `tests/`                                           | Unit tests on synthetic data                                        |
 | `coldcase/session.py`                              | The same line toward other stars within half an hour                |
@@ -2225,3 +2226,72 @@ tools/cache_report.py: 7.1 GB of blind-search cutouts and up to 8.3 GB of
 controls for 1,780 blocks), ending at 63 to 83 GB. With Luiz's ok the cap is
 90 GB and the warning 85 GB (coldcase/remote.py). The disk minimum stays at
 40 GB free.
+
+## Lines that wander off the straight prediction: D17 (28 December)
+
+Hand-ins refute-26 to 29 (@ivolunu-rgb) pointed at off-star scans where a page
+of ours shows S/N of about 3 and the data hold the line at 80 to 219. The
+drift of those lines changes by itself, from 0.5 to 2 Hz/s and back within half
+an hour, and rule D1 looks where a straight line would be. `follow_line` steps
+from scan to scan, but with the last drift, and a line that arrives at another
+drift only makes a flag.
+
+A count over the 1,457 published signals, from the cache, following each line
+from one time sample to the next (`coldcase/wander.py`): 518 are strong enough
+to follow, 779 are not, 158 were never found again and 2 have no evidence
+file. In 33 the page misses the line in at least one scan: 27 closed, 6 open.
+No closure is weakened by it, and no line closed as a burst turned out to be a
+wandering one, among those that could be followed. In five of the six open
+cases the line runs on into off-star scans, seen by eye too: q00416, q00495,
+q00576, q00688 and s3r220. The sixth, s3r050, sits in a crowd of parallel
+lines, and nothing can be said.
+
+D17 would close such a case when the chance of meeting an unrelated line, from
+the same walk begun at 120 random places in each scan, times the off-star scans
+reached, is under 5%. It was scored once on planted signals (`tools/d17_rule.py`),
+with bars written before the run:
+
+| Planted | Bar | Result |
+| --- | --- | --- |
+| 501 test signals toward the star only | at most 2 closed | 0 closed (363 could be followed): pass |
+| 400 new wandering lines in all six scans | at least 70% closed | 224, 56%: **fail** |
+| the same 400 toward the star only | at most 0.5% closed | 1, 0.25%: pass |
+
+The third bar was not in the plan; it was added before the run. One bar failed,
+so D17 closed nothing then.
+
+Looked at afterwards, which cannot change the result: 130 of the 176 lines that
+did not close never reached the rule. They wander or are smeared so much that a
+straight search, the survey's kind, finds nothing of S/N 10 near their start
+(118 of 130) or finds it farther off than the test allowed: no catalogue would
+have listed them, and they should not have been in the count. Of the 270 that a
+search finds, 224 closed (83%). The one wrong closure is not of the planted line:
+the test took for it the receiver's own spike at the centre of the channel
+(1822.851 MHz, no drift, in every scan). 
+The second test was planned the same day, after seeing the first, and agreed
+before it was run. The rule, the shapes, the strengths and the two shares asked
+for stayed the same. What changed: new random draws; 700 lines planted at the
+places of test signals the first test had not used; only lines that a straight
+search finds are counted, 300 at least; and a line is counted apart when what
+the search found is in the untouched recording too. The code was frozen by its
+checksum before the run and it was run once:
+
+| Planted | Bar | Result |
+| --- | --- | --- |
+| 464 wandering lines in all six scans | at least 70% closed | 361, 77.8%: pass |
+| the same 464 toward the star only | at most 0.5% closed | 0 (95% upper limit 0.6%): pass |
+
+Of the 700, 229 were not found by the search and 7 were another line (none of
+those closed). The first failure stands in the record: the second test asks the
+rule about lines that could have become cases, which the first did not. The
+shapes come from lines this walk could follow, so 78% is for lines like those.
+
+What did change: 31 case pages (not s3r050, and one other where the chance over
+all scans together is not low enough) now say (built, not yet published) beside the scan that the line is there,
+how far from the predicted place, and about how strong.
+
+With Luiz's yes, D17 closed the five the same day: q00416, q00495, q00576, q00688 and
+s3r220. The 771 have 600 closed and 169 open now, the second set 252 and 35. A
+recheck (`runner.recheck`) leaves closures by D17 alone, as it does those by D6;
+`triage.decide` does not know the rule yet, because the blind search is running
+on that file.

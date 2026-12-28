@@ -425,6 +425,7 @@ def recheck(apply=False, say=print):
             or "this line belongs to the event of" in why
             or "of one scan" in why  # a comb across downloads (combs.py)
             or "a tooth of a comb of stronger lines" in why  # spurs.py
+            or why.startswith("D17:")  # a wandering line (wander.py)
         ):
             continue
         dec = triage.decide_case(case_id)

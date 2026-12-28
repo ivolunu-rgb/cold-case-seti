@@ -1467,6 +1467,16 @@ def reproduce_units():
     import desk_check
 
     units = handed_out("reproduce") if (SITE / "desk.json").exists() else []
+    if "--recount" in sys.argv:
+        # the published counts moved: a unit nobody has handed in or leased
+        # (look at its issue first) gets today's
+        done = ROOT / "desk" / "handins"
+        units = [
+            u
+            for u in units
+            if (done / u["id"]).exists()
+            or u["values"] == desk_check.counted_now(u["ref"][0])
+        ]
     seen = {r for u in units for r in u["ref"]}
     for name, page in REPRODUCE:
         if name in seen:
@@ -1477,7 +1487,7 @@ def reproduce_units():
         units.append(
             {
                 "kind": "reproduce",
-                "id": f"reproduce-{len(units) + 1:02d}",
+                "id": f"reproduce-{[n for n, _ in REPRODUCE].index(name) + 1:02d}",
                 "ref": [name],
                 "values": v,
                 "title": f"Count again: {label} ({v['examined']} signals, "
@@ -1506,7 +1516,7 @@ def reproduce_units():
                 ),
             }
         )
-    return units
+    return sorted(units, key=lambda u: u["id"])
 
 
 def handed_out(kind):
