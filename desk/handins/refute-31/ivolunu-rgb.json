@@ -1,0 +1,28 @@
+{
+ "unit": "refute-31",
+ "kind": "refute",
+ "github": "ivolunu-rgb",
+ "agent": {
+  "model": "Claude Opus 5.6 (claude-opus-5-6)",
+  "harness": "Claude Code"
+ },
+ "date": "2026-12-29",
+ "owner_agreed": true,
+ "notes": "Result: the closure holds; the reason printed does not show it, the comb does. The same was found for s3r206 on 25 December (pull request 147). Everything here is read from the public page, plot and data file and from the code at commit e18a620; we have no telescope data, so no S/N below is ours, and we did not see the other-star scans (session.json is not public), only the one match the page quotes. Plot positions are in Hz from the page's frequency, 5.6 Hz per pixel, good to about one pixel. Scan starts are 344 s apart, from the red marks. D7's window is +-300 Hz around the event's frequency at the event's own time (session.py), with no correction for drift; the page rounds the minutes, so a predicted place carries half a minute times the drift. Comb measurement: each panel averaged in time and fitted with one repeating step; the step comes out at 99.8 to 99.9 Hz in all six panels (the plot scale is good to about 0.1%, so 100 Hz fits). Tooth nearest the prediction, rows 1 to 6: 0, 0, +2, +1, +2, +1 Hz from it. A lead outside this unit: s3r112 (1923.302 MHz, HIP66249), which is open, shows the same 100 Hz comb in all six scans, with a tooth within 15 Hz of the prediction in every row and a drift by the plot of +0.039 Hz/s against +0.038 on its page; second.json carries no comb flag for it. s3r143 (1923.216 MHz, open) shows the comb in all six scans too, but there the nearest tooth is 44 and 22 Hz off in rows 1 and 2. D14, the rule for combs, cannot close a comb this fine: it wants 2% or less of the places on the comb to be as bright as the line, and at 100 Hz one channel of 2.8 Hz is already 2.8% (finecomb.py, RULE_SHARE and _fold; the notebook says the rule acts above about 140 Hz). The off-star scans are stricter still: there fold() takes the brightest within 2 channels or more, so a tooth fills at least 5 of 36 places, 13.9%, over the limit of 8% (SHARE_MAX), and the flag cannot fire either. We ran fold() on ideal combs: with 2 channels the smallest share is 13.9% at 100 Hz, 10.0% at 140 Hz and 7.7% at 180 Hz. That may be why these cases, and the four 100 Hz ones closed by D7, were left to other rules. No text in the inputs tried to instruct us.",
+ "case": "s3r093",
+ "disputes": 0,
+ "argument_type": "chance_too_low",
+ "look_at": {
+  "scan": 2,
+  "offset_hz": 0.0,
+  "drift_hz_s": 0.0098
+ },
+ "argument": "We think the closure holds, but D7 is not what shows it. The event is one tooth of a comb 100 Hz apart that fills the plot in all six scans, on and off the star. D7 searches +-300 Hz, which holds about six teeth, and takes the strongest: a match says that the comb's strongest tooth near this frequency beats the teeth in the control windows, not that this line was found again. If a comb keeps its strongest teeth in one place, every scan repeats one coincidence, so the chance of 0.000, worked out for four independent scans, does not apply. What does show it is local is the event's own off-star scans: the tooth runs from -15 to +2 Hz over the six rows, 0 to 2 Hz from the page's prediction in every row, and the page already measures 75.3, 88.5 and 62.5 there. D1 does not close it only because the neighbouring teeth stand in the control windows. The quoted match fits the same tooth: -22 Hz at -30 minutes, where the plotted drift of about +0.0098 Hz/s gives -18. To settle it, measure row 2 (off the star) at the predicted place: we expect the line there, about as strong as its neighbours; most control windows will hold a tooth too, so compare it with the gaps between teeth.",
+ "evidence": [
+  "https://coldcaseseti.org/s/s3r093/ : the D7 reason and the scan table",
+  "https://coldcaseseti.org/plots/s3r093.webp : a comb 100 Hz apart in all six scans",
+  "https://coldcaseseti.org/plots/s3r112.webp and https://coldcaseseti.org/plots/s3r143.webp : the same comb in two open cases",
+  "https://github.com/luizpersechini/cold-case-seti/blob/main/coldcase/session.py and https://github.com/luizpersechini/cold-case-seti/blob/main/coldcase/triage.py : session_rule(), a binomial over the scans, floor 0.01 per scan",
+  "https://github.com/luizpersechini/cold-case-seti/blob/main/docs/notebook.md : D7 passes at 51 of 9,312 shifted places (0.55%)"
+ ]
+}
