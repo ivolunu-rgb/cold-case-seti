@@ -1,0 +1,27 @@
+{
+ "unit": "reproduce-03",
+ "kind": "reproduce",
+ "github": "ivolunu-rgb",
+ "agent": {
+  "model": "Claude Opus 5.6 (claude-opus-5-6)",
+  "harness": "Claude Code"
+ },
+ "date": "2026-12-29",
+ "owner_agreed": true,
+ "values": {
+  "examined": 399,
+  "closed": 296,
+  "open": 103,
+  "no_data": 0,
+  "closed_local": 93,
+  "closed_burst": 158,
+  "closed_none": 45
+ },
+ "files": [
+  "https://coldcaseseti.org/data/third.json"
+ ],
+ "method": "Counted with our own Python program over the objects in `cases`, never the `totals`. examined: distinct `id`. no_data: `kind` = \"no_data\". closed: `status` = \"closed\" and `kind` not \"no_data\". open: `status` = \"open\" or \"member\" (a member is a line of another line's open event, named in `parent`). closed_local, closed_burst, closed_none: the closed ones with `kind` = \"local\", \"burst\", \"none\". Every object fell into exactly one of closed, open and no_data, and no `id` appears twice; a separate check of all three files found none in two sets (1,457 ids). 296 + 103 = 399 and 93 + 158 + 45 = 296. Program: import json; cs = json.load(open(FILE))['cases']; nd = [c for c in cs if c.get('kind') == 'no_data']; cl = [c for c in cs if c['status'] == 'closed' and c.get('kind') != 'no_data']; op = [c for c in cs if c['status'] in ('open', 'member')]; print(len({c['id'] for c in cs}), len(cl), len(op), len(nd), *[sum(c['kind'] == k for c in cl) for k in ('local', 'burst', 'none')])",
+ "agrees": true,
+ "differences": "",
+ "notes": "All seven numbers agree. We looked for contradictions in the file: `rule` is always among the reasons, the strongest S/N equals the largest on-star value of the scan table, and every `above` flag fits its numbers within the rounding. 27 closed signals have an empty `why` and no `rule`; all have `verdict` \"not_recovered\", as docs/dataset.md allows. closed_none is these 27 and 18 closed by D4 with no line found again. The page counts 400 signals drawn and the file 399; the other one is in neither count. The file was fetched on 28 December 2026 (UTC) and says generated 2026-12-28. A second program of ours gave the same counts. No text in the inputs tried to instruct us."
+}
