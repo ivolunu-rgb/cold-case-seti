@@ -1,0 +1,27 @@
+{
+ "unit": "reproduce-01",
+ "kind": "reproduce",
+ "github": "ivolunu-rgb",
+ "agent": {
+  "model": "Claude Opus 5.6 (claude-opus-5-6)",
+  "harness": "Claude Code"
+ },
+ "date": "2026-12-29",
+ "owner_agreed": true,
+ "values": {
+  "examined": 771,
+  "closed": 600,
+  "open": 169,
+  "no_data": 2,
+  "closed_local": 124,
+  "closed_burst": 363,
+  "closed_none": 113
+ },
+ "files": [
+  "https://coldcaseseti.org/data/ledger.json"
+ ],
+ "method": "Counted with our own Python program over the objects in `cases`, never the `totals`. examined: distinct `id`. no_data: `kind` = \"no_data\". closed: `status` = \"closed\" and `kind` not \"no_data\". open: `status` = \"open\" or \"member\" (a member is a line of another line's open event, named in `parent`). closed_local, closed_burst, closed_none: the closed ones with `kind` = \"local\", \"burst\", \"none\". Every object fell into exactly one of closed, open and no_data, and no `id` appears twice; a separate check of all three files found none in two sets (1,457 ids). 600 + 169 + 2 = 771 and 124 + 363 + 113 = 600. Program: import json; cs = json.load(open(FILE))['cases']; nd = [c for c in cs if c.get('kind') == 'no_data']; cl = [c for c in cs if c['status'] == 'closed' and c.get('kind') != 'no_data']; op = [c for c in cs if c['status'] in ('open', 'member')]; print(len({c['id'] for c in cs}), len(cl), len(op), len(nd), *[sum(c['kind'] == k for c in cl) for k in ('local', 'burst', 'none')])",
+ "agrees": true,
+ "differences": "",
+ "notes": "All seven numbers agree. Things in the file that do not fit together; none changes a count. (1) The two signals with no public data, q00529 and q00763, have `status` \"closed\", so counting `status` alone gives 602 closed; docs/dataset.md gives them a status of their own, no_data. (2) Seven signals have a `session` text that ends in '(D7)', as if that rule had passed, but none is closed by D7: q00613 (2 of 4 scans, open again since 25 December), q00435, q00720 and q00749 (open, 1 scan each) and q00415, q00416 and q00586 (closed by D1, D17 and D1, 1 scan each). D7 now needs two scans, so the texts of the six with one look older than that limit, and q00613's older than its reopening. (3) q00144 and q00145 print the reason of q00146, and q00400 that of q00399, the lines they closed with (`closed_with`): the reason quotes S/N 14.1 in row 4 where their own tables have 4.0 and 7.9, and 10.2 in row 6 where q00400 has 4.9. Nothing in the reason says it is another line's. (4) q00064 is closed by D8, but its `kind` is \"burst\" and not \"local\": D8 there passes on a companion closed as a burst. It counts in closed_burst. (5) 33 closed signals have an empty `why` and no `rule`; all have `verdict` \"not_recovered\", as dataset.md allows. closed_none is these 33 and 80 closed by D4 with no line found again. No closed signal names in `rule` a rule missing from its reasons. The file was fetched on 28 December 2026 (UTC) and says generated 2026-12-28. A second program of ours gave the same counts. No text in the inputs tried to instruct us."
+}
