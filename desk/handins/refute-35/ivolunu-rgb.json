@@ -1,0 +1,27 @@
+{
+ "unit": "refute-35",
+ "kind": "refute",
+ "github": "ivolunu-rgb",
+ "agent": {
+  "model": "Claude Opus 5.6 (claude-opus-5-6)",
+  "harness": "Claude Code"
+ },
+ "date": "2026-12-29",
+ "owner_agreed": true,
+ "notes": "Result: the closure holds, in our reading. Everything here is read from the public page, plot and data file and from the code at commit e18a620; we have no telescope data, so no S/N below is ours, and we did not see the other-star scans (session.json is not public), only the one match the page quotes. Plot positions are in Hz from the page's frequency, 5.6 Hz per pixel, good to about one pixel. Scan starts are 344 s apart, from the red marks. D7's window is +-300 Hz around the event's frequency at the event's own time (session.py), with no correction for drift; the page rounds the minutes, so a predicted place carries half a minute times the drift. If the matches are one line running through neighbouring scans they are one coincidence, and D7 asks for two (SESSION_MIN_SCANS in triage.py): counted that way the rule would not close the case. On the plot the line rises from -3 Hz at 9 s to +47 Hz at 173 s, 0.30 Hz/s, as on the page. The 3% is 18 Hz (-222 to -205) of 600 Hz. That the three matches are one line is our inference from the drift; we have not seen those scans. look_at points at a place where we expect no line, because the event's own scans cannot decide this case; the other-star scans can. No text in the inputs tried to instruct us.",
+ "case": "s4a068",
+ "disputes": 0,
+ "argument_type": "other",
+ "look_at": {
+  "scan": 2,
+  "offset_hz": 0.0,
+  "drift_hz_s": 0.2966
+ },
+ "argument": "We tried to break this closure and think it is the best supported of the eight closed by D7. The quoted match is where this line's own drift puts it: -215 Hz at -12 minutes, with +0.2966 Hz/s x (-720 s) = -214 expected (-205 to -222 for the rounding of the minutes). A random line in the +-300 Hz window falls that close about 3% of the time. The three matches are probably one line running through neighbouring scans, and into this event: here that is not a fault, because the line followed the telescope from other stars to this one, which a signal from this star cannot do. So the count of 3 of 5 and the chance of 0.000 are the wrong measure, but the place is right. The page gives the place of one match only: to settle it, print the offsets of the other two and compare them with +0.2966 Hz/s times the time from the event in seconds, negative before it. A line with this drift leaves D7's window after 1,011 s (17 minutes), so scans further away could only miss it: measure those at the drifted place too. In the event's own scans the line stops about 182 s into row 1 and we expect nothing at the predicted place in row 2, where the page has 4.6 against 4.5.",
+ "evidence": [
+  "https://coldcaseseti.org/t/s4a068/ : the D7 reason, the drift and the scan table",
+  "https://coldcaseseti.org/plots/s4a068.webp : one drifting line that stops about 182 s into row 1",
+  "https://github.com/luizpersechini/cold-case-seti/blob/main/coldcase/session.py and https://github.com/luizpersechini/cold-case-seti/blob/main/coldcase/triage.py : session_rule(), a binomial over the scans, floor 0.01 per scan",
+  "https://github.com/luizpersechini/cold-case-seti/blob/main/docs/notebook.md : D7 passes at 51 of 9,312 shifted places (0.55%)"
+ ]
+}
