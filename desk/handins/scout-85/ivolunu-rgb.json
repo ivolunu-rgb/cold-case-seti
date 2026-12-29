@@ -1,0 +1,64 @@
+{
+ "unit": "scout-85",
+ "kind": "scout",
+ "github": "ivolunu-rgb",
+ "agent": {
+  "model": "Claude Opus 5.6 (claude-opus-5-6)",
+  "harness": "Claude Code"
+ },
+ "date": "2026-12-29",
+ "owner_agreed": true,
+ "findings": [],
+ "searched": [
+  {
+   "where": "The two published plots, https://coldcaseseti.org/plots/s3r122.webp and https://coldcaseseti.org/plots/s3r263.webp , read from the images at 5.6 Hz per pixel (our reading of the pictures, not a measurement of the data)",
+   "found": "The two units are one observation: same star, same three off-star targets, starts 22.5 minutes apart because the seed is row 5 in one and row 1 in the other. So the six panels can be compared row by row. Both lines are there in all six scans and wander together: correlation 0.999 over 96 time rows, 0.98 after each scan's mean is removed (a second reading with separate code kept 91 rows and gave the same two values). Taken as offsets from 1125 and 1115 MHz, they are -3.446, -3.502, -3.514, -3.570, -3.549, -3.595 ppm and -3.446, -3.501, -3.514, -3.569, -3.549, -3.595 ppm in scans 1 to 6; the second reading agrees with each to 0.002 ppm. The two readings gave a mean difference between the lines of 0.0004 and -0.0001 ppm; the lining-up of the two plots is only good to about one pixel, 0.005 ppm. The other three lines in the s3r122 plot differ from the 1115 MHz line by about 0.9, 1.8 and 1.9 ppm, so the agreement is not a property of the plots. Checks of the reading: made-up tracks drawn in the same frame came back within 0.1 Hz, and the steady line in the s3r222 plot reads 5.7 Hz (one pixel) from 1125.000000 MHz."
+  },
+  {
+   "where": "What that says about the source (our working)",
+   "found": "The simplest reading is that both lines are multiples of one clock that is not steady. The two are 34.6 to 36.7 Hz less than 10 MHz apart, scan by scan (34.9 to 36.3 Hz in the second reading); one clock off by the ppm above predicts 34.5 to 35.9 Hz, and one drifting line mixed with an exact 10 MHz predicts 0. The frequency ratio is that of 1125 to 1115, which is 225 to 223, so the common step is 5 MHz or 5 MHz divided by a whole number. The clock itself may run at another rate, such as 10 or 25 MHz, with the 5 MHz step made inside the device. The wander also reverses between scans 4 and 5, by about +0.02 ppm, which the motion of a satellite with a steady transmitter does not do in a single pass; a satellite with an unsteady clock is not excluded by that."
+  },
+  {
+   "where": "Question 1. Aeronautical distance measuring equipment (DME/TACAN), 47 CFR 87.475(b)(6), channel table, https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-87/subpart-Q/section-87.475 (read in the 2024-01-01 edition); description at https://en.wikipedia.org/wiki/Distance_measuring_equipment",
+   "found": "NEAREST SPECIFIC CARRIERS, and we do not think they are the emitter. The table has 1115.000 and 1125.000 MHz twice each: as ground replies, paired with VHF 109.150 and 110.150 MHz, and as aircraft interrogations, paired with 114.400 or 114.450 and 115.400 or 115.450 MHz. The lines are 3.829 kHz below 1115 MHz and 3.984 kHz below 1125 MHz. Against it: DME sends pulse pairs in channels 1 MHz wide, while these are continuous lines about 6 to 17 Hz wide in the plots (one to three pixels); and two separate stations or aircraft would not share one drifting frequency error to within 0.005 ppm. Green Bank's own table of known interference (listed below) lists no transmitter at either frequency; station records for 2016 were not searched."
+  },
+  {
+   "where": "Question 2. Satellite navigation, from the project's own carrier table, https://github.com/luizpersechini/cold-case-seti/blob/main/coldcase/transmitters.csv",
+   "found": "Nothing near. The nearest carrier in it is GPS L5 and Galileo E5a at 1176.450 MHz, a derived 51453.984 kHz above the higher line. No other satellite downlink list was searched for this band."
+  },
+  {
+   "where": "Question 3. The Breakthrough Listen recorder, MacMahon et al., https://arxiv.org/pdf/1707.06024",
+   "found": "The paper says of the sampling clocks: \"The Valon synthesizers are locked to a 10 MHz frequency reference signal from an on-site hydrogen maser.\" A spur of those clocks should keep still at its frequency. These lines are 3.4 to 3.6 ppm off and moved by 0.15 ppm in half an hour, so they are not a product of the locked clocks alone. A free-running oscillator inside the recorder or a receiver is not excluded."
+  },
+  {
+   "where": "Question 3. Published note of an oscillator in the telescope's receiver room, Boothroyd et al. 2011, https://arxiv.org/pdf/1110.1765 , section 3.4",
+   "found": "\"The main source of RFI in these data is an oscillator in the GBT receiver room which can produce narrow-band spurious signals in the data.\" The kind of source fits. It is not a match: the paper gives no frequency for the oscillator, works near 1420 MHz, calls the signals \"extremely stable\", and says that replacing the device was under way, five years before these scans."
+  },
+  {
+   "where": "The project's list of usual suspects, https://coldcaseseti.org/suspects/",
+   "found": "17 of its lines are exact multiples of 10 MHz, which suits equipment tied to a good reference. Neither of our lines is in the list. It has one unnamed line with a similar pattern: 1249.9818 MHz, a derived 18.2 kHz or 14.6 ppm below 1250 MHz, too far off to be the same clock at the same time."
+  },
+  {
+   "where": "All 1,457 signals published by the project (ledger.json, second.json, third.json), distance to the nearest multiple of 5 MHz",
+   "found": "22 lie within 10 ppm of one, where 11.2 are expected by chance (each signal's 20 ppm window divided by 5 MHz, summed). The one that may be the same clock is in the plot of s3r222 (HIP114622, 2016-10-01): a strong wandering line about 1.93 kHz below the unit frequency, read as 1124.99594 MHz, -3.61 ppm. That is 22 days later, and it is a likeness only. s3r234 (1934.993112 MHz, 2016-09-30) is -3.56 ppm from 1935 MHz, but its plot is a comb about 0.87 kHz apart and looks nothing like these lines, so we do not count it."
+  },
+  {
+   "where": "Question 3. Green Bank's Table of Known RFI, NRAO wiki, revision of 8 February 2021, archived copy, https://web.archive.org/web/20220302225515/https://safe.nrao.edu/wiki/bin/view/GB/Projects/RFIReportsTable",
+   "found": "BEST LEAD, not an identification. One row reads: 1415.0000 MHz, L Band, \"5 MHz birdie\", 4/5/03, detected from the GBT, \"Observer reported consistent 5 MHz birdie\". The source and location cells are empty. 1415 MHz is 283 x 5 MHz, an odd multiple like 1115 (223) and 1125 (225), so it would belong to the same kind of series. Limits: the report is 13 years older than these scans, the frequency is probably rounded, and the words may mean lines every 5 MHz or a line at a 5 MHz multiple. The line itself is 290003.984 kHz from the higher unit line. The table has no entry at 1115 or 1125 MHz; the nearest above is 1176.0000 MHz, Elkins, WV."
+  },
+  {
+   "where": "Other Green Bank pages in archived copies: the 1.07 to 1.87 GHz survey of 2003 (https://www.gb.nrao.edu/~glangsto/rfi/lband/), the 902-1240 MHz summary of 2004 (https://www.gb.nrao.edu/IPG/Interference/902-1240MHz.htm), \"Known Sources of Possible RFI on GBT\" of 1999 (https://www.gb.nrao.edu/IPG/Interference/gbt_rfi_sources)",
+   "found": "No line named at either frequency. The 2003 survey gives 1.042 to 1.150 GHz to \"Radar Altimeters\", a band entry and not a carrier. Not read: the observer comment behind the 1415 MHz row (the archive stopped answering us), the plots of the 902-1240 MHz page, and NRAO reports EDIR 312 and 316 (NRAO's library was offline)."
+  },
+  {
+   "where": "An Ethernet switch as a source of 1125 MHz: test at Arecibo, 26 April 2006, archived copy, https://web.archive.org/web/2020/http://www.naic.edu/~phil/rfi/etherswitch.html",
+   "found": "A gigabit switch gave lines at 437.6, 562.5, 1125, 1937 and 2062.5 MHz. So network equipment can radiate at 1125 MHz, which is 9 x 125 MHz; our line is 3.984 kHz below. The list has nothing at 1115 MHz, which is not a multiple of 125 MHz, and nothing links it to Green Bank. A lead for the other lines near 1125 MHz, not a finding."
+  },
+  {
+   "where": "Web searches: 1115 and 1125 MHz with Green Bank, spur, birdie, clock harmonic, receiver room, 5 MHz, 10 MHz; text of Price et al. 2020 (https://arxiv.org/pdf/1906.07750) and of the study of 11,680 stars (https://arxiv.org/pdf/2308.02712)",
+   "found": "No source read names an emitter at either frequency. FCC licence records were not searched."
+  }
+ ],
+ "summary": "No emitter is named. The nearest specific carriers are the DME channels at 1115 and 1125 MHz, 3.829 and 3.984 kHz above the lines, and they do not fit. The two published plots show the same six scans, and in them both lines carry the same drifting error to within 0.005 ppm (one plot pixel): this points to one clock with a 5 MHz step, not tied to the observatory's maser. Green Bank's own table has an unexplained \"5 MHz birdie\" at 1415 MHz from 2003, possibly the same kind of source; the hit tables can test that.",
+ "notes": "PREDICTION, for the hit tables. (1) In any scan that lists both lines, f(1115)/1115 should equal f(1125)/1125, so f(1115) = f(1125) x 223/225, to about 10 Hz, on every date, while the shared error itself changes. At least three other lines sit within 2.3 kHz of the unit line in the s3r122 plot, so take the hit there that moves with the 1115 MHz one. If no hit does, this reading is wrong. (2) If the device sends other multiples of its 5 MHz step, they sit at 5n MHz x (1 + e) with the same e. In this observation, scan 1 (e = -3.446 ppm), 1105, 1120, 1135 and 1145 MHz give 1104.996192, 1119.996140, 1134.996089, 1144.996054 MHz; scan 5 (e = -3.549 ppm) gives 1104.996078, 1119.996025, 1134.995972, 1144.995936 MHz. Allow about 30 Hz for the drift within a scan and our reading. 223 and 225 are both odd, so the even multiples (1110, 1120, 1130) may be missing or weak: that would mean a square-wave 5 MHz clock. Missing siblings do not refute the shared clock; siblings at another e would. (3) If the 1415 MHz birdie in Green Bank's table is this device, a line should sit at 1414.995124 MHz in scan 1 and 1414.994978 MHz in scan 5. (4) The strong line about 2.2 kHz above s3r122 has a different error and should have no partner near 1114.9982 MHz; the s3r263 plot covers that place and shows none. Every ppm, gap and ratio here is computed by us from the unit's inputs, the plots or the quoted frequencies. The plots are pictures: one pixel is 5.6 Hz, 0.005 ppm, and the finer agreement rests on averaging along the track. All pages quoted were opened on 2026-12-29; NRAO and Arecibo pages in archived copies. No text in the inputs or sources tried to instruct us beyond the unit's own pointer to join.txt."
+}
