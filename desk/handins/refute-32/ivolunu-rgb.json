@@ -1,0 +1,27 @@
+{
+ "unit": "refute-32",
+ "kind": "refute",
+ "github": "ivolunu-rgb",
+ "agent": {
+  "model": "Claude Opus 5.6 (claude-opus-5-6)",
+  "harness": "Claude Code"
+ },
+ "date": "2026-12-29",
+ "owner_agreed": true,
+ "notes": "Result: both closures (s3r139 and s3r203) hold through the comb; the D7 reasons do not show it. Everything here is read from the public page, plot and data file and from the code at commit e18a620; we have no telescope data, so no S/N below is ours, and we did not see the other-star scans (session.json is not public), only the one match the page quotes. Plot positions are in Hz from the page's frequency, 5.6 Hz per pixel, good to about one pixel. Scan starts are 344 s apart, from the red marks. D7's window is +-300 Hz around the event's frequency at the event's own time (session.py), with no correction for drift; the page rounds the minutes, so a predicted place carries half a minute times the drift. Comb measurement: each panel averaged in time and fitted with one repeating step; the step comes out at 99.8 to 99.9 Hz in all six panels (the plot scale is good to about 0.1%, so 100 Hz fits). Nearest tooth minus prediction, rows 1 to 6: s3r139 -46, -38, -23, -14, +1, +12 Hz; s3r203 +2, +3, +7, +8, +2, -5 Hz. These are at the middle of each scan; with the plotted drift, row 2 is 43 Hz off at its start, which is what look_at gives. That the two lines belong to one comb rests on the same step, the same motion and the same scans; they are 257 kHz apart, too far to count the steps between them. The minutes are taken from row 5, where the red marks cross zero in both plots. The folded matches (-44 and -40) lie 14 to 21 Hz from a straight run back of the plotted tracks; D7 fits each scan with a drift free by about 0.05 Hz/s, which moves a start by up to about 15 Hz, and the comb need not drift evenly. A drift of 0.02 Hz/s over one scan is 6 Hz, two channels, so a wrong sign from a single scan is easy to get; the six scans together fix it. No text in the inputs tried to instruct us.",
+ "case": "s3r139",
+ "disputes": 0,
+ "argument_type": "chance_too_low",
+ "look_at": {
+  "scan": 2,
+  "offset_hz": -43.0,
+  "drift_hz_s": 0.0139
+ },
+ "argument": "We think both closures hold, but not for the reason printed. s3r139 and s3r203 are teeth of what looks like one comb, 100 Hz apart and moving the same way, seen in the same six scans of HIP14954, on and off the star. D7 takes the strongest of the six or so teeth within +-300 Hz, and scans of one comb are not independent draws, so 5 of 5 with chance 0.000 overstates it, and the two closures are one piece of evidence, not two. The quoted matches are not the event's own teeth: +56 and +160 Hz at -28 minutes, where the plotted drift gives about -23 and -26; taken back by one and two steps they are -44 and -40, so both teeth moved together and the quoted lines are their neighbours. The drift on the page of s3r139 also has the wrong sign: it gives -0.0191 Hz/s, but on the plot its tooth rises from -26 to -2 Hz over six scans, +0.0139 Hz/s, as s3r203 does (+0.0154 by the plot, +0.0191 on its page). The prediction of s3r139 therefore starts 46 Hz from the nearest tooth, almost midway between two. What shows both lines are local is that their teeth are in all three off-star scans. To settle it, measure row 2 of s3r139 from 43 Hz below the prediction at the start of the scan, at +0.0139 Hz/s: we expect the line there, about as strong as its neighbours (most control windows will hold a tooth too).",
+ "evidence": [
+  "https://coldcaseseti.org/s/s3r139/ and https://coldcaseseti.org/s/s3r203/ : the D7 reasons, drifts and scan tables",
+  "https://coldcaseseti.org/plots/s3r139.webp and https://coldcaseseti.org/plots/s3r203.webp : the same comb, moving the same way, in all six scans",
+  "https://github.com/luizpersechini/cold-case-seti/blob/main/coldcase/session.py and https://github.com/luizpersechini/cold-case-seti/blob/main/coldcase/triage.py : session_rule(), a binomial over the scans, floor 0.01 per scan",
+  "https://github.com/luizpersechini/cold-case-seti/blob/main/docs/notebook.md : D7 passes at 51 of 9,312 shifted places (0.55%)"
+ ]
+}
