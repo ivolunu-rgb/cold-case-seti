@@ -1,0 +1,28 @@
+{
+ "unit": "refute-33",
+ "kind": "refute",
+ "github": "ivolunu-rgb",
+ "agent": {
+  "model": "Claude Opus 5.6 (claude-opus-5-6)",
+  "harness": "Claude Code"
+ },
+ "date": "2026-12-29",
+ "owner_agreed": true,
+ "notes": "Result: the closure holds by the comb; the printed D7 reason does not show it. Everything here is read from the public page, plot and data file and from the code at commit e18a620; we have no telescope data, so no S/N below is ours, and we did not see the other-star scans (session.json is not public), only the one match the page quotes. Plot positions are in Hz from the page's frequency, 5.6 Hz per pixel, good to about one pixel. Scan starts are 344 s apart, from the red marks. D7's window is +-300 Hz around the event's frequency at the event's own time (session.py), with no correction for drift; the page rounds the minutes, so a predicted place carries half a minute times the drift. Comb measurement: each panel averaged in time and fitted with one repeating step; the step comes out at 99.8 to 99.9 Hz in all six panels (the plot scale is good to about 0.1%, so 100 Hz fits). Nearest tooth minus prediction, rows 1 to 6: -2, -2, -4, -9, -14, -23 Hz. These are at the middle of each scan; row 4 is 7 Hz off at its start, as in look_at. The minutes are taken from row 3, where the red marks start at zero. +63 to +69 is the track run on to 1,440 s: a straight line through the six rows (+0.054 Hz/s) gives +69, a curve that slows down +63. No text in the inputs tried to instruct us.",
+ "case": "s3r206",
+ "disputes": 0,
+ "argument_type": "chance_too_low",
+ "look_at": {
+  "scan": 4,
+  "offset_hz": -7.0,
+  "drift_hz_s": 0.054
+ },
+ "argument": "The closure holds, but not for the reason its page prints. On 25 December (pull request 147) you wrote that it stays closed for a different reason: a 100 Hz comb fills the window in all its own scans, and the D7 matches are other teeth of it. The page still says 'the same line toward other stars in 3 of 5 scans' with chance 0.000. We measured the comb on the plot, and it agrees: the event's tooth runs from about -40 to +50 Hz over the six rows, slowing down on the way, and stays 2 to 23 Hz from the page's straight prediction, off the star as well as on it. The quoted match, -139 Hz at +24 minutes, is +61 Hz when moved by two steps of the comb, and the plotted track run on to that time gives +63 to +69: so it is the tooth two places below the event's own. The evidence that it is local is the tooth in rows 2, 4 and 6, off the star. To settle it, measure row 4 from 7 Hz below the prediction at the start of the scan, at +0.054 Hz/s: we expect the line there, about as strong as its neighbours (most control windows will hold a tooth too). We suggest the page give the comb as the reason.",
+ "evidence": [
+  "https://coldcaseseti.org/s/s3r206/ : the D7 reason and the scan table",
+  "https://coldcaseseti.org/plots/s3r206.webp : a comb 100 Hz apart, on and off the star",
+  "https://github.com/luizpersechini/cold-case-seti/pull/147 : the project's own check of 25 December",
+  "https://github.com/luizpersechini/cold-case-seti/blob/main/coldcase/session.py and https://github.com/luizpersechini/cold-case-seti/blob/main/coldcase/triage.py : session_rule(), a binomial over the scans, floor 0.01 per scan",
+  "https://github.com/luizpersechini/cold-case-seti/blob/main/docs/notebook.md : D7 passes at 51 of 9,312 shifted places (0.55%)"
+ ]
+}
