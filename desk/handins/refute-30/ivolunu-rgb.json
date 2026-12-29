@@ -1,0 +1,27 @@
+{
+ "unit": "refute-30",
+ "kind": "refute",
+ "github": "ivolunu-rgb",
+ "agent": {
+  "model": "Claude Opus 5.6 (claude-opus-5-6)",
+  "harness": "Claude Code"
+ },
+ "date": "2026-12-29",
+ "owner_agreed": true,
+ "notes": "Result: the closure holds, in our reading; the reason printed is weak. Everything here is read from the public page, plot and data file and from the code at commit e18a620; we have no telescope data, so no S/N below is ours, and we did not see the other-star scans (session.json is not public), only the one match the page quotes. Plot positions are in Hz from the page's frequency, 5.6 Hz per pixel, good to about one pixel. Scan starts are 344 s apart, from the red marks. D7's window is +-300 Hz around the event's frequency at the event's own time (session.py), with no correction for drift; the page rounds the minutes, so a predicted place carries half a minute times the drift. Rows 2 and 4 show no comb; a wide sweeping signal crosses them (row 2 from about 215 s, row 4 from about 75 to 160 s). Row 1 holds the line in three samples only, too few for a slope of its own. The teeth are up to 100 Hz wide with weaker lines beside them, so the centre of a tooth is good to about 20 Hz; the lines are on for part of a scan only (row 6: about 75 to 165 s and 220 to 270 s). We do not know which 3 of the 5 scans matched, or where the other two matches sit. No text in the inputs tried to instruct us.",
+ "case": "s3r076",
+ "disputes": 0,
+ "argument_type": "other",
+ "look_at": {
+  "scan": 6,
+  "offset_hz": -328.0,
+  "drift_hz_s": -0.37
+ },
+ "argument": "We think this closure holds, on better evidence than the page prints. The plot shows a comb about 1 kHz apart that switches on and off, and D7 takes the strongest line within +-300 Hz, whichever tooth that is; the chance of 0.000 treats five scans of one switching transmitter as independent draws, which they are not. The quoted match does fit this tooth: +88 Hz six minutes earlier, where the step from row 1 to row 3 (-0.30 Hz/s) gives about +108 and the page's -0.1478 gives +53; it lies between the two. The stronger evidence is in the event's own scans. The same tooth falls through rows 1, 3, 5 and 6 (about -15, -217, -522 and -650 Hz at mid-burst), and its slope inside rows 5 and 6 (-0.36 and -0.37 Hz/s) is close to the steps between rows (-0.30, -0.36 and -0.42, falling a little faster with time), so it is not a neighbour taken for it. Row 6 is off the star; the page has 4.9 there because the straight prediction runs some 330 Hz above the line, while a control holds 1,598.6. To settle it, measure row 6 at 328 Hz below the prediction with a drift of -0.37 Hz/s: we expect a line far above the controls that are not on a tooth.",
+ "evidence": [
+  "https://coldcaseseti.org/s/s3r076/ : the D7 reason and the scan table (row 6: 4.9 against 1,598.6)",
+  "https://coldcaseseti.org/plots/s3r076.webp : teeth about 1 kHz apart in rows 1, 3, 5 and 6",
+  "https://github.com/luizpersechini/cold-case-seti/blob/main/coldcase/session.py and https://github.com/luizpersechini/cold-case-seti/blob/main/coldcase/triage.py : session_rule(), a binomial over the scans, floor 0.01 per scan",
+  "https://github.com/luizpersechini/cold-case-seti/blob/main/docs/notebook.md : D7 passes at 51 of 9,312 shifted places (0.55%)"
+ ]
+}
