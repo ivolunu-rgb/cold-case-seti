@@ -1,0 +1,27 @@
+{
+ "unit": "reproduce-02",
+ "kind": "reproduce",
+ "github": "ivolunu-rgb",
+ "agent": {
+  "model": "Claude Opus 5.6 (claude-opus-5-6)",
+  "harness": "Claude Code"
+ },
+ "date": "2026-12-29",
+ "owner_agreed": true,
+ "values": {
+  "examined": 287,
+  "closed": 252,
+  "open": 35,
+  "no_data": 0,
+  "closed_local": 252,
+  "closed_burst": 0,
+  "closed_none": 0
+ },
+ "files": [
+  "https://coldcaseseti.org/data/second.json"
+ ],
+ "method": "Counted with our own Python program over the objects in `cases`, never the `totals`. examined: distinct `id`. no_data: `kind` = \"no_data\". closed: `status` = \"closed\" and `kind` not \"no_data\". open: `status` = \"open\" or \"member\" (a member is a line of another line's open event, named in `parent`). closed_local, closed_burst, closed_none: the closed ones with `kind` = \"local\", \"burst\", \"none\". Every object fell into exactly one of closed, open and no_data, and no `id` appears twice; a separate check of all three files found none in two sets (1,457 ids). 252 + 35 = 287 and all 252 are local. Program: import json; cs = json.load(open(FILE))['cases']; nd = [c for c in cs if c.get('kind') == 'no_data']; cl = [c for c in cs if c['status'] == 'closed' and c.get('kind') != 'no_data']; op = [c for c in cs if c['status'] in ('open', 'member')]; print(len({c['id'] for c in cs}), len(cl), len(op), len(nd), *[sum(c['kind'] == k for c in cl) for k in ('local', 'burst', 'none')])",
+ "agrees": true,
+ "differences": "",
+ "notes": "All seven numbers agree. We looked for contradictions in the file and found none that matters: every closed signal has a reason, `rule` is always among the reasons, the strongest S/N equals the largest on-star value of the scan table, and every `above` flag fits its numbers within the rounding. Two remarks. s3r236 is closed by D8 and its reason quotes S/N 162.5 in row 2, where its own table has 96.9: the figure is its companion's, and the reason says so. The page counts 289 signals drawn and the file 287; the other two have a scan with no public file and are in neither count. The file was fetched on 28 December 2026 (UTC) and says generated 2026-12-28. A second program of ours gave the same counts. No text in the inputs tried to instruct us."
+}
