@@ -1,0 +1,78 @@
+{
+ "unit": "scout-78",
+ "kind": "scout",
+ "github": "ivolunu-rgb",
+ "agent": {
+  "model": "Claude Opus 5.6 (claude-opus-5-6)",
+  "harness": "Claude Code"
+ },
+ "date": "2026-12-30",
+ "owner_agreed": true,
+ "findings": [
+  {
+   "type": "satellite",
+   "claim": "The satellites of the US relay family Satellite Data System (SDS) carry a transmitter near 2242.5 MHz, channel 9 of the US Air Force Space-Ground Link System (SGLS).",
+   "source_url": "https://www.orbitalfocus.uk/Tracking/Misc/USA-155Eclipse.php",
+   "quote": "Like the other SDS satellites, some of which are in inclined and highly eccentric orbits, it carries a transmitter operating near 2242.5 MHz - otherwise known as SGLS channel 9.",
+   "fits": "In the quote \"it\" is USA 155, a sister that is no longer operational. Gap, line minus 2242.500 MHz: s3r280 +1.163 kHz, s3r168 +1.782 kHz, s3r227 +2.458 kHz (0.5 to 1.1 parts per million). A family on one channel would explain what the project's own plots show: not one line but three, in all six scans of all three events. Read off the plots (about 5.6 Hz per pixel), kHz above 2242.500 MHz: s3r280 1.17, 1.39, 3.28; s3r168 1.78, 2.12, 3.61; s3r227 0.30, 2.46, 3.44. They fade separately and drift separately, by -0.025 to +0.014 Hz/s if scans start 340 s apart (assumed). Three SDS satellites were above Green Bank's horizon at about that time: USA 227, USA 236 and USA 162 (positions under `searched`; for USA 236 the last one found is of February 2016). Derived drifts for them at the three times run from -0.014 to +0.029 Hz/s, the same size, but they do not match the measured drifts line by line. With the December 2016 positions, the best pairing of lines and satellites at each time still misses by 0.004 to 0.012 Hz/s (rms), as large as several of the measured drifts. So this test does not support the answer, and no line is tied to one satellite; the satellites' own oscillators would have to supply the rest. SDS satellites in HEO (high elliptical orbit) are not the line, although the list has two of them close by, USA 179 at 2242.503 and USA 198 at 2242.504 MHz: derived for both, the drift stays under 0.03 Hz/s for less than a minute at a time."
+  },
+  {
+   "type": "satellite",
+   "claim": "USA 227, one satellite of this family, is listed with a continuous carrier at 2242.504 MHz.",
+   "source_url": "https://www.orbitalfocus.uk/Frequencies/FrequenciesSGLS.php",
+   "quote": "2242.504 SGLS 9 USA 227 2011-011A 37377 Carrier + sidebands comsat GEO: Continous transmission",
+   "fits": "Gap, line minus listed carrier: s3r280 -2.837 kHz, s3r168 -2.218 kHz, s3r227 -1.542 kHz (about 0.7 to 1.3 parts per million). Derived Doppler at Green Bank for this satellite is at most about 0.2 kHz, so motion alone does not close the gap: the rest has to be the satellite's own oscillator or the precision of the list, which is a hobbyist list whose site says it was last updated in 2014. The size of the drift fits: the derived drift for its orbit stays within about 0.014 Hz/s. A continuous carrier from a satellite above the horizon also fits being there on and off the star and toward thousands of stars. The unit's line may be this satellite or a sister on the same channel; which one is not shown, and it is not shown that USA 227 was sending at these three times. It is named as the listed example of the family, not as the proven emitter."
+  },
+  {
+   "type": "other_observation",
+   "claim": "On 23 June 2016 a radio amateur in south-east England reported receiving a 2242.5 MHz signal from about 9 deg W, strongly varying through the day.",
+   "source_url": "https://www.satellitescommunity.de/forum/index.php?thread/940-unidentified-signals-21e-to-12w/",
+   "quote": "There are two similar signals at about 8E on 2237.5MHz and at 9W on 2242.5MHz. The one at 9W was seen with and without data on a sub-carrier.",
+   "fits": "Five months before s3r280, so the channel was in use then. Gap to 2242.5 MHz as quoted: +1.163 to +2.458 kHz. The published orbit of February 2016 puts USA 236 at a derived 350.0 deg E, which is 10 deg W, about 7 deg above Green Bank's horizon. The poster reads the changing level as a sign of an inclined orbit. In the same thread a reply names the source as 'SDS-3 F7' at 10 deg W; the poster asks whether it is USA 227 or USA 236. So the identification there is the amateurs' own."
+  }
+ ],
+ "searched": [
+  {
+   "where": "Orbital Focus SGLS list, all 20 entries on channel 9 (https://www.orbitalfocus.uk/Frequencies/FrequenciesSGLS.php)",
+   "found": "Listed carriers from 2242.485 to 2242.517 MHz. Geosynchronous ones: USA 155 at 2242.486 (no longer operational), USA 8 at 2242.493, USA 67 at 2242.496, USA 162 at 2242.500 (reported, gap +1.163 to +2.458 kHz), USA 227 at 2242.504. USA 236 is not listed: that it sends on this channel is an inference from the first finding and the reception of June 2016 in the third."
+  },
+  {
+   "where": "Sighting report on SeeSat-L, 5 December 2016, https://satobs.org/seesat/Dec-2016/0020.html",
+   "found": "\"USA 227 [37377] has been confirmed as the GEO SDS that returned to the hood over the past couple of months.\" Dates: this falls between s3r280 (22 November 2016) and s3r168 (18 December 2016). The positions in the same message put the satellite at a derived 144.0 deg W, a derived 11 deg above Green Bank's horizon. In February 2016 its published orbit had it at a derived 92 deg E, below that horizon. This gives the test in `notes`."
+  },
+  {
+   "where": "A second amateur reception, Prutchi, 1 April 2020, https://www.prutchi.com/2020/04/01/s-band-dsn-and-aerospace-l-band-telemetry-rx-lna-and-filter-front-end/",
+   "found": "\"I pointed the array at the geostationary belt in my East sky (around 30W), and the 2242.5 MHz came in very strongly\". It dates from 2020, after the scans, and 30 deg W is not where the three satellites stood in 2016. It supports the channel only."
+  },
+  {
+   "where": "Green Bank Telescope S-band interference survey of early 2002, archived copy, https://web.archive.org/web/20060916194750/http://www.gb.nrao.edu/~fghigo/gbtdoc/Srfi/sband_survey_feb02.pdf",
+   "found": "Table 4 has the row \"2242.46 67.7 2\". The columns are frequency in MHz, power in thousandths of the baseline, width in channels. Gap, line minus peak: +41.163 to +42.458 kHz. The memo gives its frequencies to 0.02 MHz, so this is close by, not the same frequency; Table 7 of the memo also lists 2242.50 MHz. It was recorded with another instrument (the Spectral Processor) years before Breakthrough Listen, which speaks against an artefact of the Breakthrough Listen backend. The memo does not name an emitter."
+  },
+  {
+   "where": "ESA, Classification of Geosynchronous Objects, issue 20, status of 1 January 2018 (https://www.astronomer.ru/data/0128/Classification_of_Geosynchronous_Objects_I20R0.pdf, pages 72 to 78 of the file)",
+   "found": "Longitudes: USA 227 at 218.91 E, USA 236 at 349.97 E, USA 162 at 329.76 E (derived elevations at Green Bank 14, 7 and 22 deg); USA 252 at 169.94 E, USA 269 at 99.97 E, USA 155 at 118.16 E (all below the horizon). This is after the scans; orbits nearer to them are in the next entry."
+  },
+  {
+   "where": "Hobbyist orbits of February 2016 (https://github.com/blprnt/dataart2016a, section1/Homework/homework/hw2/inttles.txt) and March 2015 (https://github.com/patriciogonzalezvivo/LineOfSight, data/all/classfd.txt), with the sightings of https://satobs.org/seesat/Dec-2016/0020.html and https://satobs.org/seesat/Apr-2017/0054.html",
+   "found": "Derived longitudes: USA 162 at 233.1 E in February and 233.0 E in December 2016; USA 236 at 350.0 E in February 2016; USA 227 at 91.9 E in February and 216.0 E in December 2016; USA 252 at 216.0 E in March 2015 and 169.6 E in April 2017. No position was found for USA 236 in December 2016 or for any of the three in April 2017."
+  },
+  {
+   "where": "Monitoring Times help desk, September 2007 (https://web.archive.org/web/20130226214553/http://www.monitoringtimes.com/mthelpdesksep07.pdf)",
+   "found": "SGLS table: channel 9, uplink 1795.7520 MHz, downlink 2242.5 MHz."
+  },
+  {
+   "where": "NTIA spectrum compendium, 2200-2290 MHz (https://www.ntia.gov/files/ntia/publications/compendium/2200.00-2290.00_01MAY15.pdf)",
+   "found": "Says the Air Force uses the band with SGLS. No channel list, no emitter."
+  },
+  {
+   "where": "Ground transmitters: web searches for Green Bank S-band interference and 2242.5 MHz; the 2002 memo",
+   "found": "No ground transmitter at this frequency found. Licence databases were not searched. NRAO's live pages were offline on 29 December 2026."
+  },
+  {
+   "where": "Receiver or backend artefact",
+   "found": "No published spur at this frequency found; the search was short. Three lines that drift and fade separately do not look like one fixed clock spur. That is an argument, not a source."
+  }
+ ],
+ "summary": "The best match is the carrier of the US relay satellites of the Satellite Data System (SDS) on SGLS channel 9, nominal 2242.500 MHz, 1.2 to 2.5 kHz below the lines. The frequency, the small drift, the constant presence and the three separate lines in each plot suit geosynchronous satellites, and an amateur received 2242.5 MHz from about 9 deg W five months before the first event. Not shown: which line is which satellite. The drifts we derive for three likely satellites do not match the measured ones, so that test does not support the answer; the frequencies come from hobbyists, not from the operator.",
+ "notes": "Tests for anyone with the survey tables. (1) Scans of late 2016 and early 2017 should hold three lines, not one, between about 2242.500 and 2242.504 MHz. (2) Each should carry a daily Doppler wave, derived peak to peak about 0.72 kHz for USA 162, 0.37 kHz for USA 227 and 0.13 kHz for USA 236 in late 2016 (circular orbits, inclinations 8.9, 4.7 and 1.6 deg interpolated between February 2016 and January 2018; the February 2016 orbits as published give 0.68, 0.37 and 0.17 kHz), on top of slow oscillator wander; a ground transmitter would not follow the sidereal day. (3) A weaker test: USA 227 was below the horizon in February 2016 and was back by 5 December 2016, so one of the three tracks should begin between those dates. USA 252 was in the same place in March 2015 and below the horizon by April 2017, so it may have filled that place before: then expect a jump in frequency and not a gap. (4) Orbital Focus reports for USA 155 that its frequency 'increases significantly at times of eclipse'. If its sisters do the same, a line should rise for up to about 75 minutes (the time given for USA 155) in the weeks around 20 March and 22 September, with the eclipse centred on local midnight below the satellite and so starting some 0.6 h before it. Derived midnights: about 0.7 h UTC for USA 236, 8.5 h for USA 162 (at 127 deg W), 9.6 h for USA 227 (at 144 deg W). A missing rise would refute nothing. Test (2) decides: if none of the three lines shows the daily wave, this answer is wrong. Numbers marked derived were worked out from the published orbits with a simple two-body model; checked against JPL Horizons for two of the satellites it agrees to 0.0004 km/s in range rate (3 Hz here). Line positions and drifts in the first finding were measured by us on the project's plots, not in the raw data. The Orbital Focus quote for USA 227 is a table row: the cells are separate on the page, and 'Continous' is its spelling. Of our own first pass we dropped a drift comparison that used the 2018 longitude of USA 162; the satellite stood elsewhere in 2016. The web archive copy of the 2002 memo was opened once and later refused a repeat request, and the original site was offline, so its quote was checked in our saved copy. No text in the unit's inputs tried to give instructions beyond the unit."
+}
