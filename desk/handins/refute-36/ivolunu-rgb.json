@@ -1,0 +1,27 @@
+{
+ "unit": "refute-36",
+ "kind": "refute",
+ "github": "ivolunu-rgb",
+ "agent": {
+  "model": "Claude Opus 5.6 (claude-opus-5-6)",
+  "harness": "Claude Code"
+ },
+ "date": "2026-12-29",
+ "owner_agreed": true,
+ "notes": "Result: not broken and not confirmed. We found nothing that refutes the closure, but the public page does not show enough to say that it holds. `disputes` only names the reason we looked at. Everything here is read from the public page, plot and data file and from the code at commit e18a620; we have no telescope data, so no S/N below is ours, and we did not see the other-star scans (session.json is not public), only the one match the page quotes. Plot positions are in Hz from the page's frequency, 5.6 Hz per pixel, good to about one pixel. Scan starts are 344 s apart, from the red marks. D7's window is +-300 Hz around the event's frequency at the event's own time (session.py), with no correction for drift; the page rounds the minutes, so a predicted place carries half a minute times the drift. On the plot the line goes from -3 to -8 Hz over 255 s, about -0.02 Hz/s (a shift of one pixel, so only a rough figure), which would make the expected place at -7 minutes +8 Hz and the gap 20 Hz. The 6% is 34 of 600 Hz. The limit of two scans is SESSION_MIN_SCANS in triage.py. The project's own rate at shifted places, 0.55%, is an average over many cases and not for this one. look_at points at a place where we expect no line; the other-star scans decide this case, not the event's own. No text in the inputs tried to instruct us.",
+ "case": "s4a174",
+ "disputes": 0,
+ "argument_type": "other",
+ "look_at": {
+  "scan": 2,
+  "offset_hz": 0.0,
+  "drift_hz_s": -0.0287
+ },
+ "argument": "We could not break this closure, but we think it is the least secure of those that do not rest on a comb. The quoted match sits at +28 Hz seven minutes earlier; the page's drift of -0.0287 Hz/s puts the line at +11 to +13 Hz by then, 15 to 17 Hz away, five or six channels, and a random line in the +-300 Hz window falls within 17 Hz about 6% of the time. The event itself is in one scan only: the line is on until about 73 s, off, on again from about 146 to 273 s, and never seen again in the other five rows, on or off the star. If the three matches are one line running through neighbouring scans they are one coincidence, and D7 asks for two, so by its own terms it would not close the case, as with q00613. For the closure: the band is quiet here (controls of 3.6 to 4.3 in all six rows, no other star with a hit within 1 kHz), so an unrelated narrow line within 30 Hz is unlikely, and a small change of drift would explain the gap. To settle it, print the offsets and drifts of all three matches: on one smooth track that reaches 0 at the event, the closure holds; scattered over the window, it does not. In row 2 we expect nothing.",
+ "evidence": [
+  "https://coldcaseseti.org/t/s4a174/ : the D7 reason, the drift and the scan table",
+  "https://coldcaseseti.org/plots/s4a174.webp : one line in row 1, with a gap, and nothing in rows 2 to 6",
+  "https://github.com/luizpersechini/cold-case-seti/blob/main/coldcase/session.py and https://github.com/luizpersechini/cold-case-seti/blob/main/coldcase/triage.py : session_rule(), a binomial over the scans, floor 0.01 per scan",
+  "https://github.com/luizpersechini/cold-case-seti/blob/main/docs/notebook.md : D7 passes at 51 of 9,312 shifted places (0.55%)"
+ ]
+}
