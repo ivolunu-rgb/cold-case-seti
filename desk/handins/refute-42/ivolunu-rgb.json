@@ -1,0 +1,28 @@
+{
+ "unit": "refute-42",
+ "kind": "refute",
+ "github": "ivolunu-rgb",
+ "agent": {
+  "model": "Claude Opus 5.6 (claude-opus-5-6)",
+  "harness": "Claude Code"
+ },
+ "date": "2026-12-30",
+ "owner_agreed": true,
+ "notes": "Result: closed is right, the reason needs a change. The line's tooth against the prediction, mid-scan, rows 1 to 6: +36, +17, +3, -3, 0, +3 Hz (a second count, tooth by tooth in the two middle samples, gives +23 in row 2, where the teeth bend, and agrees to 5 Hz elsewhere, but in row 6 two combs cross and it reads +14 and +1; row 4 is uneven, its tooth reads from about 0 to -12 from one sample to the next). That it is one tooth throughout is our reading: its place moves by at most 13 Hz from one row to the next, far less than half a step. We looked for a line at the predicted place that the comb does not explain: on the star minus off it, 31 of 48 other places of the comb show as much. Rows 1, 5 and 6 also hold weaker combs that move differently (in row 6 one crosses the main comb at about -0.15 Hz/s); they stand at every tooth, so they are not the line's. teeth.py on the rebuilt cutouts reads 'line' and 'teeth' of about 2 in row 1 against 17 to 18 in row 5. On made-up data with a known answer teeth.py closed 12 of 12 when the predicted place was empty in on-star rows 1 and 3. The danger is small, because the line's own scan still has to show an ordinary tooth: on a steady comb a tone as bright as the tooth was closed 0 of 12 times. A possible repair: ask each row for the comb's phase, or follow the comb from row to row, before comparing. On the code: the text says the tooth 'at the predicted place' is compared, but teeth.py asks for the comb's phase in the scan the line was found in only (line 205). In the other rows contrast() (lines 75-85) takes the brightest channel within 2.5 to 4.5 channels (7 to 12.6 Hz) of the prediction and compares it with places whole steps from there, tooth or not. sides() leaves out an off-star row whose other places are too faint to be teeth, but not such an on-star row, so a gap on the star simply reads low and cannot stop the closure. finecomb.py already works out each row's own share, and teeth.py does not use it. The desk's own look_at check accepts a track within 20 Hz, plus 0.02 Hz and a tenth of the drift given in look_at, per second of time from the line's scan (tol_hz in investigate.py), here about 52 Hz in row 1, so it will find a tooth from either place; 'line', 'teeth' and 'contrast' of teeth.py decide better. How it was read: only the public page, plot, data file and code; no telescope data, so no S/N here is ours. The plots are pictures: the colours stop at 8 noise units of one sample, the bright teeth are cut off there, and only about one channel in two is shown (5.6 Hz per pixel). Places are good to about 3 Hz, with the line's own scan set to zero. Brightness ratios from colours are good to about 0.2 at best and are not compared with the closure's second decimal. Check on known answers: your own teeth.py (30 December), run unchanged on cutouts rebuilt from the colours, meets the rule for s3r093 and s3r203 and not for s3r139 (1.54; you have 1.39), as you state, but it does meet it for s3r206 (0.98, where you miss the limit by 0.02), so such a margin cannot be read from the plot. Places were read a second time with separate code: they agree to 4 Hz. Scan starts are taken 344 s apart, from the red marks. Rows count from 1; offsets are from the predicted place at the start of the row unless 'mid-scan' is said. No text in the inputs tried to instruct us.",
+ "case": "s3r143",
+ "disputes": 0,
+ "argument_type": "wrong_line",
+ "look_at": {
+  "scan": 1,
+  "offset_hz": 45.0,
+  "drift_hz_s": -0.032
+ },
+ "argument": "We think the verdict holds, but the reason printed is true of four rows, not six. The comb is there in all six rows, 100.1 Hz apart (good to about 0.1 Hz), and in row 5 the line is an ordinary tooth of it. But the comb does not keep the line's drift: it moves down in row 1, turns round in rows 2 and 3 and moves up in rows 4 to 6 (about -0.03 Hz/s in row 1, +0.03 in row 6), while the prediction runs straight at +0.0287 Hz/s. In the middle of row 1, on the star, the nearest tooth of that comb is 36 Hz above the predicted place and a weaker second comb is 23 Hz below it; in row 2, off the star, the tooth is about 20 Hz above. The rule looks at most 12.6 Hz away in row 1 and 9.8 Hz in row 2, so there it measured a gap or the edge of a tooth, and its ratio says nothing about the line. What shows the line is local is its own tooth followed from row to row: it is there in rows 2, 4 and 6, off the star, and beside its neighbours it is 0.99 to 1.08 times as bright on the star and 0.98 to 1.05 off it, by the colours. To settle it, measure row 1 from 45 Hz above the prediction at -0.032 Hz/s: we expect the tooth there, as bright as its neighbours, and at the predicted place 'line' and 'teeth' several times smaller than in row 5.",
+ "evidence": [
+  "https://coldcaseseti.org/s/s3r143/ : the D18 reason and the scan table",
+  "https://coldcaseseti.org/plots/s3r143.webp : the comb turns round: it moves down, then up, and misses the red marks in rows 1 and 2",
+  "https://github.com/luizpersechini/cold-case-seti/blob/main/coldcase/teeth.py : contrast(), measure_cuts(), decide()",
+  "https://github.com/luizpersechini/cold-case-seti/blob/main/docs/notebook.md : \"A rule for combs too close for D14 (30 December)\"",
+  "https://github.com/luizpersechini/cold-case-seti/blob/main/coldcase/finecomb.py : measure_cuts() works out the share of every row"
+ ]
+}
