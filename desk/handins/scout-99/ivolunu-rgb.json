@@ -1,0 +1,80 @@
+{
+ "unit": "scout-99",
+ "kind": "scout",
+ "github": "ivolunu-rgb",
+ "agent": {
+  "model": "Claude Opus 5.6 (claude-opus-5-6)",
+  "harness": "Claude Code"
+ },
+ "date": "2026-12-30",
+ "owner_agreed": true,
+ "findings": [
+  {
+   "type": "transmitter",
+   "claim": "The best match found is DECT cordless equipment (sold in the United States as DECT 6.0): its US version uses five carriers, and each of the eight lines lies inside the channel around one of them. Its 10 ms frame would lay lines 100 Hz apart, the step these combs have.",
+   "source_url": "https://www.etsi.org/deliver/etsi_ts/102400_102499/102497/01.02.01_60/ts_102497v010201p.pdf",
+   "quote": "DECT equipment for the UPCS band 1 920 MHz to 1 930 MHz shall operate on any or all of the 5 carriers 1 921,536 MHz, 1 923,264 MHz, 1 924,992 MHz, 1 926,720 MHz and 1 928,448 MHz.",
+   "fits": "Line minus nearest carrier, in kHz: s3r205 -182.5 (1921.536); s3r206 -266.5, s3r093 -204.2, s3r143 -48.5, s3r112 +38.5 (all 1923.264); s3r139 -334.0, s3r203 -76.7 (1924.992); s4a364 +456.6 (1928.448). All eight are inside a channel (half the 1728 kHz spacing is 864 kHz; half the narrowest bandwidth the same document gives, 1.5 MHz, is 750 kHz). This alone is weak: channels 1.5 MHz wide cover 75% of 1920-1930 MHz, so eight random frequencies would all fall inside with chance 0.10 (0.13 for seven independent sessions), full 1728 kHz channels cover 86% (chance 0.31), and at the widest bandwidth the document gives, 2.5 MHz, the channels overlap and cover 94% (0.62). What carries the match is the 100 Hz step together with the band (the frame is the next thing in `searched`). The system is named, not a device, an owner or a place."
+  }
+ ],
+ "searched": [
+  {
+   "where": "The DECT frame, ETSI EN 300 175-2, https://www.etsi.org/deliver/etsi_en/300100_300199/30017502/02.06.01_60/en_30017502v020601p.pdf",
+   "found": "\"The structure repeats in frames of 11 520 symbols, and the data is transmitted at a symbol rate of 1 152 ksymbol/s\". 11,520 / 1,152,000 per second = 0.010 s, so lines 100 Hz apart. Measured on the published plots, which are pictures and not raw data: the mean step for the eight signals is 99.94 to 100.09 Hz (single panels 99.81 to 100.17); drawn combs of known step in the same geometry come back with a bias of -0.02 Hz and a scatter of 0.04 Hz per panel. So the step is 100 Hz to about 0.1 Hz. Where the teeth stand relative to the carrier cannot be tested: 100 Hz is 0.052 ppm of the frequency, and the carrier may be off by up to 10 ppm."
+  },
+  {
+   "where": "DECT carriers in ETSI TS 102 497 and EN 300 175-2 Annex F",
+   "found": "Nearest specific carrier to any line: 1923.264 MHz, 38.5 kHz below s3r112. The largest gap is 456.6 kHz (s4a364 from 1928.448 MHz)."
+  },
+  {
+   "where": "Why the gap to the carrier is not a test here: DECT bandwidth, ETSI TS 102 497, https://www.etsi.org/deliver/etsi_ts/102400_102499/102497/01.02.01_60/ts_102497v010201p.pdf",
+   "found": "\"B for DECT could be varied from 1,5 MHz to 2,5 MHz depending on modulation index setting\". The earlier hand-in on scout-49 set the gaps of s3r143 (-48.5 kHz) and s3r112 (+38.5 kHz) beside the 10 ppm carrier stability of 47 CFR 15.323(f), 19.2 kHz, and concluded that the carrier is no lead. That limit applies to the centre of the channel, not to a tooth inside it; both gaps are far inside 750 kHz. That the comb is wide can be seen: s3r139 and s3r203 are plots of the same six scans 257.293 kHz apart. Their combs brighten and fade together (correlation of row brightness 0.76 to 0.89 in each scan), and their teeth differ by a whole number of 100 Hz steps to -0.9 Hz (single scans -6.0 to +6.5). s3r112 and s3r179 (same six scans, 30.658 kHz apart) agree to +2.8 Hz, about one 2.79 Hz channel."
+  },
+  {
+   "where": "US rules for the band, 47 CFR 15.323, https://www.law.cornell.edu/cfr/text/47/15.323",
+   "found": "\"operating in this band shall be 20 milliseconds or 10 milliseconds/X where X is a positive whole number\". X = 1 gives 100 Hz. The band edges, 1920 and 1930 MHz, enclose all eight lines: the nearest edge is 1353 kHz below s3r205 and 1095 kHz above s4a364. The rule also means that a 100 Hz step points to a device of this band and not to DECT alone: other equipment with a 10 ms frame would lay the same step (PWT, next entry)."
+  },
+  {
+   "where": "The other system we could not separate from DECT: PWT, ITU-R M.1033, https://www.itu.int/dms_pubrec/itu-r/rec/m/R-REC-M.1033-1-199702-I!!PDF-E.pdf",
+   "found": "\"In the time domain, the frame period is 10 ms. Each frame consists of 24 time slots\". The source places PWT in 1920 to 1930 MHz with carriers 1250 kHz apart but, in the text read, does not list the carrier frequencies, so no gap in kHz can be given. Carriers that close leave no line more than 625 kHz from one if they fill the band, so frequency does not exclude it. The same source gives other systems for this band other frames: PACS-UA 5 ms (200 Hz), PACS-UB 2.5 ms (400 Hz), PCI 2 ms (500 Hz). I found no evidence of how common PWT was in 2016-2018."
+  },
+  {
+   "where": "Green Bank Observatory policy, archived copy, https://web.archive.org/web/20260713034241/https://greenbankobservatory.org/spectrum/on-site-policy/",
+   "found": "\"Prohibited devices include cordless telephones, Bluetooth headsets and other devices\". This speaks against a phone on the site and shows that the observatory treats them as a source of interference; the page is a copy of July 2026, and a visitor guide in a web archive copy also bans cordless telephones; neither names DECT or 1.9 GHz, so there is no gap to give. Reception from outside is possible by an order-of-magnitude estimate of mine: 21 dBm (TS 102 497), 96 symbols sent per 11,520 and the power spread over 1 MHz give about 1e-7 W per tooth. The 10 Jy system noise of Price et al. 2020 is for the main beam; scaled to a sidelobe as weak as an isotropic antenna, one 292 s scan gives S/N of some thousands at 10 km and some tens at 100 km in free space. Hills would take off an unknown amount."
+  },
+  {
+   "where": "Own simulation of a DECT-like burst train from the standard's numbers (32-bit sync field, 288 kHz deviation, one burst per 10 ms)",
+   "found": "If the bursts start with the same carrier phase in every frame, teeth 100 Hz apart stand above the level between them at all eight offsets: 3 to 345 times for an idle base station, 2 to 79 times for a call, weakest far from the carrier. With a random phase there is no comb (0 to 2.2 times). One random draw each. The standard, in the parts read, does not promise a constant phase, so this is an assumption about the hardware."
+  },
+  {
+   "where": "The project's own counts of catalogue signals toward other stars within 10 kHz (data files, 1920-1930 MHz)",
+   "found": "1718 to 5034 stars near each of the ten listed signals from 1921.35 to 1924.92 MHz, but 16 to 87 near each of the six from 1925.27 to 1928.90 MHz (s4a364: 29). This is no evidence about DECT carriers: all ten are of the second set (signals the catalogue lists in all three on-star scans) and all six of the third (the class of the 771, at S/N 15 to under 25), and over the whole S band the middle count is 1216 for the second set and 5 for the third. The jump may come from how the sets were chosen; these data cannot separate that from the frequency."
+  },
+  {
+   "where": "The eight plots, by eye and by folding on 100 Hz",
+   "found": "In some scans of s3r205, s3r206 and s3r143 two or more 100 Hz combs with different phases stand at once, which fits several independent transmitters. The drifts are small (at most 0.0765 Hz/s, about 0.07 ppm in half an hour), as an ordinary quartz clock can do; they do not identify it."
+  },
+  {
+   "where": "Other 10 ms systems: LTE (3GPP TS 36.211) and UMTS (TS 25.211); US band edges in 47 CFR 24.229 and 27.5",
+   "found": "Both have 10 ms radio frames, but the US blocks read there end at 1920 MHz (1915-1920) and begin again at 1930 MHz. No LTE or UMTS carrier inside 1920-1930 MHz was found. Emission from neighbouring blocks leaking into the band was not tested."
+  },
+  {
+   "where": "Mains and power supplies",
+   "found": "US mains is 60 Hz, which gives 120 Hz after rectification, 20 Hz away from the measured step. A switching supply or a fault that happens to run at 100 Hz was not excluded by a source."
+  },
+  {
+   "where": "Receiver or Breakthrough Listen backend artefacts; satellites",
+   "found": "No published artefact with 100 Hz spacing was found in the pages read, but no dedicated instrument report was read. No satellite downlink in 1920-1930 MHz was found; satellite lists were not searched in full."
+  },
+  {
+   "where": "Green Bank interference reports: S-band survey of 2002 (GBT Commissioning memo 19), visitor guide, RFI scan index, web searches for DECT, cordless and 1.9 GHz",
+   "found": "No report that names DECT or a carrier at these lines. The 2002 table of strong signals has nothing between 1844.0 and 2118.0 MHz. The index lists a scan of 1.885-1.935 GHz; the image could not be fetched, so it was not read."
+  },
+  {
+   "where": "FCC equipment test reports (fcc.report, fccid.io)",
+   "found": "The site refused the requests (403), so no measured bandwidth of a real US device is used here."
+  }
+ ],
+ "summary": "The best match found for the combs is DECT-type cordless equipment in the US 1920-1930 MHz band: the standard's 10 ms frame gives the measured 100 Hz step, all eight lines lie inside a DECT channel (38.5 to 456.6 kHz from a carrier), and in one session the comb is continuous over 257 kHz. This is an identification of the kind of system, not of a device, and it is not proven: the frequency match alone is weak, PWT has the same frame, and no Green Bank report naming DECT was found. The earlier negative compared the gaps with carrier stability, which is not the right test for a tooth of a comb.",
+ "notes": "Prediction to test with the survey tables and recordings. (1) Fold the 1920-1930 MHz hits that sit in 100 Hz combs on a 1728 kHz grid: they should gather around the five carriers and thin out near the midpoints 1922.400, 1924.128, 1925.856 and 1927.584 MHz; a 1250 kHz grid would favour PWT. (2) One comb should run through its channel with one phase and stop near its edges; a comb that crosses a midpoint with the same phase and brightness speaks against DECT. (3) A comb that runs on across 1920 or 1930 MHz would speak against a device of this band; separate 100 Hz combs outside it would not, because LTE and UMTS next door also have 10 ms frames. (4) DECT groups 16 frames into a 160 ms multiframe (EN 300 175-3, 4.2.3), so weak lines 6.25 Hz from the teeth may show, 2.2 channels away; their absence would not exclude DECT. Limits: all step and phase measurements are from the published pictures. In the 257 kHz pair the count of 2573 steps assumes a step near 100.00 Hz; the pictures alone also allow 2572 or 2574 (100.04 or 99.96 Hz). The Green Bank policy page was read in an archived copy because the live site did not answer. The rule text of 47 CFR 15.323 was also compared with the eCFR text of 2018-01-01 and is the same. No text in the inputs tried to instruct me. Nothing was downloaded from Breakthrough Listen or Berkeley servers."
+}
