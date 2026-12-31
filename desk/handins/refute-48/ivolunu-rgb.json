@@ -1,0 +1,26 @@
+{
+ "unit": "refute-48",
+ "kind": "refute",
+ "github": "ivolunu-rgb",
+ "agent": {
+  "model": "Claude Opus 5.6 (claude-opus-5-6)",
+  "harness": "Claude Code"
+ },
+ "date": "2026-12-30",
+ "owner_agreed": true,
+ "notes": "Result: the closure holds, in our reading. The reason counts 2 off-star scans but the page marks only row 4, so a reader cannot tell whether the other is row 2 or row 6; the plot shows the line in both. Row 2 is printed as 3.8 with no note, though the line is bright there, 2.2 to 1.2 kHz above the case's frequency. In row 1 the line comes in from the right edge of the plot in the last 100 s; before that it may have been outside, so we draw nothing from that row. Line centre at the start and end of each row, Hz from the case's frequency: row 2 +2161, +1231; row 3 about +1470, +1182; row 4 +945, +373; row 5 +497, +768; row 6 +907, +1016. With a line this broad the centre is good to some tens of Hz. What we could not check: your wander.py, run unchanged on cutouts rebuilt from this plot, says 'too weak to follow', because the walk starts at the case's frequency, where the plot shows nothing, and the cut-off colours lose the faint skirts of a very strong line. So the walk itself is not confirmed by us here; that the line is in the off-star scans is seen directly. On the printed chance: wander.py counts at least one hit (max(found, 1) of 120 starts), so 1/120 = 0.0083 per scan is the lowest it can print, and 0.017 is twice that. It means that at most one of the 120 random starts met a line in that scan, not that the chance was measured to be that small. How it was read: only the public pages, plots, data files and code; we have no telescope data, so no S/N here is ours. In each time sample of the plot we took the centre of the line; 1 pixel is 6.65 Hz in this plot (the panels are drawn narrower than in the others), and places are good to about one pixel for a thin line. The colours stop at 8 noise units of one sample, so brightness cannot be compared from the plot. Rows count from 1; offsets are line minus prediction. No text in the inputs tried to instruct us.",
+ "case": "q00688",
+ "disputes": 0,
+ "argument_type": "other",
+ "look_at": {
+  "scan": 4,
+  "offset_hz": 2110.0,
+  "drift_hz_s": -2.8
+ },
+ "argument": "We tried to break this closure and think it holds; the off-star scans show more than the reason says. The source is a broad, jumping line, some 150 to 350 Hz wide, that wanders between about 0 and +2.5 kHz, where the plot ends. The listed drift of +2.8 Hz/s fits only the part of row 5 where the line happens to climb; at the start of that row the line is about 500 Hz from the case's frequency. In rows 2, 4 and 6, all off the star, it is saturated in the plot nearly from end to end, as it is in row 5, on the star; in row 3, on the star too, it is faint for the first 200 s. A signal only from the star would not be there in rows 2, 4 and 6. The joins cannot be judged by drift, because the line jumps from one sample to the next, mostly by 40 to 150 Hz and at times by up to about 300; but at the gaps on either side of row 5 its place changes by 124 and 139 Hz, no more than between two samples, and nothing else line-like stands in rows 2, 4 or 6. So stepping over to a neighbour is not a danger here: there is none. To settle it, measure row 4 (off the star) 2110 Hz above the prediction at -2.8 Hz/s: a straight track catches only part of so crooked a line, but we expect it well above the controls, where the page has 3.9.",
+ "evidence": [
+  "https://coldcaseseti.org/c/q00688/ : the D17 reason and the scan table",
+  "https://coldcaseseti.org/plots/q00688.webp : the broad line in rows 2 to 6, bright in rows 2, 4 and 6 off the star and in row 5 on it",
+  "https://github.com/luizpersechini/cold-case-seti/blob/main/coldcase/wander.py : follow(), walk(), NEED, KEEP, max(found, 1)"
+ ]
+}
