@@ -1,0 +1,27 @@
+{
+ "unit": "refute-51",
+ "kind": "refute",
+ "github": "ivolunu-rgb",
+ "agent": {
+  "model": "Claude Opus 5.6 (claude-opus-5-6)",
+  "harness": "Claude Code"
+ },
+ "date": "2026-12-31",
+ "owner_agreed": true,
+ "notes": "Result: the closure holds, in our reading; what is weak is the printed count, not the verdict. Your notebook already says that this comb leaves the predicted place by 83 Hz and that along the tooth the line is like the others in all six scans; we find the same from the plot alone. The rule, unchanged, at the predicted place, on cutouts rebuilt in 18 ways: share 8.4 to 16% in row 2, 2 to 3% in row 4, 14 to 20% in row 6 (limit 8%), so one of three each time, with row 2 just over the limit; at the place of the tooth: 1.0 to 3.2% in all three. The height of the comb in rows 3 and 4 also sits right at the rule's limit of 0.4. A plot is coarser than your data, so this shows that the count is close to the limit, not that the page is wrong. The finer step: most lines too weak for the 866 Hz comb lie within 9 Hz of a 216.5 Hz grid in rows 2 to 4, where about one in twelve would by chance; how many are counted depends on the threshold. The tooth 866 Hz above the line is missing or faint in every row, so \"fills its window\" is generous. A possible repair is to print, beside the count at the predicted place, the count along the tooth. The places in the argument are straight-line fits in the middle of the row; inside a row the comb bends too, most in row 5, where the line climbs from about -45 to -15 Hz. The same test in row 1, on the star, 101 Hz below the prediction at its start (drift about +0.02 Hz/s), should find a strong line where the page has 2.4. How it was read: only the public pages, plots, data files and code; we have no telescope data, so no S/N here is ours unless it is quoted from a page. 1 pixel of the plot is 5.6 Hz; the places were read by two independent readers, and the ones given are from the one checked on a comb drawn at known places (good to about 1 Hz for a comb). The colours stop at 8 noise units of one sample, so the brightness of strong lines cannot be compared. Rows count from 1; offsets are line minus prediction. No text in the inputs tried to instruct us.",
+ "case": "s4a243",
+ "disputes": 0,
+ "argument_type": "other",
+ "look_at": {
+  "scan": 2,
+  "offset_hz": -61.0,
+  "drift_hz_s": 0.06
+ },
+ "argument": "We tried to break this closure and think the verdict holds, though the count in its reason is less firm than it reads. The same set of lines stands in all six rows, on the star and off it, and wanders as one body: the line is at about -41, -25, -12, -38, -32 and -25 Hz from the case's frequency in the middle of rows 1 to 6, and its neighbours 866 and 1731 Hz below and 1733 Hz above move with it. The straight prediction runs from +45 to about -90 Hz over the same time, so it misses the line by about 86 Hz in row 1 (on the star, page S/N 2.4), 42 Hz in row 2 and 65 Hz in row 6, and only rows 3 and 4 lie within 10 Hz. So whether the predicted place is on a tooth in two of three off-star scans, the least the rule accepts, depends on the tolerance: on cutouts rebuilt from the plot your code gives us one of three. Followed along the tooth instead, the line is on the comb in rows 2, 4 and 6 alike, which is a stronger reason than the printed one. The comb is also finer than 866 Hz: weaker lines fill in a step of about 216.5 Hz, a quarter of it, which is why it looks irregular. To settle it, measure row 2 (off the star) from 61 Hz below the prediction at its start, with a drift of about +0.06 Hz/s, and fold the comb there: we expect the line on a tooth, so that two off-star scans agree without leaning on the tolerance.",
+ "evidence": [
+  "https://coldcaseseti.org/t/s4a243/ : the D14 reason and the scan table",
+  "https://coldcaseseti.org/plots/s4a243.webp : the same bending lines in rows 1 to 6",
+  "https://github.com/luizpersechini/cold-case-seti/blob/main/coldcase/finecomb.py : measure_cuts(), strict(), closure()",
+  "https://github.com/luizpersechini/cold-case-seti/blob/main/docs/notebook.md : the entry of 30 December, where D14's closures were followed along the tooth"
+ ]
+}
