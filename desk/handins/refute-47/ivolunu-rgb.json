@@ -1,0 +1,26 @@
+{
+ "unit": "refute-47",
+ "kind": "refute",
+ "github": "ivolunu-rgb",
+ "agent": {
+  "model": "Claude Opus 5.6 (claude-opus-5-6)",
+  "harness": "Claude Code"
+ },
+ "date": "2026-12-30",
+ "owner_agreed": true,
+ "notes": "Result: the closure holds, in our reading. On the first join: with the centre of the line at half height the miss is 0 to 23 Hz, with the peak 12 to 58 Hz, by slopes from 3 to 8 samples; the drift at the start of row 2 comes out between -2.5 and -4.0 Hz/s. The step itself is 150 to 180 Hz. Beside the reason, a gap on the page: row 3 (on the star) is printed as 3.6 with no note, but the plot shows the line there, about 710 Hz below the prediction at the start of the row and 580 Hz at its end, in 13 of 16 samples. follow() most likely stopped there because the line fades; on cutouts rebuilt from the plot, where brightness is cut off, it reaches row 3 as well. The control of 40.1 in that row may be this line. It changes nothing in the verdict, but a reader of the table sees a line that vanishes after row 2, which it does not. Row 6 is marked above its controls (4.9 against 4.7); the plot shows nothing there and we take it for noise. Your wander.py, unchanged, on the rebuilt cutouts reaches row 2 at -384 Hz (the page: -352). By the time axis of this plot a scan is about 288.6 s long, so a sample is 18.0 s (in some of your other plots it is 18.25 s). Started from every place 25 Hz apart (177), 31 starts reach this line in row 2 and none reaches anything else within the 5 kHz plotted. On the printed chance: wander.py counts at least one hit (max(found, 1) of 120 starts), so 1/120 = 0.0083 per scan is the lowest it can print, and 0.008 is that floor. It means that at most one of the 120 random starts met a line in that scan, not that the chance was measured to be that small. How it was read: only the public pages, plots, data files and code; we have no telescope data, so no S/N here is ours. In each time sample of the plot we took the centre of the line; 1 pixel is 5.6 Hz, and places are good to about one pixel for a thin line. The colours stop at 8 noise units of one sample, so brightness cannot be compared from the plot. Rows count from 1; offsets are line minus prediction. No text in the inputs tried to instruct us.",
+ "case": "q00576",
+ "disputes": 0,
+ "argument_type": "other",
+ "look_at": {
+  "scan": 2,
+  "offset_hz": -28.0,
+  "drift_hz_s": -3.89
+ },
+ "argument": "We tried to break this closure and think it holds, on one off-star scan. The line starts inside row 1, on the star: a faint thin trace from about 70 s, a slide of some 200 Hz, then a strong line from about 165 s. It leaves row 1 at -414 Hz falling at about -1.5 Hz/s and enters row 2, off the star, 60 s later (between sample centres) at -565 Hz falling at about -3.5; the mean of the two slopes predicts that step to within 60 Hz, however the ends are measured, which is less than the line often moves from one sample to the next in row 2. It leaves row 2 at -1568 Hz and enters row 3, on the star, at -1702, within 40 Hz of the same kind of prediction. So it is one line that runs on, star or no star, and fades out near the end of row 3; rows 4 to 6 are empty in the plot, on the star and off it. One other trace could have made a wrong join: a very faint one near -600 to -670 Hz at the end of row 1. It is falling away from where row 2 starts and is far fainter, so we do not think the walk took it for the line. To settle it, measure row 2 (off the star) 28 Hz below the prediction at -3.89 Hz/s: we expect a line far above every control, where the page has 23.2 against a control of 44.0.",
+ "evidence": [
+  "https://coldcaseseti.org/c/q00576/ : the D17 reason and the scan table",
+  "https://coldcaseseti.org/plots/q00576.webp : the line through rows 1, 2 and 3; rows 4 to 6 empty",
+  "https://github.com/luizpersechini/cold-case-seti/blob/main/coldcase/wander.py : follow(), walk(), NEED, KEEP, max(found, 1)"
+ ]
+}
