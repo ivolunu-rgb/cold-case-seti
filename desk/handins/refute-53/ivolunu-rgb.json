@@ -1,0 +1,28 @@
+{
+ "unit": "refute-53",
+ "kind": "refute",
+ "github": "ivolunu-rgb",
+ "agent": {
+  "model": "Claude Opus 5.6 (claude-opus-5-6)",
+  "harness": "Claude Code"
+ },
+ "date": "2026-12-31",
+ "owner_agreed": true,
+ "notes": "Result: the reason does not carry the closure, in our reading; we suggest deciding the case again. We claim nothing about where the line comes from. The case is weak anyway: 6.8 against 6.7 in the strongest control, in one scan. What speaks for interference: such bursts also stand in rows 2 and 4, off the star; and the line is not alone. In the 12 samples of row 5 without bursts (all but 1, 9, 11 and 14) several thin tracks run side by side: near +560 and +1105 Hz in the window of q00064 (about -0.55 to -0.70 Hz/s), q00063 itself (1637.566441 MHz, -0.555), a strong one near 1637.5822 MHz (-0.60) and one near 1637.5931 MHz (about -0.6). With the samples evened out, q00063 follows the event at about 0.9 and the one at +1105 Hz at about 0.8 if it is read at -0.53 to -0.55 Hz/s (less at steeper drifts, so this depends on the reading); the one at +560 Hz does so much less, about 0.2 to 0.3. So one emitter with several lines is a fair guess; it needs a closure of its own. The band, 1626.5 to 1660.5 MHz, is a mobile satellite uplink in your table: a hint, not evidence. If samples 1, 9 and 11 are only left out, the companion's correlation falls from about 0.85 to 0.4-0.5, about your limit. Your null test (0 of 200) does not show the problem, because a place must also stand above its controls to count. How sure is the thin line: in those 12 samples it is the strongest of some 820 places at its drift, but by only about 20%, it shows in about six of them, and the place was picked by a search of the same data, so this rank is no significance. At the mirrored drift the best place has about 1.2 to 1.4 noise units against 2.2 to 2.4; that is a control for noise only. At the companion's place the thin line is fainter: some 40 to 100 places do as well. The colours are cut off, so we cannot show the 62% itself. The companion's drift is not printed; we used the event's. How it was read: only the public pages, plots, data files and code; we have no telescope data, so no S/N here is ours unless it is quoted from a page. 1 pixel of the plot is 5.6 Hz; the places were read by two independent readers, and the ones given are from the one checked on a comb drawn at known places (good to about 1 Hz for a comb). The colours stop at 8 noise units of one sample, so the brightness of strong lines cannot be compared. Rows count from 1; offsets are line minus prediction. No text in the inputs tried to instruct us.",
+ "case": "q00064",
+ "disputes": 0,
+ "argument_type": "chance_too_low",
+ "look_at": {
+  "scan": 5,
+  "offset_hz": 0.0,
+  "drift_hz_s": -0.526
+ },
+ "argument": "We think this closure is not supported as written; that does not make the line a signal from the star, only not explained. Its last step is the weak one: the companion is closed by D4, 62% of its power in one sample, but the plots show short bursts that light up much of the band shown at once (row 5, samples 1 and 11, less so 9 and 14), so that sample probably holds the burst and not the line. D4 did not close q00064 itself, and in the samples between the bursts a thin line remains on its track. The correlation does not show what the page says either: with your _profile() on cutouts rebuilt from the plots, 99% of places in the event's window and more than 90% in the companion's reach 0.5 against the event, because all of them see the same bursts. The two may still be one emitter: with every sample set to its own noise level the companion follows the event at about 0.5 to 0.6, better than some 90 to 95% of other places. But then the bursts are no longer evidence against either. To settle it, measure row 5 again for both lines with each sample divided by its own noise level: we expect the thin line to stay, the correlation to hold near 0.5, and D4's 62% to fall.",
+ "evidence": [
+  "https://coldcaseseti.org/c/q00064/ : the D8 reason and the scan table",
+  "https://coldcaseseti.org/plots/q00064.webp : row 5, the bursts across the whole width and the thin tracks between them",
+  "https://coldcaseseti.org/c/q00059/ and https://coldcaseseti.org/plots/q00059.webp : the same scan around the companion; 62% in one sample",
+  "https://github.com/luizpersechini/cold-case-seti/blob/main/coldcase/companions.py : _profile(), judge(), CORR_MIN",
+  "https://coldcaseseti.org/data/ledger.json : q00060, q00061, q00063, other events of the same scan"
+ ]
+}
