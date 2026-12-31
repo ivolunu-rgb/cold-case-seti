@@ -1,0 +1,64 @@
+{
+ "unit": "scout-100",
+ "kind": "scout",
+ "github": "ivolunu-rgb",
+ "agent": {
+  "model": "Claude Opus 5.6 (claude-opus-5-6)",
+  "harness": "Claude Code"
+ },
+ "date": "2026-12-31",
+ "owner_agreed": true,
+ "findings": [],
+ "searched": [
+  {
+   "where": "The published plot of s3r102, https://coldcaseseti.org/plots/s3r102.webp",
+   "found": "Step of the comb 38.17 Hz (38.168, good to about 0.01 Hz), first measured for refute-40 and measured again here with two methods, both checked on made-up combs of known step drawn with your plot layout; the teeth move together at about -0.012 Hz/s. A source that repeats itself every 26.2 ms would lay such lines."
+  },
+  {
+   "where": "Green Bank Telescope, L-band interference table of 2003, https://www.gb.nrao.edu/~glangsto/rfi/lband/ (read as a Wayback Machine copy; the page itself did not answer)",
+   "found": "The nearest entry noted at the telescope itself: \"1.548 1.548 INMAR SAT ?\" (GHz; the question mark is the source's). Taken as 1548.000 MHz, the line is 663 kHz above it. The entry is given to 1 MHz only, is some 13 years older than the recording and says nothing of a comb, so we do not count it as a finding."
+  },
+  {
+   "where": "Inmarsat aircraft voice channels, a hobby list of February 2024, https://thebaldgeek.github.io/L-Band.html",
+   "found": "The nearest carriers we found with a frequency to the kHz: 1549.7800 MHz (satellite at 54 W), 1116.8 kHz above the line, and 1547.4475 MHz, 1215.7 kHz below it. Neither can be the line, and the list is seven years younger than the recording."
+  },
+  {
+   "where": "GMR-2 satellite phones, ETSI TS 101 377-5-2, https://www.etsi.org/deliver/etsi_ts/101300_101399/1013770502/01.01.01_60/ts_1013770502v010101p.pdf",
+   "found": "The nearest documented repetition: a control multiframe of 3060/13 ms gives lines every 4.248 Hz; nine of them are 38.235 Hz, 0.067 Hz from our step, more than six times its uncertainty, and the eight lines between would have to be absent. No match. We did not find that this system was used at this frequency over the United States."
+  },
+  {
+   "where": "GMR-1 satellite phones, ETSI TS 101 376-5-2 and 5-5, https://www.etsi.org/deliver/etsi_TS/101300_101399/1013760505/03.03.01_60/ts_1013760505v030301p.pdf",
+   "found": "Frame 40 ms, multiframe 640 ms: 25 Hz and 1.5625 Hz, nearest multiple 37.50 Hz. No match. Channel 757 of its grid is centred at 1548.65625 MHz, 6.92 kHz below the line, but with a channel every 31.25 kHz a random frequency falls that close 44% of the time."
+  },
+  {
+   "where": "Inmarsat BGAN, ETSI TS 102 744-2-1, https://www.etsi.org/deliver/etsi_ts/102700_102799/1027440201/01.01.01_60/ts_1027440201v010101p.pdf",
+   "found": "Frame 80 ms, 12.5 Hz, nearest multiple 37.50 Hz. No match."
+  },
+  {
+   "where": "Inmarsat-B, Inmarsat-M and Inmarsat Aero, two NASA conference papers, https://ntrs.nasa.gov/citations/19940018333 and https://ntrs.nasa.gov/citations/19940018268 (Wayback copies)",
+   "found": "Inmarsat-B/M signalling frame 264 ms: nearest multiple 37.88 Hz. Inmarsat-B voice, 80 ms: 37.50 Hz. Inmarsat-M voice, 60 ms: 33.33 Hz. Aero, 500 ms: 38.00 Hz; that figure comes from a paper on another system that copies Aero. No match."
+  },
+  {
+   "where": "North American MSAT, patent of a receiver for it, https://patents.google.com/patent/US5646947A/en",
+   "found": "Superframe 480 ms: nearest multiple 37.50 Hz. No match. This is a patent, not the system's own standard."
+  },
+  {
+   "where": "FCC, public notice DOC-390400, https://docs.fcc.gov/public/attachments/DOC-390400A1.pdf",
+   "found": "MSAT-2 as a backup for SkyTerra-1 in 1530-1544 and 1545-1559 MHz: the band, no carriers. The licence filings of SkyTerra-1 themselves could not be opened (access refused); they are the most useful source we have not read."
+  },
+  {
+   "where": "Clocks divided by powers of two, our own arithmetic",
+   "found": "10 MHz / 2^18 = 38.147 Hz, 0.021 Hz from our step, about twice its uncertainty, so the plot speaks against it but we do not call it excluded. We found no device documented to have this rate. Among the 29 clock frequencies we tried, the chance that one lands this close to any step is about 5%, so this is a hint for a test and not a finding."
+  },
+  {
+   "where": "Breakthrough Listen instrument paper, https://arxiv.org/abs/1707.06024, and the BLC1 analysis, https://arxiv.org/abs/2111.06350",
+   "found": "No comb of 38 Hz described. The samplers' clock is locked to a hydrogen maser at 10 MHz, so a line made by it should stand still, while these teeth move. That says nothing about a device on its own free-running crystal. The comb the second paper describes is 80.1 Hz apart, at another telescope (Parkes) and near 1 GHz; half of it, 40.05 Hz, does not fit."
+  },
+  {
+   "where": "Web searches for 26.2 ms, 38.147 Hz, carriers at 1548.6 to 1548.7 MHz, and combs or spurs at the Green Bank Telescope",
+   "found": "Nothing that fits."
+  }
+ ],
+ "summary": "No emitter found: this is a negative. None of the satellite systems whose frame lengths we could read (GMR-1, GMR-2, BGAN, Inmarsat-B, -M and Aero, MSAT) lays lines 38.17 Hz apart; the closest misses by more than six times our uncertainty. The nearest specific carriers we found are 1549.7800 MHz (+1116.8 kHz) and 1547.4475 MHz (-1215.7 kHz), neither of which can be the line; the nearest entry in a Green Bank interference table is \"1.548 INMAR SAT ?\", known to 1 MHz only. A cheap test remains: over 5 kHz a comb of 10 MHz / 2^18 (38.147 Hz) and one of 38.17 Hz part by 3 Hz, about one channel, so fitting all the teeth in the original recording, over a wider span if the comb goes on, would confirm or exclude that clock.",
+ "notes": "The satellite flag on the page (TELSTAR 12, 0.003 deg) is not an answer: your notebook already notes that the telescope tracks the star, so a geostationary payload crosses the beam within about a minute, while the comb stands in all six scans. Not checked: Inmarsat-C, mini-M, GAN, the MSAT signalling channels, Thuraya, Ligado's ground network, radar pulse rates and particular switching power supplies; for none of them did we open a source on the repetition rate. The drift of -0.012 Hz/s would suit a geostationary satellite whose orbit is tilted by about 5 degrees or more (calculated for a circular orbit seen from Green Bank), or simply a drifting crystal, so it decides nothing. Mains harmonics (60, 120 Hz) do not give this step. We contacted nobody and took nothing from the Breakthrough Listen or Berkeley servers. No text in the inputs tried to instruct us."
+}
