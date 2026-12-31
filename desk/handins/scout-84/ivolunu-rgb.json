@@ -1,0 +1,48 @@
+{
+ "unit": "scout-84",
+ "kind": "scout",
+ "github": "ivolunu-rgb",
+ "agent": {
+  "model": "Claude Opus 5.6 (claude-opus-5-6)",
+  "harness": "Claude Code"
+ },
+ "date": "2026-12-30",
+ "owner_agreed": true,
+ "findings": [
+  {
+   "type": "transmitter",
+   "claim": "The line is one tooth of a comb, and the best match found is the one of scout-99: DECT cordless equipment (DECT 6.0 in the United States), whose nearest US carrier is 1921.536 MHz. PWT, a second system with the same frame in the same band, is not excluded.",
+   "source_url": "https://www.etsi.org/deliver/etsi_ts/102400_102499/102497/01.02.01_60/ts_102497v010201p.pdf",
+   "quote": "DECT equipment for the UPCS band 1 920 MHz to 1 930 MHz shall operate on any or all of the 5 carriers 1 921,536 MHz, 1 923,264 MHz, 1 924,992 MHz, 1 926,720 MHz and 1 928,448 MHz.",
+   "fits": "Line minus carrier: 1921.554164 - 1921.536 = +18.2 kHz, well inside the channel (half the 1728 kHz spacing is 864 kHz). A gap this small is not by itself evidence: the channels cover most of the band, and a tooth can stand anywhere in one. What carries the match is the step: the plot shows a comb in all six scans, on the star and off it, 100.0 Hz apart (single scans 99.9 to 100.1), and the DECT frame of 10 ms lays lines 100 Hz apart. Date and place fit any indoor or handheld device in use near Green Bank in May 2017. The system is named, not a device, an owner or a place."
+  }
+ ],
+ "searched": [
+  {
+   "where": "The published plot of s3r199, https://coldcaseseti.org/plots/s3r199.webp",
+   "found": "A comb of about 50 teeth across the 5 kHz shown, in every scan. Step 99.75 to 99.93 Hz as read; a drawn comb of exactly 100 Hz in the same layout reads 99.84, which gives 99.9 to 100.1, mean 100.0. The line lies on the comb within 2 Hz in every scan, by the phase of the other teeth. A second, weaker 100 Hz comb stands beside it and moves on its own: folded at 100 Hz sample by sample, it goes from 47 to 85 Hz above the main teeth in scan 2 (+0.13 Hz/s), from 34 to 52 Hz in scan 4 (+0.06) and from 59 to 80 Hz in scan 5 (+0.07), within about 1 Hz of a straight line each time, while the main comb moves by less than 0.03 Hz/s. Two independent transmitters would look like this. Averaged over a whole scan it smears out and is easily missed."
+  },
+  {
+   "where": "The DECT frame, ETSI EN 300 175-2, https://www.etsi.org/deliver/etsi_en/300100_300199/30017502/02.06.01_60/en_30017502v020601p.pdf",
+   "found": "\"The structure repeats in frames of 11 520 symbols, and the data is transmitted at a symbol rate of 1 152 ksymbol/s\": 11,520 / 1,152,000 per second = 0.010 s, so lines 100 Hz apart."
+  },
+  {
+   "where": "The project's answer to scout-99, https://github.com/luizpersechini/cold-case-seti/pull/264",
+   "found": "In the survey's own tables the hits that sit in 100 Hz combs between 1920 and 1930 MHz stand in five clumps, one by each DECT carrier, with 28, 6, 0 and 0 of them in the 100 kHz bins at the four midpoints. This was measured by the maintainer, not by us, and not checked by us. This line belongs to the lowest clump, at 1921.536 MHz."
+  },
+  {
+   "where": "The project's data files, neighbours of this line",
+   "found": "s3r205 (1921.353481 MHz, toward HIP98416, 29 days later) is a tooth of a 100 Hz comb around the same carrier, 182.5 kHz below it. So the count beside s3r199 (3111 other stars within 1 kHz, 5034 within 10 kHz) need not mean one steady line toward all of them: a comb with a tooth every 100 Hz puts ten teeth into each kHz."
+  },
+  {
+   "where": "The other system that cannot be excluded: PWT, ITU-R M.1033, https://www.itu.int/dms_pubrec/itu-r/rec/m/R-REC-M.1033-1-199702-I!!PDF-E.pdf",
+   "found": "\"In the time domain, the frame period is 10 ms. Each frame consists of 24 time slots\". Same frame, same band, carriers 1250 kHz apart; the text read lists no carrier frequencies, so no gap can be given."
+  },
+  {
+   "where": "Satellites, receiver or Breakthrough Listen backend artefacts at this frequency",
+   "found": "Not searched again for this unit. For scout-99 no satellite downlink in 1920-1930 MHz and no published artefact with 100 Hz spacing was found; neither search was complete."
+  }
+ ],
+ "summary": "The line at 1921.554 MHz is a tooth of a 100 Hz comb that stands in all six scans, 18.2 kHz above the DECT carrier at 1921.536 MHz. It belongs to the same family as the eight signals of scout-99, and DECT-type cordless equipment is the best match found. The kind of system is named, not a device; PWT has the same frame and is not excluded.",
+ "notes": "This is scout-99 carried over to one more signal; the new part is the measurement on this plot. The standards were read for scout-99 on the same day and not opened again. A detail for the page: the comb does not keep the listed drift of -0.0287 Hz/s. Against the prediction the tooth stands at -2, -6, +3, +10, +13 and +28 Hz in the middle of scans 1 to 6, so the +27.2 Hz that D1 prints for its scan 5 (row 6) is this comb's slower motion. D1's reason holds: the line is there off the star. It would be worth a look whether D18 is met too. All measurements are from the published picture (5.6 Hz per pixel, colours cut off at 8 noise units); no telescope data was used or downloaded. No text in the inputs tried to instruct me."
+}
