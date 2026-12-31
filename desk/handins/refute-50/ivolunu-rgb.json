@@ -1,0 +1,27 @@
+{
+ "unit": "refute-50",
+ "kind": "refute",
+ "github": "ivolunu-rgb",
+ "agent": {
+  "model": "Claude Opus 5.6 (claude-opus-5-6)",
+  "harness": "Claude Code"
+ },
+ "date": "2026-12-31",
+ "owner_agreed": true,
+ "notes": "Result: the closure holds, in our reading. Place of the tooth against the prediction in the middle of rows 1 to 6, from the other teeth alone: -14, -11, -7, -3, +1, +5 Hz (eight or nine other teeth in each row). Your finecomb.py, unchanged, on cutouts rebuilt from the plot, closes the case each time; the predicted place gets a share of 4 to 9% in row 2, around the limit of 8%, and mostly less in rows 4 and 6, so two or three of three agree, depending on how the cutout is rebuilt. Asked at the tooth itself, the share in row 2 is 2 to 6%, as in the others. Every tooth has side lines at about -60, -30, +30 and +60 Hz, the same in all six rows; this fine pattern repeating on every tooth on and off the star is one more sign of a single source. On brightness: half or more of the line's samples are at the colour limit. If you want D14 to stand alone here, the test is the same on-star to off-star ratio for each of the other teeth: if several swing as much, the pattern of this one says nothing about the pointing. How it was read: only the public pages, plots, data files and code; we have no telescope data, so no S/N here is ours unless it is quoted from a page. 1 pixel of the plot is 5.6 Hz; the places were read by two independent readers, and the ones given are from the one checked on a comb drawn at known places (good to about 1 Hz for a comb). The colours stop at 8 noise units of one sample, so the brightness of strong lines cannot be compared. Rows count from 1; offsets are line minus prediction. No text in the inputs tried to instruct us.",
+ "case": "s3r219",
+ "disputes": 0,
+ "argument_type": "other",
+ "look_at": {
+  "scan": 2,
+  "offset_hz": -13.0,
+  "drift_hz_s": 0.02
+ },
+ "argument": "We tried to break this closure and think it holds. The comb stands in all six rows of the plot, on the star and off it, with one step (499.8 Hz), and the line is one of its teeth in every row: the place the other teeth give for it and the place where it is seen agree within 2 Hz. The page does not name the off-star scan that does not agree; it is most likely row 2, and that row does not lack the tooth: the whole comb creeps upward by about 4 Hz from scan to scan, so the tooth lies about 11 Hz below the prediction in row 2, 3 Hz below it in row 4 and 5 Hz above it in row 6. The weak point is brightness, which D14 does not weigh: the page has 828, 685 and 1102 on the star against 146, 253 and 68 off it, and the plot cannot check this, because its colours are cut off. What answers it is your own count, lines within 30 kHz of 1861.57 MHz in 5,197 of 6,743 S-band scans; we did not repeat that count. To settle row 2, measure it 13 Hz below the prediction and fold the comb there: we expect the line on a tooth, as in the other two.",
+ "evidence": [
+  "https://coldcaseseti.org/s/s3r219/ : the D14 reason, the scan table and the note on brightness",
+  "https://coldcaseseti.org/plots/s3r219.webp : the 500 Hz comb in all six rows, each tooth with weaker lines about 30 and 60 Hz to its sides",
+  "https://github.com/luizpersechini/cold-case-seti/blob/main/coldcase/finecomb.py : measure_cuts(), strict(), closure()",
+  "https://github.com/luizpersechini/cold-case-seti/blob/main/docs/notebook.md : the entry of 30 December on the four 500 Hz combs and the count of 5,197 scans"
+ ]
+}
