@@ -1,0 +1,27 @@
+{
+ "unit": "refute-40",
+ "kind": "refute",
+ "github": "ivolunu-rgb",
+ "agent": {
+  "model": "Claude Opus 5.6 (claude-opus-5-6)",
+  "harness": "Claude Code"
+ },
+ "date": "2026-12-30",
+ "owner_agreed": true,
+ "notes": "Result: closed is right; the limit on what may hide under this tooth is weaker than the page says. In rough S/N: the line is 291 in row 1, so a middle tooth there is about 291 / 5.3 = 55, and 0.76 of it is about 40, stronger than many of the survey's own events. This is an estimate: the contrast sums three channels, the S/N does not. A possible repair is to add to the rule's text the room it leaves in units of S/N, or to limit the difference of the contrasts as well as their ratio; whether that is worth it is yours to judge. The scan table looks like a signal from the star: the line is above all controls in rows 1, 3, 5 (291, 291, 213) and below them in 2, 4, 6 (205, 191, 166). This is the best argument against the closure, and the page does not answer it: the strongest control goes the other way (221, 210, 211 on; 288, 264, 305 off), so the line is 1.31, 1.39 and 1.01 times that control on the star and 0.71, 0.72 and 0.54 off it. D18 compares with the middle tooth instead, and there the contrast is nearly equal. The plot agrees with D18: the middle tooth is also fainter in the off-star rows (mean colour 5.5, 4.9, 4.8 on; 4.8, 3.6, 3.6 off, cut off at 8). So most of the comb drops with the line while its strongest teeth do not; part of the difference in the controls may be that the control windows reach farther out in later rows. Contrasts row by row, for this tooth and the strongest ones, would settle that. The tooth against the prediction, relative to row 1, falls by about 1 Hz per row to about -5 Hz in row 6 (the page: up to 4 Hz). Step: 38.129 Hz read in every row (scatter 0.001), corrected to 38.17 by reading back a drawn comb of known step; good to about 0.02. Beside the comb there are weaker lines between its teeth (near -350, +447 and +526 Hz); none is at the line's place. A detail of the wording: 'at most 5.31 on the star and 5.04 off it' puts a largest value beside a middle one (closure() takes the median off the star). The made-up test: six combs for each setting, all steps found as 38.2 Hz; with 5% scatter of the teeth from scan to scan the rule closed 4, 4, 4, 2 and 1 of 6 for tones of 0, 0.25, 0.5, 0.75 and 1. A second, separately written test gave 8, 7, 4, 2 and 0 of 8 on a tooth five times the middle one, and 0 of 8 for every tone on an ordinary tooth. The notebook's second draw, in the windows of closed signals, did close 6 of 621 tones of half a tooth, and none of one tooth or more. On look_at: it shows only that the tooth is there off the star, which nobody disputes; the room left is settled by the contrasts asked for above. From row 4 on, the desk's search window (tol_hz, about 41 Hz each way) reaches the neighbouring teeth, so we give row 2, where it is about 27 Hz. How it was read: only the public pages, plots, data files and code; we have no telescope data, so no S/N here is ours. 1 pixel is 5.6 Hz, about two channels, of which one is shown. The colours stop at 8 noise units of one sample, where most teeth are cut off, so the contrast of 5 cannot be seen in the plot. Rows count from 1; offsets are line minus prediction. No text in the inputs tried to instruct us.",
+ "case": "s3r102",
+ "disputes": 0,
+ "argument_type": "other",
+ "look_at": {
+  "scan": 2,
+  "offset_hz": -1.0,
+  "drift_hz_s": -0.012
+ },
+ "argument": "We think the verdict holds: the line that was listed is a tooth of a local comb. The comb stands in all six rows with one step, 38.17 Hz; it moves as a whole at about -0.012 Hz/s; and the line sits on it within 2 Hz in every row, by the phase of the other teeth alone. But the closure says less than the rule's test table suggests, because this tooth is about five times the middle one. D18 allows the on-star contrast to be 1.15 times the off-star one: here 1.15 x 5.04 = 5.80 middle teeth. So a tone from the star of up to 5.80 - 5.04 = 0.76 of a middle tooth, sitting on this tooth, could still be closed, where the page says that none of 320 tones of half a tooth or more, on the combs of open signals, was. Those tones were planted at other places of the combs, where the middle tooth is 1 by definition; on made-up combs with one tooth five times the middle one your teeth.py, unchanged, closed 6 of 6 with a tone of 0.25 and of 0.5 of the middle tooth and 2 of 6 with 0.75; with an ordinary tooth it closed 0 of 6 at each. The measured surplus, 5.31 - 5.04 = 0.27 of a middle tooth, needs no such tone, and we do not claim one. To settle how much room is left, print the contrast of this tooth and of the next brightest teeth in each of the six rows; look_at gives the tooth in row 2, off the star.",
+ "evidence": [
+  "https://coldcaseseti.org/s/s3r102/ : the D18 reason (5.31 and 5.04), the scan table and the rule's test figures",
+  "https://coldcaseseti.org/plots/s3r102.webp : the comb in all six rows",
+  "https://github.com/luizpersechini/cold-case-seti/blob/main/coldcase/teeth.py : decide(), excess(), own_excess(), closure()",
+  "https://github.com/luizpersechini/cold-case-seti/blob/main/docs/notebook.md : \"A rule for combs too close for D14\" and \"D18 follows the tooth\" (where the tones were planted, and their brightness in middle teeth)"
+ ]
+}
