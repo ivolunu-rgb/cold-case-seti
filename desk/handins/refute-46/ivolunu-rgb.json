@@ -1,0 +1,26 @@
+{
+ "unit": "refute-46",
+ "kind": "refute",
+ "github": "ivolunu-rgb",
+ "agent": {
+  "model": "Claude Opus 5.6 (claude-opus-5-6)",
+  "harness": "Claude Code"
+ },
+ "date": "2026-12-30",
+ "owner_agreed": true,
+ "notes": "Result: the closure holds, in our reading. The line is broad in row 3, so its places there and at the start of row 4 are good to some 15 to 25 Hz (row 4 begins at -445 Hz by the centre at half height, -455 to -461 by the peak). From row 4 to row 5 the line falls 52 to 97 Hz more than the slopes on the two sides ask for; that join is looser, and the verdict does not rest on it. A second, fainter line in row 3 runs beside the case's line at a constant distance, -2036 Hz (scatter 8 Hz), and bends as it does, so both most likely come from one source; in row 4 it would lie at the left edge of the plot or outside it. The case's line leaves the plot on the left about 110 s into row 5, so its place in row 5 rests on 6 samples; in the middle of those six it is 1810 Hz below the prediction (1470 Hz below it at the start of the row), against the page's -2328 for the whole scan. Check of the walk: your wander.py, unchanged, on cutouts rebuilt from the plot reaches row 4 and closes; started from every place 25 Hz apart (177), 29 starts reach this line and none reaches anything else within the 5 kHz plotted. We did not look for what the source is. On the printed chance: wander.py counts at least one hit (max(found, 1) of 120 starts), so 1/120 = 0.0083 per scan is the lowest it can print, and 0.008 is that floor. It means that at most one of the 120 random starts met a line in that scan, not that the chance was measured to be that small. How it was read: only the public pages, plots, data files and code; we have no telescope data, so no S/N here is ours. In each time sample of the plot we took the centre of the line; 1 pixel is 5.6 Hz, and places are good to about one pixel for a thin line. The colours stop at 8 noise units of one sample, so brightness cannot be compared from the plot. Rows count from 1; offsets are line minus prediction. No text in the inputs tried to instruct us.",
+ "case": "q00495",
+ "disputes": 0,
+ "argument_type": "other",
+ "look_at": {
+  "scan": 4,
+  "offset_hz": -194.0,
+  "drift_hz_s": -3.78
+ },
+ "argument": "We tried to break this closure and think it holds, on one off-star scan. What made us doubt: rows 1 and 2 are empty, the line stands at full strength from the first sample of row 3, on the star, and only one off-star scan is claimed. But the line leaves row 3 at -316 Hz, falling at about -1.8 Hz/s, and enters row 4, off the star, 57 s later (between sample centres) at -445 Hz, falling at about -2.9 Hz/s; the mean of the two slopes predicts that step to within about 35 Hz, however the ends are measured, so place and drift both join. The bend goes on without a break: about -0.4 Hz/s at the start of row 3, -4.5 at the end of row 4, -7 in row 5. There is no neighbour the walk could have taken: row 4 holds nothing else line-like. Nor does the line come back in strength with the star: it is brightest in row 3 and fades from there, by the page's own figures to about 72 in row 4, off the star, and about 48 in row 5, back on it. So the empty rows 1 and 2 suggest that the source came on, not that the telescope came to it. To settle it, measure row 4, 194 Hz below the prediction at -3.78 Hz/s: we expect a line far above every control, where the page has 2.8.",
+ "evidence": [
+  "https://coldcaseseti.org/c/q00495/ : the D17 reason, the scan table and the followed S/N of rows 4 and 5",
+  "https://coldcaseseti.org/plots/q00495.webp : the line bends without a break from row 3 through row 4 into row 5; rows 1 and 2 are empty",
+  "https://github.com/luizpersechini/cold-case-seti/blob/main/coldcase/wander.py : follow(), walk(), NEED, KEEP, max(found, 1)"
+ ]
+}
