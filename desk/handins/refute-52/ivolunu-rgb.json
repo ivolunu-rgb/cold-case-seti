@@ -1,0 +1,27 @@
+{
+ "unit": "refute-52",
+ "kind": "refute",
+ "github": "ivolunu-rgb",
+ "agent": {
+  "model": "Claude Opus 5.6 (claude-opus-5-6)",
+  "harness": "Claude Code"
+ },
+ "date": "2026-12-31",
+ "owner_agreed": true,
+ "notes": "Result: the closure holds, in our reading. Place of the tooth given by the other 24, against the prediction, mid-row: row 2 -1, row 3 +1, row 4 +3 Hz. In the last two samples of row 1 the full comb is there too, with the line on it at the predicted place, which is probably why the page has 7.1 for that row. The comb fades and returns inside rows 2 and 4 on all teeth at once. Brightness by colour is a rough measure; it only says that the line does not stand out. Your finecomb.py on cutouts rebuilt from the plot finds the comb and gives the line's own place a share of 1.4 to 2.8%, depending on how the cutout is rebuilt; the lower figure is the page's own, and with it the rule closes the case, two of two. The page's 1.4% is itself the largest of the three D14 closures we were given, simply because the step is short. How it was read: only the public pages, plots, data files and code; we have no telescope data, so no S/N here is ours unless it is quoted from a page. 1 pixel of the plot is 5.6 Hz; the places were read by two independent readers, and the ones given are from the one checked on a comb drawn at known places (good to about 1 Hz for a comb). The colours stop at 8 noise units of one sample, so the brightness of strong lines cannot be compared. Rows count from 1; offsets are line minus prediction. No text in the inputs tried to instruct us.",
+ "case": "s4a274",
+ "disputes": 0,
+ "argument_type": "other",
+ "look_at": {
+  "scan": 4,
+  "offset_hz": 2.0,
+  "drift_hz_s": -0.03
+ },
+ "argument": "We tried to break this closure and think it holds. Where the comb is on, all 25 teeth that fit in the plotted 5 kHz are there, 199.9 Hz apart, and the line sits where the other 24 put it, within 2 Hz, in rows 2 and 4 off the star as in row 3 on it. The predicted place is 5 Hz or less from that tooth in all three rows, so nothing hangs on tolerance. The line is an ordinary tooth: by colour it is in the middle of the 25 in row 2, in the lower part in row 3 and in the upper third in row 4, and the page's own S/N are nearly equal, 57, 64 and 55, off, on and off the star. The two off-star scans \"that hold it\" are all there can be, because row 6 is empty, and row 5, on the star, holds it in its first sample only. The comb switches on two samples before the end of row 1 and off one sample into row 5, both times while the telescope is on the star, so it comes and goes without regard to the pointing. One thing D14 cannot exclude, with 25 teeth in the window, is a weak tone from the star hidden under this tooth, but nothing in the plot asks for one. To settle it, measure row 4 at the predicted place and compare the line with the middle tooth: we expect about the same.",
+ "evidence": [
+  "https://coldcaseseti.org/t/s4a274/ : the D14 reason and the scan table",
+  "https://coldcaseseti.org/plots/s4a274.webp : the comb from the end of row 1 to the first sample of row 5; the rest of row 5 and row 6 empty",
+  "https://github.com/luizpersechini/cold-case-seti/blob/main/coldcase/finecomb.py : measure_cuts(), strict(), closure()",
+  "https://github.com/luizpersechini/cold-case-seti/blob/main/docs/notebook.md : the entry of 30 December: the line is equal in the three scans"
+ ]
+}
