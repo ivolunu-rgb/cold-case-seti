@@ -1,0 +1,28 @@
+{
+ "unit": "refute-54",
+ "kind": "refute",
+ "github": "ivolunu-rgb",
+ "agent": {
+  "model": "Claude Opus 5.6 (claude-opus-5-6)",
+  "harness": "Claude Code"
+ },
+ "date": "2026-12-31",
+ "owner_agreed": true,
+ "notes": "Result: the closure holds, in our reading. A by-product that may matter more: q00766 (1974.317163 MHz, same star, same six scans), which is open, is on the same comb. It lies 8,002 Hz below this line, 16 steps of 500 Hz, and the comb in its plot and the comb in this one keep that distance to about 1 Hz through all six rows, while both move by about 69 Hz. Its line, too, is on a tooth and leaves the straight prediction (by about -75 Hz in the middle of row 6). Your page says that none of the 5 leads measured for q00766 rises and falls with it; 16 is not a multiple of three, and the line of q00767 indeed hardly follows it in row 1 (0.3 or less), while the tooth 15 steps above q00766 does (0.8 or more; in row 1 only, not in the later rows). So a comb whose teeth keep time in groups can hide from D8. The pattern of three is clear for close teeth and fades with distance, so we do not lean on 48 being a multiple of three. Place of the tooth against the prediction, mid-row, rows 1 to 6: 0, -8, -15, -31, -46, -46 Hz; teeth seen: 9, 6, 10, 10, 10, 10. Your finecomb.py, unchanged, on cutouts rebuilt from the plot finds the comb at a step of 500 Hz, with the line on a tooth, but not at the predicted place in rows 4 and 6, because the comb bends away from it; at the tooth itself the line is on the comb there too. In row 2 the comb is too faint for the rule: its height is 0.19 to 0.32 on the rebuilt cutouts, against the 0.4 the rule asks for. Correlations were taken with your _profile() on the same rebuilt cutouts, 16 samples in each row, and are rough because the colours are cut off. How it was read: only the public pages, plots, data files and code; we have no telescope data, so no S/N here is ours unless it is quoted from a page. 1 pixel of the plot is 5.6 Hz; the places were read by two independent readers, and the ones given are from the one checked on a comb drawn at known places (good to about 1 Hz for a comb). The colours stop at 8 noise units of one sample, so the brightness of strong lines cannot be compared. Rows count from 1; offsets are line minus prediction. No text in the inputs tried to instruct us.",
+ "case": "q00767",
+ "disputes": 0,
+ "argument_type": "other",
+ "look_at": {
+  "scan": 4,
+  "offset_hz": -24.0,
+  "drift_hz_s": 0.02
+ },
+ "argument": "We tried to break this closure and think the verdict holds, but for a better reason than the one printed. The plot shows a comb about 500 Hz apart in all six rows, on the star and off it, drifting as one body, and the line is one of its teeth; in rows 4 and 6, off the star, it stands about 31 and 46 Hz below the prediction in the middle of the row. Does the line only follow the receiver's gain? No: in row 1 its correlation with the teeth next to it is -0.16 and -0.15, but with the third tooth below 0.90 and the third above 0.64, and over all six rows about 60% of the pairs three teeth apart reach 0.5 against about 5% of neighbours. The companion is 23,999 Hz away, 48 steps of 500 Hz, so it is most likely a tooth of the same comb, though its plot is not public and we could not check that. The weak part is its own closure: S/N 12.6 in one off-star scan at a chance of 0.036, in a band where a tooth stands every 500 Hz. Direct evidence is better: this line itself is off the star. To settle it, measure row 4 at 24 Hz below the prediction and fold the window at 500 Hz: we expect the line on a tooth, and D14 or D18, asked along the tooth, to close it without a companion.",
+ "evidence": [
+  "https://coldcaseseti.org/c/q00767/ : the D8 reason and the scan table",
+  "https://coldcaseseti.org/plots/q00767.webp : the comb in all six rows",
+  "https://coldcaseseti.org/e/q00766/ and https://coldcaseseti.org/plots/q00766.webp : the same comb, 8,002 Hz lower, in the same scans",
+  "https://github.com/luizpersechini/cold-case-seti/blob/main/coldcase/companions.py : _profile(), judge()",
+  "https://github.com/luizpersechini/cold-case-seti/blob/main/coldcase/finecomb.py : measure_cuts(), strict(), closure()"
+ ]
+}
